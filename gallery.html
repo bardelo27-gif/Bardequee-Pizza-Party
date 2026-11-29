@@ -400,6 +400,41 @@ section[id]{scroll-margin-top:96px}
 .gfoot{border-top:1px solid var(--line);padding:34px 0;margin-top:120px}.gfoot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.26em;color:var(--muted)}.vgrid{grid-template-columns:repeat(4,1fr)}@media(max-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
 </style>
 <style>.gbanner{position:relative;width:100vw;margin:0 0 0 calc(50% - 50vw);height:78vh;min-height:460px;max-height:860px;overflow:hidden;background:var(--bg)}.gbanner video{display:block;height:100%;aspect-ratio:9/16;margin:0 auto;object-fit:cover}#gp .pgrid{margin-top:0}@media(max-width:700px){.gbanner{height:75vh;min-height:380px}.gbanner video{width:100%;aspect-ratio:auto}}</style>
+<style>
+.igsec{margin-top:110px;padding-top:70px;border-top:1px solid var(--line)}
+.ig-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.ig-title{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1;margin-top:16px}
+.ig-title em{font-style:italic;color:var(--gold)}
+.ig-sub{color:var(--muted);font-size:14px;margin-top:10px;max-width:440px}
+.ig-stories{display:flex;gap:18px;overflow-x:auto;padding:4px 2px 18px;margin-bottom:26px;scrollbar-width:none}
+.ig-stories::-webkit-scrollbar{display:none}
+.ig-st{flex:0 0 auto;width:78px;appearance:none;background:none;border:0;cursor:pointer;text-align:center;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.ig-st span{display:block;width:78px;height:78px;border-radius:50%;padding:3px;background:conic-gradient(var(--gold),var(--gold2),var(--goldDark),var(--gold));margin-bottom:8px;transition:transform .3s}
+.ig-st:hover span{transform:scale(1.05)}
+.ig-st img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);background:var(--panel)}
+.ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ig-grid a{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--panel)}
+.ig-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ig-grid a:hover img{transform:scale(1.05)}
+.ig-grid a:after{content:"";position:absolute;inset:0;border:1px solid rgba(212,175,55,0);transition:.5s}
+.ig-grid a:hover:after{border-color:rgba(212,175,55,.5)}
+.ig-grid .rl{position:absolute;top:10px;right:10px;width:22px;height:22px;z-index:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+@media(max-width:900px){.ig-grid{grid-template-columns:repeat(3,1fr);gap:6px}.igsec{margin-top:70px;padding-top:50px}}
+@media(max-width:520px){.ig-grid{grid-template-columns:repeat(2,1fr)}.ig-st{width:66px}.ig-st span{width:66px;height:66px}}
+.stv{position:fixed;inset:0;z-index:2147483000;background:rgba(5,5,5,.97);display:none;align-items:center;justify-content:center}
+.stv.on{display:flex}
+.stv .box{position:relative;height:min(88vh,860px);aspect-ratio:9/16;max-width:100vw;background:#000;overflow:hidden}
+.stv .media{position:absolute;inset:0}
+.stv .box img,.stv .box video{width:100%;height:100%;object-fit:cover;display:block}
+.stv .bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.stv .bars i{flex:1;height:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.stv .bars i b{display:block;height:100%;width:0;background:#fff}
+.stv .tap{position:absolute;top:0;bottom:0;width:40%;z-index:2;cursor:pointer}
+.stv .tap.l{left:0}.stv .tap.r{right:0;width:60%}
+.stv .x{position:absolute;top:22px;right:22px;z-index:4;appearance:none;border:1px solid var(--line);background:rgba(7,7,7,.6);color:var(--gold);width:48px;height:48px;font-size:22px;cursor:pointer}
+.stv .who{position:absolute;top:22px;left:14px;z-index:3;font-size:12px;letter-spacing:.12em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+@media(max-width:700px){.stv .box{height:100%;width:100%;aspect-ratio:auto}.stv .x{top:auto;bottom:22px;right:50%;transform:translateX(50%)}}
+</style>
 </head>
 <body>
 <header class="nav solid" id="nav">
@@ -433,14 +468,21 @@ section[id]{scroll-margin-top:96px}
 <figure data-i="5"><img src="gallery/thumbs/21-mushroom-truffle.jpg" data-full="gallery/photos/21-mushroom-truffle.jpg" alt="Pizza με μανιτάρια και τρούφα" loading="lazy" decoding="async"/></figure>
 <figure data-i="6"><img src="gallery/thumbs/22-pesto-fiordilatte.jpg" data-full="gallery/photos/22-pesto-fiordilatte.jpg" alt="Pizza pesto βασιλικού με fior di latte" loading="lazy" decoding="async"/></figure>
 </div></div>
+<div class="igsec" id="igsec">
+<div class="ig-head"><div><div class="eyebrow">Instagram</div><h3 class="ig-title">@bardequee <em>live.</em></h3><p class="ig-sub" data-i18n="ig_sub">Τα τελευταία μας posts και stories, κατευθείαν από το Instagram.</p></div>
+<a class="btn" href="https://www.instagram.com/bardequee/" target="_blank" rel="noopener" data-i18n="ig_follow">Ακολούθησέ μας</a></div>
+<div class="ig-stories" id="igStories" hidden></div>
+<div class="ig-grid" id="igGrid"></div>
+</div>
 </div>
 <div class="wrap gback"><a class="btn" href="index.html" data-i18n="g_home">← Αρχική</a><a class="btn solid" href="index.html#book" data-i18n="g_book">Κλείσε ημερομηνία</a></div>
 </section>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Gallery"><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous">‹</button><img alt=""/><button class="nx" type="button" aria-label="Next">›</button><div class="ct"></div></div>
+<div class="stv" id="stv" role="dialog" aria-modal="true" aria-label="Instagram stories"><div class="box"><div class="bars"></div><div class="who">@bardequee</div><div class="media"></div><div class="tap l"></div><div class="tap r"></div></div><button class="x" type="button" aria-label="Close">×</button></div>
 </main>
 <footer class="gfoot"><div class="wrap"><span>© <span id="yr"></span> Bardequee</span><span>GOOD DOUGH · REAL FIRE · GREAT PEOPLE</span></div></footer>
 <script>
-const I18N_EN={"nav_story":"Story","nav_gallery":"Gallery","nav_book":"Book an event","gal_p":"Moments from our events, doughs and bakes. Everything you see here was baked live.","gal_photos":"Photos","gal_videos":"Videos","gal_vp":"The oven comes to your venue. You enjoy the night.","g_home":"← Home","g_book":"Book a date"};
+const I18N_EN={"nav_story":"Story","nav_gallery":"Gallery","nav_book":"Book an event","gal_p":"Moments from our events, doughs and bakes. Everything you see here was baked live.","gal_photos":"Photos","gal_videos":"Videos","gal_vp":"The oven comes to your venue. You enjoy the night.","g_home":"← Home","g_book":"Book a date","ig_sub":"Our latest posts and stories, straight from Instagram.","ig_follow":"Follow us"};
 let lang=(()=>{try{return localStorage.getItem('bq-lang')||'el'}catch(e){return 'el'}})();
 function applyLang(){document.documentElement.lang=lang;
   document.querySelectorAll('[data-i18n]').forEach(el=>{if(el.dataset.el===undefined)el.dataset.el=el.innerHTML;const k=el.dataset.i18n;el.innerHTML=lang==='en'&&I18N_EN[k]!==undefined?I18N_EN[k]:el.dataset.el});
@@ -499,6 +541,37 @@ applyLang();
     else if(/^mailto:/.test(h))l='email';
     else if(/^tel:/.test(h))l='phone';
     if(l)send('click',l)},true);
+})();
+</script>
+<script>
+/* ---------- Instagram: posts & stories από Supabase (τα φέρνει αυτόματα το Make) ---------- */
+(function(){
+  const U='https://cuagotbmdxmuxnwnoybu.supabase.co/rest/v1/instagram_media?select=id,kind,media_type,media_url,thumb_url,permalink,caption,posted_at&order=posted_at.desc.nullslast&limit=80',K='sb_publishable_NFVoZ-H9gVsIw5oSm7zgCg_y5wUVTlg';
+  const grid=document.getElementById('igGrid'),row=document.getElementById('igStories');
+  const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const reel='<svg class="rl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M10 8.5v7l5.5-3.5z" fill="#fff"/></svg>';
+  fetch(U,{headers:{apikey:K,Authorization:'Bearer '+K}}).then(r=>r.ok?r.json():[]).then(rows=>{
+    const posts=rows.filter(r=>r.kind==='post').slice(0,12),stories=rows.filter(r=>r.kind==='story').slice(0,40);
+    grid.innerHTML=posts.map(p=>'<a href="'+esc(p.permalink||'https://www.instagram.com/bardequee/')+'" target="_blank" rel="noopener">'+(p.media_type==='VIDEO'?reel:'')+'<img src="'+esc(p.thumb_url||p.media_url)+'" alt="'+esc((p.caption||'Bardequee Instagram').slice(0,120))+'" loading="lazy" decoding="async"/></a>').join('');
+    if(stories.length){
+      const fmt=d=>{try{return new Date(d).toLocaleDateString(document.documentElement.lang==='en'?'en-GB':'el-GR',{day:'numeric',month:'short'})}catch(e){return ''}};
+      row.innerHTML=stories.map((s,n)=>'<button class="ig-st" type="button" data-n="'+n+'"><span><img src="'+esc(s.thumb_url||s.media_url)+'" alt="" loading="lazy"/></span>'+esc(fmt(s.posted_at))+'</button>').join('');
+      row.hidden=false;
+      const v=document.getElementById('stv'),bars=v.querySelector('.bars'),box=v.querySelector('.media');let i=0,t=null;
+      const stop=()=>{clearTimeout(t);const m=box.querySelector('video');if(m)m.pause()};
+      const close=()=>{stop();v.classList.remove('on');box.innerHTML='';document.body.style.overflow=''};
+      const go=n=>{stop();if(n<0)n=0;if(n>=stories.length)return close();i=n;const s=stories[i];
+        bars.innerHTML=stories.map((_,k)=>'<i><b style="width:'+(k<i?100:0)+'%"></b></i>').join('');
+        const b=bars.children[i].firstChild;
+        if(s.media_type==='VIDEO'){box.innerHTML='<video playsinline autoplay muted src="'+esc(s.media_url)+'"></video>';const m=box.firstChild;
+          m.ontimeupdate=()=>{if(m.duration)b.style.width=(m.currentTime/m.duration*100)+'%'};m.onended=()=>go(i+1);m.onclick=()=>{m.muted=!m.muted};const p=m.play();if(p&&p.catch)p.catch(()=>{})}
+        else{box.innerHTML='<img src="'+esc(s.media_url)+'" alt=""/>';b.style.transition='width 5s linear';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.width='100%'}));t=setTimeout(()=>go(i+1),5000)}};
+      row.querySelectorAll('.ig-st').forEach(btn=>btn.onclick=()=>{v.classList.add('on');document.body.style.overflow='hidden';go(+btn.dataset.n)});
+      v.querySelector('.tap.l').onclick=()=>go(i-1);v.querySelector('.tap.r').onclick=()=>go(i+1);v.querySelector('.x').onclick=close;
+      v.onclick=e=>{if(e.target===v)close()};
+      document.addEventListener('keydown',e=>{if(!v.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+    }
+  }).catch(()=>{});
 })();
 </script>
 <script src="/track.js?v=3"></script>
