@@ -534,10 +534,7 @@ section[id]{scroll-margin-top:96px}
 <div id="sumItems"></div>
 <div class="sl"><span>Live Cooking Experience</span><b id="liveP"></b></div>
 <div class="sl"><span id="helpName">Βοηθητικό προσωπικό</span><b id="helpP">—</b></div>
-<div class="sl sub"><span data-i18n="sum_sub">Καθαρή αξία (χωρίς ΦΠΑ)</span><b id="subtotal">0,00 €</b></div>
-<div class="sl vat"><span data-i18n="sum_vat">+ ΦΠΑ 24%</span><b id="vat">0,00 €</b></div>
 </div>
-<div class="grand"><span data-i18n="sum_total">ΓΕΝΙΚΟ ΣΥΝΟΛΟ</span><b id="total">0,00 €</b></div>
 </aside>
 </div>
 <div class="done" id="done">
@@ -552,7 +549,7 @@ section[id]{scroll-margin-top:96px}
 </div>
 </div>
 </section>
-<div class="vatnote"><div class="wrap" data-i18n="vatnote"><b>Σημείωση τιμών:</b> Όλες οι αναγραφόμενες τιμές είναι χωρίς ΦΠΑ. Ο ΦΠΑ 24% υπολογίζεται ξεχωριστά και προστίθεται μόνο στο Γενικό Σύνολο.</div></div>
+
 <!-- FOOTER -->
 <footer>
 <div class="wrap">
@@ -566,7 +563,7 @@ section[id]{scroll-margin-top:96px}
 <div class="copy"><span>© <span id="yr"></span> Bardequee</span><span>GOOD DOUGH · REAL FIRE · GREAT PEOPLE</span></div>
 </div>
 </footer>
-<a class="mbar" id="mbar" href="#sumAnchor"><span data-i18n="m_total">Σύνολο με ΦΠΑ</span><b id="mTotal">0,00 €</b><em data-i18n="m_sum">Σύνοψη ›</em></a>
+<a class="mbar" id="mbar" href="#sumAnchor"><span data-i18n="m_total">Σύνολο με ΦΠΑ</span><b id="mTotal"></b><em data-i18n="m_sum">Σύνοψη ›</em></a>
 <a aria-label="WhatsApp" class="wa" id="waFloat" rel="noopener" target="_blank">
 <svg fill="#000" height="26" viewbox="0 0 24 24" width="26"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"></path></svg>
 </a>
@@ -692,8 +689,8 @@ function applyLang(){
   });
   document.querySelectorAll('#langBtn span').forEach(s=>s.classList.toggle('on',s.dataset.l===lang));
   document.querySelectorAll('.wizard-btn').forEach(b=>b.textContent = b.classList.contains('next')?tr('next'):tr('back'));
-  if($('helpLbl')) $('helpLbl').textContent = eur(CONFIG.helper);
-  if($('liveLbl')) $('liveLbl').textContent = eur(CONFIG.live);
+  if($('helpLbl')) $('helpLbl').textContent = '';
+  if($('liveLbl')) $('liveLbl').textContent = '';
   if(!$('submit').disabled) $('submit').textContent = tr('submit');
   renderPicker(); summary(); renderCal(); updateDate();
 }
@@ -722,8 +719,8 @@ if($('menuBlocks')) $('menuBlocks').innerHTML = ['pizza','pinsa'].map((k,i)=>{
 }).join('');
 
 
-$('liveLbl').textContent = eur(CONFIG.live);
-$('helpLbl').textContent = eur(CONFIG.helper);
+$('liveLbl').textContent = '';
+$('helpLbl').textContent = '';
 $('fMail').textContent = CONFIG.ownerEmail; $('fMail').href = 'mailto:'+CONFIG.ownerEmail;
 const waNum = CONFIG.ownerWhatsApp;
 $('fWa').textContent = 'WhatsApp · +' + waNum.replace(/^30/,'30 ');
@@ -789,7 +786,7 @@ function renderPicker(){
   const p=$('picker'); p.innerHTML='';
   MENUS[tab].items.forEach(([id,n,d,pr])=>{
     const e=document.createElement('div'); e.className='pick'+(qty[id]?' has':'');
-    const dd=descOf(id,d); e.innerHTML=`${PIZZA_IMGS[id]?`<img class="pizza-thumb" src="${PIZZA_IMGS[id]}" alt="${n}">`:''}<div class="pick-info"><h4>${n}</h4>${dd?`<p>${dd}</p>`:''}</div><span class="pp">${eur(pr)}</span><div class="qty"><button data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button data-a="+" aria-label="${tr('more')}">+</button></div>`;
+    const dd=descOf(id,d); e.innerHTML=`${PIZZA_IMGS[id]?`<img class="pizza-thumb" src="${PIZZA_IMGS[id]}" alt="${n}">`:''}<div class="pick-info"><h4>${n}</h4>${dd?`<p>${dd}</p>`:''}</div><div class="qty"><button data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button data-a="+" aria-label="${tr('more')}">+</button></div>`;
     e.querySelectorAll('button').forEach(b=>b.onclick=()=>{qty[id]=Math.max(0,qty[id]+(b.dataset.a==='+'?1:-1));renderPicker();summary()});
     p.appendChild(e);
   });
@@ -805,16 +802,12 @@ function totals(){
 }
 function summary(){
   const t=totals();
-  const lines = ALL.filter(([id])=>qty[id]).map(([id,n,,p,type])=>`<div class="sl"><span>${qty[id]} × ${type} ${n}</span><b>${eur(qty[id]*p)}</b></div>`).join('');
+  const lines = ALL.filter(([id])=>qty[id]).map(([id,n,,p,type])=>`<div class="sl"><span>${qty[id]} × ${type} ${n}</span></div>`).join('');
   $('sumItems').innerHTML = lines || `<div class="empty">${tr('noItems')}</div>`;
-  $('liveP').textContent = eur(CONFIG.live);
-  $('helpP').textContent = t.help ? eur(t.help) : '—';
+  $('liveP').textContent = '✓';
+  $('helpP').textContent = t.helpers ? t.helpers : '—';
   $('helpN').textContent = t.helpers;
   $('helpName').textContent = t.helpers ? `${t.helpers} × ${tr('helpName')}` : tr('helpName');
-  $('subtotal').textContent = eur(t.subtotal);
-  $('vat').textContent = eur(t.vat);
-  $('total').textContent = eur(t.total);
-  if($('mTotal')) $('mTotal').textContent = eur(t.total);
 }
 let helpers = 0;
 $('helpQty').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;helpers=Math.max(0,Math.min(10,helpers+(b.dataset.a==='+'?1:-1)));summary();});
