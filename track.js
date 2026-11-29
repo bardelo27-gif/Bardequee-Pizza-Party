@@ -9,6 +9,7 @@
   function lsSet(k, v) { try { ls.setItem(k, v); } catch (e) {} }
 
   if (location.search.indexOf('me=1') > -1) lsSet('bq_me', '1');
+  if (location.search.indexOf('me=0') > -1) { try { ls.removeItem('bq_me'); ls.removeItem('bq-owner'); } catch (e) {} }
   var isMe = !!lsGet('bq_me');
   var consent = lsGet('bq_consent'); // 'yes' | 'no' | null
 
