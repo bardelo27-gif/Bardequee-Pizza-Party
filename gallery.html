@@ -435,6 +435,13 @@ section[id]{scroll-margin-top:96px}
 .stv .who{position:absolute;top:22px;left:14px;z-index:3;font-size:12px;letter-spacing:.12em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 @media(max-width:700px){.stv .box{height:100%;width:100%;aspect-ratio:auto}.stv .x{top:auto;bottom:22px;right:50%;transform:translateX(50%)}}
 </style>
+<style>
+.tksec{margin-top:90px;padding-top:70px;border-top:1px solid var(--line)}
+.tk-wrap{display:flex;justify-content:center;min-height:420px}
+.tk-wrap blockquote{margin:0 auto!important;width:100%;max-width:780px;min-width:288px}
+.tk-ph{display:flex;align-items:center;justify-content:center;width:100%;max-width:780px;min-height:420px;border:1px solid var(--line);color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+@media(max-width:900px){.tksec{margin-top:60px;padding-top:50px}}
+</style>
 </head>
 <body>
 <header class="nav solid" id="nav">
@@ -474,6 +481,11 @@ section[id]{scroll-margin-top:96px}
 <div class="ig-stories" id="igStories" hidden></div>
 <div class="ig-grid" id="igGrid"></div>
 </div>
+<div class="tksec" id="tksec">
+<div class="ig-head"><div><div class="eyebrow">TikTok</div><h3 class="ig-title">@bardequee <em>on TikTok.</em></h3><p class="ig-sub" data-i18n="tk_sub">Τα τελευταία μας βίντεο στο TikTok, ενημερώνονται αυτόματα.</p></div>
+<a class="btn" href="https://www.tiktok.com/@bardequee" target="_blank" rel="noopener" data-i18n="tk_follow">Δες μας στο TikTok</a></div>
+<div class="tk-wrap" id="tkWrap"><div class="tk-ph">TikTok · @bardequee</div></div>
+</div>
 </div>
 <div class="wrap gback"><a class="btn" href="index.html" data-i18n="g_home">← Αρχική</a><a class="btn solid" href="index.html#book" data-i18n="g_book">Κλείσε ημερομηνία</a></div>
 </section>
@@ -482,7 +494,7 @@ section[id]{scroll-margin-top:96px}
 </main>
 <footer class="gfoot"><div class="wrap"><span>© <span id="yr"></span> Bardequee</span><span>GOOD DOUGH · REAL FIRE · GREAT PEOPLE</span></div></footer>
 <script>
-const I18N_EN={"nav_story":"Story","nav_gallery":"Gallery","nav_book":"Book an event","gal_p":"Moments from our events, doughs and bakes. Everything you see here was baked live.","gal_photos":"Photos","gal_videos":"Videos","gal_vp":"The oven comes to your venue. You enjoy the night.","g_home":"← Home","g_book":"Book a date","ig_sub":"Our latest posts and stories, straight from Instagram.","ig_follow":"Follow us"};
+const I18N_EN={"nav_story":"Story","nav_gallery":"Gallery","nav_book":"Book an event","gal_p":"Moments from our events, doughs and bakes. Everything you see here was baked live.","gal_photos":"Photos","gal_videos":"Videos","gal_vp":"The oven comes to your venue. You enjoy the night.","g_home":"← Home","g_book":"Book a date","ig_sub":"Our latest posts and stories, straight from Instagram.","ig_follow":"Follow us","tk_sub":"Our latest TikTok videos, updated automatically.","tk_follow":"Watch us on TikTok"};
 let lang=(()=>{try{return localStorage.getItem('bq-lang')||'el'}catch(e){return 'el'}})();
 function applyLang(){document.documentElement.lang=lang;
   document.querySelectorAll('[data-i18n]').forEach(el=>{if(el.dataset.el===undefined)el.dataset.el=el.innerHTML;const k=el.dataset.i18n;el.innerHTML=lang==='en'&&I18N_EN[k]!==undefined?I18N_EN[k]:el.dataset.el});
@@ -572,6 +584,16 @@ applyLang();
       document.addEventListener('keydown',e=>{if(!v.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
     }
   }).catch(()=>{});
+})();
+</script>
+<script>
+/* ---------- TikTok: επίσημο embed προφίλ, φορτώνει όταν φτάσει ο επισκέπτης στην ενότητα ---------- */
+(function(){
+  const w=document.getElementById('tkWrap');if(!w)return;let done=false;
+  const load=()=>{if(done)return;done=true;
+    w.innerHTML='<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@bardequee" data-unique-id="bardequee" data-embed-type="creator"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@bardequee?refer=creator_embed">@bardequee</a></section></blockquote>';
+    const sc=document.createElement('script');sc.async=true;sc.src='https://www.tiktok.com/embed.js';document.body.appendChild(sc)};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load()}},{rootMargin:'600px'});io.observe(w)}else load();
 })();
 </script>
 <script src="/track.js?v=3"></script>
