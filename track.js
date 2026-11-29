@@ -104,9 +104,34 @@
     try { src = new URLSearchParams(location.search).get('src') || ''; } catch (e) {}
     put('bq_v', { pending: true });
     save();
-    fetch(API, {
-      method: 'POST', headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ page: page, ref: document.referrer, lang: navigator.language, ua: navigator.userAgent, src: src, n: n, fn: fname() })
+    // επιπλέον ανώνυμα στοιχεία συσκευής/σύνδεσης (καμία IP, κανένα αναγνωριστικό)
+    var ex = {};
+    try {
+      var nc = navigator.connection || {}, qs = new URLSearchParams(location.search);
+      ex = {
+        sw: screen.width, sh: screen.height, vw: innerWidth, vh: innerHeight,
+        dpr: Math.round((devicePixelRatio || 1) * 10) / 10,
+        tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
+        dark: !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches),
+        conn: nc.effectiveType || '', ctype: nc.type || '', save: !!nc.saveData,
+        touch: navigator.maxTouchPoints || 0, mem: navigator.deviceMemory || 0, cores: navigator.hardwareConcurrency || 0,
+        utm: [qs.get('utm_source'), qs.get('utm_medium'), qs.get('utm_campaign')].filter(Boolean).join(' / '),
+        last: consent === 'yes' ? (parseInt(lsGet('bq_last'), 10) || 0) : 0
+      };
+      if (consent === 'yes') lsSet('bq_last', String(Date.now()));
+    } catch (e) {}
+    var hints = (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
+      ? Promise.race([
+          navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']).catch(function () { return {}; }),
+          new Promise(function (r) { setTimeout(function () { r({}); }, 400); })
+        ])
+      : Promise.resolve({});
+    hints.then(function (h) {
+      ex.model = (h && h.model) || ''; ex.pv = (h && h.platformVersion) || '';
+      return fetch(API, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ page: page, ref: document.referrer, lang: navigator.language, ua: navigator.userAgent, src: src, n: n, fn: fname(), ex: ex })
+      });
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.id) { put('bq_v', { id: j.id, token: j.token }); if (dirty) send(false); }
     }).catch(function () {});
