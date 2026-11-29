@@ -482,9 +482,9 @@ section[id]{scroll-margin-top:96px}
 <div class="ig-grid" id="igGrid"></div>
 </div>
 <div class="tksec" id="tksec">
-<div class="ig-head"><div><div class="eyebrow">TikTok</div><h3 class="ig-title">@bardequee <em>on TikTok.</em></h3><p class="ig-sub" data-i18n="tk_sub">Τα τελευταία μας βίντεο στο TikTok, ενημερώνονται αυτόματα.</p></div>
-<a class="btn" href="https://www.tiktok.com/@bardequee" target="_blank" rel="noopener" data-i18n="tk_follow">Δες μας στο TikTok</a></div>
-<div class="tk-wrap" id="tkWrap"><div class="tk-ph">TikTok · @bardequee</div></div>
+<div class="ig-head"><div><div class="eyebrow">TikTok</div><h3 class="ig-title">@bardeque <em>on TikTok.</em></h3><p class="ig-sub" data-i18n="tk_sub">Τα τελευταία μας βίντεο στο TikTok, ενημερώνονται αυτόματα.</p></div>
+<a class="btn" href="https://www.tiktok.com/@bardeque" target="_blank" rel="noopener" data-i18n="tk_follow">Δες μας στο TikTok</a></div>
+<div class="tk-wrap" id="tkWrap"><div class="tk-ph">TikTok · @bardeque</div></div>
 </div>
 </div>
 <div class="wrap gback"><a class="btn" href="index.html" data-i18n="g_home">← Αρχική</a><a class="btn solid" href="index.html#book" data-i18n="g_book">Κλείσε ημερομηνία</a></div>
@@ -589,11 +589,11 @@ applyLang();
 <script>
 /* ---------- TikTok: επίσημο embed προφίλ, φορτώνει όταν φτάσει ο επισκέπτης στην ενότητα ---------- */
 (function(){
-  const w=document.getElementById('tkWrap');if(!w)return;const TK_EMBED=false;/* true όταν το προφίλ επιτρέπει embed */
-  if(!TK_EMBED){w.innerHTML='<a class="tk-ph" href="https://www.tiktok.com/@bardequee" target="_blank" rel="noopener" style="min-height:220px;flex-direction:column;gap:14px;color:var(--gold)"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.6-2.7 6-6 6-3.4 0-6-2.6-5.8-6 .2-3.2 3-5.6 6.4-5.2v3.2c-1.6-.4-3.2.6-3.3 2.1-.1 1.5 1.1 2.7 2.6 2.7 1.6 0 2.7-1.1 2.7-2.9V3z"/></svg>@bardequee · TikTok</a>';return}
+  const w=document.getElementById('tkWrap');if(!w)return;const TK_EMBED=true;/* true όταν το προφίλ επιτρέπει embed */
+  if(!TK_EMBED){w.innerHTML='<a class="tk-ph" href="https://www.tiktok.com/@bardeque" target="_blank" rel="noopener" style="min-height:220px;flex-direction:column;gap:14px;color:var(--gold)"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.6-2.7 6-6 6-3.4 0-6-2.6-5.8-6 .2-3.2 3-5.6 6.4-5.2v3.2c-1.6-.4-3.2.6-3.3 2.1-.1 1.5 1.1 2.7 2.6 2.7 1.6 0 2.7-1.1 2.7-2.9V3z"/></svg>@bardeque · TikTok</a>';return}
   let done=false;
   const load=()=>{if(done)return;done=true;
-    w.innerHTML='<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@bardequee" data-unique-id="bardequee" data-embed-type="creator"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@bardequee?refer=creator_embed">@bardequee</a></section></blockquote>';
+    w.innerHTML='<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@bardeque" data-unique-id="bardeque" data-embed-type="creator"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@bardeque?refer=creator_embed">@bardeque</a></section></blockquote>';
     const sc=document.createElement('script');sc.async=true;sc.src='https://www.tiktok.com/embed.js';document.body.appendChild(sc)};
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load()}},{rootMargin:'600px'});io.observe(w)}else load();
 })();
