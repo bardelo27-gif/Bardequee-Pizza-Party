@@ -411,7 +411,7 @@ section[id]{scroll-margin-top:96px}
 .ig-st{flex:0 0 auto;width:78px;appearance:none;background:none;border:0;cursor:pointer;text-align:center;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
 .ig-st span{display:block;width:78px;height:78px;border-radius:50%;padding:3px;background:conic-gradient(var(--gold),var(--gold2),var(--goldDark),var(--gold));margin-bottom:8px;transition:transform .3s}
 .ig-st:hover span{transform:scale(1.05)}
-.ig-st img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);background:var(--panel)}
+.ig-st img,.ig-st video{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);background:var(--panel)}
 .ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .ig-grid a{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--panel)}
 .ig-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
@@ -555,7 +555,7 @@ applyLang();
     grid.innerHTML=posts.map(p=>'<a href="'+esc(p.permalink||'https://www.instagram.com/bardequee/')+'" target="_blank" rel="noopener">'+(p.media_type==='VIDEO'?reel:'')+'<img src="'+esc(p.thumb_url||p.media_url)+'" alt="'+esc((p.caption||'Bardequee Instagram').slice(0,120))+'" loading="lazy" decoding="async"/></a>').join('');
     if(stories.length){
       const fmt=d=>{try{return new Date(d).toLocaleDateString(document.documentElement.lang==='en'?'en-GB':'el-GR',{day:'numeric',month:'short'})}catch(e){return ''}};
-      row.innerHTML=stories.map((s,n)=>'<button class="ig-st" type="button" data-n="'+n+'"><span><img src="'+esc(s.thumb_url||s.media_url)+'" alt="" loading="lazy"/></span>'+esc(fmt(s.posted_at))+'</button>').join('');
+      row.innerHTML=stories.map((s,n)=>'<button class="ig-st" type="button" data-n="'+n+'"><span>'+(s.thumb_url?'<img src="'+esc(s.thumb_url)+'" alt="" loading="lazy"/>':'<video muted playsinline preload="metadata" src="'+esc(s.media_url)+'#t=0.5"></video>')+'</span>'+esc(fmt(s.posted_at))+'</button>').join('');
       row.hidden=false;
       const v=document.getElementById('stv'),bars=v.querySelector('.bars'),box=v.querySelector('.media');let i=0,t=null;
       const stop=()=>{clearTimeout(t);const m=box.querySelector('video');if(m)m.pause()};
