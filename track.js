@@ -11,6 +11,8 @@
   if (location.search.indexOf('me=1') > -1) lsSet('bq_me', '1');
   if (location.search.indexOf('me=0') > -1) { try { ls.removeItem('bq_me'); ls.removeItem('bq-owner'); } catch (e) {} }
   var isMe = !!lsGet('bq_me');
+  try { var qn = new URLSearchParams(location.search).get('name'); if (qn && lsGet('bq_consent') === 'yes') lsSet('bq_fn', qn.trim().split(/\s+/)[0].slice(0, 30)); } catch (e) {}
+  function fname() { return lsGet('bq_consent') === 'yes' ? (lsGet('bq_fn') || '').slice(0, 30) : ''; }
   var consent = lsGet('bq_consent'); // 'yes' | 'no' | null
 
   /* ---------------- μπάνερ cookies ---------------- */
@@ -18,10 +20,10 @@
     if (consent) return;
     var en = (document.documentElement.lang || '').indexOf('en') === 0;
     var T = en ? {
-      t: 'We use only anonymous statistics to improve our site. No ads, no personal data.',
+      t: 'We use visit statistics to improve our site. No ads. If you have booked with us, we recognise your first name.',
       a: 'Accept', d: 'Essential only', m: 'Learn more'
     } : {
-      t: 'Χρησιμοποιούμε μόνο ανώνυμα στατιστικά για να βελτιώνουμε το σάιτ. Χωρίς διαφημίσεις, χωρίς προσωπικά δεδομένα.',
+      t: 'Χρησιμοποιούμε στατιστικά επισκέψεων για να βελτιώνουμε το σάιτ. Χωρίς διαφημίσεις. Αν έχετε κάνει κράτηση, αναγνωρίζουμε το μικρό σας όνομα.',
       a: 'Αποδοχή', d: 'Μόνο απαραίτητα', m: 'Περισσότερα'
     };
     var css = document.createElement('style');
@@ -45,7 +47,7 @@
     function close(v) {
       consent = v; lsSet('bq_consent', v);
       el.classList.remove('on'); setTimeout(function () { el.remove(); }, 400);
-      if (v === 'yes') upgrade();
+      if (v === 'yes') { try { var qn2 = new URLSearchParams(location.search).get('name'); if (qn2) lsSet('bq_fn', qn2.trim().split(/\s+/)[0].slice(0, 30)); } catch (e) {} upgrade(); }
     }
     el.querySelector('.y').onclick = function () { close('yes'); };
     el.querySelector('.n').onclick = function () { close('no'); };
@@ -83,7 +85,7 @@
       action: 'update', id: v.id, token: v.token, page: page,
       elapsed: Math.round((Date.now() - st.start) / 1000),
       scroll: Math.max(st.scroll, maxScroll), sections: st.sections, clicks: st.clicks,
-      booking: st.booking, final: !!final
+      booking: st.booking, final: !!final, fn: fname()
     });
   }
   function send(final) {
@@ -104,7 +106,7 @@
     save();
     fetch(API, {
       method: 'POST', headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ page: page, ref: document.referrer, lang: navigator.language, ua: navigator.userAgent, src: src, n: n })
+      body: JSON.stringify({ page: page, ref: document.referrer, lang: navigator.language, ua: navigator.userAgent, src: src, n: n, fn: fname() })
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.id) { put('bq_v', { id: j.id, token: j.token }); if (dirty) send(false); }
     }).catch(function () {});

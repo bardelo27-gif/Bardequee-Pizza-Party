@@ -889,6 +889,7 @@ $('submit').onclick = async ()=>{
       })});
   }catch(e){console.warn(e)}
 
+  try{if(localStorage.getItem('bq_consent')==='yes')localStorage.setItem('bq_fn',($('name').value.trim().split(/\s+/)[0]||'').slice(0,30))}catch(e){}
   try{sessionStorage.setItem('bq-done',JSON.stringify({msg:tr('done')(longDate(selected),$('email').value),code:tr('code')+id}))}catch(e){}
   try{history.scrollRestoration='manual'}catch(e){}
   location.replace(location.pathname+location.search);
@@ -984,6 +985,6 @@ applyLang(); loadAvailability();
     if(l)send('click',l)},true);
 })();
 </script>
-<script src="/track.js?v=3"></script>
+<script src="/track.js?v=4"></script>
 </body>
 </html>

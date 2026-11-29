@@ -44,6 +44,7 @@ html[lang="en"] [data-l="en"]{display:block}
     <ul>
       <li><b>Απαραίτητα:</b> η γλώσσα που διαλέξατε και η επιλογή σας για τα cookies.</li>
       <li><b>Στατιστικά (μόνο αν πατήσετε «Αποδοχή»):</b> ένας ανώνυμος μετρητής επισκέψεων και η σύνδεση των σελίδων της ίδιας επίσκεψης.</li>
+      <li><b>Μικρό όνομα (μόνο αν πατήσετε «Αποδοχή»):</b> αν κάνετε κράτηση, ή ανοίξετε έναν προσωπικό σύνδεσμο που σας στείλαμε, κρατάμε στη συσκευή σας μόνο το μικρό σας όνομα, ώστε να βλέπουμε ότι μπήκατε ξανά. Δεν κρατάμε επώνυμο. Το σβήνετε με το κουμπί παρακάτω.</li>
     </ul>
     <p>Δεν χρησιμοποιούμε διαφημιστικά cookies ή cookies τρίτων για παρακολούθηση.</p>
     <button class="btn" type="button" data-reset>Αλλαγή επιλογής cookies</button>
@@ -64,6 +65,7 @@ html[lang="en"] [data-l="en"]{display:block}
     <ul>
       <li><b>Essential:</b> your chosen language and your cookie choice.</li>
       <li><b>Statistics (only if you tap “Accept”):</b> an anonymous visit counter and linking the pages of the same visit.</li>
+      <li><b>First name (only if you tap “Accept”):</b> if you book with us, or open a personal link we sent you, we keep only your first name on your device, so we can see that you visited again. We never keep your surname. You can clear it with the button below.</li>
     </ul>
     <p>We use no advertising or third-party tracking cookies.</p>
     <button class="btn" type="button" data-reset>Change cookie choice</button>
@@ -79,10 +81,10 @@ html[lang="en"] [data-l="en"]{display:block}
   function set(x){l=x;document.documentElement.lang=x;b.textContent=x==='el'?'EN':'ΕΛ';try{localStorage.setItem('bq-lang',x)}catch(e){}}
   b.onclick=function(){set(l==='el'?'en':'el')};set(l);
   document.querySelectorAll('[data-reset]').forEach(function(x){x.onclick=function(){
-    try{localStorage.removeItem('bq_consent');localStorage.removeItem('bq_n');sessionStorage.removeItem('bq_v');sessionStorage.removeItem('bq_t')}catch(e){}
+    try{localStorage.removeItem('bq_consent');localStorage.removeItem('bq_n');localStorage.removeItem('bq_fn');sessionStorage.removeItem('bq_v');sessionStorage.removeItem('bq_t')}catch(e){}
     location.reload();}});
 })();
 </script>
-<script src="/track.js?v=2"></script>
+<script src="/track.js?v=4"></script>
 </body>
 </html>
