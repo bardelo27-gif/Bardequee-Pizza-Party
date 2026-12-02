@@ -420,6 +420,11 @@ section[id]{scroll-margin-top:96px}
 .hold-box{display:none;margin:18px 0 6px;padding:16px;border:1px solid rgba(224,138,0,.55);border-radius:12px;background:rgba(224,138,0,.06)}
 .hold-box h4{margin:0 0 6px;font-family:var(--serif);font-size:20px;color:#ffb347}
 .hold-box p{margin:0 0 12px;font-size:14px;opacity:.85}
+.mode-tabs{display:flex;gap:8px;margin:0 0 14px}
+.mode-btn{flex:1;appearance:none;background:transparent;border:1px solid var(--line);color:var(--muted);padding:12px 10px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.mode-btn.on{background:var(--gold2);border-color:var(--gold2);color:#090909;font-weight:700}
+body.mode-hold #bookingStepper,body.mode-hold #bStepII,body.mode-hold #bStepIII,body.mode-hold #bStepIV,body.mode-hold #sumAnchor,body.mode-hold #bookRow{display:none!important}
+body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 @media(max-width:560px){.day.busy::after{font-size:6.5px;letter-spacing:.04em}}
 </style>
 </head>
@@ -500,6 +505,7 @@ section[id]{scroll-margin-top:96px}
 <div class="bstep">
 <div class="bstep-h"><b>I.</b><h3 data-i18n="h_date">Ημερομηνία &amp; ώρα</h3></div>
 <div class="cal">
+<div class="mode-tabs"><button type="button" class="mode-btn on" data-m="book">Κράτηση</button><button type="button" class="mode-btn" data-m="hold">Προκράτηση (7 ημέρες)</button></div>
 <div class="cal-h"><button aria-label="Προηγούμενος" id="prev">‹</button><span id="month"></span><button aria-label="Επόμενος" id="next">›</button></div>
 <div class="cal-grid" id="grid"></div>
 <div class="legend"><span><i></i><b data-i18n="lg_avail" style="font-weight:inherit">Διαθέσιμη</b></span><span><i class="l2"></i><b data-i18n="lg_sel" style="font-weight:inherit">Επιλεγμένη</b></span><span><i class="l3"></i><b data-i18n="lg_busy" style="font-weight:inherit">Κλεισμένη</b></span></div>
@@ -515,22 +521,22 @@ section[id]{scroll-margin-top:96px}
 <button class="submit" id="hBtn" type="button">Προκράτηση για 7 ημέρες</button>
 <div class="err" id="hErr"></div>
 </div>
-<div class="row">
+<div class="row" id="bookRow">
 <div class="field"><label data-i18n="l_time">Ώρα έναρξης</label><select id="time" class="time-select" aria-label="Ώρα έναρξης"></select><small class="time-hint" data-i18n="time_hint">24ωρη μορφή · 00:00 – 23:30</small></div>
 <div class="field"><label data-i18n="l_guests">Αριθμός ατόμων</label><input id="guests" min="1" placeholder="π.χ. 30" data-i18n-ph="ph_guests" type="number"/></div>
 </div>
 </div>
-<div class="bstep">
+<div class="bstep" id="bStepII">
 <div class="bstep-h"><b>II.</b><h3 data-i18n="h_menu">Το menu σου</h3></div>
 <div class="tabs"><button class="tab on" data-t="pizza">Pizza</button><button class="tab" data-t="pinsa">Pinsa Romana</button></div>
 <div id="picker"></div>
 </div>
-<div class="bstep">
+<div class="bstep" id="bStepIII">
 <div class="bstep-h"><b>III.</b><h3 data-i18n="h_services">Υπηρεσίες</h3></div>
 <label class="opt"><input checked="" disabled="" type="checkbox"/><div><h4>Live Cooking Experience</h4><p data-i18n="live_p">Παρουσία chef &amp; επαγγελματικός εξοπλισμός · περιλαμβάνεται σε κάθε κράτηση</p></div><span class="pp" id="liveLbl"></span></label>
 <div class="opt opt-help"><div><h4 data-i18n="help_h">Βοηθητικό προσωπικό</h4><p><span data-i18n="help_p1">Υποστήριξη προετοιμασίας &amp; service</span> <span id="helpLbl"></span> <span data-i18n="help_p2">ανά άτομο</span></p><p style="margin-top:8px;font-size:.86rem;line-height:1.55;opacity:.82" data-i18n="help_rules"><strong>Απαιτούμενο προσωπικό ανά συνολικό αριθμό Pizza &amp; Pinsa:</strong><br>Έως 18 τεμάχια: χωρίς επιπλέον βοηθό · 19–35: 1 άτομο · 36–50: 2 άτομα · 51–80: 3 άτομα · πάνω από 80: 4 άτομα.</p></div><div class="qty" id="helpQty"><button type="button" data-a="-" aria-label="λιγότεροι βοηθοί">−</button><b id="helpN">0</b><button type="button" data-a="+" aria-label="περισσότεροι βοηθοί">+</button></div></div>
 </div>
-<div class="bstep">
+<div class="bstep" id="bStepIV">
 <div class="bstep-h"><b>IV.</b><h3 data-i18n="h_details">Τα στοιχεία σου</h3></div>
 <div class="row">
 <div class="field"><label data-i18n="l_name">Ονοματεπώνυμο / Εταιρεία *</label><input autocomplete="name" id="name"/></div>
@@ -825,7 +831,16 @@ function renderCal(){
     g.appendChild(b);
   }
 }
-function updateDate(){ $('sumDate').textContent = selected ? longDate(selected) : tr('noDate'); $('holdBox').style.display = selected ? 'block' : 'none'; }
+function updateDate(){ $('sumDate').textContent = selected ? longDate(selected) : tr('noDate'); $('holdBox').style.display = (selected && mode==='hold') ? 'block' : 'none'; }
+let mode = 'book';
+function setMode(m){
+  mode = m;
+  document.body.classList.toggle('mode-hold', m==='hold');
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('on', b.dataset.m===m));
+  if(m==='hold'){ const first=document.querySelector('#bookingStepper .step-dot'); if(first) first.click(); }
+  updateDate();
+}
+document.querySelectorAll('.mode-btn').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 $('prev').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);renderCal()};
 $('next').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);renderCal()};
 
