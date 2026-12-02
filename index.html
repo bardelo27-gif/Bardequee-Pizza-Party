@@ -422,6 +422,7 @@ section[id]{scroll-margin-top:96px}
 .hold-box p{margin:0 0 12px;font-size:14px;opacity:.85}
 .mode-tabs{display:flex;gap:8px;margin:0 0 14px}
 .mode-btn{flex:1;appearance:none;background:transparent;border:1px solid var(--line);color:var(--muted);padding:12px 10px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.mode-hint{margin:0 0 14px;font-size:.85rem;line-height:1.5;color:var(--muted)}
 .mode-btn.on{background:var(--gold2);border-color:var(--gold2);color:#090909;font-weight:700}
 body.mode-hold #bookingStepper,body.mode-hold #bStepII,body.mode-hold #bStepIII,body.mode-hold #bStepIV,body.mode-hold #sumAnchor,body.mode-hold #bookRow{display:none!important}
 body.mode-hold #bookingWizard .wizard-nav{display:none!important}
@@ -505,7 +506,7 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div class="bstep">
 <div class="bstep-h"><b>I.</b><h3 data-i18n="h_date">Ημερομηνία &amp; ώρα</h3></div>
 <div class="cal">
-<div class="mode-tabs"><button type="button" class="mode-btn on" data-m="book">Κράτηση</button><button type="button" class="mode-btn" data-m="hold">Προκράτηση (7 ημέρες)</button></div>
+<div class="mode-tabs"><button type="button" class="mode-btn on" data-m="book">Κράτηση</button><button type="button" class="mode-btn" data-m="hold">Προκράτηση (7 ημέρες)</button></div><p class="mode-hint" id="modeHint">Κράτηση: στέλνεις το αίτημα και το επιβεβαιώνουμε μαζί σου. Προκράτηση: κρατάμε τη μέρα για 7 ημέρες χωρίς προκαταβολή, μέχρι να επιβεβαιώσεις.</p>
 <div class="cal-h"><button aria-label="Προηγούμενος" id="prev">‹</button><span id="month"></span><button aria-label="Επόμενος" id="next">›</button></div>
 <div class="cal-grid" id="grid"></div>
 <div class="legend"><span><i></i><b data-i18n="lg_avail" style="font-weight:inherit">Διαθέσιμη</b></span><span><i class="l2"></i><b data-i18n="lg_sel" style="font-weight:inherit">Επιλεγμένη</b></span><span><i class="l3"></i><b data-i18n="lg_busy" style="font-weight:inherit">Κλεισμένη</b></span></div>
@@ -835,6 +836,10 @@ function updateDate(){ $('sumDate').textContent = selected ? longDate(selected) 
 let mode = 'book';
 function setMode(m){
   mode = m;
+  const hint=document.getElementById('modeHint');
+  if(hint) hint.textContent = m==='hold'
+    ? 'Προκράτηση: κρατάμε τη μέρα για 7 ημέρες χωρίς προκαταβολή. Αν επιβεβαιώσεις μέσα σε αυτές τις μέρες, γίνεται κανονική κράτηση.'
+    : 'Κράτηση: στέλνεις το αίτημα και το επιβεβαιώνουμε μαζί σου. Προκράτηση: κρατάμε τη μέρα για 7 ημέρες χωρίς προκαταβολή, μέχρι να επιβεβαιώσεις.';
   document.body.classList.toggle('mode-hold', m==='hold');
   document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('on', b.dataset.m===m));
   if(m==='hold'){ const first=document.querySelector('#bookingStepper .step-dot'); if(first) first.click(); }
