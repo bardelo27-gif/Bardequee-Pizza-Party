@@ -774,15 +774,15 @@ async function loadAvailability(){
     holds.clear();
     const hr = await fetch(CONFIG.supabaseUrl+'/rest/v1/rpc/public_hold_dates',{method:'POST',headers:headers(),body:'{}',cache:'no-store'});
     if(hr.ok) (await hr.json()).forEach(d=>holds.add(String(d).slice(0,10)));
-    if(selected && (blocked.has(selected)||holds.has(selected))){selected=null;updateDate()}
+    if(selected && !holdAuth && (blocked.has(selected)||holds.has(selected))){selected=null;updateDate()}
     renderCal();
   }catch(e){console.error(e);$('err').textContent=tr('eAvail')}
 }
 async function reserve(id){
-  const r = await fetch(CONFIG.supabaseUrl+'/rest/v1/reservations',{method:'POST',headers:{...headers(),Prefer:'return=minimal'},body:JSON.stringify({booking_date:selected,booking_id:id})});
+  const r = await fetch(CONFIG.supabaseUrl+'/rest/v1/reservations',{method:'POST',headers:{...headers(),Prefer:'return=minimal',...(holdAuth?{'x-hold-token':holdAuth.token}:{})},body:JSON.stringify({booking_date:selected,booking_id:id})});
   if(r.ok) return {ok:true};
   const t = await r.text();
-  return {ok:false,conflict:r.status===409||/23505|duplicate/i.test(t)};
+  return {ok:false,conflict:r.status===409||/23505|duplicate|date_held/i.test(t)};
 }
 async function placeHold(){
   const err=[];
@@ -928,7 +928,7 @@ $('submit').onclick = async ()=>{
   $('submit').disabled=true; $('submit').textContent=tr('sending');
   const reset=()=>{$('submit').disabled=false;$('submit').textContent=tr('submit')};
   await loadAvailability();
-  if(!selected || blocked.has(selected) || holds.has(selected)){ $('err').textContent=tr('eTaken'); reset(); return; }
+  if(!selected || blocked.has(selected) || (holds.has(selected) && !holdAuth)){ $('err').textContent=tr('eTaken'); reset(); return; }
 
   const id='BQ-'+selected.replaceAll('-','').slice(2)+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
   const t=totals();
@@ -1013,8 +1013,26 @@ new IntersectionObserver(es=>es.forEach(e=>$('waFloat').classList.toggle('hide',
 
 
 
+/* ---------- Ο κάτοχος προκράτησης από το email ---------- */
+let holdAuth = null;
+async function loadHoldFromLink(){
+  const qs = new URLSearchParams(location.search);
+  const hId = qs.get('hold'), hT = qs.get('ht');
+  if(!hId || !hT) return;
+  const r = await fetch(CONFIG.supabaseUrl+'/rest/v1/rpc/get_hold_for_booking',{method:'POST',headers:headers(),body:JSON.stringify({p_id:hId,p_token:hT}),cache:'no-store'});
+  const rows = r.ok ? await r.json() : [];
+  if(!rows.length){ $('err').textContent = 'Ο σύνδεσμος έχει λήξει ή δεν είναι έγκυρος. Επικοινώνησε μαζί μας στο info@bardeque.gr.'; return; }
+  const h = rows[0];
+  holdAuth = {id:hId, token:hT};
+  setMode('book');
+  selected = String(h.booking_date).slice(0,10);
+  $('name').value = h.name; $('email').value = h.email; $('phone').value = h.phone;
+  updateDate(); renderCal();
+  $('err').textContent = 'Η προκράτησή σου για '+fmt(selected)+' είναι ενεργή. Διάλεξε το menu και ολοκλήρωσε την κράτηση.';
+}
+
 /* ---------- Init ---------- */
-applyLang(); loadAvailability();
+applyLang(); loadAvailability().then(loadHoldFromLink);
 </script>
 
 <script>
