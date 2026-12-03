@@ -97,6 +97,12 @@
     html += holds.length ? holds.map(row).join('') : '<div class="empty">Καμία.</div>';
     html += '<h2>Κρατήσεις (' + bookings.length + ')</h2>';
     html += bookings.length ? bookings.map(row).join('') : '<div class="empty">Καμία.</div>';
+    var history = r.history || [];
+    html += '<h2>Ιστορικό (' + history.length + ')</h2>';
+    html += history.length ? history.map(function (h) {
+      return '<div class="card"><div class="who">' + esc(h.name || '—') + '</div>' +
+        '<div class="meta">' + esc(h.when) + ' · ' + esc(h.id) + ' · <b style="color:#E9CF83">' + esc(h.status) + '</b></div></div>';
+    }).join('') : '<div class="empty">Κανένα ακόμα.</div>';
     html += '<h2>Ασφάλεια</h2><button id="pkreg" type="button" class="ghost">Ρύθμιση Touch ID / Face ID σε αυτή τη συσκευή</button><p id="pkmsg" class="refresh"></p>';
     app.innerHTML = html;
     document.getElementById('pkreg').onclick = registerPasskey;
