@@ -76,7 +76,10 @@
       document.getElementById('go').disabled = true;
       SimpleWebAuthnBrowser.startAuthentication(r.options).then(function (resp) {
         var extra = { action: 'passkey', cid: r.cid, response: resp };
-        if (r.archive) { extra.b = r.archive; extra.d = r.act || 'archive'; extra.t = r.t; }
+        if (r.archive) {
+          extra.b = r.archive; extra.d = r.act || 'archive'; extra.t = r.t;
+          if (r.act === 'pay') { extra.amount = r.amount; extra.method = r.method; }
+        }
         call(extra);
       }).catch(function () {
         app.innerHTML = '<div class="box"><h1>Ακυρώθηκε</h1><p>Δοκίμασε ξανά.</p><button id="again" type="button">Δοκίμασε ξανά</button></div>';
@@ -99,6 +102,13 @@
   var FILTERS = [['approved', 'Εγκρίθηκε'], ['rejected', 'Απορρίφθηκε'], ['done', 'Ολοκληρώθηκε'], ['hold', 'Προκρατήσεις'], ['other', 'Λοιπά']];
   var histOn = { approved: true, rejected: true, done: true, hold: true, other: true };
   var lastR = null;
+  function money(n) {
+    return Number(n || 0).toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  }
+  // Only approved bookings with a known total can take a payment.
+  function payable(h) {
+    return h.kind === 'booking' && h.status === 'Εγκρίθηκε' && h.total != null;
+  }
   function histKey(h) {
     if (h.status === 'Ολοκληρώθηκε') return 'done';
     if (h.kind === 'hold') return 'hold';
@@ -124,7 +134,11 @@
     html += shown.length ? shown.map(function (h, i) {
       return '<div class="card"><div class="who">' + esc(h.name || '—') + '</div>' +
         '<div class="meta">' + esc(h.when) + ' · ' + esc(h.id) + ' · <b style="color:#E9CF83">' + esc(h.status) + '</b></div>' +
-        '<div class="btns"><button type="button" class="ghost hidebtn" data-i="' + i + '" style="margin-top:0;padding:8px">Απόκρυψη</button>' +
+        (payable(h) ? '<div class="meta">Σύνολο ' + money(h.total) + ' · Πληρώθηκε ' + money(h.paid || 0) +
+          (h.method ? ' (' + esc(h.method) + ')' : '') + ' · Υπόλοιπο ' + money(h.total - (h.paid || 0)) + '</div>' : '') +
+        '<div class="btns">' +
+        (payable(h) ? '<button type="button" class="ghost paybtn" data-i="' + i + '" style="margin-top:0;padding:8px">Πληρωμή</button>' : '') +
+        '<button type="button" class="ghost hidebtn" data-i="' + i + '" style="margin-top:0;padding:8px">Απόκρυψη</button>' +
         '<button type="button" class="ghost delbtn" data-i="' + i + '" style="margin-top:0;padding:8px;border-color:#7a2a2a;color:#e8a0a0">Διαγραφή</button></div></div>';
     }).join('') : '<div class="empty">' + (history.length ? 'Καμία εγγραφή για τα επιλεγμένα φίλτρα.' : 'Κανένα ακόμα.') + '</div>';
     html += '<h2>Ασφάλεια</h2><button id="pkreg" type="button" class="ghost">Ρύθμιση Touch ID / Face ID σε αυτή τη συσκευή</button><p id="pkmsg" class="refresh"></p>';
@@ -135,6 +149,9 @@
     });
     Array.prototype.forEach.call(app.querySelectorAll('.delbtn'), function (btn) {
       btn.onclick = function () { deleteItem(shown[+btn.getAttribute('data-i')]); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('.paybtn'), function (btn) {
+      btn.onclick = function () { recordPayment(shown[+btn.getAttribute('data-i')]); };
     });
     Array.prototype.forEach.call(app.querySelectorAll('.chip'), function (c) {
       c.onclick = function () {
@@ -149,6 +166,18 @@
   function hideItem(h) {
     if (!h || !window.confirm('Απόκρυψη αυτής της εγγραφής από τη λίστα;')) return;
     call({ action: 'decide', b: h.id, d: 'archive', t: h.kind === 'hold' ? 'hold' : 'booking' });
+  }
+
+  // Payment received for an approved booking: total received so far (overwrites) and the method.
+  function recordPayment(h) {
+    if (!h) return;
+    var a = window.prompt('Συνολικό ποσό που έχεις πάρει για ' + (h.name || h.id) + ' (€)\nΣύνολο κράτησης: ' + money(h.total) + '.', h.paid == null ? '' : String(h.paid));
+    if (a === null) return;
+    var amount = Number(String(a).replace(/\s/g, '').replace(',', '.'));
+    if (!isFinite(amount) || amount < 0) { window.alert('Μη έγκυρο ποσό.'); return; }
+    var m = window.prompt('Τρόπος πληρωμής (π.χ. μετρητά, κάρτα, τράπεζα):', h.method || 'μετρητά');
+    if (m === null) return;
+    call({ action: 'decide', b: h.id, d: 'pay', t: 'booking', amount: amount, method: m.trim() });
   }
 
   // Permanent delete. Confirms first, and warns when the date would be freed.
