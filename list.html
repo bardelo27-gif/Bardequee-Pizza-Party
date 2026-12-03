@@ -79,6 +79,7 @@
         if (r.archive) {
           extra.b = r.archive; extra.d = r.act || 'archive'; extra.t = r.t;
           if (r.act === 'pay') { extra.amount = r.amount; extra.method = r.method; }
+          if (r.act === 'edit') { extra.f = r.fields; }
         }
         call(extra);
       }).catch(function () {
@@ -159,6 +160,7 @@
           (h.method ? ' (' + esc(h.method) + ')' : '') + ' · Υπόλοιπο ' + money(h.total - (h.paid || 0)) + '</div>' : '') +
         '<div class="btns">' +
         (payable(h) ? '<button type="button" class="ghost paybtn" data-i="' + i + '" style="margin-top:0;padding:8px">Πληρωμή</button>' : '') +
+        '<button type="button" class="ghost editbtn" data-i="' + i + '" style="margin-top:0;padding:8px">Επεξεργασία</button>' +
         '<button type="button" class="ghost delbtn" data-i="' + i + '" style="margin-top:0;padding:8px;border-color:#7a2a2a;color:#e8a0a0">Διαγραφή</button></div></div>';
     }).join('') : '<div class="empty">' + (history.length ? 'Καμία εγγραφή για τα επιλεγμένα φίλτρα.' : 'Κανένα ακόμα.') + '</div>';
     html += '<h2>Ασφάλεια</h2><button id="pkreg" type="button" class="ghost">Ρύθμιση Touch ID / Face ID σε αυτή τη συσκευή</button><p id="pkmsg" class="refresh"></p>';
@@ -166,6 +168,9 @@
     document.getElementById('pkreg').onclick = registerPasskey;
     Array.prototype.forEach.call(app.querySelectorAll('.delbtn'), function (btn) {
       btn.onclick = function () { deleteItem(shown[+btn.getAttribute('data-i')]); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('.editbtn'), function (btn) {
+      btn.onclick = function () { editForm(shown[+btn.getAttribute('data-i')]); };
     });
     Array.prototype.forEach.call(app.querySelectorAll('.paybtn'), function (btn) {
       btn.onclick = function () { recordPayment(shown[+btn.getAttribute('data-i')]); };
@@ -195,6 +200,59 @@
     var m = window.prompt('Τρόπος πληρωμής (π.χ. μετρητά, κάρτα, τράπεζα):', h.method || 'μετρητά');
     if (m === null) return;
     call({ action: 'decide', b: h.id, d: 'pay', t: 'booking', amount: amount, method: m.trim() });
+  }
+
+  function attr(s) { return esc(s).replace(/"/g, '&quot;'); }
+  function field(id, label, value, opts) {
+    opts = opts || {};
+    return '<label style="display:block;color:#9C9384;font-size:14px;margin-top:10px">' + esc(label) +
+      '<input id="' + id + '" value="' + attr(value) + '" ' + (opts.type ? 'type="' + opts.type + '" ' : '') +
+      'style="display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;background:#070707;color:#F4EFE6;border:1px solid #333;border-radius:8px;font:inherit;font-size:16px;letter-spacing:normal"></label>';
+  }
+
+  // Edit form for a history entry. Blank fields are left unchanged.
+  function editForm(h) {
+    if (!h) return;
+    var isBk = h.kind === 'booking';
+    var curDate = String(h.when || '').slice(0, 10);
+    var statusSel = '';
+    if (isBk) {
+      statusSel = '<label style="display:block;color:#9C9384;font-size:14px;margin-top:10px">Κατάσταση' +
+        '<select id="e_status" style="display:block;width:100%;margin-top:4px;padding:10px;background:#070707;color:#F4EFE6;border:1px solid #333;border-radius:8px;font:inherit;font-size:16px">' +
+        '<option value="approved"' + (h.status === 'Εγκρίθηκε' ? ' selected' : '') + '>Εγκρίθηκε</option>' +
+        '<option value="rejected"' + (h.status === 'Απορρίφθηκε' ? ' selected' : '') + '>Απορρίφθηκε</option></select></label>';
+    }
+    var ov = document.createElement('div');
+    ov.id = 'editov';
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10';
+    ov.innerHTML = '<div style="width:100%;max-width:420px;max-height:90vh;overflow:auto;background:#111110;border:1px solid #2a2a27;border-radius:14px;padding:20px">' +
+      '<h1 style="font-size:20px">Επεξεργασία</h1><p class="refresh">' + esc(h.id) + '</p>' +
+      field('e_name', 'Όνομα', h.name || '') +
+      field('e_email', 'Email', h.email || '', { type: 'email' }) +
+      field('e_phone', 'Τηλέφωνο', h.phone || '', { type: 'tel' }) +
+      field('e_date', 'Ημερομηνία (ηη/μμ/εεεε)', curDate) +
+      (isBk ? field('e_total', 'Σύνολο (€)', h.total == null ? '' : String(h.total)) : '') +
+      statusSel +
+      '<div style="display:flex;gap:8px;margin-top:16px">' +
+      '<button type="button" id="e_cancel" class="ghost" style="margin-top:0">Άκυρο</button>' +
+      '<button type="button" id="e_save" style="margin-top:0">Αποθήκευση</button></div></div>';
+    document.body.appendChild(ov);
+    function close() { var o = document.getElementById('editov'); if (o) o.parentNode.removeChild(o); }
+    document.getElementById('e_cancel').onclick = close;
+    document.getElementById('e_save').onclick = function () {
+      var f = {
+        name: document.getElementById('e_name').value,
+        email: document.getElementById('e_email').value,
+        phone: document.getElementById('e_phone').value,
+        date: document.getElementById('e_date').value
+      };
+      if (isBk) {
+        f.total = document.getElementById('e_total').value;
+        f.status = document.getElementById('e_status').value;
+      }
+      close();
+      call({ action: 'decide', b: h.id, d: 'edit', t: isBk ? 'booking' : 'hold', f: f });
+    };
   }
 
   // Permanent delete. Confirms first, and warns when the date would be freed.
