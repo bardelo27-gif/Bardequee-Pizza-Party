@@ -21,6 +21,7 @@
 </head>
 <body>
 <main id="box"><div class="spin"></div><p>Γίνεται η ενέργεια…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@10.0.0/dist/bundle/index.umd.min.js"></script>
 <script>
 (function () {
   var API = 'https://cuagotbmdxmuxnwnoybu.supabase.co/functions/v1/admin-decide';
@@ -33,8 +34,24 @@
   function getDev() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function setDev(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
+  // Touch ID / Face ID prompt when this device is not trusted yet but a passkey exists.
+  function passkeyPrompt(r) {
+    box.innerHTML = '<h1>' + esc(r.title) + '</h1><p>' + esc(r.msg) + '</p>' +
+      '<p>Επιβεβαίωσε με Touch ID / Face ID.</p><button id="go" type="button">Touch ID / Face ID</button>';
+    document.getElementById('go').onclick = function () {
+      document.getElementById('go').disabled = true;
+      SimpleWebAuthnBrowser.startAuthentication(r.options).then(function (resp) {
+        call({ action: 'passkey', cid: r.cid, response: resp });
+      }).catch(function () {
+        box.innerHTML = '<h1>Ακυρώθηκε</h1><p>Δοκίμασε ξανά.</p><button id="again" type="button">Δοκίμασε ξανά</button>';
+        document.getElementById('again').onclick = function () { call({ action: 'decide' }); };
+      });
+    };
+  }
+
   function show(r) {
     if (r.dev) setDev(r.dev);
+    if (r.need_passkey) return passkeyPrompt(r);
     if (r.need_code) {
       box.innerHTML = '<h1>' + esc(r.title) + '</h1><p>' + esc(r.msg) + '</p>' +
         '<p>Πρώτη φορά από αυτή τη συσκευή.<br>Βάλε τον κωδικό που ήρθε στο Telegram σου.<br>Μετά δεν θα σου ξαναζητηθεί εδώ.</p>' +

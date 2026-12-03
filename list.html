@@ -17,17 +17,19 @@
   .who{font-weight:600;color:#F4EFE6}
   .meta{color:#9C9384;font-size:14px;margin-top:2px}
   .btns{display:flex;gap:8px;margin-top:12px}
-  .btn{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:10px;background:#D4AF37;color:#0b0b0a;font-weight:600}
+  .btn{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:10px;background:#D4AF37;color:#0b0b0a;font-weight:600;display:block}
   .btn.ghost{background:transparent;border:1px solid #444;color:#F4EFE6}
   .empty{color:#9C9384;text-align:center;padding:24px 0}
   .box{max-width:420px;margin:60px auto;padding:28px;background:#111110;border:1px solid #2a2a27;border-radius:14px;text-align:center}
   input{width:100%;font:inherit;font-size:28px;letter-spacing:.3em;text-align:center;padding:12px;border-radius:10px;border:1px solid #333;background:#070707;color:#F4EFE6;box-sizing:border-box;margin-top:12px}
   button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:10px;background:#D4AF37;color:#0b0b0a;font-weight:600;font-size:16px;cursor:pointer}
+  button.ghost{background:transparent;border:1px solid #444;color:#F4EFE6}
   button:disabled{opacity:.5}
   .spin{width:34px;height:34px;border:3px solid #333;border-top-color:#D4AF37;border-radius:50%;margin:10px auto;animation:s 1s linear infinite}
   @keyframes s{to{transform:rotate(360deg)}}
   .refresh{color:#9C9384;font-size:14px}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@10.0.0/dist/bundle/index.umd.min.js"></script>
 </head>
 <body>
 <main id="app"><div class="box"><div class="spin"></div><p>Φόρτωση…</p></div></main>
@@ -41,12 +43,14 @@
   function getDev() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function setDev(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
-  function call(extra) {
+  function post(extra) {
     var body = Object.assign({ b: 'LIST', d: 'list', dev: getDev() }, extra);
-    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json(); })
-      .then(show)
-      .catch(function () { app.innerHTML = '<div class="box"><h1>Σφάλμα σύνδεσης</h1><p>Δοκίμασε ξανά σε λίγο.</p></div>'; });
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+
+  function call(extra) {
+    post(extra).then(show).catch(function () { app.innerHTML = '<div class="box"><h1>Σφάλμα σύνδεσης</h1><p>Δοκίμασε ξανά σε λίγο.</p></div>'; });
   }
 
   function codeForm(r) {
@@ -58,6 +62,21 @@
       e.preventDefault();
       document.getElementById('go').disabled = true;
       call({ action: 'verify', code: document.getElementById('c').value });
+    };
+  }
+
+  // Touch ID / Face ID prompt when this device is not trusted yet but a passkey exists.
+  function passkeyPrompt(r) {
+    app.innerHTML = '<div class="box"><h1>' + esc(r.title || 'Λίστα εκκρεμοτήτων') + '</h1><p>' + esc(r.msg || '') +
+      '</p><p>Επιβεβαίωσε με Touch ID / Face ID.</p><button id="go" type="button">Touch ID / Face ID</button></div>';
+    document.getElementById('go').onclick = function () {
+      document.getElementById('go').disabled = true;
+      SimpleWebAuthnBrowser.startAuthentication(r.options).then(function (resp) {
+        call({ action: 'passkey', cid: r.cid, response: resp });
+      }).catch(function () {
+        app.innerHTML = '<div class="box"><h1>Ακυρώθηκε</h1><p>Δοκίμασε ξανά.</p><button id="again" type="button">Δοκίμασε ξανά</button></div>';
+        document.getElementById('again').onclick = function () { call({ action: 'decide' }); };
+      });
     };
   }
 
@@ -78,11 +97,27 @@
     html += holds.length ? holds.map(row).join('') : '<div class="empty">Καμία.</div>';
     html += '<h2>Κρατήσεις (' + bookings.length + ')</h2>';
     html += bookings.length ? bookings.map(row).join('') : '<div class="empty">Καμία.</div>';
+    html += '<h2>Ασφάλεια</h2><button id="pkreg" type="button" class="ghost">Ρύθμιση Touch ID / Face ID σε αυτή τη συσκευή</button><p id="pkmsg" class="refresh"></p>';
     app.innerHTML = html;
+    document.getElementById('pkreg').onclick = registerPasskey;
+  }
+
+  function registerPasskey() {
+    var msg = document.getElementById('pkmsg');
+    msg.textContent = 'Περίμενε…';
+    post({ action: 'pk_reg_options' }).then(function (r) {
+      if (!r.options) { msg.textContent = r.msg || 'Δεν επιτρέπεται από αυτή τη συσκευή.'; return null; }
+      return SimpleWebAuthnBrowser.startRegistration(r.options).then(function (resp) {
+        return post({ action: 'pk_reg_verify', cid: r.cid, response: resp });
+      });
+    }).then(function (v) {
+      if (v) msg.textContent = v.msg || v.title || '';
+    }).catch(function () { msg.textContent = 'Ακυρώθηκε.'; });
   }
 
   function show(r) {
     if (r.dev) setDev(r.dev);
+    if (r.need_passkey) return passkeyPrompt(r);
     if (r.need_code) return codeForm(r);
     if (r.ok === false) {
       app.innerHTML = '<div class="box"><h1>' + esc(r.title || 'Σφάλμα') + '</h1><p>' + esc(r.msg || '') + '</p></div>';
