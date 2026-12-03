@@ -28,6 +28,9 @@
   .spin{width:34px;height:34px;border:3px solid #333;border-top-color:#D4AF37;border-radius:50%;margin:10px auto;animation:s 1s linear infinite}
   @keyframes s{to{transform:rotate(360deg)}}
   .refresh{color:#9C9384;font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  button.chip{margin:0;width:auto;padding:6px 14px;font-size:14px;border-radius:999px;background:transparent;border:1px solid #444;color:#9C9384}
+  button.chip.on{background:#D4AF37;border-color:#D4AF37;color:#0b0b0a;font-weight:600}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@10.0.0/dist/bundle/index.umd.min.js"></script>
 </head>
@@ -92,7 +95,19 @@
       '<a class="btn ghost" href="' + base + '&d=reject">Απόρριψη</a></div></div>';
   }
 
+  // History filters (multi-select). Each entry falls in exactly one group.
+  var FILTERS = [['approved', 'Εγκρίθηκε'], ['rejected', 'Απορρίφθηκε'], ['hold', 'Προκρατήσεις'], ['other', 'Λοιπά']];
+  var histOn = { approved: true, rejected: true, hold: true, other: true };
+  var lastR = null;
+  function histKey(h) {
+    if (h.kind === 'hold') return 'hold';
+    if (h.status === 'Εγκρίθηκε') return 'approved';
+    if (h.status === 'Απορρίφθηκε') return 'rejected';
+    return 'other';
+  }
+
   function render(r) {
+    lastR = r;
     var holds = r.holds || [], bookings = r.bookings || [];
     var html = '<h1>Εκκρεμότητες</h1><p class="refresh"><a href="list.html" style="color:#E9CF83">Ανανέωση</a></p>';
     html += '<h2>Προκρατήσεις (' + holds.length + ')</h2>';
@@ -100,17 +115,28 @@
     html += '<h2>Κρατήσεις (' + bookings.length + ')</h2>';
     html += bookings.length ? bookings.map(row).join('') : '<div class="empty">Καμία.</div>';
     var history = r.history || [];
-    html += '<h2>Ιστορικό (' + history.length + ')</h2>';
-    html += history.length ? history.map(function (h, i) {
+    var shown = history.filter(function (h) { return histOn[histKey(h)]; });
+    html += '<h2>Ιστορικό (' + shown.length + ' από ' + history.length + ')</h2>';
+    html += '<div class="chips">' + FILTERS.map(function (f) {
+      return '<button type="button" class="chip' + (histOn[f[0]] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + '</button>';
+    }).join('') + '</div>';
+    html += shown.length ? shown.map(function (h, i) {
       return '<div class="card"><div class="who">' + esc(h.name || '—') + '</div>' +
         '<div class="meta">' + esc(h.when) + ' · ' + esc(h.id) + ' · <b style="color:#E9CF83">' + esc(h.status) + '</b></div>' +
         '<div class="btns"><button type="button" class="ghost hidebtn" data-i="' + i + '" style="margin-top:0;padding:8px">Απόκρυψη</button></div></div>';
-    }).join('') : '<div class="empty">Κανένα ακόμα.</div>';
+    }).join('') : '<div class="empty">' + (history.length ? 'Καμία εγγραφή για τα επιλεγμένα φίλτρα.' : 'Κανένα ακόμα.') + '</div>';
     html += '<h2>Ασφάλεια</h2><button id="pkreg" type="button" class="ghost">Ρύθμιση Touch ID / Face ID σε αυτή τη συσκευή</button><p id="pkmsg" class="refresh"></p>';
     app.innerHTML = html;
     document.getElementById('pkreg').onclick = registerPasskey;
     Array.prototype.forEach.call(app.querySelectorAll('.hidebtn'), function (btn) {
-      btn.onclick = function () { hideItem(history[+btn.getAttribute('data-i')]); };
+      btn.onclick = function () { hideItem(shown[+btn.getAttribute('data-i')]); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('.chip'), function (c) {
+      c.onclick = function () {
+        var k = c.getAttribute('data-f');
+        histOn[k] = !histOn[k];
+        render(lastR);
+      };
     });
   }
 
