@@ -96,10 +96,11 @@
   }
 
   // History filters (multi-select). Each entry falls in exactly one group.
-  var FILTERS = [['approved', 'Εγκρίθηκε'], ['rejected', 'Απορρίφθηκε'], ['hold', 'Προκρατήσεις'], ['other', 'Λοιπά']];
-  var histOn = { approved: true, rejected: true, hold: true, other: true };
+  var FILTERS = [['approved', 'Εγκρίθηκε'], ['rejected', 'Απορρίφθηκε'], ['done', 'Ολοκληρώθηκε'], ['hold', 'Προκρατήσεις'], ['other', 'Λοιπά']];
+  var histOn = { approved: true, rejected: true, done: true, hold: true, other: true };
   var lastR = null;
   function histKey(h) {
+    if (h.status === 'Ολοκληρώθηκε') return 'done';
     if (h.kind === 'hold') return 'hold';
     if (h.status === 'Εγκρίθηκε') return 'approved';
     if (h.status === 'Απορρίφθηκε') return 'rejected';
