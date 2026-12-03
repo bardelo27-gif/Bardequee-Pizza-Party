@@ -72,7 +72,9 @@
     document.getElementById('go').onclick = function () {
       document.getElementById('go').disabled = true;
       SimpleWebAuthnBrowser.startAuthentication(r.options).then(function (resp) {
-        call({ action: 'passkey', cid: r.cid, response: resp });
+        var extra = { action: 'passkey', cid: r.cid, response: resp };
+        if (r.archive) { extra.b = r.archive; extra.d = 'archive'; extra.t = r.t; }
+        call(extra);
       }).catch(function () {
         app.innerHTML = '<div class="box"><h1>Ακυρώθηκε</h1><p>Δοκίμασε ξανά.</p><button id="again" type="button">Δοκίμασε ξανά</button></div>';
         document.getElementById('again').onclick = function () { call({ action: 'decide' }); };
@@ -99,13 +101,23 @@
     html += bookings.length ? bookings.map(row).join('') : '<div class="empty">Καμία.</div>';
     var history = r.history || [];
     html += '<h2>Ιστορικό (' + history.length + ')</h2>';
-    html += history.length ? history.map(function (h) {
+    html += history.length ? history.map(function (h, i) {
       return '<div class="card"><div class="who">' + esc(h.name || '—') + '</div>' +
-        '<div class="meta">' + esc(h.when) + ' · ' + esc(h.id) + ' · <b style="color:#E9CF83">' + esc(h.status) + '</b></div></div>';
+        '<div class="meta">' + esc(h.when) + ' · ' + esc(h.id) + ' · <b style="color:#E9CF83">' + esc(h.status) + '</b></div>' +
+        '<div class="btns"><button type="button" class="ghost hidebtn" data-i="' + i + '" style="margin-top:0;padding:8px">Απόκρυψη</button></div></div>';
     }).join('') : '<div class="empty">Κανένα ακόμα.</div>';
     html += '<h2>Ασφάλεια</h2><button id="pkreg" type="button" class="ghost">Ρύθμιση Touch ID / Face ID σε αυτή τη συσκευή</button><p id="pkmsg" class="refresh"></p>';
     app.innerHTML = html;
     document.getElementById('pkreg').onclick = registerPasskey;
+    Array.prototype.forEach.call(app.querySelectorAll('.hidebtn'), function (btn) {
+      btn.onclick = function () { hideItem(history[+btn.getAttribute('data-i')]); };
+    });
+  }
+
+  // Hides a decided history entry (never deletes it, never touches pending items).
+  function hideItem(h) {
+    if (!h || !window.confirm('Απόκρυψη αυτής της εγγραφής από τη λίστα;')) return;
+    call({ action: 'decide', b: h.id, d: 'archive', t: h.kind === 'hold' ? 'hold' : 'booking' });
   }
 
   function registerPasskey() {
