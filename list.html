@@ -76,7 +76,7 @@
       document.getElementById('go').disabled = true;
       SimpleWebAuthnBrowser.startAuthentication(r.options).then(function (resp) {
         var extra = { action: 'passkey', cid: r.cid, response: resp };
-        if (r.archive) { extra.b = r.archive; extra.d = 'archive'; extra.t = r.t; }
+        if (r.archive) { extra.b = r.archive; extra.d = r.act || 'archive'; extra.t = r.t; }
         call(extra);
       }).catch(function () {
         app.innerHTML = '<div class="box"><h1>Ακυρώθηκε</h1><p>Δοκίμασε ξανά.</p><button id="again" type="button">Δοκίμασε ξανά</button></div>';
@@ -124,13 +124,17 @@
     html += shown.length ? shown.map(function (h, i) {
       return '<div class="card"><div class="who">' + esc(h.name || '—') + '</div>' +
         '<div class="meta">' + esc(h.when) + ' · ' + esc(h.id) + ' · <b style="color:#E9CF83">' + esc(h.status) + '</b></div>' +
-        '<div class="btns"><button type="button" class="ghost hidebtn" data-i="' + i + '" style="margin-top:0;padding:8px">Απόκρυψη</button></div></div>';
+        '<div class="btns"><button type="button" class="ghost hidebtn" data-i="' + i + '" style="margin-top:0;padding:8px">Απόκρυψη</button>' +
+        '<button type="button" class="ghost delbtn" data-i="' + i + '" style="margin-top:0;padding:8px;border-color:#7a2a2a;color:#e8a0a0">Διαγραφή</button></div></div>';
     }).join('') : '<div class="empty">' + (history.length ? 'Καμία εγγραφή για τα επιλεγμένα φίλτρα.' : 'Κανένα ακόμα.') + '</div>';
     html += '<h2>Ασφάλεια</h2><button id="pkreg" type="button" class="ghost">Ρύθμιση Touch ID / Face ID σε αυτή τη συσκευή</button><p id="pkmsg" class="refresh"></p>';
     app.innerHTML = html;
     document.getElementById('pkreg').onclick = registerPasskey;
     Array.prototype.forEach.call(app.querySelectorAll('.hidebtn'), function (btn) {
       btn.onclick = function () { hideItem(shown[+btn.getAttribute('data-i')]); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('.delbtn'), function (btn) {
+      btn.onclick = function () { deleteItem(shown[+btn.getAttribute('data-i')]); };
     });
     Array.prototype.forEach.call(app.querySelectorAll('.chip'), function (c) {
       c.onclick = function () {
@@ -145,6 +149,14 @@
   function hideItem(h) {
     if (!h || !window.confirm('Απόκρυψη αυτής της εγγραφής από τη λίστα;')) return;
     call({ action: 'decide', b: h.id, d: 'archive', t: h.kind === 'hold' ? 'hold' : 'booking' });
+  }
+
+  // Permanent delete. Confirms first, and warns when the date would be freed.
+  function deleteItem(h) {
+    if (!h) return;
+    var warn = h.status === 'Εγκρίθηκε' ? '\n\nΗ εγγραφή ήταν εγκεκριμένη: η ημερομηνία θα ελευθερωθεί.' : '';
+    if (!window.confirm('ΟΡΙΣΤΙΚΗ διαγραφή: ' + h.id + ' · ' + (h.name || '') + '.\nΔεν αναιρείται.' + warn + '\n\nΝα διαγραφεί;')) return;
+    call({ action: 'decide', b: h.id, d: 'delete', t: h.kind === 'hold' ? 'hold' : 'booking' });
   }
 
   function registerPasskey() {
