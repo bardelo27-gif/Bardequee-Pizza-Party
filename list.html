@@ -9,14 +9,14 @@
 <link rel="icon" href="/favicon.ico">
 <style>
   body{font:16px/1.5 system-ui,-apple-system,Arial,sans-serif;background:#070707;color:#F4EFE6;margin:0;min-height:100vh;padding:24px 16px;box-sizing:border-box}
-  main{max-width:520px;margin:0 auto}
+  main{max-width:520px;margin:0 auto;width:100%;box-sizing:border-box}
   h1{font-size:24px;color:#E9CF83;margin:0 0 4px}
   h2{font-size:16px;color:#E9CF83;margin:24px 0 8px;text-transform:uppercase;letter-spacing:.06em}
   p{color:#9C9384;margin:8px 0;white-space:pre-line}
   .card{background:#111110;border:1px solid #2a2a27;border-radius:12px;padding:14px 16px;margin:10px 0}
   .who{font-weight:600;color:#F4EFE6}
   .meta{color:#9C9384;font-size:14px;margin-top:2px}
-  .btns{display:flex;gap:8px;margin-top:12px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .btn{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:10px;background:#D4AF37;color:#0b0b0a;font-weight:600;display:block}
   .btn.ghost{background:transparent;border:1px solid #444;color:#F4EFE6}
   .empty{color:#9C9384;text-align:center;padding:24px 0}
@@ -29,8 +29,25 @@
   @keyframes s{to{transform:rotate(360deg)}}
   .refresh{color:#9C9384;font-size:14px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-  button.chip{margin:0;width:auto;padding:6px 14px;font-size:14px;border-radius:999px;background:transparent;border:1px solid #444;color:#9C9384}
+  button.chip{margin:0;width:auto;min-height:40px;padding:8px 16px;font-size:14px;border-radius:999px;background:transparent;border:1px solid #444;color:#9C9384}
   button.chip.on{background:#D4AF37;border-color:#D4AF37;color:#0b0b0a;font-weight:600}
+  button.sm{margin-top:0;width:auto;flex:1 1 auto;min-height:44px;padding:10px 14px;font-size:15px}
+  button.danger{border-color:#7a2a2a;color:#e8a0a0}
+  .who,.meta{overflow-wrap:anywhere}
+  .chips{row-gap:8px}
+  @media (min-width:720px){
+    body{padding:32px 24px}
+    main{max-width:880px}
+    h1{font-size:28px}
+    .card{padding:16px 20px}
+  }
+  @media (max-width:480px){
+    body{padding:16px 12px}
+    h1{font-size:22px}
+    h2{margin-top:20px}
+    .card{padding:12px 14px}
+    button.chip{font-size:15px;padding:9px 14px}
+  }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@10.0.0/dist/bundle/index.umd.min.js"></script>
 </head>
@@ -173,9 +190,9 @@
         (payable(h) ? '<div class="meta">Σύνολο ' + money(h.total) + ' · Πληρώθηκε ' + money(h.paid || 0) +
           (h.method ? ' (' + esc(h.method) + ')' : '') + ' · Υπόλοιπο ' + money(h.total - (h.paid || 0)) + '</div>' : '') +
         '<div class="btns">' +
-        (payable(h) ? '<button type="button" class="ghost paybtn" data-i="' + i + '" style="margin-top:0;padding:8px">Πληρωμή</button>' : '') +
-        '<button type="button" class="ghost editbtn" data-i="' + i + '" style="margin-top:0;padding:8px">Επεξεργασία</button>' +
-        '<button type="button" class="ghost delbtn" data-i="' + i + '" style="margin-top:0;padding:8px;border-color:#7a2a2a;color:#e8a0a0">Διαγραφή</button></div></div>';
+        (payable(h) ? '<button type="button" class="ghost sm paybtn" data-i="' + i + '">Πληρωμή</button>' : '') +
+        '<button type="button" class="ghost sm editbtn" data-i="' + i + '">Επεξεργασία</button>' +
+        '<button type="button" class="ghost sm danger delbtn" data-i="' + i + '">Διαγραφή</button></div></div>';
     }).join('') : '<div class="empty">' + (history.length ? 'Καμία εγγραφή για τα επιλεγμένα φίλτρα.' : 'Κανένα ακόμα.') + '</div>';
     html += '<h2>Ασφάλεια</h2><button id="pkreg" type="button" class="ghost">Ρύθμιση Touch ID / Face ID σε αυτή τη συσκευή</button><p id="pkmsg" class="refresh"></p>';
     app.innerHTML = html;
