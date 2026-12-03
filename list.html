@@ -155,7 +155,7 @@
   function deleteItem(h) {
     if (!h) return;
     var warn = h.status === 'Εγκρίθηκε' ? '\n\nΗ εγγραφή ήταν εγκεκριμένη: η ημερομηνία θα ελευθερωθεί.' : '';
-    if (!window.confirm('ΟΡΙΣΤΙΚΗ διαγραφή: ' + h.id + ' · ' + (h.name || '') + '.\nΔεν αναιρείται.' + warn + '\n\nΝα διαγραφεί;')) return;
+    if (!window.confirm('ΟΡΙΣΤΙΚΗ διαγραφή από όλη τη βάση: ' + h.id + ' · ' + (h.name || '') + '.\nΔεν αναιρείται.' + warn + '\n\nΝα διαγραφεί;')) return;
     call({ action: 'decide', b: h.id, d: 'delete', t: h.kind === 'hold' ? 'hold' : 'booking' });
   }
 
