@@ -103,6 +103,19 @@
   var FILTERS = [['approved', 'Εγκρίθηκε'], ['rejected', 'Απορρίφθηκε'], ['hold', 'Προκρατήσεις'], ['other', 'Λοιπά']];
   var histOn = { approved: true, rejected: true, hold: true, other: true };
   var histTab = 'history';
+  var sortAsc = true;
+  // Date and time from the "dd/mm/yyyy" or "dd/mm/yyyy hh:mm" text in `when`. Undated items sort first.
+  function dateKey(h) {
+    var m = String(h.when || '').match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/);
+    if (!m) return 0;
+    return new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)).getTime();
+  }
+  function sortByDate(list) {
+    return list.slice().sort(function (a, b) {
+      var d = dateKey(a) - dateKey(b);
+      return sortAsc ? d : -d;
+    });
+  }
   var lastR = null;
   // A completed item: an approved booking or hold whose date has passed, or a completed hold.
   // Dates come from the "dd/mm/yyyy" text in the item's `when`.
@@ -140,14 +153,15 @@
     html += '<h2>Κρατήσεις (' + bookings.length + ')</h2>';
     html += bookings.length ? bookings.map(row).join('') : '<div class="empty">Καμία.</div>';
     var history = r.history || [];
-    var doneList = history.filter(isDone);
-    var openList = history.filter(function (h) { return !isDone(h); });
+    var doneList = sortByDate(history.filter(isDone));
+    var openList = sortByDate(history.filter(function (h) { return !isDone(h); }));
     var shown = histTab === 'done'
       ? doneList
       : openList.filter(function (h) { return histOn[histKey(h)]; });
     html += '<h2>Ιστορικό</h2><div class="chips">' +
       '<button type="button" class="chip tab' + (histTab === 'history' ? ' on' : '') + '" data-tab="history">Ιστορικό (' + openList.length + ')</button>' +
-      '<button type="button" class="chip tab' + (histTab === 'done' ? ' on' : '') + '" data-tab="done">Ολοκληρωμένα (' + doneList.length + ')</button></div>';
+      '<button type="button" class="chip tab' + (histTab === 'done' ? ' on' : '') + '" data-tab="done">Ολοκληρωμένα (' + doneList.length + ')</button>' +
+      '<button type="button" class="chip sortbtn on">Ημερομηνία ' + (sortAsc ? '↑ παλιότερες πρώτα' : '↓ νεότερες πρώτα') + '</button></div>';
     if (histTab === 'history') {
       html += '<div class="chips">' + FILTERS.map(function (f) {
         return '<button type="button" class="chip' + (histOn[f[0]] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + '</button>';
@@ -179,6 +193,12 @@
       c.onclick = function () {
         var k = c.getAttribute('data-f');
         histOn[k] = !histOn[k];
+        render(lastR);
+      };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('.sortbtn'), function (c) {
+      c.onclick = function () {
+        sortAsc = !sortAsc;
         render(lastR);
       };
     });
