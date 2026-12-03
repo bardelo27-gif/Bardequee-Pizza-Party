@@ -138,15 +138,11 @@
           (h.method ? ' (' + esc(h.method) + ')' : '') + ' · Υπόλοιπο ' + money(h.total - (h.paid || 0)) + '</div>' : '') +
         '<div class="btns">' +
         (payable(h) ? '<button type="button" class="ghost paybtn" data-i="' + i + '" style="margin-top:0;padding:8px">Πληρωμή</button>' : '') +
-        '<button type="button" class="ghost hidebtn" data-i="' + i + '" style="margin-top:0;padding:8px">Απόκρυψη</button>' +
         '<button type="button" class="ghost delbtn" data-i="' + i + '" style="margin-top:0;padding:8px;border-color:#7a2a2a;color:#e8a0a0">Διαγραφή</button></div></div>';
     }).join('') : '<div class="empty">' + (history.length ? 'Καμία εγγραφή για τα επιλεγμένα φίλτρα.' : 'Κανένα ακόμα.') + '</div>';
     html += '<h2>Ασφάλεια</h2><button id="pkreg" type="button" class="ghost">Ρύθμιση Touch ID / Face ID σε αυτή τη συσκευή</button><p id="pkmsg" class="refresh"></p>';
     app.innerHTML = html;
     document.getElementById('pkreg').onclick = registerPasskey;
-    Array.prototype.forEach.call(app.querySelectorAll('.hidebtn'), function (btn) {
-      btn.onclick = function () { hideItem(shown[+btn.getAttribute('data-i')]); };
-    });
     Array.prototype.forEach.call(app.querySelectorAll('.delbtn'), function (btn) {
       btn.onclick = function () { deleteItem(shown[+btn.getAttribute('data-i')]); };
     });
@@ -160,12 +156,6 @@
         render(lastR);
       };
     });
-  }
-
-  // Hides a decided history entry (never deletes it, never touches pending items).
-  function hideItem(h) {
-    if (!h || !window.confirm('Απόκρυψη αυτής της εγγραφής από τη λίστα;')) return;
-    call({ action: 'decide', b: h.id, d: 'archive', t: h.kind === 'hold' ? 'hold' : 'booking' });
   }
 
   // Payment received for an approved booking: total received so far (overwrites) and the method.
