@@ -653,23 +653,19 @@ const eur = n => new Intl.NumberFormat((typeof lang!=='undefined'&&lang==='en')?
 const eurEL = n => new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR'}).format(n);
 const ALL = [...MENUS.pizza.items.map(x=>[...x,'Pizza']), ...MENUS.pinsa.items.map(x=>[...x,'Pinsa'])];
 const qty = Object.fromEntries(ALL.map(x=>[x[0],0]));
-/* Έκπτωση 10% επί των κανονικών τιμών για παραγγελίες από 30 πίτσες και πάνω (μόνο πίτσες, όχι pinsa) */
+/* Έκπτωση 10% επί του συνόλου της παραγγελίας (πίτσες, pinsa, Live Cooking, προσωπικό)
+   όταν η παραγγελία έχει από 30 πίτσες και πάνω (μετράνε μόνο οι πίτσες) */
 const BULK_OVER = 30;
 const BULK_DISCOUNT = 0.10;
-/* Επιπλέον μείωση 1€ (με ΦΠΑ) στις τιμές άνω των 30, εκτός από τη Margherita */
-const BULK_CUT_GROSS = 1;
-const BULK_NO_CUT = ['pz-margherita'];
 const BASE = Object.fromEntries(ALL.map(([id,,,p])=>[id,p]));
 const pizzaCount = () => ALL.filter(([id,,,,t])=>t==='Pizza').reduce((a,[id])=>a+qty[id],0);
 const bulkOn = () => pizzaCount() >= BULK_OVER;
 /* Τιμή μονάδας χωρίς ΦΠΑ που ισχύει τώρα για το είδος */
 const pizzaIds = ALL.filter(([,,,,t])=>t==='Pizza').map(([id])=>id);
-/* Τιμή άνω των 30 πιτσών, χωρίς ΦΠΑ */
-const bulkPrice = id => {
-  const disc = BASE[id]*(1-BULK_DISCOUNT);
-  return BULK_NO_CUT.includes(id) ? disc : disc - BULK_CUT_GROSS/(1+CONFIG.vat);
-};
-const priceOf = id => (bulkOn() && pizzaIds.includes(id)) ? bulkPrice(id) : BASE[id];
+/* Τιμή άνω των 30 πιτσών (με την έκπτωση 10%), χωρίς ΦΠΑ, μόνο για εμφάνιση */
+const bulkPrice = id => BASE[id]*(1-BULK_DISCOUNT);
+/* Οι γραμμές της παραγγελίας μένουν στην κανονική τιμή· η έκπτωση αφαιρείται από το σύνολο */
+const priceOf = id => BASE[id];
 /* Τιμή με ΦΠΑ για εμφάνιση στο μενού */
 const gross = n => eurEL(n*(1+CONFIG.vat));
 const PIZZA_IMGS = {
@@ -891,18 +887,20 @@ function renderPicker(){
 function totals(){
   const items = ALL.reduce((a,[id])=>a+qty[id]*priceOf(id),0);
   const help = helpers * CONFIG.helper;
-  const subtotal = items + CONFIG.live + help;
+  const gross_ = items + CONFIG.live + help;
+  const discount = bulkOn() ? Math.round(gross_*BULK_DISCOUNT*100)/100 : 0;
+  const subtotal = Math.round((gross_ - discount)*100)/100;
   const vat = Math.round(subtotal*CONFIG.vat*100)/100;
-  return {helpers,items,help,subtotal,vat,total:Math.round((subtotal+vat)*100)/100};
+  return {helpers,items,help,before:gross_,discount,subtotal,vat,total:Math.round((subtotal+vat)*100)/100};
 }
 function bulkNoteHTML(){
   const en = typeof lang!=='undefined' && lang==='en';
   const n = pizzaCount();
   const txt = bulkOn()
-    ? (en ? `Bulk pricing applied: ${n} pizzas. 10% discount.`
-          : `Ισχύει έκπτωση 10% για παραγγελία από 30 πίτσες και πάνω: ${n} πίτσες.`)
-    : (en ? `For orders of 30 pizzas or more, a 10% discount applies to pizzas.`
-          : `Για παραγγελία από 30 πίτσες και πάνω ισχύει έκπτωση 10% στις πίτσες.`);
+    ? (en ? `10% discount on the whole order applied: ${n} pizzas.`
+          : `Ισχύει έκπτωση 10% σε όλη την παραγγελία: ${n} πίτσες.`)
+    : (en ? `For orders of 30 pizzas or more, you get 10% off the whole order.`
+          : `Για παραγγελία από 30 πίτσες και πάνω ισχύει έκπτωση 10% σε όλη την παραγγελία.`);
   return `<div class="bulk-note">${txt}</div>`;
 }
 function summary(){
@@ -920,7 +918,7 @@ $('helpQty').addEventListener('click',e=>{const b=e.target.closest('button');if(
 /* ---------- Submit ---------- */
 $('hBtn').onclick = placeHold;
 function orderText(id,t){
-  const items = ALL.filter(([i])=>qty[i]).map(([i,n,,p,type])=>`${qty[i]} x ${type} ${n}: ${eurEL(qty[i]*priceOf(i))}`).join('\n') + (bulkOn() ? `\nΈκπτωση από 30 πίτσες και πάνω: ισχύει (έκπτωση 10% στις πίτσες)` : '') || '—';
+  const items = ALL.filter(([i])=>qty[i]).map(([i,n,,p,type])=>`${qty[i]} x ${type} ${n}: ${eurEL(qty[i]*priceOf(i))}`).join('\n') || '—';
   return `Bardequee · Αίτημα κράτησης ${id}
 Ημερομηνία: ${fmt(selected)} ${$('time').value}
 Άτομα: ${$('guests').value||'—'}
@@ -933,7 +931,7 @@ Email: ${$('email').value}
 ${items}
 Live Cooking Experience: ${eurEL(CONFIG.live)}
 Βοηθητικό προσωπικό: ${t.helpers?`${t.helpers} άτομα · ${eurEL(t.help)}`:'—'}
-
+${t.discount?`Έκπτωση 10% επί του συνόλου (30+ πίτσες): −${eurEL(t.discount)}\n`:''}
 Καθαρή αξία: ${eurEL(t.subtotal)}
 + ΦΠΑ 24%: ${eurEL(t.vat)}
 ΓΕΝΙΚΟ ΣΥΝΟΛΟ: ${eurEL(t.total)}
@@ -979,7 +977,7 @@ $('submit').onclick = async ()=>{
   /* Outlook Calendar μέσω Make */
   try{
     const items = ALL.filter(([i])=>qty[i]).map(([i,n,,p,type])=>`${qty[i]} x ${type} ${n}`).join(', ');
-    const offerLines = ALL.filter(([i])=>qty[i]).map(([i,n,,p,type])=>`${qty[i]} × ${type} ${n} (${eurEL(priceOf(i))}/τεμ.${bulkOn()&&pizzaIds.includes(i)?` · κανονική ${eurEL(BASE[i])}`:''}): ${eurEL(qty[i]*priceOf(i))}`).join('\n');
+    const offerLines = ALL.filter(([i])=>qty[i]).map(([i,n,,p,type])=>`${qty[i]} × ${type} ${n} (${eurEL(priceOf(i))}/τεμ.): ${eurEL(qty[i]*priceOf(i))}`).join('\n') + (t.discount ? `\nΈκπτωση 10% επί του συνόλου (30+ πίτσες): −${eurEL(t.discount)}` : '');
     await fetch(CONFIG.makeWebhook,{method:'POST',mode:'no-cors',
       body:new URLSearchParams({
         booking_id:id, date:selected, time:$('time').value,
@@ -987,7 +985,7 @@ $('submit').onclick = async ()=>{
         guests:$('guests').value||'', venue:$('venue').value||'',
         name:$('name').value, phone:$('phone').value, email:$('email').value,
         helpers:String(t.helpers||0), menu:items, order:items, offer_lines:offerLines,
-        subtotal:t.subtotal.toFixed(2), vat:t.vat.toFixed(2), total:t.total.toFixed(2),
+        subtotal:t.subtotal.toFixed(2), vat:t.vat.toFixed(2), total:t.total.toFixed(2), discount:t.discount.toFixed(2),
         notes:notesAll(), lang:lang, details:text
       })});
   }catch(e){console.warn(e)}
