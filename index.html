@@ -897,10 +897,10 @@ function bulkNoteHTML(){
   const en = typeof lang!=='undefined' && lang==='en';
   const n = pizzaCount();
   const txt = bulkOn()
-    ? (en ? `✓ Bulk pricing applied: ${n} pizzas.`
-          : `✓ Ισχύει ειδική τιμή για παραγγελία από 30 πίτσες και πάνω: ${n} πίτσες.`)
-    : (en ? `For orders of 30 pizzas or more, bulk pricing applies to pizzas.`
-          : `Για παραγγελία από 30 πίτσες και πάνω ισχύει ειδική τιμή στις πίτσες.`);
+    ? (en ? `✓ Bulk pricing applied: ${n} pizzas. 10% discount.`
+          : `✓ Ισχύει έκπτωση 10% για παραγγελία από 30 πίτσες και πάνω: ${n} πίτσες.`)
+    : (en ? `For orders of 30 pizzas or more, a 10% discount applies to pizzas.`
+          : `Για παραγγελία από 30 πίτσες και πάνω ισχύει έκπτωση 10% στις πίτσες.`);
   return `<div class="bulk-note">${txt}</div>`;
 }
 function summary(){
