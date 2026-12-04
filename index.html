@@ -412,8 +412,8 @@ section[id]{scroll-margin-top:96px}
 .booking-wizard .submit{background:var(--gold);color:#000;border:0;margin-top:38px;font-weight:600}
 .booking-wizard .submit:hover:not(:disabled){background:var(--gold2);color:#000}
 .booking-wizard .err{padding:16px 0 4px}
-/* No totals in the booking form: customer receives costs by email (item prices shown) */
-#liveLbl,#helpLbl,[data-i18n="help_p2"],
+/* No prices in the booking form: customer receives costs by email */
+.pick .pp,#liveLbl,#helpLbl,[data-i18n="help_p2"],
 .summary .sl b,.summary .sl.sub,.summary .sl.vat,.summary .grand,
 .vatnote,.mbar,.mbar.show{display:none!important}
 
@@ -760,8 +760,7 @@ if($('menuBlocks')) $('menuBlocks').innerHTML = ['pizza','pinsa'].map((k,i)=>{
       <div class="menu-num">0${i+1} / ${m.sub.toUpperCase()}</div>
       <h3 class="menu-title">${m.title} <em>${k==='pinsa'?'Romana':''}</em></h3>
       <p class="menu-desc">${(lang==='en'&&m.desc_en)||m.desc}</p>
-      ${m.items.map(([id,n,d,p])=>`<div class="dish"><div><h4>${n}</h4>${d?`<p>${d}</p>`:''}</div><span class="dots"></span><div class="pr">${gross(BASE[id])}${pizzaIds.includes(id)?`<small>${(lang==='en')?'30+ pizzas':'30+ πίτσες'}: −10%</small>`:''}</div></div>`).join('')}
-      <p class="vat-note">${(lang==='en')?'Prices include 24% VAT':'Οι τιμές περιλαμβάνουν ΦΠΑ 24%'}</p>
+      ${m.items.map(([id,n,d,p])=>`<div class="dish"><div><h4>${n}</h4>${d?`<p>${d}</p>`:''}</div></div>`).join('')}
       <div class="live-line"><span>Live Cooking Experience</span></div>
     </div>
   </div>`;
@@ -876,11 +875,10 @@ function renderPicker(){
   const p=$('picker'); p.innerHTML='';
   MENUS[tab].items.forEach(([id,n,d,pr])=>{
     const e=document.createElement('div'); e.className='pick'+(qty[id]?' has':'');
-    const dd=descOf(id,d); e.innerHTML=`${PIZZA_IMGS[id]?`<img class="pizza-thumb" src="${PIZZA_IMGS[id]}" alt="${n}">`:''}<div class="pick-info"><h4>${n}</h4>${dd?`<p>${dd}</p>`:''}</div><div class="pp">${gross(BASE[id])}${pizzaIds.includes(id)?`<small>${lang==='en'?'30+ pizzas':'30+ πίτσες'}: −10%</small>`:''}</div><div class="qty"><button data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button data-a="+" aria-label="${tr('more')}">+</button></div>`;
+    const dd=descOf(id,d); e.innerHTML=`${PIZZA_IMGS[id]?`<img class="pizza-thumb" src="${PIZZA_IMGS[id]}" alt="${n}">`:''}<div class="pick-info"><h4>${n}</h4>${dd?`<p>${dd}</p>`:''}</div><div class="qty"><button data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button data-a="+" aria-label="${tr('more')}">+</button></div>`;
     e.querySelectorAll('button').forEach(b=>b.onclick=()=>{qty[id]=Math.max(0,qty[id]+(b.dataset.a==='+'?1:-1));renderPicker();summary()});
     p.appendChild(e);
   });
-  p.insertAdjacentHTML('beforeend',`<p class="vat-note">${lang==='en'?'Prices include 24% VAT':'Οι τιμές περιλαμβάνουν ΦΠΑ 24%'}</p>`);
 }
 
 /* ---------- Totals ---------- */
