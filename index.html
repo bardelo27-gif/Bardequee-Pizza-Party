@@ -648,12 +648,12 @@ const eur = n => new Intl.NumberFormat((typeof lang!=='undefined'&&lang==='en')?
 const eurEL = n => new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR'}).format(n);
 const ALL = [...MENUS.pizza.items.map(x=>[...x,'Pizza']), ...MENUS.pinsa.items.map(x=>[...x,'Pinsa'])];
 const qty = Object.fromEntries(ALL.map(x=>[x[0],0]));
-/* Τιμές ανά πίτσα με ΦΠΑ για παραγγελίες άνω των 30 πιτσών (μόνο πίτσες, όχι pinsa) */
+/* Τιμές ανά πίτσα με ΦΠΑ για παραγγελίες από 30 πίτσες και πάνω (μόνο πίτσες, όχι pinsa) */
 const BULK_OVER = 30;
 const BULK_GROSS = {'pz-margherita':16,'pz-mushrooms':18,'pz-pesto':18,'pz-chilly':20,'pz-pistachio':21,'pz-angus':25,'pz-nutella':23};
 const BASE = Object.fromEntries(ALL.map(([id,,,p])=>[id,p]));
 const pizzaCount = () => ALL.filter(([id,,,,t])=>t==='Pizza').reduce((a,[id])=>a+qty[id],0);
-const bulkOn = () => pizzaCount() > BULK_OVER;
+const bulkOn = () => pizzaCount() >= BULK_OVER;
 /* Τιμή μονάδας χωρίς ΦΠΑ που ισχύει τώρα για το είδος */
 const priceOf = id => (bulkOn() && BULK_GROSS[id]) ? BULK_GROSS[id]/(1+CONFIG.vat) : BASE[id];
 /* Ποσοστό έκπτωσης ανά πίτσα σε σχέση με την κανονική τιμή */
@@ -890,9 +890,9 @@ function bulkNoteHTML(){
   const n = pizzaCount();
   const txt = bulkOn()
     ? (en ? `✓ Bulk price applied: ${n} pizzas. Discount ${lo}–${hi}% per pizza, compared with the standard price.`
-          : `✓ Ισχύει η τιμή για παραγγελία άνω των 30 πιτσών: ${n} πίτσες. Έκπτωση ${lo}–${hi}% ανά πίτσα σε σχέση με την κανονική τιμή.`)
-    : (en ? `For orders of more than 30 pizzas, a discount of ${lo}–${hi}% per pizza applies.`
-          : `Για παραγγελία άνω των 30 πιτσών ισχύει έκπτωση ${lo}–${hi}% ανά πίτσα.`);
+          : `✓ Ισχύει η τιμή για παραγγελία από 30 πίτσες και πάνω: ${n} πίτσες. Έκπτωση ${lo}–${hi}% ανά πίτσα σε σχέση με την κανονική τιμή.`)
+    : (en ? `For orders of 30 pizzas or more, a discount of ${lo}–${hi}% per pizza applies.`
+          : `Για παραγγελία από 30 πίτσες και πάνω ισχύει έκπτωση ${lo}–${hi}% ανά πίτσα.`);
   return `<div class="bulk-note">${txt}</div>`;
 }
 function summary(){
@@ -910,7 +910,7 @@ $('helpQty').addEventListener('click',e=>{const b=e.target.closest('button');if(
 /* ---------- Submit ---------- */
 $('hBtn').onclick = placeHold;
 function orderText(id,t){
-  const items = ALL.filter(([i])=>qty[i]).map(([i,n,,p,type])=>`${qty[i]} x ${type} ${n}: ${eurEL(qty[i]*priceOf(i))}`).join('\n') + (bulkOn() ? `\nΈκπτωση άνω των 30 πιτσών: ισχύει (${discountRange().join('–')}% ανά πίτσα)` : '') || '—';
+  const items = ALL.filter(([i])=>qty[i]).map(([i,n,,p,type])=>`${qty[i]} x ${type} ${n}: ${eurEL(qty[i]*priceOf(i))}`).join('\n') + (bulkOn() ? `\nΈκπτωση από 30 πίτσες και πάνω: ισχύει (${discountRange().join('–')}% ανά πίτσα)` : '') || '—';
   return `Bardequee · Αίτημα κράτησης ${id}
 Ημερομηνία: ${fmt(selected)} ${$('time').value}
 Άτομα: ${$('guests').value||'—'}
