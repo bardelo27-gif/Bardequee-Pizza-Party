@@ -1082,47 +1082,51 @@ applyLang(); loadAvailability().then(loadHoldFromLink);
 })();
 </script>
 <script>
-/* Gas-burner flame in the hero oven (canvas, drawn in the 1536x1024 coordinates of the hero image) */
+/* Gas-burner flame in the hero oven (canvas, drawn in the 1536x1024 coordinates of the hero image).
+   The flame leaves the burner on the left wall of the oven and rolls along the ceiling. */
 (function(){
 var c=document.getElementById('oven-fire');if(!c||!c.getContext)return;
 var x=c.getContext('2d');if(!x)return;
 x.scale(.5,.5);
-/* inner edge of the oven arch, back-right (start) to front-left (end) */
-var P=[[1322,474],[1310,450],[1292,431],[1266,413],[1235,395],[1202,378],[1168,363],[1136,352]];
-var CLIP=[[1098,338],[1140,349],[1173,360],[1207,374],[1240,394],[1273,414],[1300,432],[1317,450],[1330,475],[1339,505],[1339,514],[1098,514]];
+/* flame path: burner mouth -> up to the ceiling -> along it */
+var P=[[738,443],[775,432],[815,414],[860,391],[910,368],[965,350],[1025,342],[1085,343]];
+/* inside of the oven opening */
+var CLIP=[[652,490],[652,460],[675,430],[709,401],[742,384],[792,364],[842,346],[892,336],[942,330],[992,328],[1042,331],[1092,341],[1140,349],[1173,360],[1207,374],[1240,394],[1273,414],[1300,432],[1317,450],[1330,475],[1339,505],[1339,514],[660,514]];
 function at(t){var f=t*(P.length-1),i=Math.min(P.length-2,Math.floor(f)),u=f-i,a=P[i],b=P[i+1];
  var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);
  return{x:a[0]+dx*u,y:a[1]+dy*u,tx:dx/l,ty:dy/l}}
-var N=20,T=[];for(var i=0;i<N;i++)T.push({t:i/(N-1),ph:Math.random()*6.28,sp:1.6+Math.random()*1.8,ph2:Math.random()*6.28});
-var COL=[[80,130,255,.8],[255,135,40,.9],[255,170,65,.85],[255,205,105,.7],[255,230,150,.5],[255,240,190,.28]];
+var N=28,T=[];for(var i=0;i<N;i++)T.push({t:i/(N-1),ph:Math.random()*6.28,sp:1.6+Math.random()*1.8,ph2:Math.random()*6.28});
+var COL=[[80,130,255,.85],[255,135,40,.9],[255,170,65,.85],[255,205,105,.7],[255,230,150,.5],[255,240,190,.28]];
 function blob(cx,cy,r,col,a){var g=x.createRadialGradient(cx,cy,0,cx,cy,r);
  g.addColorStop(0,'rgba('+col[0]+','+col[1]+','+col[2]+','+(col[3]*a)+')');
  g.addColorStop(1,'rgba('+col[0]+','+col[1]+','+col[2]+',0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,6.2832);x.fill()}
+function glow(cx,cy,r,sy,a0,rgb){x.save();x.translate(cx,cy);x.scale(1,sy);var g=x.createRadialGradient(0,0,0,0,0,r);
+ g.addColorStop(0,'rgba('+(rgb||'255,120,35')+','+a0+')');g.addColorStop(1,'rgba(255,80,10,0)');x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r);x.restore()}
 function frame(ms){
  var s=ms/1000;
  x.clearRect(0,0,1536,1024);
- x.globalCompositeOperation='lighter';
  var fl=.82+.18*Math.sin(s*5.3)+.08*Math.sin(s*11.7+1.3);
- function glow(cx,cy,r,sy,a0){x.save();x.translate(cx,cy);x.scale(1,sy);var g=x.createRadialGradient(0,0,0,0,0,r);
-  g.addColorStop(0,'rgba(255,120,35,'+a0+')');g.addColorStop(1,'rgba(255,80,10,0)');x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r);x.restore()}
- glow(1250,432,400,.7,.10*fl);                     /* soft light spilling around the opening */
+ x.globalCompositeOperation='lighter';
+ glow(900,400,470,.7,.08*fl);                       /* soft light spilling round the opening */
  x.save();x.beginPath();x.moveTo(CLIP[0][0],CLIP[0][1]);for(var k=1;k<CLIP.length;k++)x.lineTo(CLIP[k][0],CLIP[k][1]);x.closePath();x.clip();
  x.globalCompositeOperation='lighter';
- glow(1250,445,110,.6,.30*fl);                     /* warm light inside */
- glow(1230,492,95,.24,.30*fl);                     /* light on the stone floor */
+ glow(880,415,300,.55,.20*fl);                      /* warm light inside */
+ glow(880,497,320,.1,.30*fl);                       /* light on the stone floor */
+ glow(745,440,95,.8,.4*fl);                        /* heat at the burner */
  for(var i=0;i<N;i++){
   var q=T[i],p=at(q.t);
-  var nx=-p.ty,ny=p.tx;if(ny<0){nx=-nx;ny=-ny}            /* normal pointing into the oven (down) */
-  var dx=p.tx*.45+nx*.75,dy=p.ty*.45+ny*.75,dl=Math.hypot(dx,dy);dx/=dl;dy/=dl;
+  var nx=p.ty,ny=-p.tx;if(ny>0){nx=-nx;ny=-ny}      /* normal pointing up, toward the ceiling */
+  var dx=p.tx*.85+nx*.4,dy=p.ty*.85+ny*.4,dl=Math.hypot(dx,dy);dx/=dl;dy/=dl;
   var n=.5+.5*Math.sin(s*q.sp+q.ph)*Math.cos(s*q.sp*.53+q.ph2);
-  var L=(52+58*n)*(1-.45*q.t),W=(21+8*n)*(1-.3*q.t);
-  var bx=p.x+nx*5,by=p.y+ny*5;
+  var L=(48+62*n)*(1-.3*q.t),W=(18+8*n)*(1-.35*q.t);
+  var blue=Math.max(.1,1-q.t*1.6);
   for(var k=0;k<6;k++){
-   var u=k/5,w=Math.sin(s*7+q.ph+u*3)*5*u;
-   var cx=bx+dx*L*u-ny*w,cy=by+dy*L*u+nx*w;
-   blob(cx,cy,W*(1-u*.62),COL[k],(1-.4*q.t)*(.7+.3*n)*fl);
+   var u=k/5,w=Math.sin(s*7+q.ph+u*3)*4*u;
+   var cx=p.x+dx*L*u-dy*w,cy=p.y+dy*L*u+dx*w;
+   blob(cx,cy,W*(1-u*.55),COL[k],Math.min(1,(1-.4*q.t)*(.75+.35*n)*fl*1.05)*(k==0?blue*.55:1));
   }
  }
+ blob(738,443,9,[170,200,255,.7],fl);              /* bright blue-white core at the burner mouth */
  x.restore();
 }
 var run=false,last=0,vis=true;
