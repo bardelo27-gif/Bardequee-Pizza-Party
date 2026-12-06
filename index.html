@@ -176,6 +176,7 @@ section{position:relative}
 .tab.on{background:var(--gold);color:#000;font-weight:600}
 .summary .sl-total{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-weight:600}
 .summary .sl-total b{color:var(--gold)}
+.pick .size-note{margin-top:4px;font-size:12px;color:var(--gold);letter-spacing:.03em;opacity:.9}
 .pcalc{margin:0 0 26px;padding:20px;border:1px solid var(--line);border-radius:2px;background:rgba(243,235,221,.03)}
 .pcalc h4{margin:0 0 4px;font-family:var(--serif);font-size:22px;color:var(--gold)}
 .pcalc-sub{margin:0;font-size:14px;opacity:.8}
@@ -900,12 +901,19 @@ $('next').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);renderCal()};
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   tab=t.dataset.t; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t)); renderPicker();
 });
+const sizeNote = id => {
+  if(!id.startsWith('pz-')) return '';
+  const en = lang==='en';
+  let t = en ? '30 cm · 8 slices' : '30 εκ. · 8 κομμάτια';
+  if(id==='pz-nutella') t += en ? ' · serves 10 people' : ' · για 10 άτομα';
+  return `<p class="size-note">${t}</p>`;
+};
 const exV = () => lang==='en' ? 'excl. VAT' : 'χωρίς ΦΠΑ';
 function renderPicker(){
   const p=$('picker'); p.innerHTML='';
   MENUS[tab].items.forEach(([id,n,d,pr])=>{
     const e=document.createElement('div'); e.className='pick'+(qty[id]?' has':'');
-    const dd=descOf(id,d); e.innerHTML=`${PIZZA_IMGS[id]?`<img class="pizza-thumb" src="${PIZZA_IMGS[id]}" alt="${n}">`:''}<div class="pick-info"><h4>${n}</h4>${dd?`<p>${dd}</p>`:''}</div><span class="pp">${eur(pr)}<small>${exV()}</small></span><div class="qty"><button data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button data-a="+" aria-label="${tr('more')}">+</button></div>`;
+    const dd=descOf(id,d); e.innerHTML=`${PIZZA_IMGS[id]?`<img class="pizza-thumb" src="${PIZZA_IMGS[id]}" alt="${n}">`:''}<div class="pick-info"><h4>${n}</h4>${dd?`<p>${dd}</p>`:''}${sizeNote(id)}</div><span class="pp">${eur(pr)}<small>${exV()}</small></span><div class="qty"><button data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button data-a="+" aria-label="${tr('more')}">+</button></div>`;
     e.querySelectorAll('button').forEach(b=>b.onclick=()=>{qty[id]=Math.max(0,qty[id]+(b.dataset.a==='+'?1:-1));renderPicker();summary()});
     p.appendChild(e);
   });
