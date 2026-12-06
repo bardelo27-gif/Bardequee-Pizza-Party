@@ -172,10 +172,23 @@
     var history = r.history || [];
     var doneList = sortByDate(history.filter(isDone));
     var openList = sortByDate(history.filter(function (h) { return !isDone(h); }));
-    var shown = histTab === 'done'
-      ? doneList
-      : openList.filter(function (h) { return histOn[histKey(h)]; });
+    var ALLGROUPS = [['approved', 'Εγκρίθηκε'], ['rejected', 'Απορρίφθηκε'], ['hold', 'Προκρατήσεις'], ['other', 'Λοιπά'], ['done', 'Ολοκληρωμένα']];
+    var groups = null;
+    var shown;
+    if (histTab === 'all') {
+      var sorted = sortByDate(history);
+      groups = ALLGROUPS.map(function (g) {
+        return { label: g[1], items: sorted.filter(function (h) { return (isDone(h) ? 'done' : histKey(h)) === g[0]; }) };
+      }).filter(function (g) { return g.items.length; });
+      shown = [];
+      groups.forEach(function (g) { shown = shown.concat(g.items); });
+    } else if (histTab === 'done') {
+      shown = doneList;
+    } else {
+      shown = openList.filter(function (h) { return histOn[histKey(h)]; });
+    }
     html += '<h2>Ιστορικό</h2><div class="chips">' +
+      '<button type="button" class="chip tab' + (histTab === 'all' ? ' on' : '') + '" data-tab="all">Όλα (' + history.length + ')</button>' +
       '<button type="button" class="chip tab' + (histTab === 'history' ? ' on' : '') + '" data-tab="history">Ιστορικό (' + openList.length + ')</button>' +
       '<button type="button" class="chip tab' + (histTab === 'done' ? ' on' : '') + '" data-tab="done">Ολοκληρωμένα (' + doneList.length + ')</button>' +
       '<button type="button" class="chip sortbtn on">Ημερομηνία ' + (sortAsc ? '↑ παλιότερες πρώτα' : '↓ νεότερες πρώτα') + '</button></div>';
@@ -184,7 +197,7 @@
         return '<button type="button" class="chip' + (histOn[f[0]] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + '</button>';
       }).join('') + '</div>';
     }
-    html += shown.length ? shown.map(function (h, i) {
+    function cardHtml(h, i) {
       return '<div class="card"><div class="who">' + esc(h.name || '—') + '</div>' +
         '<div class="meta">' + esc(h.when) + ' · ' + esc(h.id) + ' · <b style="color:#E9CF83">' + esc(h.status) + '</b></div>' +
         (payable(h) ? '<div class="meta">Σύνολο ' + money(h.total) + ' · Πληρώθηκε ' + money(h.paid || 0) +
@@ -193,7 +206,17 @@
         (payable(h) ? '<button type="button" class="ghost sm paybtn" data-i="' + i + '">Πληρωμή</button>' : '') +
         '<button type="button" class="ghost sm editbtn" data-i="' + i + '">Επεξεργασία</button>' +
         '<button type="button" class="ghost sm danger delbtn" data-i="' + i + '">Διαγραφή</button></div></div>';
-    }).join('') : '<div class="empty">' + (history.length ? 'Καμία εγγραφή για τα επιλεγμένα φίλτρα.' : 'Κανένα ακόμα.') + '</div>';
+    }
+    if (!shown.length) {
+      html += '<div class="empty">' + (history.length ? 'Καμία εγγραφή για τα επιλεγμένα φίλτρα.' : 'Κανένα ακόμα.') + '</div>';
+    } else if (groups) {
+      var idx = 0;
+      html += groups.map(function (g) {
+        return '<h2>' + g.label + ' (' + g.items.length + ')</h2>' + g.items.map(function (h) { return cardHtml(h, idx++); }).join('');
+      }).join('');
+    } else {
+      html += shown.map(cardHtml).join('');
+    }
     html += '<h2>Ασφάλεια</h2><button id="pkreg" type="button" class="ghost">Ρύθμιση Touch ID / Face ID σε αυτή τη συσκευή</button><p id="pkmsg" class="refresh"></p>';
     app.innerHTML = html;
     document.getElementById('pkreg').onclick = registerPasskey;
