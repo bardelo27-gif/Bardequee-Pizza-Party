@@ -1,0 +1,14 @@
+/* Bardeque · motion layer (GSAP + Lenis). Applies only when .fx is set by fx.js. */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.fx .rv{opacity:1;transform:none;transition:none}
+.fx .frame img{transition:none;will-change:transform}
+.fx .frame:hover img{transform:none}
+.fx .hero-bg{inset:-6% 0;will-change:transform}
+.fx .hero h1 .ln{display:block;overflow:hidden;padding:.04em .08em .1em;margin:-.04em -.08em -.1em}
+.fx .hero h1 .ln>span{display:inline-block;will-change:transform}
+.fx .hero h1 em{--glow:.4;text-shadow:0 0 calc(var(--glow)*34px) rgba(255,125,35,calc(var(--glow)*.62))}
+.fx-embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;transform:scale(1.08);animation:zoom 18s ease-out forwards}
+.fx .btn.solid{will-change:transform}
