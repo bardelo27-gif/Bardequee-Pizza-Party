@@ -174,6 +174,14 @@ section{position:relative}
 .tabs{display:flex;border:1px solid var(--line);margin-bottom:22px}
 .tab{flex:1;padding:16px;background:none;border:0;cursor:pointer;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);transition:.3s}
 .tab.on{background:var(--gold);color:#000;font-weight:600}
+.pcalc{margin:0 0 26px;padding:20px;border:1px solid var(--line);border-radius:2px;background:rgba(243,235,221,.03)}
+.pcalc h4{margin:0 0 4px;font-family:var(--serif);font-size:22px;color:var(--gold)}
+.pcalc-sub{margin:0;font-size:14px;opacity:.8}
+.pcalc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pcalc-row .field{margin-top:14px}
+.pcalc-res{margin-top:18px;font-family:var(--serif);font-size:22px;color:var(--gold2);min-height:1.3em}
+.pcalc-note{display:block;margin-top:10px;font-size:12px;opacity:.65;line-height:1.5}
+@media(max-width:480px){.pcalc-row{gap:8px}}
 .pick{display:grid;grid-template-columns:1fr auto auto;gap:22px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line2)}
 .pick h4{font-family:var(--serif);font-weight:500;font-size:22px}
 .pick p{font-size:12px;color:var(--muted)}
@@ -534,6 +542,17 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 </div>
 <div class="bstep" id="bStepII">
 <div class="bstep-h"><b>II.</b><h3 data-i18n="h_menu">Το menu σου</h3></div>
+<div class="pcalc" id="pizzaCalc">
+<h4 data-i18n="calc_h">Υπολογιστής πίτσας</h4>
+<p class="pcalc-sub" data-i18n="calc_sub">Πόσες πίτσες χρειάζεσαι; Συμπλήρωσε πόσοι θα είστε.</p>
+<div class="pcalc-row">
+<div class="field"><label for="cMen" data-i18n="calc_men">Άντρες</label><input id="cMen" type="number" min="0" inputmode="numeric" placeholder="0"/></div>
+<div class="field"><label for="cWomen" data-i18n="calc_women">Γυναίκες</label><input id="cWomen" type="number" min="0" inputmode="numeric" placeholder="0"/></div>
+<div class="field"><label for="cKids" data-i18n="calc_kids">Παιδιά</label><input id="cKids" type="number" min="0" inputmode="numeric" placeholder="0"/></div>
+</div>
+<div class="pcalc-res" id="pcalcRes" aria-live="polite"></div>
+<small class="pcalc-note" data-i18n="calc_note">Ενδεικτικός υπολογισμός: 1 πίτσα ανά άντρα, ½ πίτσα ανά γυναίκα, 3 κομμάτια ανά παιδί (8 κομμάτια ανά πίτσα).</small>
+</div>
 <div class="tabs"><button class="tab on" data-t="pizza">Pizza</button><button class="tab" data-t="pinsa">Pinsa Romana</button></div>
 <div id="picker"></div>
 </div>
@@ -682,7 +701,7 @@ const cursor = new Date(); cursor.setDate(1);
 
 
 /* ---------- Language (EL / EN) ---------- */
-const I18N_EN = {"nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. Fire, dough and people become the heart of your event.", "hero_cta": "Book a date", "story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardequee</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardequee on Instagram.", "book_p": "Pick an available date, build your menu and send your request. After sending, you will receive an email with your quote. Booking takes just a few steps, and final confirmation follows once we’ve reviewed your event.", "step1": "Date", "step2": "Menu", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "★ Leave us a Google review", "vatnote": "<b>Pricing note:</b> All prices shown exclude VAT. VAT at 24% is calculated separately and added only to the Grand Total.", "foot_p": "Live Pizza &amp; Pinsa Romana cooking experience for private &amp; corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›"};
+const I18N_EN = {"calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_men": "Men", "calc_women": "Women", "calc_kids": "Children", "calc_note": "Estimate only: 1 pizza per man, ½ pizza per woman, 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. Fire, dough and people become the heart of your event.", "hero_cta": "Book a date", "story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardequee</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardequee on Instagram.", "book_p": "Pick an available date, build your menu and send your request. After sending, you will receive an email with your quote. Booking takes just a few steps, and final confirmation follows once we’ve reviewed your event.", "step1": "Date", "step2": "Menu", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "★ Leave us a Google review", "vatnote": "<b>Pricing note:</b> All prices shown exclude VAT. VAT at 24% is calculated separately and added only to the Grand Total.", "foot_p": "Live Pizza &amp; Pinsa Romana cooking experience for private &amp; corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›"};
 const T = {
   el:{noDate:'Δεν έχει επιλεγεί ημερομηνία',noItems:'Δεν έχουν επιλεγεί πίτσες ακόμη.',helpName:'Βοηθητικό προσωπικό',busy:'Κλεισμένη ημερομηνία',tag:'Κλεισμένη',
       dow:['ΔΕ','ΤΡ','ΤΕ','ΠΕ','ΠΑ','ΣΑ','ΚΥ'],less:'λιγότερα',more:'περισσότερα',sending:'Αποστολή…',submit:'Αποστολή αιτήματος',
@@ -734,8 +753,22 @@ function applyLang(){
   if($('helpLbl')) $('helpLbl').textContent = '';
   if($('liveLbl')) $('liveLbl').textContent = '';
   if(!$('submit').disabled) $('submit').textContent = tr('submit');
-  renderPicker(); summary(); renderCal(); updateDate();
+  renderPicker(); summary(); renderCal(); updateDate(); calcPizza();
 }
+/* ---------- Pizza calculator ---------- */
+const SLICES_PER_PIZZA = 8;
+function calcPizza(){
+  const n = id => Math.max(0, Math.floor(Number(($(id)||{}).value)||0));
+  const men=n('cMen'), women=n('cWomen'), kids=n('cKids');
+  const out=$('pcalcRes'); if(!out) return;
+  if(men+women+kids===0){ out.textContent=''; return; }
+  const slices = men*SLICES_PER_PIZZA + women*SLICES_PER_PIZZA/2 + kids*3;
+  const pizzas = Math.ceil(slices/SLICES_PER_PIZZA);
+  out.textContent = lang==='en'
+    ? `You need about ${pizzas} ${pizzas===1?'pizza':'pizzas'}`
+    : `Χρειάζεσαι περίπου ${pizzas} ${pizzas===1?'πίτσα':'πίτσες'}`;
+}
+['cMen','cWomen','cKids'].forEach(id=>{const el=$(id); if(el) el.addEventListener('input',calcPizza);});
 $('langBtn').onclick = ()=>{ lang = lang==='el'?'en':'el'; try{localStorage.setItem('bq-lang',lang)}catch(e){} applyLang(); };
 
 /* ---------- Static render ---------- */
