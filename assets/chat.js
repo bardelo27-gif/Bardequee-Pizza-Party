@@ -13,11 +13,15 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.bqlc-btn{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:70;height:52px;padding:0 18px 0 14px;border:0;border-radius:26px;background:#111;color:#C9A44D;border:1px solid #C9A44D;display:flex;align-items:center;gap:8px;font:600 13px/1 inherit;letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45)}' +
-    '.bqlc-btn svg{width:22px;height:22px}' +
+    '.bqlc-btn{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:70;height:58px;padding:0 22px 0 16px;border:0;border-radius:29px;background:linear-gradient(135deg,#E2C275,#C9A44D);color:#111;display:flex;align-items:center;gap:10px;font:700 15px/1 inherit;letter-spacing:.06em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 0 rgba(226,194,117,.55);animation:bqlcPulse 2.6s ease-out infinite}' +
+    '.bqlc-btn:hover{filter:brightness(1.06)}' +
+    '.bqlc-btn svg{width:24px;height:24px}' +
+    '.bqlc-live{width:9px;height:9px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 3px rgba(31,157,85,.25)}' +
+    '@keyframes bqlcPulse{0%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 0 rgba(226,194,117,.55)}70%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 16px rgba(226,194,117,0)}100%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 0 rgba(226,194,117,0)}}' +
+    '@media (prefers-reduced-motion:reduce){.bqlc-btn{animation:none}}' +
     '.bqlc-dot{width:9px;height:9px;border-radius:50%;background:#e2553b;display:none}' +
     '.bqlc-btn.new .bqlc-dot{display:block}' +
-    '.bqlc{position:fixed;left:20px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:71;width:min(360px,calc(100vw - 40px));height:min(480px,calc(100vh - 140px));background:#0d0b09;color:#f3ead8;border:1px solid rgba(201,164,77,.5);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);font-size:15px}' +
+    '.bqlc{position:fixed;left:20px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:71;width:min(360px,calc(100vw - 40px));height:min(480px,calc(100vh - 140px));background:#0d0b09;color:#f3ead8;border:1px solid rgba(201,164,77,.5);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);font-size:15px}' +
     '.bqlc.open{display:flex}' +
     '.bqlc-h{padding:14px 16px;border-bottom:1px solid rgba(201,164,77,.25);display:flex;justify-content:space-between;align-items:center}' +
     '.bqlc-h b{color:#C9A44D;letter-spacing:.06em}.bqlc-h small{display:block;opacity:.7;font-size:12px;margin-top:3px}' +
@@ -37,7 +41,7 @@
 
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'bqlc-btn'; btn.setAttribute('aria-label', 'Live chat');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span class="bqlc-l"></span><i class="bqlc-dot"></i>';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><i class="bqlc-live"></i><span class="bqlc-l"></span><i class="bqlc-dot"></i>';
 
   var box = document.createElement('div');
   box.className = 'bqlc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Live chat');
