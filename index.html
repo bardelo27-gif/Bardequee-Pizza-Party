@@ -517,6 +517,17 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div class="book-grid" id="form">
 <div class="booking-wizard" id="bookingWizard">
 <div class="bstep">
+<div class="pcalc" id="pizzaCalc">
+<h4 data-i18n="calc_h">Υπολογιστής πίτσας</h4>
+<p class="pcalc-sub" data-i18n="calc_sub">Πόσες πίτσες χρειάζεσαι; Συμπλήρωσε πόσοι θα είστε.</p>
+<div class="pcalc-row">
+<div class="field"><label for="cMen" data-i18n="calc_men">Άντρες</label><input id="cMen" type="number" min="0" inputmode="numeric" placeholder="0"/></div>
+<div class="field"><label for="cWomen" data-i18n="calc_women">Γυναίκες</label><input id="cWomen" type="number" min="0" inputmode="numeric" placeholder="0"/></div>
+<div class="field"><label for="cKids" data-i18n="calc_kids">Παιδιά</label><input id="cKids" type="number" min="0" inputmode="numeric" placeholder="0"/></div>
+</div>
+<div class="pcalc-res" id="pcalcRes" aria-live="polite"></div>
+<small class="pcalc-note" data-i18n="calc_note">Ενδεικτικός υπολογισμός: 1 πίτσα ανά άντρα, ½ πίτσα ανά γυναίκα, 3 κομμάτια ανά παιδί (8 κομμάτια ανά πίτσα).</small>
+</div>
 <div class="bstep-h"><b>I.</b><h3 data-i18n="h_date">Ημερομηνία &amp; ώρα</h3></div>
 <div class="cal">
 <div class="mode-tabs"><button type="button" class="mode-btn on" data-m="book">Κράτηση</button><button type="button" class="mode-btn" data-m="hold">Προκράτηση</button></div><p class="mode-hint" id="modeHint">Κράτηση: στέλνεις το αίτημα και το επιβεβαιώνουμε μαζί σου. Προκράτηση: κρατάμε τη μέρα για 4 ημέρες χωρίς προκαταβολή, μέχρι να επιβεβαιώσεις.</p>
@@ -542,17 +553,6 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 </div>
 <div class="bstep" id="bStepII">
 <div class="bstep-h"><b>II.</b><h3 data-i18n="h_menu">Το menu σου</h3></div>
-<div class="pcalc" id="pizzaCalc">
-<h4 data-i18n="calc_h">Υπολογιστής πίτσας</h4>
-<p class="pcalc-sub" data-i18n="calc_sub">Πόσες πίτσες χρειάζεσαι; Συμπλήρωσε πόσοι θα είστε.</p>
-<div class="pcalc-row">
-<div class="field"><label for="cMen" data-i18n="calc_men">Άντρες</label><input id="cMen" type="number" min="0" inputmode="numeric" placeholder="0"/></div>
-<div class="field"><label for="cWomen" data-i18n="calc_women">Γυναίκες</label><input id="cWomen" type="number" min="0" inputmode="numeric" placeholder="0"/></div>
-<div class="field"><label for="cKids" data-i18n="calc_kids">Παιδιά</label><input id="cKids" type="number" min="0" inputmode="numeric" placeholder="0"/></div>
-</div>
-<div class="pcalc-res" id="pcalcRes" aria-live="polite"></div>
-<small class="pcalc-note" data-i18n="calc_note">Ενδεικτικός υπολογισμός: 1 πίτσα ανά άντρα, ½ πίτσα ανά γυναίκα, 3 κομμάτια ανά παιδί (8 κομμάτια ανά πίτσα).</small>
-</div>
 <div class="tabs"><button class="tab on" data-t="pizza">Pizza</button><button class="tab" data-t="pinsa">Pinsa Romana</button></div>
 <div id="picker"></div>
 </div>
