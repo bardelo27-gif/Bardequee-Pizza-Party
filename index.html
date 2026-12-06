@@ -434,8 +434,6 @@ section[id]{scroll-margin-top:96px}
 .booking-wizard .field input:not([type=radio]):not([type=checkbox]),.booking-wizard .field textarea{background:rgba(243,235,221,.05);border:1px solid rgba(243,235,221,.32);padding:14px 16px;border-radius:2px}
 .booking-wizard .field input:not([type=radio]):not([type=checkbox]):focus,.booking-wizard .field textarea:focus{border-color:var(--gold);background:rgba(212,175,55,.07)}
 .booking-wizard .field input::placeholder,.booking-wizard .field textarea::placeholder{color:rgba(243,235,221,.42)}
-.opt-consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0 4px;font-size:.88rem;line-height:1.5;opacity:.9;cursor:pointer}
-.opt-consent input{margin-top:4px;accent-color:var(--gold)}
 /* submit under form */
 .booking-wizard .submit{background:var(--gold);color:#000;border:0;margin-top:38px;font-weight:600}
 .booking-wizard .submit:hover:not(:disabled){background:var(--gold2);color:#000}
@@ -560,7 +558,6 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div class="field"><label>Email *</label><input id="hEmail" type="email" autocomplete="email"/></div>
 </div>
 <div class="field"><label>Τηλέφωνο *</label><input id="hPhone" type="tel" autocomplete="tel"/></div>
-<label class="opt-consent"><input id="hNotify" type="checkbox"/> <span>Θέλω να λαμβάνω ενημερώσεις για το event μου (π.χ. πότε ξεκινάμε για το σπίτι σου). Μπορείς να το ακυρώσεις όποτε θέλεις.</span></label>
 <button class="submit" id="hBtn" type="button">Προκράτηση για 1 μήνα</button>
 <div class="err" id="hErr"></div>
 </div>
@@ -592,7 +589,6 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div class="field"><label data-i18n="l_venue">Χώρος event (διεύθυνση)</label><input id="venue"/></div>
 </div>
 <label class="bot"><input id="botcheck" type="checkbox"/> bot</label>
-<label class="opt-consent"><input id="notify" type="checkbox"/> <span>Θέλω να λαμβάνω ενημερώσεις για το event μου (π.χ. πότε ξεκινάμε για το σπίτι σου). Μπορείς να το ακυρώσεις όποτε θέλεις.</span></label>
 <button class="submit" id="submit" type="button" data-i18n="submit">Αποστολή αιτήματος</button>
 </div>
 <div class="err" id="err"></div>
@@ -890,7 +886,7 @@ async function placeHold(){
   }
   const id = await r.json();
   try{
-    await fetch(CONFIG.holdWebhook,{method:'POST',mode:'no-cors',body:new URLSearchParams({booking_id:String(id),date:day,name:n,email:em,phone:ph,notify_consent:$('hNotify').checked?'yes':'no'})});
+    await fetch(CONFIG.holdWebhook,{method:'POST',mode:'no-cors',body:new URLSearchParams({booking_id:String(id),date:day,name:n,email:em,phone:ph})});
   }catch(e){console.warn(e)}
   holds.add(day); renderCal();
   $('holdBox').innerHTML = '<h4>Η ημερομηνία προκρατήθηκε ✅</h4><p>Κρατάμε την '+fmt(day)+' για 1 μήνα. Θα λάβεις email με υπενθύμιση πριν τη λήξη. Θα λάβεις email με οδηγίες για επιβεβαίωση. Κωδικός: '+String(id)+'</p>';
@@ -1049,7 +1045,7 @@ $('submit').onclick = async ()=>{
         booking_id:id, date:selected, time:$('time').value,
         start:selected+'T'+$('time').value+':00',
         guests:$('guests').value||'', venue:$('venue').value||'',
-        name:$('name').value, phone:$('phone').value, email:$('email').value, notify_consent:$('notify').checked?'yes':'no',
+        name:$('name').value, phone:$('phone').value, email:$('email').value,
         helpers:String(t.helpers||0), menu:items, order:items, offer_lines:offerLines,
         subtotal:t.subtotal.toFixed(2), vat:t.vat.toFixed(2), total:t.total.toFixed(2), discount:t.discount.toFixed(2),
         notes:notesAll(), lang:lang, details:text
