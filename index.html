@@ -674,6 +674,7 @@ const CONFIG = {
   ownerWhatsApp: '306972295910',
   makeWebhook: 'https://hook.eu1.make.com/nkky4bguu3bxwjr9bz9lp8am15qoitjg',
   holdWebhook: 'https://hook.eu1.make.com/2r1pc5jiqnwupyx37iwhj2rf46yon61b',
+  telegramBot: 'Bardeque_alerts_bot',
   web3formsKey: '38749d88-ce63-4e72-a92b-d9f71211aac9',
   supabaseUrl: 'https://cuagotbmdxmuxnwnoybu.supabase.co',
   supabaseKey: 'sb_publishable_NFVoZ-H9gVsIw5oSm7zgCg_y5wUVTlg'
@@ -893,7 +894,8 @@ async function placeHold(){
     await fetch(CONFIG.holdWebhook,{method:'POST',mode:'no-cors',body:new URLSearchParams({booking_id:String(id),date:day,name:n,email:em,phone:ph,notify_consent:$('hNotify').checked?'yes':'no'})});
   }catch(e){console.warn(e)}
   holds.add(day); renderCal();
-  $('holdBox').innerHTML = '<h4>Η ημερομηνία προκρατήθηκε ✅</h4><p>Κρατάμε την '+fmt(day)+' για 1 μήνα. Θα λάβεις email με υπενθύμιση πριν τη λήξη. Θα λάβεις email με οδηγίες για επιβεβαίωση. Κωδικός: '+String(id)+'</p>';
+  const tgHold = $('hNotify').checked ? '<p><a href="https://t.me/'+CONFIG.telegramBot+'?start='+encodeURIComponent(String(id))+'" target="_blank" rel="noopener" style="display:inline-block;padding:12px 16px;border-radius:10px;background:#229ED9;color:#fff;text-decoration:none;font-weight:bold">Ενημερώσεις στο Telegram</a></p>' : '';
+  $('holdBox').innerHTML = '<h4>Η ημερομηνία προκρατήθηκε ✅</h4><p>Κρατάμε την '+fmt(day)+' για 1 μήνα. Θα λάβεις email με υπενθύμιση πριν τη λήξη. Θα λάβεις email με οδηγίες για επιβεβαίωση. Κωδικός: '+String(id)+'</p>'+tgHold;
 }
 
 /* ---------- Calendar (Δευτέρα πρώτη) ---------- */
@@ -1057,7 +1059,7 @@ $('submit').onclick = async ()=>{
   }catch(e){console.warn(e)}
 
   try{if(localStorage.getItem('bq_consent')==='yes')localStorage.setItem('bq_fn',($('name').value.trim().split(/\s+/)[0]||'').slice(0,30))}catch(e){}
-  try{sessionStorage.setItem('bq-done',JSON.stringify({msg:tr('done')(longDate(selected),$('email').value),code:tr('code')+id}))}catch(e){}
+  try{sessionStorage.setItem('bq-done',JSON.stringify({msg:tr('done')(longDate(selected),$('email').value),code:tr('code')+id,tgId:$('notify').checked?id:null}))}catch(e){}
   try{history.scrollRestoration='manual'}catch(e){}
   location.replace(location.pathname+location.search);
 };
@@ -1078,7 +1080,8 @@ $('submit').onclick = async ()=>{
   btn.style.cssText='display:block;width:100%;padding:13px;border:0;border-radius:10px;background:#b5341e;color:#fff;font-size:16px;font-weight:bold;cursor:pointer';
   btn.onclick=()=>{ov.remove();scrollTo({top:0,behavior:'smooth'})};
   ov.onclick=e=>{if(e.target===ov)btn.onclick()};
-  box.append(h,p1,p2,p3,btn);ov.appendChild(box);document.body.appendChild(ov);
+  if(d.tgId){const tg=document.createElement('a');tg.href='https://t.me/'+CONFIG.telegramBot+'?start='+encodeURIComponent(d.tgId);tg.target='_blank';tg.rel='noopener';tg.textContent='Ενημερώσεις στο Telegram';tg.style.cssText='display:block;text-align:center;margin:0 0 12px;padding:13px;border-radius:10px;background:#229ED9;color:#fff;font-size:16px;font-weight:bold;text-decoration:none';box.append(h,p1,p2,p3,tg,btn)}else{box.append(h,p1,p2,p3,btn)}
+  ov.appendChild(box);document.body.appendChild(ov);
 })();
 
 /* ---------- 24h time ---------- */
