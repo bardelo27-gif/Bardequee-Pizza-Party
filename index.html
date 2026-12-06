@@ -905,7 +905,7 @@ const sizeNote = id => {
   if(!id.startsWith('pz-')) return '';
   const en = lang==='en';
   let t = en ? '30 cm · 8 slices' : '30 εκ. · 8 κομμάτια';
-  if(id==='pz-nutella') t += en ? ' · serves 10 people' : ' · για 10 άτομα';
+  if(id==='pz-nutella') t = en ? 'Serves 10 people' : 'Για 10 άτομα';
   return `<p class="size-note">${t}</p>`;
 };
 const exV = () => lang==='en' ? 'excl. VAT' : 'χωρίς ΦΠΑ';
