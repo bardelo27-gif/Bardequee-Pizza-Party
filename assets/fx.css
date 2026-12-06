@@ -23,3 +23,28 @@ html.lenis,html.lenis body{height:auto}
 .gbanner video{position:relative;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 :focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 ::selection{background:rgba(212,175,55,.35);color:#fff}
+
+/* How it works */
+.how{padding-bottom:70px}
+.how-head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap}
+.how-head .lead{max-width:400px;color:#bdb4a5}
+.how-steps{list-style:none;margin:84px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.how-steps li{padding:44px 44px 8px 0;position:relative}
+.how-steps li+li{padding-left:44px;border-left:1px solid var(--line)}
+.how-n{display:block;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold);margin-bottom:26px;letter-spacing:.04em}
+.how-steps h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;margin:0 0 14px;color:var(--ivory)}
+.how-steps p{color:var(--muted);font-size:15px;line-height:1.75;max-width:320px;margin:0}
+.how-cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:64px}
+@media(max-width:860px){
+ .how-steps{grid-template-columns:1fr;margin-top:56px}
+ .how-steps li,.how-steps li+li{padding:34px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .how-n{margin-bottom:14px}
+}
+/* Story: short by default */
+.story-clip{position:relative;max-height:13.5em;overflow:hidden;transition:max-height .7s cubic-bezier(.2,.7,.2,1)}
+.story-clip:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5em;background:linear-gradient(transparent,var(--bg));pointer-events:none;transition:opacity .4s}
+.story-clip.open{max-height:60em}
+.story-clip.open:after{opacity:0}
+.story-more{appearance:none;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold);padding:6px 0;margin-top:22px;font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;cursor:pointer}
+.story-more:hover{color:var(--gold2);border-color:var(--gold2)}
+[hidden]{display:none!important}

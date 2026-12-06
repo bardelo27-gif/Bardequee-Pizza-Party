@@ -1,4 +1,4 @@
-.rb-heading{display:flex;flex-wrap:wrap;column-gap:.1em;align-items:baseline}
+.rb-heading{display:flex;flex-wrap:wrap;column-gap:.24em;align-items:baseline}
 .rb-heading .rb-br{flex-basis:100%;height:0}
 .rb-heading .rb-line{margin:0;font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;column-gap:.12em}
 .rb-heading .rb-em{font-style:italic;color:var(--gold)}
