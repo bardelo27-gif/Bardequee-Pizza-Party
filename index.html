@@ -177,6 +177,12 @@ section{position:relative}
 .summary .sl-total{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-weight:600}
 .summary .sl-total b{color:var(--gold)}
 .pick .size-note{margin-top:4px;font-size:12px;color:var(--gold);letter-spacing:.03em;opacity:.9}
+.menu-tabs{max-width:460px;margin:8px 0 34px}
+.menu-list{max-width:820px}
+.menu-list .dish .pr{white-space:nowrap}
+.menu-live-pr{font-family:var(--serif);font-size:24px;color:var(--gold);font-weight:400}
+.menu-vat{margin-top:14px;font-size:12.5px;color:var(--muted);letter-spacing:.03em}
+.dish .dish-c{flex:0 1 auto;max-width:70%}
 .pcalc{margin:0 0 26px;padding:20px;border:1px solid var(--line);border-radius:2px;background:rgba(243,235,221,.03)}
 .pcalc h4{margin:0 0 4px;font-family:var(--serif);font-size:22px;color:var(--gold)}
 .pcalc-sub{margin:0;font-size:14px;opacity:.8}
@@ -457,6 +463,7 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <nav class="links" id="links">
 <a href="#story" data-i18n="nav_story">Story</a>
 <a href="gallery.html" data-i18n="nav_gallery">Gallery</a>
+<a href="#menu" data-i18n="nav_menu">Μενού</a>
 
 <a class="btn" href="#book" data-i18n="nav_book">Book an event</a>
 </nav>
@@ -502,6 +509,20 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <!-- PROCESS -->
 
 <!-- BOOKING -->
+<section class="pad" id="menu">
+<div class="wrap">
+<div class="rv">
+<div class="eyebrow" id="menuEyebrow">Menu</div>
+<h2 class="h2" style="margin-top:22px" id="menuTitle">Το μενού μας</h2>
+<div class="rule"></div>
+</div>
+<div class="mode-tabs menu-tabs"><button type="button" class="mode-btn on" data-mt="pizza" id="mtPizza">Pizza menu</button><button type="button" class="mode-btn" data-mt="pinsa" id="mtPinsa">Pinsa menu</button></div>
+<div id="menuList" class="menu-list"></div>
+<div class="live-line"><span id="menuLive">Live Cooking Experience</span><b class="menu-live-pr" id="menuLivePr"></b></div>
+<p class="menu-vat" id="menuVat"></p>
+</div>
+</section>
+
 <section class="pad booking" id="book">
 <div class="wrap">
 <div class="rv">
@@ -660,12 +681,12 @@ const MENUS = {
     desc:'Ξεχωριστή εμπειρία Pinsa Romana με τη δική της ζύμη, ελαφριά και τραγανή υφή. Η υπηρεσία Pinsa προτείνεται ιδιαίτερα για παιδικά πάρτι.',
     desc_en:'A distinct Pinsa Romana experience with its own dough: light and crispy. Pinsa is especially recommended for kids’ parties.',
     items:[
-      ['pn-margherita','Margherita','Σάλτσα ντομάτας · mozzarella · φρέσκος βασιλικός',12/1.24],
-      ['pn-mushrooms','Mushrooms','Λευκή σάλτσα · μανιτάρια · mozzarella',14/1.24],
-      ['pn-prosciutto','Prosciutto','Prosciutto · mozzarella · φρέσκα φύλλα',16/1.24],
-      ['pn-chilli','Chilli Jam','Σάλτσα ντομάτας · παρμεζάνα · mozzarella · spianata · chilli jam',18/1.24],
-      ['pn-pistachio','Pistachio','Σάλτσα · mozzarella · φιστίκι',19/1.24],
-      ['pn-nutella','Nutella Mascarpone','Κρέμα Nutella · mascarpone',16/1.24]
+      ['pn-margherita','Margherita','Σάλτσα ντομάτας · παρμεζάνα · μοτσαρέλα · φρέσκος βασιλικός',10],
+      ['pn-mushrooms','Mushrooms','Λευκή σάλτσα · παρμεζάνα · μοτσαρέλα · μανιτάρια · λάδι τρούφας',12],
+      ['pn-prosciutto','Prosciutto','Προσούτο · μοτσαρέλα · παρμεζάνα · ρόκα · ελαιόλαδο',13],
+      ['pn-chilli','Chilli Jam','Σάλτσα ντομάτας · παρμεζάνα · μοτσαρέλα · σπιανάτα · chilli jam',15],
+      ['pn-pistachio','Pistachio','Σάλτσα πέστο φιστικιού · μορταδέλα · παρμεζάνα · μοτσαρέλα · στρατσιατέλα',16],
+      ['pn-nutella','Nutella Mascarpone','Κρέμα Nutella · μασκαρπόνε',13]
     ]
   }
 };
@@ -704,7 +725,7 @@ const cursor = new Date(); cursor.setDate(1);
 
 
 /* ---------- Language (EL / EN) ---------- */
-const I18N_EN = {"calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_men": "Men", "calc_women": "Women", "calc_kids": "Children", "calc_note": "Estimate only: 1 pizza per man, ½ pizza per woman, 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. Fire, dough and people become the heart of your event.", "hero_cta": "Book a date", "story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardequee</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardequee on Instagram.", "book_p": "Pick an available date, build your menu and send your request. After sending, you will receive an email with your quote. Booking takes just a few steps, and final confirmation follows once we’ve reviewed your event.", "step1": "Date", "step2": "Menu", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "★ Leave us a Google review", "vatnote": "<b>Pricing note:</b> All prices shown exclude VAT. VAT at 24% is calculated separately and added only to the Grand Total.", "foot_p": "Live Pizza &amp; Pinsa Romana cooking experience for private &amp; corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›"};
+const I18N_EN = {"nav_menu": "Menu", "calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_men": "Men", "calc_women": "Women", "calc_kids": "Children", "calc_note": "Estimate only: 1 pizza per man, ½ pizza per woman, 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. Fire, dough and people become the heart of your event.", "hero_cta": "Book a date", "story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardequee</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardequee on Instagram.", "book_p": "Pick an available date, build your menu and send your request. After sending, you will receive an email with your quote. Booking takes just a few steps, and final confirmation follows once we’ve reviewed your event.", "step1": "Date", "step2": "Menu", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "★ Leave us a Google review", "vatnote": "<b>Pricing note:</b> All prices shown exclude VAT. VAT at 24% is calculated separately and added only to the Grand Total.", "foot_p": "Live Pizza &amp; Pinsa Romana cooking experience for private &amp; corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›"};
 const T = {
   el:{noDate:'Δεν έχει επιλεγεί ημερομηνία',noItems:'Δεν έχουν επιλεγεί πίτσες ακόμη.',helpName:'Βοηθητικό προσωπικό',busy:'Κλεισμένη ημερομηνία',tag:'Κλεισμένη',
       dow:['ΔΕ','ΤΡ','ΤΕ','ΠΕ','ΠΑ','ΣΑ','ΚΥ'],less:'λιγότερα',more:'περισσότερα',sending:'Αποστολή…',submit:'Αποστολή αιτήματος',
@@ -729,11 +750,11 @@ const DESC_EN = {
   'pz-pistachio':'Basil pesto · parmesan · mozzarella · mortadella · Aegina pistachio',
   'pz-angus':'Tomato sauce · parmesan · Black Angus mince · mozzarella · pink pepper',
   'pz-nutella':'Mascarpone · Nutella',
-  'pn-margherita':'Tomato sauce · mozzarella · fresh basil',
-  'pn-mushrooms':'White sauce · mushrooms · mozzarella',
-  'pn-prosciutto':'Prosciutto · mozzarella · fresh greens',
+  'pn-margherita':'Tomato sauce · parmesan · mozzarella · fresh basil',
+  'pn-mushrooms':'White sauce · parmesan · mozzarella · mushrooms · truffle oil',
+  'pn-prosciutto':'Prosciutto · mozzarella · parmesan · rocket · olive oil',
   'pn-chilli':'Tomato sauce · parmesan · mozzarella · spianata · chilli jam',
-  'pn-pistachio':'Sauce · mozzarella · pistachio',
+  'pn-pistachio':'Pistachio pesto sauce · mortadella · parmesan · mozzarella · stracciatella',
   'pn-nutella':'Nutella cream · mascarpone'
 };
 let lang = (()=>{try{return localStorage.getItem('bq-lang')||'el'}catch(e){return 'el'}})();
@@ -756,7 +777,7 @@ function applyLang(){
   if($('helpLbl')) $('helpLbl').textContent = '';
   if($('liveLbl')) $('liveLbl').textContent = '';
   if(!$('submit').disabled) $('submit').textContent = tr('submit');
-  renderPicker(); summary(); renderCal(); updateDate(); calcPizza();
+  renderPicker(); summary(); renderCal(); updateDate(); calcPizza(); renderMenuTab();
 }
 /* ---------- Pizza calculator ---------- */
 const SLICES_PER_PIZZA = 8;
@@ -772,6 +793,21 @@ function calcPizza(){
     : `Χρειάζεσαι περίπου ${pizzas} ${pizzas===1?'πίτσα':'πίτσες'}`;
 }
 ['cMen','cWomen','cKids'].forEach(id=>{const el=$(id); if(el) el.addEventListener('input',calcPizza);});
+/* ---------- Menu tab ---------- */
+let menuTab='pizza';
+function renderMenuTab(){
+  const en=lang==='en', L=$('menuList'); if(!L) return;
+  $('menuEyebrow').textContent = en?'Menu':'Μενού';
+  $('menuTitle').textContent = en?'Our menu':'Το μενού μας';
+  $('mtPizza').textContent = en?'Pizza menu':'Μενού Pizza';
+  $('mtPinsa').textContent = en?'Pinsa menu':'Μενού Pinsa Romana';
+  document.querySelectorAll('.menu-tabs .mode-btn').forEach(b=>b.classList.toggle('on',b.dataset.mt===menuTab));
+  L.innerHTML = MENUS[menuTab].items.map(([id,n,d,pr])=>`<div class="dish"><div class="dish-c"><h4>${n}</h4><p>${descOf(id,d)}</p></div><span class="dots"></span><span class="pr">${eur(pr)}</span></div>`).join('');
+  $('menuLive').textContent = en?'Live Cooking Experience · presence & equipment fee':'Live Cooking Experience · χρέωση παρουσίας & εξοπλισμού';
+  $('menuLivePr').textContent = eur(CONFIG.live);
+  $('menuVat').textContent = en?'All prices exclude 24% VAT.':'Όλες οι τιμές είναι χωρίς ΦΠΑ (24%).';
+}
+document.querySelectorAll('.menu-tabs .mode-btn').forEach(b=>b.onclick=()=>{menuTab=b.dataset.mt;renderMenuTab();});
 $('langBtn').onclick = ()=>{ lang = lang==='el'?'en':'el'; try{localStorage.setItem('bq-lang',lang)}catch(e){} applyLang(); };
 
 /* ---------- Static render ---------- */
