@@ -60,3 +60,11 @@ html.lenis,html.lenis body{height:auto}
  .nav:has(.links.open) .mtabs{visibility:hidden}
  .gpage{margin-top:56px}
 }
+/* Nav readability over the bright oven */
+.nav:before{content:"";position:absolute;inset:0 0 -40px 0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(5,5,5,.82),rgba(5,5,5,.45) 60%,transparent);transition:opacity .4s}
+.nav.solid:before{opacity:0}
+.links a{opacity:1!important;color:var(--ivory)!important;text-shadow:0 1px 10px rgba(0,0,0,.85)}
+.links a:hover{color:var(--gold2)!important}
+.links a.btn{background:rgba(7,7,7,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:var(--gold)!important;color:var(--gold2)!important;text-shadow:none}
+.links a.btn:hover{background:var(--gold);color:#000!important}
+@media(max-width:1000px){.links a{text-shadow:none}.links a.btn{background:transparent;backdrop-filter:none}}
