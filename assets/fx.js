@@ -80,7 +80,7 @@
     if (!em || flicking) return;
     flicking = true;
     gsap.to(em, {
-      '--glow': gsap.utils.random(0.22, 1), duration: gsap.utils.random(0.08, 0.34), ease: 'sine.inOut',
+      '--glow': gsap.utils.random(0.3, 1), duration: gsap.utils.random(0.9, 1.8), ease: 'sine.inOut',
       onComplete: function () { flicking = false; if (flickerOn) flick(); }
     });
   }
