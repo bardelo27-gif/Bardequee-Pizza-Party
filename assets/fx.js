@@ -71,7 +71,7 @@
     .from('.hero .eyebrow', { y: 18, opacity: 0, duration: 0.9 }, 0.2)
     .from('.hero h1 .ln>span', { yPercent: 115, rotate: 2.5, duration: 1.3, stagger: 0.14 }, 0.3)
     .from('.hero p', { y: 24, opacity: 0, duration: 1 }, 0.95)
-    .from('.hero-cta .btn', { y: 22, opacity: 0, duration: 0.9, stagger: 0.1 }, 1.1)
+    .fromTo('.hero-cta', { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, clearProps: 'transform' }, 1.1)
     .from('.hero .scroll', { opacity: 0, duration: 1 }, 1.5);
 
   /* ---------- Flickering firelight on the word "fire." ---------- */
