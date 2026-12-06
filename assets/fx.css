@@ -49,3 +49,15 @@ html.lenis,html.lenis body{height:auto}
 .story-more{appearance:none;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold);padding:6px 0;margin-top:22px;font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;cursor:pointer}
 .story-more:hover{color:var(--gold2);border-color:var(--gold2)}
 [hidden]{display:none!important}
+/* Mobile quick tabs: always visible under the logo bar */
+.mtabs{display:none}
+@media(max-width:1000px){
+ .mtabs{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;padding:0 16px 12px;background:transparent}
+ .nav.solid .mtabs{background:transparent}
+ .mtabs a{display:flex;align-items:center;justify-content:center;height:40px;border:1px solid var(--line);background:rgba(7,7,7,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ivory);font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+ .mtabs a[aria-current="page"]{color:var(--gold);border-color:var(--gold)}
+ .mtabs a.on{background:var(--gold);border-color:var(--gold);color:#000;font-weight:600}
+ .nav:has(.links.open){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important}
+ .nav:has(.links.open) .mtabs{visibility:hidden}
+ .gpage{margin-top:56px}
+}
