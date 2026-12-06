@@ -72,3 +72,5 @@ html.lenis,html.lenis body{height:auto}
 .nav{padding-top:max(18px,env(safe-area-inset-top))}
 @media(max-width:1000px){.nav{padding-top:max(12px,env(safe-area-inset-top))}}
 .gpage{scroll-margin-top:0}
+.hold-renew{margin:14px 0 6px}
+.hold-renew .renew-msg{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.6}
