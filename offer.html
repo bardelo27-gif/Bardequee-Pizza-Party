@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Bardeque · Προσφορά / Offer</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  body{font:16px/1.5 system-ui,-apple-system,Arial,sans-serif;background:#070707;color:#F4EFE6;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  main{max-width:440px;width:100%;margin:16px;padding:28px;background:#111110;border:1px solid #2a2a27;border-radius:14px;text-align:center}
+  h1{font-size:24px;color:#E9CF83;margin:0 0 12px}
+  p{color:#9C9384;margin:8px 0}
+  .who{color:#F4EFE6}
+  button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:10px;font-weight:600;font-size:16px;cursor:pointer;color:#fff}
+  button.yes{background:#2e7d32}
+  button.no{background:#b5341e}
+  button:disabled{opacity:.5}
+  .spin{width:34px;height:34px;border:3px solid #333;border-top-color:#D4AF37;border-radius:50%;margin:10px auto;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<main id="box"><div class="spin"></div><p>Φόρτωση… / Loading…</p></main>
+<script>
+(function () {
+  var API = 'https://cuagotbmdxmuxnwnoybu.supabase.co/functions/v1/customer-offer';
+  var q = new URLSearchParams(location.search);
+  var base = { b: q.get('b') || '', d: q.get('d') || '', t: q.get('t') || '' };
+  var box = document.getElementById('box');
+  var accept = base.d === 'accept';
+
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function details(r) {
+    return '<p class="who">' + esc(r.name) + (r.when ? ' · ' + esc(r.when) : '') + '<br>' + esc(r.id) + '</p>';
+  }
+  function msg(title, text, r) {
+    box.innerHTML = '<h1>' + title + '</h1>' + (r ? details(r) : '') + '<p>' + text + '</p>';
+  }
+  function call(action) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({}, base, { action: action })) }).then(function (r) { return r.json(); });
+  }
+  function render(r) {
+    if (!r || r.state === 'invalid') return msg('Μη έγκυρο link / Invalid link', 'Επικοινωνήστε μαζί μας στο info@bardeque.gr<br>Please contact us at info@bardeque.gr');
+    if (r.state === 'closed') return msg('Ευχαριστούμε / Thank you', 'Η κράτηση έχει ήδη εξεταστεί από εμάς. Για αλλαγές γράψτε στο info@bardeque.gr<br>We have already reviewed this booking. For changes write to info@bardeque.gr', r);
+    if (r.state === 'done') {
+      return accept
+        ? msg('✅ Ευχαριστούμε! / Thank you!', 'Δεχτήκατε την προσφορά. Θα επικοινωνήσουμε σύντομα για την επιβεβαίωση.<br>You accepted the offer. We will contact you shortly to confirm.', r)
+        : msg('Το λάβαμε / Received', 'Απορρίψατε την προσφορά. Αν αλλάξετε γνώμη, απαντήστε στο email μας.<br>You declined the offer. If you change your mind, just reply to our email.', r);
+    }
+    // state "ask": show a confirm button so a mail scanner opening the link cannot decide for the customer.
+    box.innerHTML = '<h1>' + (accept ? 'Αποδοχή προσφοράς<br>Accept the offer' : 'Απόρριψη προσφοράς<br>Decline the offer') + '</h1>' + details(r) +
+      '<p>Πατήστε για επιβεβαίωση.<br>Press to confirm.</p>' +
+      '<button id="go" type="button" class="' + (accept ? 'yes' : 'no') + '">' + (accept ? '✅ Δέχομαι την προσφορά / Accept' : '❌ Απορρίπτω την προσφορά / Decline') + '</button>';
+    document.getElementById('go').onclick = function () {
+      this.disabled = true;
+      call('decide').then(render).catch(fail);
+    };
+  }
+  function fail() { msg('Σφάλμα σύνδεσης / Connection error', 'Δοκιμάστε ξανά σε λίγο.<br>Please try again shortly.'); }
+
+  if (!base.b || !base.t || (base.d !== 'accept' && base.d !== 'decline')) render({ state: 'invalid' });
+  else call('info').then(render).catch(fail);
+})();
+</script>
+</body>
+</html>
