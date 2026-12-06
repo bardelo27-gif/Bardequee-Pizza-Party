@@ -55,7 +55,7 @@ function mount() {
     if (!text) return;
     el.textContent = '';
     createRoot(el).render(
-      <ShinyText text={text} color="#C9A44D" shineColor="#F6E3A6" speed={3} delay={6} shineWidth={38} softness={0.8} />
+      <ShinyText text={text} color="#C9A44D" shineColor="#FFF4CF" speed={2.6} delay={4} shineWidth={44} softness={0.7} glow={0.6} />
     );
   });
   document.documentElement.classList.remove('rb-wait');

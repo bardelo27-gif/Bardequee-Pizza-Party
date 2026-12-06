@@ -79,7 +79,7 @@
     if (!em || flicking) return;
     flicking = true;
     gsap.to(em, {
-      '--glow': gsap.utils.random(0.3, 1), duration: gsap.utils.random(0.9, 1.8), ease: 'sine.inOut',
+      '--glow': gsap.utils.random(0.45, 1.15), duration: gsap.utils.random(0.8, 1.6), ease: 'sine.inOut',
       onComplete: function () { flicking = false; if (flickerOn) flick(); }
     });
   }
@@ -164,8 +164,8 @@
         var flick = 0.65 + 0.35 * Math.sin(time * q.fl + q.ph);
         var a = fade * flick;
         if (a < 0.02) continue;
-        var s = q.r * (1 - u * 0.6) * 14 * sc;
-        ctx.globalAlpha = Math.min(1, a);
+        var s = q.r * (1 - u * 0.6) * 16 * sc;
+        ctx.globalAlpha = Math.min(1, a * 1.25);
         ctx.drawImage(sp, ox + x * sc - s / 2, oy + q.y * sc - s / 2, s, s);
       }
       ctx.globalAlpha = 1;
