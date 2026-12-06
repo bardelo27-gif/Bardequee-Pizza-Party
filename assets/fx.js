@@ -67,8 +67,7 @@
     em = $('em', h1);
   }
   var tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: 0.15 });
-  tl.from('.nav', { yPercent: -100, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0)
-    .from('.hero .eyebrow', { y: 18, opacity: 0, duration: 0.9 }, 0.2)
+  tl.from('.hero .eyebrow', { y: 18, opacity: 0, duration: 0.9 }, 0.2)
     .from('.hero h1 .ln>span', { yPercent: 115, rotate: 2.5, duration: 1.3, stagger: 0.14 }, 0.3)
     .from('.hero p', { y: 24, opacity: 0, duration: 1 }, 0.95)
     .fromTo('.hero-cta', { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, clearProps: 'transform' }, 1.1)
