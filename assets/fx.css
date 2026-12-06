@@ -68,3 +68,7 @@ html.lenis,html.lenis body{height:auto}
 .links a.btn{background:rgba(7,7,7,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:var(--gold)!important;color:var(--gold2)!important;text-shadow:none}
 .links a.btn:hover{background:var(--gold);color:#000!important}
 @media(max-width:1000px){.links a{text-shadow:none}.links a.btn{background:transparent;backdrop-filter:none}}
+/* Give the top bar some air (Safari/iPhone toolbars and notch) */
+.nav{padding-top:max(18px,env(safe-area-inset-top))}
+@media(max-width:1000px){.nav{padding-top:max(12px,env(safe-area-inset-top))}}
+.gpage{scroll-margin-top:0}
