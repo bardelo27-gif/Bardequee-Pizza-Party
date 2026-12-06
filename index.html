@@ -174,6 +174,8 @@ section{position:relative}
 .tabs{display:flex;border:1px solid var(--line);margin-bottom:22px}
 .tab{flex:1;padding:16px;background:none;border:0;cursor:pointer;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);transition:.3s}
 .tab.on{background:var(--gold);color:#000;font-weight:600}
+.summary .sl-total{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-weight:600}
+.summary .sl-total b{color:var(--gold)}
 .pick .size-note{margin-top:4px;font-size:12px;color:var(--gold);letter-spacing:.03em;opacity:.9}
 .pcalc{margin:0 0 26px;padding:20px;border:1px solid var(--line);border-radius:2px;background:rgba(243,235,221,.03)}
 .pcalc h4{margin:0 0 4px;font-family:var(--serif);font-size:22px;color:var(--gold)}
@@ -422,9 +424,9 @@ section[id]{scroll-margin-top:96px}
 .booking-wizard .submit{background:var(--gold);color:#000;border:0;margin-top:38px;font-weight:600}
 .booking-wizard .submit:hover:not(:disabled){background:var(--gold2);color:#000}
 .booking-wizard .err{padding:16px 0 4px}
-/* No prices in the booking form: customer receives costs by email */
-.pick .pp,#liveLbl,#helpLbl,[data-i18n="help_p2"],
-.summary .sl b,.summary .sl.sub,.summary .sl.vat,.summary .grand,
+/* Prices excl. VAT shown at the order step; VAT/gross stay hidden (full costs come by email) */
+#liveLbl,#helpLbl,[data-i18n="help_p2"],
+.summary .sl.sub,.summary .sl.vat,.summary .grand,
 .vatnote,.mbar,.mbar.show{display:none!important}
 
 /* Booked dates – clearly visible */
@@ -455,6 +457,7 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <nav class="links" id="links">
 <a href="#story" data-i18n="nav_story">Story</a>
 <a href="gallery.html" data-i18n="nav_gallery">Gallery</a>
+<a href="reviews.html" data-i18n="nav_reviews">Αξιολογήσεις</a>
 
 <a class="btn" href="#book" data-i18n="nav_book">Book an event</a>
 </nav>
@@ -588,6 +591,7 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div id="sumItems"></div>
 <div class="sl"><span>Live Cooking Experience</span><b id="liveP"></b></div>
 <div class="sl"><span id="helpName">Βοηθητικό προσωπικό</span><b id="helpP">—</b></div>
+<div class="sl sl-total"><span id="totLbl">Σύνολο χωρίς ΦΠΑ</span><b id="totP"></b></div>
 </div>
 </aside>
 </div>
@@ -904,11 +908,12 @@ const sizeNote = id => {
   if(id==='pz-nutella') t = en ? 'Serves 10 people' : 'Για 10 άτομα';
   return `<p class="size-note">${t}</p>`;
 };
+const exV = () => lang==='en' ? 'excl. VAT' : 'χωρίς ΦΠΑ';
 function renderPicker(){
   const p=$('picker'); p.innerHTML='';
   MENUS[tab].items.forEach(([id,n,d,pr])=>{
     const e=document.createElement('div'); e.className='pick'+(qty[id]?' has':'');
-    const dd=descOf(id,d); e.innerHTML=`${PIZZA_IMGS[id]?`<img class="pizza-thumb" src="${PIZZA_IMGS[id]}" alt="${n}">`:''}<div class="pick-info"><h4>${n}</h4>${dd?`<p>${dd}</p>`:''}${sizeNote(id)}</div><div class="qty"><button data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button data-a="+" aria-label="${tr('more')}">+</button></div>`;
+    const dd=descOf(id,d); e.innerHTML=`${PIZZA_IMGS[id]?`<img class="pizza-thumb" src="${PIZZA_IMGS[id]}" alt="${n}">`:''}<div class="pick-info"><h4>${n}</h4>${dd?`<p>${dd}</p>`:''}${sizeNote(id)}</div><span class="pp">${eur(pr)}<small>${exV()}</small></span><div class="qty"><button data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button data-a="+" aria-label="${tr('more')}">+</button></div>`;
     e.querySelectorAll('button').forEach(b=>b.onclick=()=>{qty[id]=Math.max(0,qty[id]+(b.dataset.a==='+'?1:-1));renderPicker();summary()});
     p.appendChild(e);
   });
@@ -926,10 +931,12 @@ function totals(){
 }
 function summary(){
   const t=totals();
-  const lines = ALL.filter(([id])=>qty[id]).map(([id,n,,p,type])=>`<div class="sl"><span>${qty[id]} × ${type} ${n}</span></div>`).join('');
+  const lines = ALL.filter(([id])=>qty[id]).map(([id,n,,p,type])=>`<div class="sl"><span>${qty[id]} × ${type} ${n}</span><b>${eur(qty[id]*priceOf(id))}</b></div>`).join('');
   $('sumItems').innerHTML = (lines || `<div class="empty">${tr('noItems')}</div>`);
-  $('liveP').textContent = '✓';
-  $('helpP').textContent = t.helpers ? t.helpers : '—';
+  $('liveP').textContent = eur(CONFIG.live);
+  $('helpP').textContent = t.helpers ? eur(t.help) : '—';
+  $('totP').textContent = eur(t.subtotal);
+  $('totLbl').textContent = lang==='en' ? 'Total excl. VAT' : 'Σύνολο χωρίς ΦΠΑ';
   $('helpN').textContent = t.helpers;
   $('helpName').textContent = t.helpers ? `${t.helpers} × ${tr('helpName')}` : tr('helpName');
 }
