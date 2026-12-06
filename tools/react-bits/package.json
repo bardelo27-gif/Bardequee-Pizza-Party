@@ -1,0 +1,8 @@
+{
+  "name": "bardeque-react-bits",
+  "private": true,
+  "description": "Small React Bits islands (BlurText, ShinyText) bundled into assets/react-bits.js",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "motion": "^12", "react": "^19", "react-dom": "^19" },
+  "devDependencies": { "esbuild": "^0.25" }
+}

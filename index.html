@@ -15,6 +15,8 @@
 <link rel="canonical" href="https://bardeque.gr/"/>
 <link rel="preload" as="image" href="assets/hero-oven.webp" fetchpriority="high"/>
 <link rel="stylesheet" href="assets/fx.css"/>
+<link rel="stylesheet" href="assets/react-bits.css"/>
+<script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <meta property="og:url" content="https://bardeque.gr/"/>
 <meta property="og:site_name" content="Bardeque · The Moving Pizza Co."/>
 <meta property="og:locale" content="el_GR"/>
@@ -481,7 +483,7 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <section class="hero" id="top">
 <div class="hero-bg"><img alt="Bardequee live pizza oven με φωτιά και Neapolitan pizzas σε event" fetchpriority="high" decoding="async" onerror="this.remove()" src="assets/hero-oven.webp"/><canvas id="oven-fire" width="768" height="512" aria-hidden="true"></canvas></div>
 <div class="wrap hero-in">
-<div class="eyebrow">Live cooking experience</div>
+<div class="eyebrow" data-rb="shine">Live cooking experience</div>
 <h1>Made<br/>by <em>fire.</em></h1>
 <p data-i18n="hero_p">Pizza και Pinsa Romana, ζυμωμένες με χρόνο και ψημένες live στον χώρο σου. Η φωτιά, η ζύμη και οι άνθρωποι γίνονται το κέντρο του event.</p>
 <div class="hero-cta">
@@ -498,8 +500,8 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div class="badge"><span>My<br/><em>First</em><br/>Pizza</span></div>
 </div>
 <div class="rv">
-<div class="eyebrow">Our philosophy</div>
-<h2 class="h2" style="margin-top:22px">We cook the way <em>we like to eat.</em></h2>
+<div class="eyebrow" data-rb="shine">Our philosophy</div>
+<h2 class="h2" data-rb="heading" style="margin-top:22px">We cook the way <em>we like to eat.</em></h2>
 <div class="rule"></div>
 <p class="lead story-copy" data-i18n="story"><strong>Όλα ξεκίνησαν από μια πίτσα που μας απογοήτευσε.</strong><br/><br/>Ήμασταν με την παρέα διακοπές στην Καλαμάτα. Εκείνο το βράδυ η πίτσα δεν ήταν αυτό που περιμέναμε, και κάπου ανάμεσα στα γέλια είπα: <strong>«Θα προσπαθήσω να φτιάξω μια καλύτερη.»</strong><br/><br/>Ξεκίνησα στην κουζίνα του σπιτιού, με πολλές δοκιμές και αρκετές αποτυχίες. Έμαθα για τη ζύμη, την ωρίμανση και τη φωτιά, παρακολούθησα μαθήματα και συνεχίζω να μαθαίνω. Σιγά σιγά η πίτσα πέρασε από τραπέζια φίλων σε μικρές γιορτές και events, και έτσι γεννήθηκε το <strong>Bardequee</strong>.<br/><br/>Σήμερα φέρνουμε τον φούρνο στον χώρο σου και ψήνουμε εκεί, μπροστά στους καλεσμένους σου.<br/><br/><strong>Good dough. Real fire. Great people.</strong></p>
 <div class="stats">
@@ -518,8 +520,8 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <section class="pad booking" id="book">
 <div class="wrap">
 <div class="rv">
-<div class="eyebrow">Book an event</div>
-<h2 class="h2" style="margin-top:22px">Bring the fire<br/><em>to your event.</em></h2>
+<div class="eyebrow" data-rb="shine">Book an event</div>
+<h2 class="h2" data-rb="heading" style="margin-top:22px">Bring the fire<br/><em>to your event.</em></h2>
 <div class="rule"></div>
 <p class="lead" data-i18n="book_p">Διάλεξε διαθέσιμη ημερομηνία, φτιάξε το menu σου και στείλε το αίτημά σου. Μετά την αποστολή θα λάβεις email με την προσφορά. Η κράτηση γίνεται σε λίγα βήματα και η τελική επιβεβαίωση έρχεται μετά τον έλεγχο του event.</p>
 </div>
@@ -1200,6 +1202,7 @@ start();
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/fx.js" defer></script>
+<script src="assets/react-bits.js" defer></script>
 <script src="/track.js?v=5"></script>
 </body>
 </html>
