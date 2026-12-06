@@ -1140,7 +1140,7 @@ async function loadHoldFromLink(){
     const msg = $('renewMsg'); msg.textContent = '';
     const rr = await fetch(CONFIG.supabaseUrl+'/rest/v1/rpc/renew_hold',{method:'POST',headers:headers(),body:JSON.stringify({p_id:hId,p_token:hT}),cache:'no-store'});
     if(rr.ok){ const d = String(await rr.json()).slice(0,10); msg.textContent = 'Ανανεώθηκε. Η προκράτηση ισχύει τώρα έως '+d+'.'; }
-    else { msg.textContent = 'Η ανανέωση ανοίγει τις τελευταίες 7 ημέρες πριν τη λήξη. Αν έχει λήξει, κάνε νέα προκράτηση ή επικοινώνησε μαζί μας.'; }
+    else { msg.textContent = 'Η ανανέωση ανοίγει τις τελευταίες 7 ημέρες πριν τη λήξη και η προκράτηση μπορεί να διαρκέσει το πολύ 2 μήνες. Αν έχει λήξει ή έχει φτάσει το όριο, επικοινώνησε μαζί μας.'; }
   };
 }
 
