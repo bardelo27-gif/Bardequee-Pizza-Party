@@ -52,7 +52,7 @@
   var list = $('.bqlc-m'), form = $('.bqlc-f'), nameI = $('.bqlc-name'), txt = $('.bqlc-txt'), send = $('.bqlc-send');
 
   function labels() {
-    btn.querySelector('.bqlc-l').textContent = T('Chat', 'Chat');
+    btn.querySelector('.bqlc-l').textContent = 'Live chat';
     $('.bqlc-sub').textContent = T('Απαντάμε συνήθως μέσα σε λίγα λεπτά.', 'We usually reply within a few minutes.');
     nameI.placeholder = T('Το όνομά σου', 'Your name');
     txt.placeholder = T('Γράψε το μήνυμά σου…', 'Type your message…');
