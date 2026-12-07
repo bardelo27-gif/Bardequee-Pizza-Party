@@ -329,6 +329,40 @@ footer{background:#040404;border-top:1px solid var(--line);padding:100px 0 40px}
 .qr-card img{width:100%;aspect-ratio:1;object-fit:contain;margin:24px auto}.qr-card .qr-logo{font-family:var(--serif);font-size:30px;letter-spacing:.16em}.qr-card p{font-size:10px;letter-spacing:.34em;font-weight:700}.qr-card span{display:block;font-family:var(--serif);font-size:24px;margin-top:9px}
 @media(max-width:850px){.qr-grid{grid-template-columns:1fr}.qr-card{justify-self:center}}
 
+
+/* Pizza showcase */
+#bookingWizard,#bStepII{min-width:0;max-width:100%}#picker{min-width:0;max-width:100%}.show{padding:6px 0 4px;min-width:0;max-width:100%;overflow:hidden}.show-strip{max-width:100%}
+.show-stage{position:relative;display:flex;justify-content:center;align-items:center;height:min(62vw,330px);margin:6px 0 4px}
+.show-disc{position:absolute;width:min(58vw,300px);height:min(58vw,300px);border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(212,175,55,.28),rgba(212,175,55,.06) 70%,transparent);filter:blur(2px)}
+.show-img{position:relative;width:min(56vw,290px);height:min(56vw,290px);object-fit:cover;border-radius:50%;box-shadow:0 22px 50px rgba(0,0,0,.55);transition:opacity .22s,transform .45s cubic-bezier(.2,.7,.2,1);animation:showspin 40s linear infinite}
+.show-build{position:absolute;width:min(56vw,290px);height:min(56vw,290px);opacity:0;transition:opacity .7s;pointer-events:none;filter:drop-shadow(0 18px 40px rgba(0,0,0,.5))}
+.show-stage.building .show-build{opacity:1;transition:none}
+.show-img{transition:opacity .7s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.show-stage.building .show-img{opacity:0;transition:none}
+.show-build *{transform-box:fill-box;transform-origin:center}
+@keyframes bqpop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bqspread{from{transform:scale(.15);opacity:0}to{transform:scale(1);opacity:1}}
+.show-step{position:absolute;bottom:-4px;left:50%;transform:translate(-50%,6px);background:rgba(0,0,0,.7);border:1px solid rgba(212,175,55,.5);color:var(--gold);font-size:12px;letter-spacing:.06em;padding:5px 12px;border-radius:14px;opacity:0;white-space:nowrap;transition:opacity .25s,transform .25s;pointer-events:none}
+.show-step.in{opacity:1;transform:translate(-50%,0)}
+@keyframes showspin{to{rotate:360deg}}
+.show-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.45);color:var(--gold);font-size:22px;cursor:pointer;z-index:2}
+.show-nav.prv{left:0}.show-nav.nxt{right:0}.show-nav:hover{background:rgba(212,175,55,.15)}
+.show-info{text-align:center;padding:6px 8px 4px;min-height:150px}
+.show-name{font-family:var(--serif);font-weight:500;font-size:clamp(30px,5vw,40px);color:var(--gold);line-height:1.05}
+.show-desc{font-size:13px;color:var(--muted);max-width:420px;margin:8px auto 0;line-height:1.5}
+.show-info .size-note{margin-top:6px}
+.show-buy{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:14px}
+.show-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc(50% - 46px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.show-strip::-webkit-scrollbar{display:none}
+.show-card{position:relative;flex:0 0 92px;scroll-snap-align:center;background:none;border:0;cursor:pointer;color:var(--muted);text-align:center;font-size:11px;opacity:.55;transform:scale(.88);transition:.3s;font-family:var(--sans)}
+.show-card img{width:78px;height:78px;border-radius:50%;object-fit:cover;border:1px solid rgba(212,175,55,.3);display:block;margin:0 auto 6px}
+.show-card span{display:block;line-height:1.2}
+.show-card.on{opacity:1;transform:scale(1.08);color:var(--gold)}
+.show-card.on img{border-color:var(--gold);box-shadow:0 8px 22px rgba(212,175,55,.25)}
+.show-card .bdg{position:absolute;top:-2px;right:6px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#000;font-size:11px;font-weight:600;line-height:20px;font-style:normal;display:none}
+.show-card.has .bdg{display:block}
+.show-hint{text-align:center;font-size:11px;color:var(--dim);letter-spacing:.12em;margin-top:2px}
+@media(prefers-reduced-motion:reduce){.show-img{animation:none}}
 /* Menu prices */
 .pick .pp small{display:block;font-size:11px;color:var(--muted);font-family:var(--sans);letter-spacing:.02em}
 .dish .pr small{display:block;font-size:12px;color:var(--muted);font-family:var(--sans);text-align:right}
@@ -945,14 +979,99 @@ const sizeNote = id => {
   return `<p class="size-note">${t}</p>`;
 };
 const exV = () => lang==='en' ? 'excl. VAT' : 'χωρίς ΦΠΑ';
-function renderPicker(){
-  const p=$('picker'); p.innerHTML='';
-  MENUS[tab].items.forEach(([id,n,d,pr])=>{
-    const e=document.createElement('div'); e.className='pick'+(qty[id]?' has':'');
-    const dd=descOf(id,d); e.innerHTML=`${PIZZA_IMGS[id]?`<img class="pizza-thumb" src="${PIZZA_IMGS[id]}" alt="${n}">`:''}<div class="pick-info"><h4>${n}</h4>${dd?`<p>${dd}</p>`:''}${sizeNote(id)}</div><span class="pp">${eur(pr)}<small>${exV()}</small></span><div class="qty"><button data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button data-a="+" aria-label="${tr('more')}">+</button></div>`;
-    e.querySelectorAll('button').forEach(b=>b.onclick=()=>{qty[id]=Math.max(0,qty[id]+(b.dataset.a==='+'?1:-1));renderPicker();summary()});
-    p.appendChild(e);
+/* ---------- Χτίσιμο πίτσας (animation 5") ---------- */
+const BUILD_EXTRA={'pz-margherita':' · φρέσκος βασιλικός'};
+let buildTok=0;
+function buildPizza(stage,img,id,desc){
+  const tok=++buildTok, svg=stage.querySelector('.show-build'), lbl=stage.querySelector('.show-step');
+  img.src=PIZZA_IMGS[id]||'';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){stage.classList.remove('building');return}
+  const pinsa=id.startsWith('pn-'), ry=pinsa?.72:1;
+  const parts=(desc+(BUILD_EXTRA[id]||'')).split('·').map(x=>x.trim()).filter(Boolean);
+  const enParts=(lang==='en'?(descOf(id,desc)+(BUILD_EXTRA[id]?' · fresh basil':'')).split('·').map(x=>x.trim()):null);
+  let seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
+  const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+  const NS='http://www.w3.org/2000/svg';
+  const mk=(tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);return e};
+  svg.innerHTML=''; stage.classList.add('building');
+  const add=(x,y,rot,inner,delay,anim)=>{const g=mk('g',{transform:`translate(${x} ${y}) rotate(${rot})`});inner.forEach(e=>{e.style.animation=`${anim||'bqpop'} .42s cubic-bezier(.2,.8,.3,1.3) ${delay}s both`;g.appendChild(e)});svg.appendChild(g)};
+  const pt=(R)=>{const a=rnd()*6.283,r=Math.sqrt(rnd())*R;return [100+Math.cos(a)*r,100+Math.sin(a)*r*ry]};
+  // ζύμη
+  add(100,100,0,[mk('ellipse',{rx:94,ry:94*ry,fill:'#e9c78f',stroke:'#c58a47','stroke-width':9})],0,'bqspread');
+  const T0=.55, SPAN=3.55, slot=SPAN/Math.max(1,parts.length);
+  const spread=(c,t)=>add(100,100,0,[mk('ellipse',{rx:80,ry:80*ry,fill:c,opacity:.95})],t,'bqspread');
+  const scatter=(n,t,R,fn)=>{for(let k=0;k<n;k++){const [x,y]=pt(R);add(x,y,rnd()*360,fn(),t+k*(slot*.7/n))}};
+  const dot=(c,r1,r2,op)=>()=>[mk('circle',{r:r1+rnd()*(r2-r1),fill:c,opacity:op||1})];
+  const blob=c=>()=>[mk('ellipse',{rx:8+rnd()*6,ry:7+rnd()*5,fill:c,opacity:.97})];
+  const leaf=(c,s)=>()=>[mk('path',{d:`M0,${-9*s} C${6*s},${-5*s} ${6*s},${5*s} 0,${9*s} C${-6*s},${5*s} ${-6*s},${-5*s} 0,${-9*s}Z`,fill:c}),mk('path',{d:`M0,${-8*s} L0,${8*s}`,stroke:'rgba(255,255,255,.25)','stroke-width':.7})];
+  const kinds=[
+    [/ντομάτ|tomato/,t=>spread('#c0392b',t)],
+    [/λευκή σάλτσα|white/,t=>spread('#f4ead2',t)],
+    [/πέστο φιστ|pistachio pesto/,t=>spread('#a9b964',t)],
+    [/pesto|πέστο/,t=>spread('#4d7d2e',t)],
+    [/κρέμα nutella|^nutella/,t=>spread('#5a3220',t)],
+    [/mascarpone|μασκαρπ/,t=>spread('#f6efe0',t)],
+    [/παρμεζ|parmesan/,t=>scatter(45,t,76,dot('#f3dc8c',1,2.2))],
+    [/mozzarella|μοτσαρ|στρατσ|stracc/,t=>scatter(10,t,66,blob('#fffaf0'))],
+    [/μανιτ|mushroom/,t=>scatter(10,t,66,()=>[mk('ellipse',{rx:9,ry:6,fill:'#a98463',stroke:'#6e4f35','stroke-width':1.4})])],
+    [/τρούφ|truffle|ελαιόλαδ|olive oil/,t=>scatter(26,t,72,dot('#e0b94c',1,1.8,.75))],
+    [/spianata|σπιανάτ/,t=>scatter(9,t,64,()=>[mk('circle',{r:9,fill:'#b4372c'}),mk('circle',{r:1.6,cx:-3,cy:2,fill:'#f0c9b8'}),mk('circle',{r:1.3,cx:3,cy:-3,fill:'#f0c9b8'})])],
+    [/chilli/,t=>scatter(14,t,66,dot('#d9481e',2.5,4.5,.9))],
+    [/μορταδ|mortadel/,t=>scatter(6,t,56,()=>[mk('circle',{r:16,fill:'#eaa9a7',opacity:.95}),mk('circle',{r:1.5,cx:5,cy:-4,fill:'#fff'})])],
+    [/φιστίκ|pistachio/,t=>scatter(40,t,72,dot('#86a94b',1.2,2.4))],
+    [/κιμά|angus/,t=>scatter(36,t,70,dot('#5b3a29',2.2,4))],
+    [/ροζ πιπ|pink pepper/,t=>scatter(22,t,72,dot('#d0566b',1.4,2.2))],
+    [/προσούτ|prosciutto/,t=>scatter(7,t,60,()=>[mk('ellipse',{rx:15,ry:6,fill:'#d77b7b'}),mk('ellipse',{rx:12,ry:2,fill:'#f2c2bd'})])],
+    [/ρόκα|rocket|arugula/,t=>scatter(14,t,68,leaf('#4f8f3a',.8))],
+    [/βασιλ|basil/,t=>scatter(7,t,62,leaf('#2f7d32',1.25))],
+    [/nutella/,t=>spread('#5a3220',t)]
+  ];
+  parts.forEach((p,i)=>{
+    const t=T0+i*slot, low=p.toLowerCase(), k=kinds.find(([re])=>re.test(low));
+    if(k)k[1](t);
+    setTimeout(()=>{if(tok!==buildTok)return; lbl.textContent='+ '+((enParts&&enParts[i])||p); lbl.classList.remove('in'); void lbl.offsetWidth; lbl.classList.add('in')},t*1000);
   });
+  setTimeout(()=>{if(tok!==buildTok)return; lbl.classList.remove('in'); stage.classList.remove('building')},4300);
+}
+
+const actIdx={pizza:0,pinsa:0};
+function renderPicker(){
+  const p=$('picker'); const items=MENUS[tab].items;
+  if(actIdx[tab]>=items.length) actIdx[tab]=0;
+  p.innerHTML=`<div class="show"><div class="show-stage"><div class="show-disc"></div><img class="show-img" alt=""><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="show-step"></div><button type="button" class="show-nav prv" aria-label="‹">‹</button><button type="button" class="show-nav nxt" aria-label="›">›</button></div><div class="show-info"></div><div class="show-strip" tabindex="0" aria-label="${items.length}"></div><p class="show-hint">${lang==='en'?'Scroll or swipe to browse':'Κάνε scroll ή σύρε για να δεις όλες'}</p></div>`;
+  const stage=p.querySelector('.show-stage'),img=p.querySelector('.show-img'),info=p.querySelector('.show-info'),strip=p.querySelector('.show-strip');
+  items.forEach(([id,n],i)=>{
+    const c=document.createElement('button'); c.type='button'; c.className='show-card'; c.dataset.i=i;
+    c.innerHTML=`<img src="${PIZZA_IMGS[id]||''}" alt="${n}" loading="lazy"><span>${n}</span><em class="bdg"></em>`;
+    c.onclick=()=>go(i,true); strip.appendChild(c);
+  });
+  let timer=null, lock=false;
+  function badges(){strip.querySelectorAll('.show-card').forEach((c,i)=>{const q=qty[items[i][0]];c.classList.toggle('on',i===actIdx[tab]);c.classList.toggle('has',q>0);c.querySelector('.bdg').textContent=q>0?q:'';});}
+  function infoR(){
+    const [id,n,d,pr]=items[actIdx[tab]]; const dd=descOf(id,d);
+    info.innerHTML=`<h4 class="show-name">${n}</h4>${dd?`<p class="show-desc">${dd}</p>`:''}${sizeNote(id)}<div class="show-buy"><span class="pp">${eur(pr)}<small>${exV()}</small></span><div class="qty"><button type="button" data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button type="button" data-a="+" aria-label="${tr('more')}">+</button></div></div>`;
+    info.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{qty[id]=Math.max(0,qty[id]+(bt.dataset.a==='+'?1:-1));infoR();badges();summary()});
+  }
+  function setImg(){ const it=items[actIdx[tab]]; img.alt=it[1]; buildPizza(stage,img,it[0],it[2]); }
+  function go(i,scroll){
+    i=Math.max(0,Math.min(items.length-1,i)); const ch=i!==actIdx[tab]; actIdx[tab]=i;
+    if(ch) setImg(); infoR(); badges();
+    if(scroll){const c=strip.children[i]; lock=true; strip.scrollTo({left:c.offsetLeft-(strip.clientWidth-c.clientWidth)/2,behavior:'smooth'}); setTimeout(()=>lock=false,500);}
+  }
+  img.src=PIZZA_IMGS[items[actIdx[tab]][0]]||''; infoR(); badges();
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setImg()}},{threshold:.6});io.observe(stage)}
+  requestAnimationFrame(()=>{const c=strip.children[actIdx[tab]]; if(c) strip.scrollLeft=c.offsetLeft-(strip.clientWidth-c.clientWidth)/2;});
+  strip.addEventListener('scroll',()=>{ if(lock) return; clearTimeout(timer); timer=setTimeout(()=>{
+    const mid=strip.scrollLeft+strip.clientWidth/2; let best=0,bd=1e9;
+    [...strip.children].forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.clientWidth/2-mid); if(d<bd){bd=d;best=i}});
+    if(best!==actIdx[tab]) go(best,false);
+  },70)},{passive:true});
+  strip.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
+    const atS=strip.scrollLeft<=0&&e.deltaY<0, atE=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2&&e.deltaY>0;
+    if(!atS&&!atE){e.preventDefault();strip.scrollLeft+=e.deltaY;} } },{passive:false});
+  strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(actIdx[tab]+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();go(actIdx[tab]-1,true)}});
+  p.querySelector('.prv').onclick=()=>go(actIdx[tab]-1,true);
+  p.querySelector('.nxt').onclick=()=>go(actIdx[tab]+1,true);
 }
 
 /* ---------- Totals ---------- */
