@@ -112,7 +112,9 @@
     return '<div class="card"><div class="who">' + esc(item.name || '—') + '</div>' +
       '<div class="meta">' + esc(item.when) + ' · ' + esc(item.id) +
       (item.extra ? ' · ' + esc(item.extra) : '') + '</div>' +
-      '<div class="btns"><a class="btn" href="' + base + '&d=approve">Έγκριση</a>' +
+      (item.kind === 'booking' ? '<div class="meta offerst" data-oid="' + esc(item.id) + '"></div>' : '') +
+      '<div class="btns">' + (item.kind === 'booking' ? '<a class="btn ghost" href="offer-admin.html?b=' + encodeURIComponent(item.id) + '">📄 Προσφορά</a>' : '') +
+      '<a class="btn" href="' + base + '&d=approve">Έγκριση</a>' +
       '<a class="btn ghost" href="' + base + '&d=reject">Απόρριψη</a></div></div>';
   }
 
@@ -202,7 +204,9 @@
         '<div class="meta">' + esc(h.when) + ' · ' + esc(h.id) + ' · <b style="color:#E9CF83">' + esc(h.status) + '</b></div>' +
         (payable(h) ? '<div class="meta">Σύνολο ' + money(h.total) + ' · Πληρώθηκε ' + money(h.paid || 0) +
           (h.method ? ' (' + esc(h.method) + ')' : '') + ' · Υπόλοιπο ' + money(h.total - (h.paid || 0)) + '</div>' : '') +
+        (h.kind === 'booking' ? '<div class="meta offerst" data-oid="' + esc(h.id) + '"></div>' : '') +
         '<div class="btns">' +
+        (h.kind === 'booking' ? '<a class="btn ghost" style="flex:1 1 auto;padding:10px 14px;font-size:15px" href="offer-admin.html?b=' + encodeURIComponent(h.id) + '">📄 Προσφορά</a>' : '') +
         (payable(h) ? '<button type="button" class="ghost sm paybtn" data-i="' + i + '">Πληρωμή</button>' : '') +
         '<button type="button" class="ghost sm editbtn" data-i="' + i + '">Επεξεργασία</button>' +
         '<button type="button" class="ghost sm danger delbtn" data-i="' + i + '">Διαγραφή</button></div></div>';
@@ -219,6 +223,7 @@
     }
     html += '<h2>Ασφάλεια</h2><button id="pkreg" type="button" class="ghost">Ρύθμιση Touch ID / Face ID σε αυτή τη συσκευή</button><p id="pkmsg" class="refresh"></p>';
     app.innerHTML = html;
+    loadOfferStatuses();
     document.getElementById('pkreg').onclick = registerPasskey;
     Array.prototype.forEach.call(app.querySelectorAll('.delbtn'), function (btn) {
       btn.onclick = function () { deleteItem(shown[+btn.getAttribute('data-i')]); };
@@ -248,6 +253,32 @@
         render(lastR);
       };
     });
+  }
+
+  // Offer status (draft / sent) next to each booking, from the offer-admin function.
+  var offerCache = null;
+  function paintOffers() {
+    Array.prototype.forEach.call(app.querySelectorAll('.offerst'), function (el) {
+      var o = offerCache && offerCache[el.getAttribute('data-oid')];
+      el.innerHTML = !o ? 'Προσφορά: <span style="color:#9C9384">δεν έχει ετοιμαστεί</span>'
+        : o.status === 'sent' ? 'Προσφορά: <b style="color:#a5d6a7">στάλθηκε ' + esc(new Date(o.sent_at).toLocaleString('el-GR', { timeZone: 'Europe/Athens', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) + '</b>'
+        : 'Προσφορά: <b style="color:#E9CF83">πρόχειρο, δεν στάλθηκε</b>';
+    });
+  }
+  function loadOfferStatuses() {
+    if (offerCache) { paintOffers(); return; }
+    var ids = ((lastR && lastR.bookings) || []).concat((lastR && lastR.history) || [])
+      .filter(function (x) { return x.kind === 'booking'; }).map(function (x) { return x.id; });
+    if (!ids.length) return;
+    fetch('https://cuagotbmdxmuxnwnoybu.supabase.co/functions/v1/offer-admin', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'statuses', dev: getDev(), ids: ids }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) return;
+        offerCache = {};
+        (r.offers || []).forEach(function (o) { offerCache[o.booking_id] = o; });
+        paintOffers();
+      }).catch(function () {});
   }
 
   // Payment received for an approved booking: total received so far (overwrites) and the method.

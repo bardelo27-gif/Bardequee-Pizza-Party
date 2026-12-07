@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Bardeque · Προσφορά</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  *{box-sizing:border-box}
+  body{font:16px/1.5 system-ui,-apple-system,Arial,sans-serif;background:#070707;color:#F4EFE6;margin:0;min-height:100vh;padding:24px 16px 120px}
+  main{max-width:760px;margin:0 auto}
+  h1{font-size:24px;color:#E9CF83;margin:0 0 2px}
+  h2{font-size:13px;color:#E9CF83;margin:26px 0 10px;text-transform:uppercase;letter-spacing:.1em}
+  p{color:#9C9384;margin:6px 0}
+  a{color:#E9CF83}
+  .muted{color:#9C9384;font-size:14px}
+  .card{background:#111110;border:1px solid #2a2a27;border-radius:12px;padding:14px 16px;margin:10px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid #444;color:#9C9384}
+  .badge.sent{background:#1d3b20;border-color:#2e7d32;color:#a5d6a7}
+  .badge.draft{background:#3a2e12;border-color:#8a6d1e;color:#E9CF83}
+  .badge.acc{background:#1d3b20;border-color:#2e7d32;color:#a5d6a7}
+  .badge.dec{background:#3b1d1d;border-color:#7a2a2a;color:#e8a0a0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{color:#E9CF83;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:6px 4px;border-bottom:1px solid #D4AF37}
+  td{padding:8px 4px;border-bottom:1px solid #222;vertical-align:top}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  td.c,th.c{text-align:center}
+  .sub{color:#9C9384;font-size:12px}
+  .tot{display:flex;justify-content:space-between;padding:4px 0}
+  .tot.g{background:#D4AF37;color:#0b0b0a;font-weight:700;padding:10px 12px;border-radius:8px;margin-top:6px;font-size:18px}
+  label{display:block;color:#9C9384;font-size:13px;margin-top:10px}
+  input,textarea,select{display:block;width:100%;margin-top:4px;padding:10px;background:#070707;color:#F4EFE6;border:1px solid #333;border-radius:8px;font:inherit;font-size:16px}
+  textarea{min-height:70px;resize:vertical}
+  .line{background:#0c0c0b;border:1px solid #2a2a27;border-radius:10px;padding:10px;margin:8px 0}
+  .line .row{display:grid;grid-template-columns:1fr 90px 110px 44px;gap:8px;align-items:end}
+  .line input{margin-top:2px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  button,.btn{flex:1 1 auto;min-height:46px;padding:11px 16px;border:0;border-radius:10px;background:#D4AF37;color:#0b0b0a;font-weight:600;font-size:15px;cursor:pointer;text-align:center;text-decoration:none;display:inline-block}
+  button.ghost,.btn.ghost{background:transparent;border:1px solid #444;color:#F4EFE6}
+  button.go{background:#2e7d32;color:#fff}
+  button.x{flex:0 0 44px;min-height:44px;padding:0;background:transparent;border:1px solid #7a2a2a;color:#e8a0a0}
+  button:disabled{opacity:.5}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(7,7,7,.96);border-top:1px solid #2a2a27;padding:10px 16px}
+  .bar .in{max-width:760px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .bar .sum{flex:1 1 100%;display:flex;justify-content:space-between;color:#9C9384;font-size:14px}
+  .bar .sum b{color:#F4EFE6}
+  .msg{padding:12px 14px;border-radius:10px;margin:12px 0;white-space:pre-line}
+  .msg.ok{background:#1d3b20;border:1px solid #2e7d32;color:#c8e6c9}
+  .msg.err{background:#3b1d1d;border:1px solid #7a2a2a;color:#f3c4c4}
+  .box{max-width:420px;margin:60px auto;padding:28px;background:#111110;border:1px solid #2a2a27;border-radius:14px;text-align:center}
+  .spin{width:34px;height:34px;border:3px solid #333;border-top-color:#D4AF37;border-radius:50%;margin:10px auto;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  @media (max-width:560px){.grid{grid-template-columns:1fr}.line .row{grid-template-columns:1fr 70px 90px 44px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main id="app"><div class="box"><div class="spin"></div><p>Φόρτωση…</p></div></main>
+<div class="bar" id="bar" style="display:none"><div class="in" id="barIn"></div></div>
+<script>
+(function () {
+  var API = 'https://cuagotbmdxmuxnwnoybu.supabase.co/functions/v1/offer-admin';
+  var KEY = 'bq_admin_dev';
+  var id = new URLSearchParams(location.search).get('b') || '';
+  var app = document.getElementById('app'), bar = document.getElementById('bar'), barIn = document.getElementById('barIn');
+  var S = null;          // last server state
+  var D = null;          // working draft
+  var editing = false, dirty = false, flash = null;
+  var MENU = [
+    ['Pizza Margherita', 'Σάλτσα ντομάτας · παρμεζάνα · mozzarella', 13],
+    ['Pizza Mushrooms', 'Λευκή σάλτσα · παρμεζάνα · mozzarella · μανιτάρια · λάδι τρούφας', 14],
+    ['Pizza Pesto Basil', 'Pesto βασιλικού · παρμεζάνα · mozzarella', 15],
+    ['Pizza Chilli Jam', 'Σάλτσα ντομάτας · παρμεζάνα · mozzarella · spianata · chilli jam', 17],
+    ['Pizza Pistachio', 'Pesto βασιλικού · παρμεζάνα · mozzarella · μορταδέλα · φιστίκι Αιγίνης', 19],
+    ['Pizza Black Angus', 'Σάλτσα ντομάτας · παρμεζάνα · κιμάς Black Angus · mozzarella · ροζ πιπέρι', 20],
+    ['Pizza Nutella', 'Mascarpone · Nutella · για 10 άτομα', 20],
+    ['Pinsa Margherita', 'Σάλτσα ντομάτας · παρμεζάνα · μοτσαρέλα · φρέσκος βασιλικός', 10],
+    ['Pinsa Mushrooms', 'Λευκή σάλτσα · παρμεζάνα · μοτσαρέλα · μανιτάρια · λάδι τρούφας', 12],
+    ['Pinsa Prosciutto', 'Προσούτο · μοτσαρέλα · παρμεζάνα · ρόκα · ελαιόλαδο', 13],
+    ['Pinsa Chilli Jam', 'Σάλτσα ντομάτας · παρμεζάνα · μοτσαρέλα · σπιανάτα · chilli jam', 15],
+    ['Pinsa Pistachio', 'Σάλτσα πέστο φιστικιού · μορταδέλα · παρμεζάνα · μοτσαρέλα · στρατσιατέλα', 16],
+    ['Pinsa Nutella Mascarpone', 'Κρέμα Nutella · μασκαρπόνε', 13],
+    ['Live Cooking Experience', 'Σεφ επί τόπου, φούρνος & επαγγελματικός εξοπλισμός', 200],
+    ['Βοηθητικό προσωπικό', 'Υποστήριξη προετοιμασίας & σερβιρίσματος', 70]
+  ];
+
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function attr(s) { return esc(s).replace(/"/g, '&quot;'); }
+  function getDev() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function eur(n) {
+    var v = Math.round(Number(n || 0) * 100) / 100;
+    return v.toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  }
+  function num(v) { var n = Number(String(v == null ? '' : v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : 0; }
+  function totals(lines) {
+    var net = 0;
+    (lines || []).forEach(function (l) { net += Math.round(num(l.qty) * num(l.price) * 100) / 100; });
+    net = Math.round(net * 100) / 100;
+    var vat = Math.round(net * 0.24 * 100) / 100;
+    return { net: net, vat: vat, gross: Math.round((net + vat) * 100) / 100 };
+  }
+  function post(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ dev: getDev(), b: id }, body)) })
+      .then(function (r) { return r.json(); });
+  }
+  function fail(r) {
+    if (r && r.need_device) {
+      app.innerHTML = '<div class="box"><h1>' + esc(r.title) + '</h1><p>' + esc(r.msg) + '</p>' +
+        '<p style="margin-top:18px"><a class="btn" href="list.html">Άνοιγμα Εκκρεμοτήτων</a></p></div>';
+      bar.style.display = 'none';
+      return true;
+    }
+    return false;
+  }
+  function fmtDT(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    return d.toLocaleString('el-GR', { timeZone: 'Europe/Athens', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function statusBadges() {
+    var o = S.offer, h = '';
+    if (o && o.status === 'sent') h += '<span class="badge sent">📤 Στάλθηκε ' + esc(fmtDT(o.sent_at)) + (o.sent_count > 1 ? ' (' + o.sent_count + 'η φορά)' : '') + '</span> ';
+    else h += '<span class="badge draft">✏️ Πρόχειρο, δεν έχει σταλεί</span> ';
+    if (S.booking.customer_decision === 'accepted') h += '<span class="badge acc">✅ Ο πελάτης δέχτηκε</span> ';
+    if (S.booking.customer_decision === 'declined') h += '<span class="badge dec">❌ Ο πελάτης απέρριψε</span> ';
+    var bs = { pending: 'Κράτηση σε αναμονή', approved: 'Κράτηση εγκεκριμένη', rejected: 'Κράτηση απορριφθείσα' };
+    h += '<span class="badge">' + esc(bs[S.booking.status] || S.booking.status) + '</span>';
+    return h;
+  }
+
+  function viewHtml() {
+    var t = totals(D.lines);
+    var rows = D.lines.map(function (l, i) {
+      return '<tr><td style="color:#D4AF37">' + String(i + 1).padStart(2, '0') + '</td><td><b>' + esc(l.desc) + '</b>' +
+        (l.sub ? '<div class="sub">' + esc(l.sub) + '</div>' : '') + '</td><td class="c">' + esc(l.qty) + '</td><td class="r">' +
+        eur(l.price) + '</td><td class="r"><b>' + eur(num(l.qty) * num(l.price)) + '</b></td></tr>';
+    }).join('');
+    return '<div class="grid">' +
+      '<div class="card"><h2 style="margin-top:0">Προς</h2><b>' + esc(D.customer_name || '—') + '</b>' +
+      (D.customer_address ? '<div class="muted">' + esc(D.customer_address) + '</div>' : '') +
+      (D.customer_vat ? '<div class="muted">ΑΦΜ ' + esc(D.customer_vat) + '</div>' : '') +
+      (D.contact_name ? '<div class="muted">Υπόψη: ' + esc(D.contact_name) + '</div>' : '') +
+      '<div class="muted" style="margin-top:6px">✉️ ' + esc(D.email || '— λείπει email —') + (D.cc ? '<br>Cc: ' + esc(D.cc) : '') + '</div></div>' +
+      '<div class="card"><h2 style="margin-top:0">Στοιχεία εκδήλωσης</h2>' +
+      '<div class="muted">Ημερομηνία: <b style="color:#F4EFE6">' + esc(D.event_date) + ' · ' + esc(D.event_time) + '</b></div>' +
+      '<div class="muted">Χώρος: <b style="color:#F4EFE6">' + esc(D.venue || '—') + '</b></div>' +
+      '<div class="muted">Καλεσμένοι: <b style="color:#F4EFE6">' + esc(D.guests || '—') + '</b></div>' +
+      '<div class="muted">Έκδοση: ' + esc(D.issue_date) + ' · Αρ. ' + esc(D.offer_no) + '</div></div></div>' +
+      '<h2>Είδη</h2><div class="card" style="overflow-x:auto"><table><tr><th>#</th><th>Περιγραφή</th><th class="c">Ποσ.</th><th class="r">Τιμή</th><th class="r">Σύνολο</th></tr>' + rows + '</table>' +
+      '<div style="max-width:320px;margin:14px 0 0 auto"><div class="tot"><span class="muted">Καθαρή αξία</span><span>' + eur(t.net) + '</span></div>' +
+      '<div class="tot"><span class="muted">ΦΠΑ 24%</span><span>' + eur(t.vat) + '</span></div>' +
+      '<div class="tot g"><span>Σύνολο</span><span>' + eur(t.gross) + '</span></div></div>' +
+      '<p class="muted" style="margin-top:10px">Όλες οι τιμές αναγράφονται χωρίς ΦΠΑ 24%.' + (D.terms_note ? '<br>' + esc(D.terms_note) : '') + '</p></div>' +
+      '<h2>Email</h2><div class="card"><div class="muted">Χαιρετισμός: ' + esc(D.greeting) + '</div>' +
+      (D.email_note ? '<div class="muted" style="white-space:pre-line;margin-top:6px">Επιπλέον κείμενο: ' + esc(D.email_note) + '</div>' : '') +
+      '<div class="muted" style="margin-top:6px">Πληρωμή: ' + (S.iban ? 'Δικαιούχος ' + esc(S.beneficiary) + ' · IBAN ' + esc(S.iban) : '<b style="color:#e8a0a0">δεν έχει οριστεί IBAN</b>') + '</div></div>';
+  }
+
+  function field(k, label, opts) {
+    opts = opts || {};
+    var v = D[k] == null ? '' : D[k];
+    if (opts.area) return '<label>' + esc(label) + '<textarea data-k="' + k + '" placeholder="' + attr(opts.ph || '') + '">' + esc(v) + '</textarea></label>';
+    return '<label>' + esc(label) + '<input data-k="' + k + '" value="' + attr(v) + '"' + (opts.type ? ' type="' + opts.type + '"' : '') +
+      (opts.ph ? ' placeholder="' + attr(opts.ph) + '"' : '') + (opts.mode ? ' inputmode="' + opts.mode + '"' : '') + '></label>';
+  }
+  function editHtml() {
+    var lines = D.lines.map(function (l, i) {
+      return '<div class="line"><div class="row">' +
+        '<label style="margin:0">Περιγραφή<input data-l="' + i + '" data-f="desc" value="' + attr(l.desc) + '"></label>' +
+        '<label style="margin:0">Ποσότητα<input data-l="' + i + '" data-f="qty" inputmode="decimal" value="' + attr(l.qty) + '"></label>' +
+        '<label style="margin:0">Τιμή € (χ. ΦΠΑ)<input data-l="' + i + '" data-f="price" inputmode="decimal" value="' + attr(l.price) + '"></label>' +
+        '<button type="button" class="x" data-del="' + i + '" title="Αφαίρεση">✕</button></div>' +
+        '<label style="margin-top:6px">Μικρή γραμμή κάτω από την περιγραφή<input data-l="' + i + '" data-f="sub" value="' + attr(l.sub) + '"></label>' +
+        '<div class="muted" style="text-align:right;margin-top:4px">Σύνολο γραμμής: <b style="color:#F4EFE6" data-lt="' + i + '">' + eur(num(l.qty) * num(l.price)) + '</b></div></div>';
+    }).join('');
+    var opts = '<option value="">+ Προσθήκη από το μενού…</option>' + MENU.map(function (m, i) {
+      return '<option value="' + i + '">' + esc(m[0]) + ' · ' + eur(m[2]) + '</option>';
+    }).join('');
+    return '<h2>Πελάτης</h2><div class="card">' +
+      field('customer_name', 'Όνομα / Εταιρεία') +
+      field('customer_address', 'Διεύθυνση (προαιρετικό)', { ph: 'π.χ. Λεωφ. Κηφισίας 268, 152 32 Χαλάνδρι' }) +
+      '<div class="grid">' + field('customer_vat', 'ΑΦΜ πελάτη (προαιρετικό)') + field('contact_name', 'Υπόψη (προαιρετικό)') + '</div>' +
+      '<div class="grid">' + field('email', 'Email πελάτη', { type: 'email' }) + field('cc', 'Κοινοποίηση Cc (προαιρετικό)', { ph: 'email1, email2' }) + '</div></div>' +
+      '<h2>Εκδήλωση</h2><div class="card"><div class="grid">' +
+      field('event_date', 'Ημερομηνία (ηη/μμ/εεεε)') + field('event_time', 'Ώρα (ωω:λλ)') + '</div>' +
+      field('venue', 'Χώρος') +
+      '<div class="grid">' + field('guests', 'Καλεσμένοι', { mode: 'numeric' }) + field('issue_date', 'Ημερομηνία έκδοσης') + '</div>' +
+      field('offer_no', 'Αριθμός προσφοράς') + '</div>' +
+      '<h2>Είδη (τιμές χωρίς ΦΠΑ)</h2>' + lines +
+      '<div class="btns"><select id="addMenu" style="flex:2 1 240px;margin:0">' + opts + '</select>' +
+      '<button type="button" class="ghost" id="addFree">+ Ελεύθερη γραμμή</button></div>' +
+      '<h2>Όροι & email</h2><div class="card">' +
+      field('terms_note', 'Επιπλέον όρος στο PDF (προαιρετικό)', { ph: 'Κενό = μόνο «Όλες οι τιμές αναγράφονται χωρίς ΦΠΑ 24%.»' }) +
+      field('greeting', 'Χαιρετισμός email', { ph: 'Αξιότιμοι κύριοι,' }) +
+      field('email_note', 'Επιπλέον κείμενο στο email (προαιρετικό)', { area: true }) + '</div>' +
+      '<div class="btns"><button type="button" class="ghost" id="resetBk">↺ Επαναφορά από την κράτηση</button></div>';
+  }
+
+  function render() {
+    var h = '<p class="muted"><a href="list.html">← Εκκρεμότητες</a></p>' +
+      '<h1>Προσφορά ' + esc(id) + '</h1><div style="margin:8px 0 4px">' + statusBadges() + '</div>';
+    if (flash) h += '<div class="msg ' + (flash.ok ? 'ok' : 'err') + '">' + esc(flash.text) + '</div>';
+    h += editing ? editHtml() : viewHtml();
+    app.innerHTML = h;
+    renderBar();
+    if (editing) bindEdit();
+  }
+
+  function renderBar() {
+    var t = totals(D.lines);
+    var sum = '<div class="sum"><span>Καθαρή ' + '<b>' + eur(t.net) + '</b> · ΦΠΑ ' + eur(t.vat) + '</span><span>Σύνολο <b style="color:#E9CF83">' + eur(t.gross) + '</b></span></div>';
+    var btns = editing
+      ? '<button type="button" class="ghost" id="bCancel">Άκυρο</button><button type="button" class="ghost" id="bPdf">👁 PDF</button><button type="button" id="bSave">💾 Αποθήκευση</button>'
+      : '<button type="button" class="ghost" id="bEdit">✏️ Επεξεργασία</button><button type="button" class="ghost" id="bPdf">👁 Προεπισκόπηση PDF</button>' +
+        '<button type="button" class="go" id="bSend">' + (S.offer && S.offer.status === 'sent' ? '📤 Ξανά αποστολή' : '✅ Έγκριση & αποστολή') + '</button>';
+    barIn.innerHTML = sum + btns + '<div id="pdfLink" style="flex:1 1 100%"></div>';
+    bar.style.display = 'block';
+    var e = document.getElementById('bEdit'); if (e) e.onclick = function () { editing = true; flash = null; render(); scrollTo(0, 0); };
+    var c = document.getElementById('bCancel'); if (c) c.onclick = function () {
+      if (dirty && !confirm('Να χαθούν οι αλλαγές που δεν αποθηκεύτηκαν;')) return;
+      D = JSON.parse(JSON.stringify(S.draft)); editing = false; dirty = false; flash = null; render();
+    };
+    var s = document.getElementById('bSave'); if (s) s.onclick = save;
+    document.getElementById('bPdf').onclick = preview;
+    var se = document.getElementById('bSend'); if (se) se.onclick = send;
+  }
+
+  function bindEdit() {
+    Array.prototype.forEach.call(app.querySelectorAll('[data-k]'), function (el) {
+      el.oninput = function () { D[el.getAttribute('data-k')] = el.value; dirty = true; };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-l]'), function (el) {
+      el.oninput = function () {
+        var i = +el.getAttribute('data-l'), f = el.getAttribute('data-f');
+        D.lines[i][f] = el.value; dirty = true;
+        var lt = app.querySelector('[data-lt="' + i + '"]');
+        if (lt) lt.textContent = eur(num(D.lines[i].qty) * num(D.lines[i].price));
+        renderBarKeepFocus();
+      };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-del]'), function (b) {
+      b.onclick = function () { D.lines.splice(+b.getAttribute('data-del'), 1); dirty = true; render(); };
+    });
+    document.getElementById('addMenu').onchange = function () {
+      var m = MENU[+this.value]; if (!m) return;
+      D.lines.push({ desc: m[0], sub: m[1], qty: 1, price: m[2] }); dirty = true; render();
+    };
+    document.getElementById('addFree').onclick = function () { D.lines.push({ desc: '', sub: '', qty: 1, price: 0 }); dirty = true; render(); };
+    document.getElementById('resetBk').onclick = function () {
+      if (!confirm('Να ξαναφτιαχτεί η προσφορά από τα στοιχεία της κράτησης; Οι αλλαγές σου θα χαθούν.')) return;
+      post({ action: 'reset' }).then(function (r) { if (fail(r)) return; D = r.draft; dirty = true; render(); });
+    };
+  }
+  function renderBarKeepFocus() {
+    var t = totals(D.lines);
+    var sum = barIn.querySelector('.sum');
+    if (sum) sum.innerHTML = '<span>Καθαρή <b>' + eur(t.net) + '</b> · ΦΠΑ ' + eur(t.vat) + '</span><span>Σύνολο <b style="color:#E9CF83">' + eur(t.gross) + '</b></span>';
+  }
+  function busy(on, label) {
+    Array.prototype.forEach.call(barIn.querySelectorAll('button'), function (b) { b.disabled = on; });
+    if (label) { var l = document.getElementById('pdfLink'); if (l) l.innerHTML = on ? '<p class="muted">' + esc(label) + '</p>' : ''; }
+  }
+  function save() {
+    busy(true, 'Αποθήκευση…');
+    post({ action: 'save', data: D }).then(function (r) {
+      if (fail(r)) return;
+      if (!r.ok) { flash = { ok: false, text: (r.title || 'Σφάλμα') + ' ' + (r.msg || '') }; busy(false); render(); return; }
+      S.offer = r.offer || S.offer; S.draft = JSON.parse(JSON.stringify(D));
+      editing = false; dirty = false; flash = { ok: true, text: 'Αποθηκεύτηκε. Δες το PDF και πάτησε «Έγκριση & αποστολή» όταν είσαι έτοιμος.' };
+      render(); scrollTo(0, 0);
+    }).catch(function () { busy(false, ''); alert('Σφάλμα σύνδεσης.'); });
+  }
+  function preview() {
+    busy(true, 'Φτιάχνεται το PDF…');
+    post({ action: 'pdf', data: D }).then(function (r) {
+      busy(false);
+      if (fail(r)) return;
+      var l = document.getElementById('pdfLink');
+      if (!r.ok) { l.innerHTML = '<p class="muted" style="color:#e8a0a0">' + esc(r.title + ': ' + (r.msg || '')) + '</p>'; return; }
+      var bin = atob(r.pdf), u = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([u], { type: 'application/pdf' }));
+      l.innerHTML = '<a class="btn ghost" style="width:100%;margin-top:6px" href="' + url + '" target="_blank" rel="noopener">📄 Άνοιγμα ' + esc(r.filename) + (r.pages > 1 ? ' (' + r.pages + ' σελίδες)' : '') + '</a>';
+    }).catch(function () { busy(false, ''); alert('Σφάλμα σύνδεσης.'); });
+  }
+  function send() {
+    var t = totals(D.lines);
+    if (!D.email) { alert('Λείπει το email του πελάτη. Πάτησε Επεξεργασία.'); return; }
+    var again = S.offer && S.offer.status === 'sent';
+    var q = (again ? 'Η προσφορά έχει ήδη σταλεί. Να σταλεί ΞΑΝΑ;\n\n' : 'Να σταλεί τώρα η προσφορά;\n\n') +
+      'Προς: ' + D.email + (D.cc ? '\nCc: ' + D.cc : '') + '\nΠελάτης: ' + D.customer_name +
+      '\nΣύνολο: ' + eur(t.gross) + ' (καθαρή ' + eur(t.net) + ' + ΦΠΑ ' + eur(t.vat) + ')' +
+      '\nIBAN: ' + (S.iban || '—') + '\n\nΈλεγξε ποσά και IBAN.';
+    if (!confirm(q)) return;
+    busy(true, 'Αποστολή…');
+    post({ action: 'send', data: D }).then(function (r) {
+      if (fail(r)) return;
+      busy(false);
+      if (r.ok) { S.offer = r.offer; S.draft = JSON.parse(JSON.stringify(D)); }
+      flash = { ok: !!r.ok, text: (r.title || '') + '\n' + (r.msg || '') };
+      render(); scrollTo(0, 0);
+    }).catch(function () { busy(false, ''); alert('Σφάλμα σύνδεσης. Έλεγξε στα Απεσταλμένα πριν ξαναστείλεις.'); });
+  }
+
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  if (!id) { app.innerHTML = '<div class="box"><h1>Μη έγκυρο link</h1></div>'; return; }
+  post({ action: 'get' }).then(function (r) {
+    if (fail(r)) return;
+    if (!r.ok) { app.innerHTML = '<div class="box"><h1>' + esc(r.title || 'Σφάλμα') + '</h1><p>' + esc(r.msg || '') + '</p><p><a href="list.html">← Εκκρεμότητες</a></p></div>'; return; }
+    S = r; S.draft = r.draft; D = JSON.parse(JSON.stringify(r.draft));
+    if (new URLSearchParams(location.search).get('edit') === '1') editing = true;
+    render();
+  }).catch(function () { app.innerHTML = '<div class="box"><h1>Σφάλμα σύνδεσης</h1><p>Δοκίμασε ξανά σε λίγο.</p></div>'; });
+})();
+</script>
+</body>
+</html>
