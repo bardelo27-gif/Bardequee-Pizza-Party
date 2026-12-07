@@ -156,7 +156,7 @@
       '<div class="tot g"><span>Σύνολο</span><span>' + eur(t.gross) + '</span></div></div>' +
       '<p class="muted" style="margin-top:10px">Όλες οι τιμές αναγράφονται χωρίς ΦΠΑ 24%.' + (D.terms_note ? '<br>' + esc(D.terms_note) : '') + '</p></div>' +
       '<h2>Email</h2><div class="card"><div class="muted">Χαιρετισμός: ' + esc(D.greeting) + '</div>' +
-      (D.email_note ? '<div class="muted" style="white-space:pre-line;margin-top:6px">Επιπλέον κείμενο: ' + esc(D.email_note) + '</div>' : '') +
+      (D.email_note ? '<div class="muted" style="white-space:pre-line;margin-top:6px">Προσωπικό σημείωμα: ' + esc(D.email_note) + '</div>' : '') +
       '<div class="muted" style="margin-top:6px">Πληρωμή: ' + (S.iban ? 'Δικαιούχος ' + esc(S.beneficiary) + ' · IBAN ' + esc(S.iban) : '<b style="color:#e8a0a0">δεν έχει οριστεί IBAN</b>') + '</div></div>';
   }
 
@@ -195,8 +195,8 @@
       '<button type="button" class="ghost" id="addFree">+ Ελεύθερη γραμμή</button></div>' +
       '<h2>Όροι & email</h2><div class="card">' +
       field('terms_note', 'Επιπλέον όρος στο PDF (προαιρετικό)', { ph: 'Κενό = μόνο «Όλες οι τιμές αναγράφονται χωρίς ΦΠΑ 24%.»' }) +
-      field('greeting', 'Χαιρετισμός email', { ph: 'Αξιότιμοι κύριοι,' }) +
-      field('email_note', 'Επιπλέον κείμενο στο email (προαιρετικό)', { area: true }) + '</div>' +
+      field('greeting', 'Χαιρετισμός email', { ph: 'Καλησπέρα,' }) +
+      field('email_note', 'Προσωπικό σημείωμα στο email (προαιρετικό)', { area: true, ph: 'π.χ. Προς ενημέρωσή σας, το μενού το έχω κλείσει με την κα …' }) + '</div>' +
       '<div class="btns"><button type="button" class="ghost" id="resetBk">↺ Επαναφορά από την κράτηση</button></div>';
   }
 
@@ -215,7 +215,7 @@
     var sum = '<div class="sum"><span>Καθαρή ' + '<b>' + eur(t.net) + '</b> · ΦΠΑ ' + eur(t.vat) + '</span><span>Σύνολο <b style="color:#E9CF83">' + eur(t.gross) + '</b></span></div>';
     var btns = editing
       ? '<button type="button" class="ghost" id="bCancel">Άκυρο</button><button type="button" class="ghost" id="bPdf">👁 PDF</button><button type="button" id="bSave">💾 Αποθήκευση</button>'
-      : '<button type="button" class="ghost" id="bEdit">✏️ Επεξεργασία</button><button type="button" class="ghost" id="bPdf">👁 Προεπισκόπηση PDF</button>' +
+      : '<button type="button" class="ghost" id="bEdit">✏️ Επεξεργασία</button><button type="button" class="ghost" id="bPdf">👁 PDF</button><button type="button" class="ghost" id="bMail">✉️ Email</button>' +
         '<button type="button" class="go" id="bSend">' + (S.offer && S.offer.status === 'sent' ? '📤 Ξανά αποστολή' : '✅ Έγκριση & αποστολή') + '</button>';
     barIn.innerHTML = sum + btns + '<div id="pdfLink" style="flex:1 1 100%"></div>';
     bar.style.display = 'block';
@@ -227,6 +227,7 @@
     var s = document.getElementById('bSave'); if (s) s.onclick = save;
     document.getElementById('bPdf').onclick = preview;
     var se = document.getElementById('bSend'); if (se) se.onclick = send;
+    var bm = document.getElementById('bMail'); if (bm) bm.onclick = mailPreview;
   }
 
   function bindEdit() {
@@ -285,6 +286,24 @@
       for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
       var url = URL.createObjectURL(new Blob([u], { type: 'application/pdf' }));
       l.innerHTML = '<a class="btn ghost" style="width:100%;margin-top:6px" href="' + url + '" target="_blank" rel="noopener">📄 Άνοιγμα ' + esc(r.filename) + (r.pages > 1 ? ' (' + r.pages + ' σελίδες)' : '') + '</a>';
+    }).catch(function () { busy(false, ''); alert('Σφάλμα σύνδεσης.'); });
+  }
+  // Shows the email exactly as the customer will get it (buttons inactive here).
+  function mailPreview() {
+    busy(true, 'Φτιάχνεται η προεπισκόπηση…');
+    post({ action: 'email', data: D }).then(function (r) {
+      busy(false, '');
+      if (fail(r)) return;
+      if (!r.ok) { alert(r.title || 'Σφάλμα'); return; }
+      var ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:50;display:flex;align-items:center;justify-content:center;padding:12px';
+      ov.innerHTML = '<div style="width:100%;max-width:680px;height:90vh;background:#111110;border:1px solid #2a2a27;border-radius:14px;display:flex;flex-direction:column;overflow:hidden">' +
+        '<div style="padding:12px 14px;border-bottom:1px solid #2a2a27"><div class="muted">Θέμα</div><b>' + esc(r.subject) + '</b><div class="muted">📎 ' + esc(r.filename) + '</div></div>' +
+        '<iframe sandbox="" style="flex:1;border:0;background:#fff"></iframe>' +
+        '<div style="padding:10px"><button type="button" class="ghost" style="width:100%">Κλείσιμο</button></div></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('iframe').srcdoc = '<body style="margin:16px">' + r.html + '</body>';
+      ov.querySelector('button').onclick = function () { ov.parentNode.removeChild(ov); };
     }).catch(function () { busy(false, ''); alert('Σφάλμα σύνδεσης.'); });
   }
   function send() {

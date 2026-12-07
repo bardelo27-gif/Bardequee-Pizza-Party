@@ -48,12 +48,12 @@
     if (r.state === 'done') {
       return accept
         ? msg('✅ Ευχαριστούμε! / Thank you!', 'Δεχτήκατε την προσφορά. Θα επικοινωνήσουμε σύντομα για την επιβεβαίωση.<br>You accepted the offer. We will contact you shortly to confirm.', r)
-        : msg('Το λάβαμε / Received', 'Απορρίψατε την προσφορά. Αν αλλάξετε γνώμη, απαντήστε στο email μας.<br>You declined the offer. If you change your mind, just reply to our email.', r);
+        : msg('Το λάβαμε / Received', 'Ακυρώσατε την προσφορά. Αν αλλάξετε γνώμη, απαντήστε στο email μας.<br>You declined the offer. If you change your mind, just reply to our email.', r);
     }
     // state "ask": show a confirm button so a mail scanner opening the link cannot decide for the customer.
-    box.innerHTML = '<h1>' + (accept ? 'Αποδοχή προσφοράς<br>Accept the offer' : 'Απόρριψη προσφοράς<br>Decline the offer') + '</h1>' + details(r) +
+    box.innerHTML = '<h1>' + (accept ? 'Αποδοχή προσφοράς<br>Accept the offer' : 'Ακύρωση προσφοράς<br>Decline the offer') + '</h1>' + details(r) +
       '<p>Πατήστε για επιβεβαίωση.<br>Press to confirm.</p>' +
-      '<button id="go" type="button" class="' + (accept ? 'yes' : 'no') + '">' + (accept ? '✅ Δέχομαι την προσφορά / Accept' : '❌ Απορρίπτω την προσφορά / Decline') + '</button>';
+      '<button id="go" type="button" class="' + (accept ? 'yes' : 'no') + '">' + (accept ? '✅ Αποδοχή προσφοράς / Accept' : '❌ Ακύρωση προσφοράς / Decline') + '</button>';
     document.getElementById('go').onclick = function () {
       this.disabled = true;
       call('decide').then(render).catch(fail);
