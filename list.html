@@ -260,9 +260,9 @@
   function paintOffers() {
     Array.prototype.forEach.call(app.querySelectorAll('.offerst'), function (el) {
       var o = offerCache && offerCache[el.getAttribute('data-oid')];
-      el.innerHTML = !o ? 'Προσφορά: <span style="color:#9C9384">δεν έχει ετοιμαστεί</span>'
+      el.innerHTML = (o && o.change ? '<b style="color:#E9CF83">✏️ Ο πελάτης ζήτησε αλλαγή</b> · ' : '') + (!o ? 'Προσφορά: <span style="color:#9C9384">δεν έχει ετοιμαστεί</span>'
         : o.status === 'sent' ? 'Προσφορά: <b style="color:#a5d6a7">στάλθηκε ' + esc(new Date(o.sent_at).toLocaleString('el-GR', { timeZone: 'Europe/Athens', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) + '</b>'
-        : 'Προσφορά: <b style="color:#E9CF83">πρόχειρο, δεν στάλθηκε</b>';
+        : 'Προσφορά: <b style="color:#E9CF83">πρόχειρο, δεν στάλθηκε</b>');
     });
   }
   function loadOfferStatuses() {

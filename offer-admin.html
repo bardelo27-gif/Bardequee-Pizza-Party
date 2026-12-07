@@ -200,14 +200,69 @@
       '<div class="btns"><button type="button" class="ghost" id="resetBk">↺ Επαναφορά από την κράτηση</button></div>';
   }
 
+  // Customer change request (from offer-change.html), shown until applied or dismissed.
+  function changeHtml() {
+    var c = S.change.data || {}, cur = {};
+    D.lines.forEach(function (l) { cur[l.desc] = (cur[l.desc] || 0) + num(l.qty); });
+    var diff = [];
+    (c.items || []).forEach(function (it) {
+      var before = cur[it.desc] || 0;
+      if (before !== it.qty) diff.push(esc(it.desc) + ': ' + before + ' → <b>' + it.qty + '</b>');
+    });
+    if (c.guests && c.guests !== String(D.guests || '')) diff.push('Άτομα: ' + esc(D.guests || '—') + ' → <b>' + esc(c.guests) + '</b>');
+    if (c.event_time && c.event_time !== String(D.event_time || '')) diff.push('Ώρα: ' + esc(D.event_time || '—') + ' → <b>' + esc(c.event_time) + '</b>');
+    if (c.venue && c.venue !== String(D.venue || '')) diff.push('Χώρος: <b>' + esc(c.venue) + '</b>');
+    return '<div class="msg" style="background:#3a2e12;border:1px solid #8a6d1e;color:#F4EFE6">' +
+      '<b style="color:#E9CF83">✏️ Ο πελάτης ζήτησε αλλαγή</b> <span class="muted">(' + esc(fmtDT(S.change.created_at)) + (c.contact ? ' · ' + esc(c.contact) : '') + ')</span>' +
+      (diff.length ? '<div style="margin-top:6px">' + diff.join('<br>') + '</div>' : '<div class="muted" style="margin-top:6px">Χωρίς αλλαγή σε ποσότητες.</div>') +
+      (c.comment ? '<div style="margin-top:6px;white-space:pre-line">💬 ' + esc(c.comment) + '</div>' : '') +
+      '<div class="btns"><button type="button" id="chApply">Εφαρμογή στην προσφορά</button><button type="button" class="ghost" id="chDismiss">Αγνόηση</button></div>' +
+      '<div class="muted" style="margin-top:6px">Η «Εφαρμογή» περνά τις αλλαγές στην προσφορά για έλεγχο. Ο πελάτης δεν ενημερώνεται μέχρι να πατήσεις «Έγκριση & αποστολή».</div></div>';
+  }
+  function applyChange() {
+    var c = S.change.data || {}, want = {}, seen = {};
+    (c.items || []).forEach(function (it) { want[it.desc] = it.qty; });
+    var menuNames = {}; MENU.forEach(function (m) { menuNames[m[0]] = m; });
+    var lines = [];
+    D.lines.forEach(function (l) {
+      if (menuNames[l.desc] && l.desc in want) {
+        if (seen[l.desc]) return;
+        seen[l.desc] = true;
+        if (want[l.desc] > 0) lines.push(Object.assign({}, l, { qty: want[l.desc] }));
+      } else lines.push(l);
+    });
+    Object.keys(want).forEach(function (n) {
+      if (seen[n] || !(want[n] > 0)) return;
+      var m = menuNames[n]; if (!m) return;
+      // New menu items go before the services lines (Live Cooking / staff).
+      var at = lines.findIndex(function (l) { return !menuNames[l.desc]; });
+      var row = { desc: m[0], sub: m[1], qty: want[n], price: m[2] };
+      if (at < 0) lines.push(row); else lines.splice(at, 0, row);
+    });
+    D.lines = lines;
+    if (c.guests) D.guests = c.guests;
+    if (c.event_time) D.event_time = c.event_time;
+    if (c.venue) D.venue = c.venue;
+    var cid = S.change.id;
+    post({ action: 'change_mark', cid: cid, status: 'applied' }).catch(function () {});
+    S.change = null; editing = true; dirty = true;
+    flash = { ok: true, text: 'Οι αλλαγές του πελάτη πέρασαν στην προσφορά. Έλεγξε (π.χ. βοηθητικό προσωπικό), πάτα «Αποθήκευση» και μετά «Έγκριση & αποστολή».' };
+    render(); scrollTo(0, 0);
+  }
   function render() {
     var h = '<p class="muted"><a href="list.html">← Εκκρεμότητες</a></p>' +
       '<h1>Προσφορά ' + esc(id) + '</h1><div style="margin:8px 0 4px">' + statusBadges() + '</div>';
     if (flash) h += '<div class="msg ' + (flash.ok ? 'ok' : 'err') + '">' + esc(flash.text) + '</div>';
+    if (S.change) h += changeHtml();
     h += editing ? editHtml() : viewHtml();
     app.innerHTML = h;
     renderBar();
     if (editing) bindEdit();
+    var ca = document.getElementById('chApply'); if (ca) ca.onclick = applyChange;
+    var cd = document.getElementById('chDismiss'); if (cd) cd.onclick = function () {
+      if (!confirm('Να αγνοηθεί το αίτημα αλλαγής του πελάτη;')) return;
+      post({ action: 'change_mark', cid: S.change.id, status: 'dismissed' }).then(function () { S.change = null; flash = { ok: true, text: 'Το αίτημα αγνοήθηκε.' }; render(); });
+    };
   }
 
   function renderBar() {

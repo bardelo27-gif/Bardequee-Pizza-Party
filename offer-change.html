@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Bardeque · Αλλαγή προσφοράς / Change request</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  *{box-sizing:border-box}
+  body{font:16px/1.5 system-ui,-apple-system,Arial,sans-serif;background:#070707;color:#F4EFE6;margin:0;min-height:100vh;padding:24px 16px 60px}
+  main{max-width:620px;margin:0 auto}
+  h1{font-size:24px;color:#E9CF83;margin:0 0 4px}
+  h2{font-size:13px;color:#E9CF83;margin:24px 0 8px;text-transform:uppercase;letter-spacing:.1em}
+  p{color:#9C9384;margin:6px 0}
+  .en{color:#6f685c;font-size:13px}
+  .card{background:#111110;border:1px solid #2a2a27;border-radius:12px;padding:14px 16px;margin:10px 0}
+  .item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #222}
+  .item:last-child{border-bottom:0}
+  .item .n{flex:1}
+  .item .n b{display:block}
+  .item .n span{color:#9C9384;font-size:13px}
+  .qty{display:flex;align-items:center;border:1px solid #333;border-radius:10px;overflow:hidden}
+  .qty button{width:42px;height:42px;border:0;background:#1a1a18;color:#E9CF83;font-size:20px;cursor:pointer}
+  .qty input{width:52px;height:42px;border:0;background:#070707;color:#F4EFE6;text-align:center;font:inherit;font-size:17px}
+  .fixed{color:#9C9384;font-size:14px}
+  label{display:block;color:#9C9384;font-size:14px;margin-top:10px}
+  input.f,textarea,select{display:block;width:100%;margin-top:4px;padding:11px;background:#070707;color:#F4EFE6;border:1px solid #333;border-radius:8px;font:inherit;font-size:16px}
+  textarea{min-height:90px;resize:vertical}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sum{display:flex;justify-content:space-between;margin-top:8px}
+  .go{width:100%;margin-top:18px;padding:15px;border:0;border-radius:10px;background:#D4AF37;color:#0b0b0a;font-weight:700;font-size:16px;cursor:pointer}
+  .go:disabled{opacity:.5}
+  .msg{padding:12px 14px;border-radius:10px;margin:12px 0}
+  .msg.ok{background:#1d3b20;border:1px solid #2e7d32;color:#c8e6c9}
+  .msg.err{background:#3b1d1d;border:1px solid #7a2a2a;color:#f3c4c4}
+  .box{max-width:440px;margin:60px auto;padding:28px;background:#111110;border:1px solid #2a2a27;border-radius:14px;text-align:center}
+  .spin{width:34px;height:34px;border:3px solid #333;border-top-color:#D4AF37;border-radius:50%;margin:10px auto;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  @media (max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="app"><div class="box"><div class="spin"></div><p>Φόρτωση… / Loading…</p></div></main>
+<script>
+(function () {
+  var API = 'https://cuagotbmdxmuxnwnoybu.supabase.co/functions/v1/customer-offer';
+  var q = new URLSearchParams(location.search);
+  var base = { b: q.get('b') || '', t: q.get('t') || '' };
+  var app = document.getElementById('app');
+  var V = null, QTY = {}, sending = false;
+
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function attr(s) { return esc(s).replace(/"/g, '&quot;'); }
+  function eur(n) { return Number(n || 0).toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
+  function call(extra) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, base, extra)) })
+      .then(function (r) { return r.json(); });
+  }
+  function box(title, text) { app.innerHTML = '<div class="box"><h1>' + title + '</h1><p>' + text + '</p></div>'; }
+
+  function total() {
+    var t = 0;
+    V.menu.forEach(function (m) { t += (QTY[m.desc] || 0) * m.price; });
+    V.lines.forEach(function (l) { if (!l.menu) t += l.qty * l.price; });
+    return Math.round(t * 100) / 100;
+  }
+  function render(flash) {
+    var head = '<h1>Αλλαγή προσφοράς</h1><p class="en">Change request</p>' +
+      '<div class="card"><b>' + esc(V.name) + '</b><br><span class="fixed">' + esc(V.event_date) + (V.event_time ? ' · ' + esc(V.event_time) : '') +
+      (V.venue ? ' · ' + esc(V.venue) : '') + ' · ' + esc(V.id) + '</span></div>';
+    if (V.state === 'closed') {
+      app.innerHTML = head + '<div class="msg err">Δεν γίνονται πλέον αλλαγές από εδώ' + (V.last_day ? ' (έως ' + esc(V.last_day) + ')' : '') +
+        '. Για οτιδήποτε γράψτε μας στο <a href="mailto:info@bardeque.gr" style="color:#f3c4c4">info@bardeque.gr</a>.<br><span class="en">Changes are no longer possible here. Please email info@bardeque.gr.</span></div>';
+      return;
+    }
+    var rows = V.menu.map(function (m) {
+      var n = QTY[m.desc] || 0;
+      return '<div class="item"><div class="n"><b>' + esc(m.desc) + '</b><span>' + eur(m.price) + ' / τεμ.</span></div>' +
+        '<div class="qty"><button type="button" data-d="' + attr(m.desc) + '" data-a="-1" aria-label="λιγότερα">−</button>' +
+        '<input inputmode="numeric" data-i="' + attr(m.desc) + '" value="' + n + '" aria-label="ποσότητα">' +
+        '<button type="button" data-d="' + attr(m.desc) + '" data-a="1" aria-label="περισσότερα">+</button></div></div>';
+    }).join('');
+    var fixed = V.lines.filter(function (l) { return !l.menu; }).map(function (l) {
+      return '<div class="item"><div class="n"><b>' + esc(l.desc) + '</b><span>' + esc(l.sub) + '</span></div><div class="fixed">' + esc(l.qty) + ' × ' + eur(l.price) + '</div></div>';
+    }).join('');
+    app.innerHTML = head +
+      (flash ? '<div class="msg ' + (flash.ok ? 'ok' : 'err') + '">' + flash.text + '</div>' : '') +
+      (V.pending && !flash ? '<div class="msg ok">Έχουμε ήδη λάβει ένα αίτημα αλλαγής σας. Αν στείλετε νέο, θα αντικαταστήσει το προηγούμενο.<br><span class="en">We already have a change request from you; a new one replaces it.</span></div>' : '') +
+      '<p>Διορθώστε ό,τι χρειάζεται και πατήστε «Αποστολή αιτήματος». Θα ελέγξουμε τις αλλαγές και θα σας στείλουμε νέα προσφορά.' +
+      (V.last_day ? ' Αλλαγές γίνονται έως <b style="color:#F4EFE6">' + esc(V.last_day) + '</b>.' : '') +
+      '<br><span class="en">Adjust your order and send the request. We will review it and send you an updated offer.</span></p>' +
+      '<h2>Μενού <span class="en">/ Menu</span></h2><div class="card">' + rows + '</div>' +
+      (fixed ? '<h2>Υπηρεσίες <span class="en">/ Services</span></h2><div class="card">' + fixed + '<p class="en" style="margin-top:8px">Τις υπηρεσίες τις προσαρμόζουμε εμείς ανάλογα με την παραγγελία. / We adjust services to your order.</p></div>' : '') +
+      '<div class="sum"><span class="fixed">Εκτίμηση χωρίς ΦΠΑ / Estimate excl. VAT</span><b id="tot">' + eur(total()) + '</b></div>' +
+      '<h2>Εκδήλωση <span class="en">/ Event</span></h2><div class="card"><div class="grid">' +
+      '<label>Συμμετέχοντες / Guests<input class="f" id="g" inputmode="numeric" value="' + attr(V.guests) + '"></label>' +
+      '<label>Ώρα / Time<input class="f" id="tm" placeholder="ωω:λλ" value="' + attr(V.event_time) + '"></label></div>' +
+      '<label>Χώρος / Venue<input class="f" id="vn" value="' + attr(V.venue) + '"></label>' +
+      '<label>Σχόλια (π.χ. αλλαγή ημερομηνίας, αλλεργίες) / Comments<textarea id="cm"></textarea></label>' +
+      '<label>Το όνομά σας (προαιρετικό) / Your name<input class="f" id="ct"></label></div>' +
+      '<button type="button" class="go" id="send">✏️ Αποστολή αιτήματος / Send request</button>';
+    bind();
+  }
+  function bind() {
+    Array.prototype.forEach.call(app.querySelectorAll('.qty button'), function (b) {
+      b.onclick = function () {
+        var d = b.getAttribute('data-d');
+        QTY[d] = Math.max(0, Math.min(500, (QTY[d] || 0) + +b.getAttribute('data-a')));
+        app.querySelector('input[data-i="' + CSS.escape(d) + '"]').value = QTY[d];
+        document.getElementById('tot').textContent = eur(total());
+      };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('.qty input'), function (i) {
+      i.oninput = function () {
+        QTY[i.getAttribute('data-i')] = Math.max(0, Math.min(500, parseInt(i.value, 10) || 0));
+        document.getElementById('tot').textContent = eur(total());
+      };
+    });
+    document.getElementById('send').onclick = function () {
+      if (sending) return;
+      sending = true; this.disabled = true; this.textContent = 'Αποστολή… / Sending…';
+      var items = V.menu.map(function (m) { return { desc: m.desc, qty: QTY[m.desc] || 0 }; });
+      call({ action: 'change_submit', items: items, guests: document.getElementById('g').value, event_time: document.getElementById('tm').value,
+        venue: document.getElementById('vn').value, comment: document.getElementById('cm').value, contact: document.getElementById('ct').value })
+        .then(function (r) {
+          sending = false;
+          if (r.ok && r.state === 'sent') {
+            app.innerHTML = '<div class="box"><h1>✅ Ευχαριστούμε!</h1><p>Λάβαμε το αίτημα αλλαγής. Θα το ελέγξουμε και θα σας στείλουμε νέα προσφορά.<br><span class="en">We received your change request and will send you an updated offer.</span></p></div>';
+            return;
+          }
+          if (r.state === 'closed') { V = Object.assign(V, r); V.state = 'closed'; render(); return; }
+          render({ ok: false, text: esc(r.msg || 'Σφάλμα. Δοκιμάστε ξανά. / Error, please try again.') });
+        }).catch(function () { sending = false; render({ ok: false, text: 'Σφάλμα σύνδεσης. / Connection error.' }); });
+    };
+  }
+
+  if (!base.b || !base.t) { box('Μη έγκυρο link / Invalid link', 'Γράψτε μας στο info@bardeque.gr'); return; }
+  call({ action: 'change_info' }).then(function (r) {
+    if (!r || r.state === 'invalid' || !r.menu) { box('Μη έγκυρο link / Invalid link', 'Γράψτε μας στο info@bardeque.gr<br>Please write to info@bardeque.gr'); return; }
+    V = r;
+    r.lines.forEach(function (l) { if (l.menu) QTY[l.desc] = (QTY[l.desc] || 0) + l.qty; });
+    render();
+  }).catch(function () { box('Σφάλμα σύνδεσης / Connection error', 'Δοκιμάστε ξανά σε λίγο.'); });
+})();
+</script>
+</body>
+</html>
