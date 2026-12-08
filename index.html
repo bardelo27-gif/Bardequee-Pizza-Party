@@ -1048,8 +1048,23 @@ function buildPizza(stage,img,id,desc){
     if(extra)extra(L,t)};
   const tomTex=(L,t)=>{for(let k=0;k<18;k++){const [x,y]=pt(70);put(L,x,y,R(0,360),[mk('ellipse',{rx:R(2,5),ry:R(1,2.5),fill:rnd()<.5?'#8f1f12':'#e86a47',opacity:.45})],t+.3,'bqfade',.4)}};
   const swirl=c=>(L,t)=>{for(let k=0;k<3;k++){const r=20+k*18;put(L,100,100,R(0,360),[mk('path',{d:`M${-r},0 A${r},${r*ry} 0 1 1 ${r*.7},${r*ry*.7}`,fill:'none',stroke:c,'stroke-width':2.2,'stroke-linecap':'round',opacity:.55,pathLength:1,'stroke-dasharray':1})],t+.25+k*.08,'bqdraw',.5)}};
+  /* συμμετρική διάταξη υλικών σαν σωστή πίτσα: λίγα κομμάτια → κέντρο + ομόκεντροι κύκλοι με ίσες αποστάσεις,
+     πολλά μικρά (τρίμματα) → ομοιόμορφο μοτίβο ηλίανθου (golden angle). Μόνο μικρό "χέρι" jitter για φυσικότητα. */
+  let ringRot=R(0,6.283);
+  const layout=(n,Rad)=>{const P=[];ringRot+=1.1;
+    const at=(a,r)=>[100+Math.cos(a)*r,100+Math.sin(a)*r*ry];
+    if(n>20){const ga=2.39996;for(let k=0;k<n;k++){const r=Rad*1.04*Math.sqrt((k+.5)/n)*R(.97,1.03),a=ringRot+k*ga+R(-.08,.08);P.push(at(a,r))}return P}
+    const center=n>=5||n===1; if(center)P.push([100+R(-1.5,1.5),100+R(-1.5,1.5)*ry]);
+    let rem=n-(center?1:0); if(!rem)return P;
+    const m=rem<=7?1:rem<=11?2:3, w=m*(m+1)/2, cnt=[];
+    for(let j=1;j<=m;j++)cnt.push(Math.max(3,Math.round(rem*j/w)));
+    cnt[m-1]+=rem-cnt.reduce((a,b)=>a+b,0);
+    cnt.forEach((c,j)=>{const r=m===1?Rad*.78:Rad*(.4+.6*(j/(m-1))),off=ringRot+j*(Math.PI/c),step=6.283/c;
+      for(let i=0;i<c;i++)P.push(at(off+i*step+R(-.06,.06)*step,r*R(.96,1.04)))});
+    return P};
   const scatter=(n,t,Rad,fn,f,melt,anim)=>{const L=layer(f===undefined?'bqShadow':f);const span=Math.min(slot*.75,1.1);
-    for(let k=0;k<n;k++){const [x,y]=pt(Rad);put(L,x,y,R(0,360),fn(),t+k*(span/n),anim,undefined,melt)}};
+    n=n<=20?Math.round(n*1.35):n; Rad=Math.min(74,Rad*1.08);
+    layout(n,Rad).forEach(([x,y],k)=>put(L,x,y,R(0,360),fn(),t+k*(span/n),anim,undefined,melt))};
   const crumb=(cols,s1,s2)=>()=>{const r=R(s1,s2);return [mk('path',{d:`M${-r},${-r*.4} L${r*.2},${-r} L${r},${-r*.1} L${r*.5},${r*.8} L${-r*.6},${r*.6}Z`,fill:cols[(rnd()*cols.length)|0]})]};
   const ringD=(r,v,n)=>{n=n||22;const p=[];for(let j=0;j<n;j++){const a=j/n*6.283,rr=r*(1+R(-v,v));p.push([Math.cos(a)*rr,Math.sin(a)*rr*ry])}let d=`M${((p[0][0]+p[n-1][0])/2).toFixed(1)},${((p[0][1]+p[n-1][1])/2).toFixed(1)}`;for(let j=0;j<n;j++){const q=p[j],nx=p[(j+1)%n];d+=` Q${q[0].toFixed(1)},${q[1].toFixed(1)} ${((q[0]+nx[0])/2).toFixed(1)},${((q[1]+nx[1])/2).toFixed(1)}`}return d+'Z'};
   const blobD=(r)=>{const n=7,p=[];for(let j=0;j<n;j++){const a=j/n*6.283,rr=r*R(.75,1.15);p.push([Math.cos(a)*rr,Math.sin(a)*rr*R(.8,1)])}let d=`M${((p[0][0]+p[n-1][0])/2).toFixed(1)},${((p[0][1]+p[n-1][1])/2).toFixed(1)}`;for(let j=0;j<n;j++){const q=p[j],nx=p[(j+1)%n];d+=` Q${q[0].toFixed(1)},${q[1].toFixed(1)} ${((q[0]+nx[0])/2).toFixed(1)},${((q[1]+nx[1])/2).toFixed(1)}`}return d+'Z'};
