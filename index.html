@@ -350,6 +350,8 @@ footer{background:#040404;border-top:1px solid var(--line);padding:100px 0 40px}
 @keyframes bqladle{0%{transform:scale(.06) rotate(-200deg);opacity:.2}100%{transform:scale(1) rotate(0);opacity:1}}
 @keyframes bqfade{from{opacity:0}to{opacity:1}}
 @keyframes bqdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bqflow{from{stroke-dashoffset:0}to{stroke-dashoffset:-.24}}
+@keyframes bqpool{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes bqheat{0%{opacity:0}45%{opacity:1}100%{opacity:.18}}
 .show-step{position:absolute;bottom:-4px;left:50%;transform:translate(-50%,6px);background:rgba(0,0,0,.7);border:1px solid rgba(212,175,55,.5);color:var(--gold);font-size:12px;letter-spacing:.06em;padding:5px 12px;border-radius:14px;opacity:0;white-space:nowrap;transition:opacity .25s,transform .25s;pointer-events:none}
 .show-step.in{opacity:1;transform:translate(-50%,0)}
@@ -989,7 +991,8 @@ const sizeNote = id => {
 };
 const exV = () => lang==='en' ? 'excl. VAT' : 'χωρίς ΦΠΑ';
 /* ---------- Χτίσιμο πίτσας (ρεαλιστικό animation ~5") ---------- */
-const BUILD_EXTRA={'pz-margherita':' · φρέσκος βασιλικός'};
+const BUILD_EXTRA={'pz-margherita':' · φρέσκος βασιλικός','pz-pesto':' · κουκουνάρι'};
+const BUILD_EXTRA_EN={'pz-margherita':' · fresh basil','pz-pesto':' · pine nuts'};
 const BQ_DEFS=`<defs>
 <radialGradient id="bqDough" cx="50%" cy="46%" r="52%"><stop offset="0" stop-color="#f4dfb2"/><stop offset=".72" stop-color="#ecc98f"/><stop offset=".86" stop-color="#dca463"/><stop offset=".95" stop-color="#b9763a"/><stop offset="1" stop-color="#8e5527"/></radialGradient>
 <radialGradient id="bqTom" cx="48%" cy="44%" r="55%"><stop offset="0" stop-color="#dc4a2f"/><stop offset=".7" stop-color="#c3341f"/><stop offset="1" stop-color="#9c2414"/></radialGradient>
@@ -997,6 +1000,7 @@ const BQ_DEFS=`<defs>
 <radialGradient id="bqPesto" cx="48%" cy="44%" r="55%"><stop offset="0" stop-color="#66983a"/><stop offset="1" stop-color="#3b6420"/></radialGradient>
 <radialGradient id="bqPist" cx="48%" cy="44%" r="55%"><stop offset="0" stop-color="#c0cc7a"/><stop offset="1" stop-color="#8fa14a"/></radialGradient>
 <radialGradient id="bqNut" cx="48%" cy="44%" r="55%"><stop offset="0" stop-color="#74432a"/><stop offset="1" stop-color="#43220f"/></radialGradient>
+<linearGradient id="bqPine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbedc6"/><stop offset=".55" stop-color="#e9c47e"/><stop offset="1" stop-color="#b9813f"/></linearGradient>
 <radialGradient id="bqMasc" cx="48%" cy="44%" r="55%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#efe2c4"/></radialGradient>
 <radialGradient id="bqMoz" cx="42%" cy="38%" r="60%"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#fbf3df"/><stop offset="1" stop-color="#ead4a6"/></radialGradient>
 <linearGradient id="bqLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fae45"/><stop offset=".55" stop-color="#2f7d2e"/><stop offset="1" stop-color="#1a521c"/></linearGradient>
@@ -1017,7 +1021,7 @@ function buildPizza(stage,img,id,desc){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){stage.classList.remove('building');return}
   const pinsa=id.startsWith('pn-'), ry=pinsa?.7:1, en=lang==='en';
   const parts=(desc+(BUILD_EXTRA[id]||'')).split('·').map(x=>x.trim()).filter(Boolean);
-  const enParts=en?(descOf(id,desc)+(BUILD_EXTRA[id]?' · fresh basil':'')).split('·').map(x=>x.trim()):null;
+  const enParts=en?(descOf(id,desc)+(BUILD_EXTRA_EN[id]||'')).split('·').map(x=>x.trim()):null;
   let seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
   const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
   const R=(a,b)=>a+rnd()*(b-a);
@@ -1073,6 +1077,30 @@ function buildPizza(stage,img,id,desc){
   const basil=()=>{const s=R(1.05,1.4),v=[mk('path',{d:leafD(s),fill:'url(#bqLeaf)'}),mk('path',{d:`M0,${-11*s} Q${1*s},0 0,${11*s}`,stroke:'#b9de9a','stroke-width':.8,fill:'none',opacity:.65})];
     for(let j=-1;j<=1;j++){v.push(mk('path',{d:`M0,${j*5*s} q${4*s},${-2.5*s} ${6*s},${-5*s} M0,${j*5*s} q${-4*s},${-2.5*s} ${-6*s},${-5*s}`,stroke:'#a9d48a','stroke-width':.5,fill:'none',opacity:.5}))}
     v.push(mk('ellipse',{cx:-2.5*s,cy:-4*s,rx:1.6*s,ry:4*s,fill:'#fff',opacity:.14}));return v};
+  /* Nutella που "τρέχει": συνεχές ζιγκ-ζαγκ περίχυμα, λιμνούλες στις στροφές, σταγόνες που κυλάνε και γυαλάδα που ρέει */
+  const chocPour=t=>{const L=layer('bqShadow'),rows=8,P=[],turns=[];
+    for(let i=0;i<rows;i++){const y=-60+i*(120/(rows-1)),h=Math.sqrt(Math.max(0,72*72-y*y))*R(.9,.97),dir=i%2?-1:1;
+      const a=[-h*dir,y+R(-2,2)],b=[h*dir,y+R(-2,2)];
+      P.push(a,[(-h*.35)*dir,y+R(-4,4)],[(h*.35)*dir,y+R(-4,4)],b);turns.push(b)}
+    let d=`M${P[0][0].toFixed(1)},${(P[0][1]*ry).toFixed(1)}`;
+    for(let j=1;j<P.length-1;j++){const q=P[j],nx=P[j+1];d+=` Q${q[0].toFixed(1)},${(q[1]*ry).toFixed(1)} ${((q[0]+nx[0])/2).toFixed(1)},${((q[1]+nx[1])/2*ry).toFixed(1)}`}
+    const e=P[P.length-1];d+=` L${e[0].toFixed(1)},${(e[1]*ry).toFixed(1)}`;
+    const rot=R(-22,-12),dur=Math.min(slot*.9,1.35),lin=g=>{g.firstChild.style.animationTimingFunction='linear';return g};
+    const line=(at,anim,dd,dl)=>lin(put(L,100,100,rot,[mk('path',Object.assign({d,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',pathLength:1},at))],t+(dl||0),anim,dd));
+    line({stroke:'#3a1a0a','stroke-width':8.5,'stroke-dasharray':1},'bqdraw',dur);
+    line({stroke:'#5a2c14','stroke-width':6,'stroke-dasharray':1},'bqdraw',dur,.02);
+    line({stroke:'#a8693f','stroke-width':1.6,'stroke-dasharray':1,opacity:.75,transform:'translate(-.7 -.9)'},'bqdraw',dur,.04);
+    const fl=put(L,100,100,rot,[mk('path',{d,fill:'none',stroke:'#e7b58a','stroke-width':1.5,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'.025 .095',opacity:.7,transform:'translate(-.7 -.9)'})],t+dur,'bqflow',3);
+    fl.firstChild.style.animationTimingFunction='linear';fl.firstChild.style.animationIterationCount='infinite';fl.firstChild.style.animationFillMode='none';
+    const c=Math.cos(rot/57.3),sn=Math.sin(rot/57.3),W=([x,y])=>[100+x*c-y*ry*sn,100+x*sn+y*ry*c];
+    turns.forEach((p,i)=>{const [x,y]=W(p),at=t+dur*((i+1)/rows);
+      put(L,x,y,0,[mk('path',{d:blobD(R(5.5,7)),fill:'#3f1d0b'}),mk('ellipse',{cx:-1.8,cy:-2,rx:2,ry:1.1,fill:'#c48a5c',opacity:.7})],at-.04,'bqpool',.45);
+      if(i%2===0){const len=R(9,15);
+        lin(put(L,x,y,0,[mk('path',{d:`M0,1 C${R(-1,1)},${len*.4} ${R(-1.5,1.5)},${len*.7} 0,${len}`,fill:'none',stroke:'#3f1d0b','stroke-width':3.6,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':1})],at+.1,'bqdraw',.9));
+        put(L,x,y+len+2,0,[mk('circle',{r:3,fill:'#3f1d0b'}),mk('circle',{cx:-.9,cy:-.9,r:.8,fill:'#d7a275',opacity:.8})],at+.85,'bqpool',.35)}});
+  };
+  const pine=()=>{const s=R(1.35,1.6);return [mk('path',{d:`M0,${-3.6*s} C${2.1*s},${-2.2*s} ${2*s},${2.4*s} 0,${3.3*s} C${-2*s},${2.4*s} ${-2.1*s},${-2.2*s} 0,${-3.6*s}Z`,fill:'url(#bqPine)',stroke:'#b88a4a','stroke-width':.3}),
+    mk('ellipse',{cx:0,cy:-3*s,rx:.7*s,ry:.5*s,fill:'#a87a3e',opacity:.55}),mk('ellipse',{cx:-.7*s,cy:-.6*s,rx:.5*s,ry:1.5*s,fill:'#fff',opacity:.45})]};
   const kinds=[
     [/ντομάτ|tomato/,t=>spread('url(#bqTom)',t,tomTex)],
     [/λευκή σάλτσα|white sauce/,t=>spread('url(#bqWhite)',t)],
@@ -1080,7 +1108,8 @@ function buildPizza(stage,img,id,desc){
     [/pesto|πέστο/,t=>spread('url(#bqPesto)',t,(L,t)=>scatter(30,t+.3,70,crumb(['#2f5718','#8bb25a','#e8d9a0'],.6,1.6),null))],
     [/κρέμα nutella/,t=>spread('url(#bqNut)',t,swirl('#9a6440'))],
     [/mascarpone|μασκαρπ/,t=>spreadDone?scatter(10,t,60,()=>[mk('path',{d:blobD(R(8,11)),fill:'url(#bqMasc)'})],'bqSoft'):spread('url(#bqMasc)',t,swirl('#fff'))],
-    [/^nutella/,t=>scatter(9,t,62,()=>[mk('path',{d:'M-12,-2 C-6,-8 6,-8 12,-2 C8,4 -8,4 -12,-2Z',fill:'url(#bqNut)'})],'bqShadow')],
+    [/^nutella/,t=>chocPour(t)],
+    [/κουκουν|pine nut/,t=>scatter(22,t,66,pine,'bqShadow',false,'bqfall')],
     [/παρμεζ|parmesan/,t=>scatter(55,t,74,crumb(['#f7e6a8','#efd78a','#fff3c9'],.8,1.9),null,false,'bqfall')],
     [/mozzarella|μοτσαρ/,t=>scatter(11,t,64,()=>[mk('path',{d:blobD(R(10,14)),fill:'url(#bqMoz)'}),mk('ellipse',{cx:R(-3,0),cy:R(-3,0),rx:R(2,4),ry:R(1.2,2.2),fill:'#fff',opacity:.55})],'bqSoft',true)],
     [/στρατσ|stracc/,t=>scatter(14,t,64,()=>[mk('path',{d:`M-9,-3 C-4,-9 5,-7 9,-2 C7,5 -2,8 -9,3Z`,fill:'url(#bqMoz)',opacity:.95})],'bqSoft',false)],
@@ -1097,7 +1126,7 @@ function buildPizza(stage,img,id,desc){
     [/ρόκα|rocket|arugula/,t=>scatter(15,t,66,()=>[mk('path',{d:'M0,-12 L3,-8 L6,-9 L4,-4 L7,-3 L3,1 L5,4 L1,5 L0,12 L-1,5 L-5,4 L-3,1 L-7,-3 L-4,-4 L-6,-9 L-3,-8Z',fill:'url(#bqRuc)'})],'bqShadow')],
     [/βασιλ|basil/,t=>scatter(7,t,60,basil,'bqShadow')],
   ];
-  const POST=/προσούτ|prosciutto|μορταδ|mortadel|ρόκα|rocket|στρατσ|stracc|φιστίκ|ροζ πιπ|τρούφ|ελαιόλαδ|chilli|nutella|mascarpone|μασκαρπ/;
+  const POST=/προσούτ|prosciutto|μορταδ|mortadel|ρόκα|rocket|στρατσ|stracc|φιστίκ|ροζ πιπ|τρούφ|ελαιόλαδ|chilli|nutella|mascarpone|μασκαρπ|κουκουν|pine nut/;
   const phase=p=>{const l=p.toLowerCase();return POST.test(l)?3:/σάλτσα|pesto|πέστο/.test(l)?0:/παρμεζ|mozzarella|μοτσαρ/.test(l)?1:2};
   const seq=parts.map((p,i)=>({p,i,ph:phase(p)})).sort((a,b)=>a.ph-b.ph||a.i-b.i);
   const say=(txt,t)=>setTimeout(()=>{if(tok!==buildTok)return; lbl.textContent=txt; lbl.classList.remove('in'); void lbl.offsetWidth; lbl.classList.add('in')},t*1000);
