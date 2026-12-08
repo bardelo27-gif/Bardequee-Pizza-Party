@@ -339,6 +339,7 @@ footer{background:#040404;border-top:1px solid var(--line);padding:100px 0 40px}
 .show-stage.building .show-build{opacity:1;transition:none}
 .show-img{transition:opacity .7s,transform .45s cubic-bezier(.2,.7,.2,1)}
 .show-stage.building .show-img{opacity:0;transition:none}
+.show-img{visibility:hidden}@media(prefers-reduced-motion:reduce){.show-img{visibility:visible}}
 .show-build *{transform-box:fill-box;transform-origin:center}
 .show-build .melt{transition:transform 1s ease-out,filter 1s}
 .show-build.baking .melt{transform:scale(1.2)}
@@ -1119,7 +1120,7 @@ const actIdx={pizza:0,pinsa:0};
 function renderPicker(){
   const p=$('picker'); const items=MENUS[tab].items;
   if(actIdx[tab]>=items.length) actIdx[tab]=0;
-  p.innerHTML=`<div class="show"><div class="show-stage"><div class="show-disc"></div><img class="show-img" alt=""><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="show-step"></div><button type="button" class="show-nav prv" aria-label="‹">‹</button><button type="button" class="show-nav nxt" aria-label="›">›</button></div><div class="show-info"></div><div class="show-strip" tabindex="0" aria-label="${items.length}"></div><p class="show-hint">${lang==='en'?'Scroll or swipe to browse':'Κάνε scroll ή σύρε για να δεις όλες'}</p></div>`;
+  p.innerHTML=`<div class="show"><div class="show-stage building"><div class="show-disc"></div><img class="show-img" alt=""><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="show-step"></div><button type="button" class="show-nav prv" aria-label="‹">‹</button><button type="button" class="show-nav nxt" aria-label="›">›</button></div><div class="show-info"></div><div class="show-strip" tabindex="0" aria-label="${items.length}"></div><p class="show-hint">${lang==='en'?'Scroll or swipe to browse':'Κάνε scroll ή σύρε για να δεις όλες'}</p></div>`;
   const stage=p.querySelector('.show-stage'),img=p.querySelector('.show-img'),info=p.querySelector('.show-info'),strip=p.querySelector('.show-strip');
   items.forEach(([id,n],i)=>{
     const c=document.createElement('button'); c.type='button'; c.className='show-card'; c.dataset.i=i;
