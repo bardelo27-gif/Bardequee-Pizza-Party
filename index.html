@@ -1112,7 +1112,7 @@ function buildPizza(stage,img,id,desc){
   });
   if(!baked) bake();
   const END=Math.max(t+.15,4.3)*1000;
-  setTimeout(()=>{if(tok!==buildTok)return; lbl.classList.remove('in'); stage.classList.remove('building')},END);
+  setTimeout(()=>{if(tok!==buildTok)return; lbl.classList.remove('in'); /* η ζωγραφισμένη πίτσα μένει στο τέλος (όχι φωτογραφία) */},END);
 }
 
 const actIdx={pizza:0,pinsa:0};
