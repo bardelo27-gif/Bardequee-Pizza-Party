@@ -47,8 +47,8 @@
     if (r.state === 'closed') return msg('Ευχαριστούμε / Thank you', 'Η κράτηση έχει ήδη εξεταστεί από εμάς. Για αλλαγές γράψτε στο info@bardeque.gr<br>We have already reviewed this booking. For changes write to info@bardeque.gr', r);
     if (r.state === 'done') {
       return accept
-        ? msg('✅ Ευχαριστούμε! / Thank you!', 'Δεχτήκατε την προσφορά. Θα επικοινωνήσουμε σύντομα για την επιβεβαίωση.<br>You accepted the offer. We will contact you shortly to confirm.', r)
-        : msg('Το λάβαμε / Received', 'Ακυρώσατε την προσφορά. Αν αλλάξετε γνώμη, απαντήστε στο email μας.<br>You declined the offer. If you change your mind, just reply to our email.', r);
+        ? msg('✅ Η κράτησή σας ολοκληρώθηκε με επιτυχία!<br>Your booking is confirmed!', 'Σας ευχαριστούμε θερμά που επιλέξατε το Bardeque! 🍕 Η ημερομηνία είναι κλεισμένη για εσάς και ανυπομονούμε να ψήσουμε για εσάς και τους καλεσμένους σας. Μία ημέρα πριν θα λάβετε μια σύντομη υπενθύμιση. Για αλλαγές στην παραγγελία, έως 3 ημέρες πριν, απαντήστε στο email της προσφοράς.<br><br>Thank you so much for choosing Bardeque! 🍕 Your date is reserved and we look forward to baking for you and your guests. You will get a short reminder one day before. For changes to your order, up to 3 days before, simply reply to the offer email.', r)
+        : msg('Η προσφορά ακυρώθηκε<br>Offer declined', 'Σας ευχαριστούμε που μας ενημερώσατε. Η κράτηση δεν θα προχωρήσει. Αν αλλάξετε γνώμη ή θέλετε μια διαφορετική πρόταση, απαντήστε στο email μας ή καλέστε μας στο +30 697 229 5910.<br><br>Thank you for letting us know. The booking will not go ahead. If you change your mind or would like a different proposal, just reply to our email.', r);
     }
     // state "ask": show a confirm button so a mail scanner opening the link cannot decide for the customer.
     box.innerHTML = '<h1>' + (accept ? 'Αποδοχή προσφοράς<br>Accept the offer' : 'Ακύρωση προσφοράς<br>Decline the offer') + '</h1>' + details(r) +
