@@ -142,6 +142,8 @@ textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-rad
   <div class="up" id="upcoming"></div>
   <h3>Αναμονή πελάτη</h3>
   <div id="waiting"></div>
+  <h3>Ολοκληρωμένα</h3>
+  <div id="doneList"></div>
 </div>
 
 <div class="page" id="v-flow" hidden><div class="board" id="board"></div></div>
@@ -238,7 +240,7 @@ function stage(b){
   if(b.kind==='hold')return'hold';
   if(b.status==='pending')return'new';
   if(b.status==='rejected'||b.cd==='declined')return'declined';
-  if(b.paid!=null)return'done';
+  if(b.paid!=null||days(b.date)<0)return'done';
   if(invDocs(b.id).length)return'invoiced';
   if(b.cd==='accepted')return'accepted';
   if(b.offer&&b.offer.status==='sent')return'offer_sent';
@@ -249,8 +251,7 @@ function need(b){
   if(s==='hold')return b.status==='active'?{ic:'📌',t:'Νέα προκράτηση: έγκρινε',a:[['Έγκριση','holdOk','ok'],['Απόρριψη','holdNo','bad']]}:null;
   if(s==='new')return{ic:'📩',t:'Νέο αίτημα: έγκρινε για να φύγει η προσφορά',a:[['Έγκριση','approve','ok'],['Απόρριψη','reject','bad']]};
   if(s==='declined')return b.status==='approved'?{ic:'↩️',t:'Ο πελάτης ακύρωσε: ελευθέρωσε την ημερομηνία',a:[['Διαγραφή κράτησης','delete','bad']]}:null;
-  if(s==='done')return null;
-  if(days(b.date)<0)return{ic:'💶',t:'Το πάρτι έγινε: καταχώρισε την πληρωμή',a:[['Πληρωμή','pay','ok']]};
+  if(s==='done')return b.paid==null?{ic:'💶',t:'Ολοκληρώθηκε: καταχώρισε την πληρωμή',a:[['Πληρωμή','pay','ok']]}:null;
   if(s==='confirmed')return{ic:'📄',t:'Η προσφορά δεν έχει σταλεί ακόμα',a:[['Άνοιγμα προσφοράς','offer','']]};
   if(s==='offer_sent'){const sd=(b.offer.sent_at||'').slice(0,10);return sd&&days(sd)<=-3?{ic:'🔔',t:'Χωρίς απάντηση '+(-days(sd))+' μέρες',a:[['Άνοιγμα προσφοράς','offer','ghost']],soft:true}:null}
   if(s==='accepted')return{ic:'🧾',t:'Ο πελάτης δέχτηκε: ανέβασε και στείλε το τιμολόγιο',a:[['Τιμολόγιο','invUp','ok']]};
@@ -263,7 +264,7 @@ const list=()=>ITEMS.filter(b=>!qv()||(b.name+' '+b.place+' '+b.email+' '+b.id).
 /* ---------- Σήμερα ---------- */
 function renderHome(){
   const L=list(),all=L.map(b=>({b,n:need(b)})).filter(x=>x.n);
-  const todos=all.filter(x=>!x.n.soft).sort((a,c)=>a.b.date.localeCompare(c.b.date)),soft=all.filter(x=>x.n.soft);
+  const todos=all.filter(x=>!x.n.soft&&stage(x.b)!=='done').sort((a,c)=>a.b.date.localeCompare(c.b.date)),soft=all.filter(x=>x.n.soft);
   const live=L.filter(b=>!['declined','hold','new'].includes(stage(b)));
   const fut=live.filter(b=>days(b.date)>=0&&stage(b)!=='done').sort((a,c)=>a.date.localeCompare(c.date));
   const month=today().slice(0,7);
@@ -274,6 +275,8 @@ function renderHome(){
   $('todos').innerHTML=todos.length?todos.map(({b,n})=>todoHtml(b,n)).join(''):'<div class="empty">Τίποτα δεν περιμένει. 👌</div>';
   const w=soft.map(({b,n})=>todoHtml(b,n)).concat(L.filter(b=>stage(b)==='offer_sent'&&!need(b)).map(b=>todoHtml(b,{ic:'⏱',t:'Η προσφορά στάλθηκε '+rel((b.offer.sent_at||'').slice(0,10)),a:[['Άνοιγμα','open','ghost']]})));
   $('waiting').innerHTML=w.join('')||'<div class="empty">Καμία προσφορά σε αναμονή.</div>';
+  const dn=L.filter(b=>stage(b)==='done').sort((a,c)=>c.date.localeCompare(a.date));
+  $('doneList').innerHTML=dn.length?dn.map(b=>`<div class="todo"><div class="ic">✅</div><div class="bd" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${fd(b.date)}${b.place?' · '+esc(b.place):''}${b.guests?' · '+esc(b.guests)+' άτομα':''}</small></div><div class="ac">${b.paid!=null?`<span class="chip s-done">💶 ${eur(b.paid)}${b.method?' · '+esc(b.method):''}</span>`:`<button class="btn sm ok" onclick="act('${esc(b.id)}','pay',this)">Καταχώριση πληρωμής</button>`}</div></div>`).join(''):'<div class="empty">Κανένα ολοκληρωμένο πάρτι ακόμα.</div>';
   $('upcoming').innerHTML=fut.length?fut.map(b=>`<div class="upc" onclick="openD('${esc(b.id)}')"><div class="d">${d(b.date).getDate()}</div><small>${fd(b.date)}${b.time?' · '+esc(b.time):''}</small><b>${esc(b.name)}</b><small>${esc(b.place||'—')}${b.guests?' · '+esc(b.guests)+' άτομα':''}</small><span class="chip s-${stage(b)}">${SL[stage(b)]}</span></div>`).join(''):'<div class="empty">Κανένα επερχόμενο πάρτι.</div>';
 }
 function todoHtml(b,n){return `<div class="todo"><div class="ic">${n.ic}</div><div class="bd" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${n.t} · ${fd(b.date)}${b.place?' · '+esc(b.place):''}${b.guests?' · '+esc(b.guests)+' άτομα':''}</small></div><div class="ac">${n.a.map(([l,a,c])=>`<button class="btn sm ${c}" onclick="act('${esc(b.id)}','${a}',this)">${l}</button>`).join('')}</div></div>`}
