@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070707">
+<title>Bardeque · Πίνακας ελέγχου</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--bg:#070707;--card:#111110;--card2:#161614;--ink:#F4EFE6;--mut:#9C9384;--line:#2a2a27;--gold:#D4AF37;--gold2:#E9CF83;--ok:#6fc492;--okbg:#16281d;--warn:#e7b25f;--warnbg:#2e2412;--bad:#ef8b7e;--badbg:#2e1714;--blue:#8db5ee;--bluebg:#16212f;--r:14px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:76px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--gold2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{position:sticky;top:0;z-index:20;background:#070707;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;letter-spacing:.3px}.brand span{color:var(--gold);font-weight:500}
+.search{flex:1;min-width:150px;max-width:340px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px}
+.nav{display:flex;gap:4px}
+.nav button{border:0;background:none;padding:8px 12px;border-radius:9px;cursor:pointer;color:var(--mut);font-weight:500}
+.nav button.on{background:var(--gold);color:#0b0b0a}
+.refresh{border:1px solid var(--line);background:none;border-radius:9px;padding:7px 10px;cursor:pointer;color:var(--mut)}
+@media(max-width:720px){.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);justify-content:space-around;padding:8px 6px;z-index:30}.nav button{flex:1;padding:9px 4px}}
+
+.page{max-width:1180px;margin:0 auto;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.kpi small{color:var(--mut);display:block}.kpi b{font-size:21px;font-weight:650}
+h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin:22px 0 10px;font-weight:600}
+.todo{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:14px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.todo .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;flex:none;background:var(--card2)}
+.todo .bd{flex:1;min-width:190px;cursor:pointer}.todo .bd b{display:block}.todo .bd small{color:var(--mut)}
+.todo .ac{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;background:var(--gold);color:#0b0b0a;text-decoration:none;display:inline-block;text-align:center}
+.btn.ok{background:#2e7d4f;color:#fff}.btn.ghost{background:none;border:1px solid #444;color:var(--ink);font-weight:500}
+.btn.bad{background:none;border:1px solid #7a2a2a;color:var(--bad);font-weight:500}
+.btn.sm{padding:7px 11px;font-size:13.5px}
+.btn:disabled{opacity:.45;cursor:wait}
+.empty{color:var(--mut);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:var(--r)}
+.chip{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:20px;font-weight:600;white-space:nowrap}
+.s-new,.s-offer_sent,.s-invoiced{background:var(--bluebg);color:var(--blue)}.s-hold{background:var(--card2);color:var(--mut)}
+.s-confirmed,.s-accepted{background:var(--warnbg);color:var(--warn)}
+.s-done{background:var(--okbg);color:var(--ok)}.s-declined{background:var(--badbg);color:var(--bad)}
+.up{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.upc{scroll-snap-align:start;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;cursor:pointer}
+.upc .d{font-size:26px;font-weight:700;line-height:1;color:var(--gold)}.upc small{color:var(--mut);display:block}
+
+.board{display:grid;grid-template-columns:repeat(7,minmax(200px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.col{background:#0d0d0c;border:1px solid var(--line);border-radius:var(--r);padding:10px;min-height:200px}
+.col h4{margin:2px 4px 10px;font-size:13px;display:flex;justify-content:space-between;color:var(--gold2)}
+.col h4 span{color:var(--mut);font-weight:500}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:8px;cursor:pointer}
+.mini b{display:block;font-size:13.5px}.mini small{color:var(--mut);display:block}
+.mini .need{margin-top:6px;font-size:12px;color:var(--warn);font-weight:600}
+
+.calh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.calh b{font-size:17px;min-width:170px;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dn{font-size:11px;color:var(--mut);text-align:center;padding:4px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:86px;padding:6px;font-size:12px}
+.cell.out{opacity:.35}.cell.today{outline:2px solid var(--gold)}
+.cell .n{color:var(--mut);font-size:11px}
+.ev{display:block;margin-top:3px;padding:3px 6px;border-radius:6px;cursor:pointer;font-weight:600;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:620px){.cell{min-height:58px;padding:3px}.ev{font-size:10px;padding:2px 3px}}
+
+.sub{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.sub button,.fl button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 14px;cursor:pointer;font-size:13px;color:var(--mut)}
+.sub button.on,.fl button.on{background:var(--gold);color:#0b0b0a;border-color:var(--gold);font-weight:600}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.drop{border:2px dashed #3a372f;border-radius:var(--r);padding:20px;text-align:center;background:var(--card);cursor:pointer}
+.drop.hov{border-color:var(--gold)}
+.drop b{display:block;font-size:15px;margin-bottom:4px}.drop small{color:var(--mut)}
+.doc{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:6px;flex-wrap:wrap}
+.doc .fi{width:36px;height:42px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:800;flex:none;color:#fff;background:#4a463c}
+.doc .fi.inv{background:#2e7d4f}.doc .fi.exp{background:#a5650f}.doc .fi.con{background:#6b4fa0}.doc .fi.off{background:#2c5d9e}
+.doc .mt{flex:1;min-width:170px}.doc .mt b{display:block;word-break:break-word;font-size:13.5px}.doc .mt small{color:var(--mut)}
+.doc .am{font-weight:650;min-width:80px;text-align:right}
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none}.ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(660px,100%);background:var(--bg);z-index:41;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.dh{position:sticky;top:0;background:var(--bg);padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;z-index:2;flex-wrap:wrap}
+.dh h2{margin:0;font-size:18px;flex:1;min-width:140px}
+.db{padding:16px 18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.box h5{margin:0 0 10px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.info small{color:var(--mut);display:block;font-size:11.5px}
+.info div{overflow-wrap:anywhere}
+.steps{display:flex;gap:4px;margin-bottom:12px}
+.steps i{flex:1;height:6px;border-radius:4px;background:var(--line)}
+.steps i.f{background:var(--ok)}.steps i.c{background:var(--gold)}
+.nextbox{background:var(--warnbg);border:1px solid #4a3a1a;border-radius:var(--r);padding:14px;margin-bottom:12px}
+.nextbox b{display:block;margin-bottom:4px}.nextbox p{margin:0 0 10px;font-size:13.5px;color:#d9cdb6}
+.order{white-space:pre-line;font-size:14px}
+.tot{display:grid;grid-template-columns:1fr auto;gap:2px 16px;margin-top:10px;font-size:14px}
+.tot b{font-size:16px;color:var(--gold2)}
+textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px;min-height:70px}
+.log{font-size:13px}.log div{padding:5px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.log span{color:var(--mut);min-width:120px}
+
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:60;background:rgba(0,0,0,.6);padding:16px}
+.modal.on{display:grid}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:470px;width:100%;max-height:90vh;overflow:auto}
+.mc h4{margin:0 0 8px;font-size:17px;color:var(--gold2)}.mc p{margin:0 0 14px;color:var(--mut);font-size:14px}
+.mc .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+.mc label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.mc input,.mc select,.mc textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--gold);color:#0b0b0a;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+.toast.on{opacity:1}
+.login{max-width:420px;margin:70px auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:center}
+.login h1{font-size:22px;color:var(--gold2);margin:0 0 8px}.login p{color:var(--mut)}
+.login input{width:100%;font-size:28px;letter-spacing:.3em;text-align:center;padding:12px;border-radius:10px;border:1px solid #333;background:var(--bg);margin-top:12px}
+.login .btn{width:100%;margin-top:14px;padding:14px}
+.spin{width:34px;height:34px;border:3px solid #333;border-top-color:var(--gold);border-radius:50%;margin:10px auto;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="gate" class="login"><div class="spin"></div><p>Φόρτωση…</p></div>
+
+<div id="app" hidden>
+<div class="top">
+  <div class="brand">Bardeque <span>· Πίνακας ελέγχου</span></div>
+  <input class="search" id="q" placeholder="Αναζήτηση πελάτη, περιοχής, εγγράφου…" oninput="renderAll()">
+  <div class="nav" id="nav">
+    <button data-v="home" class="on">Σήμερα</button>
+    <button data-v="flow">Ροή</button>
+    <button data-v="cal">Ημερολόγιο</button>
+    <button data-v="docs">Αρχείο</button>
+  </div>
+  <button class="refresh" onclick="reload(true)" title="Ανανέωση">↻</button>
+</div>
+
+<div class="page" id="v-home">
+  <div class="kpis" id="kpis"></div>
+  <h3>Χρειάζονται εσένα</h3>
+  <div id="todos"></div>
+  <h3>Επόμενα πάρτι</h3>
+  <div class="up" id="upcoming"></div>
+  <h3>Αναμονή πελάτη</h3>
+  <div id="waiting"></div>
+</div>
+
+<div class="page" id="v-flow" hidden><div class="board" id="board"></div></div>
+
+<div class="page" id="v-cal" hidden>
+  <div class="calh"><button class="btn ghost sm" onclick="mon(-1)">‹</button><b id="calt"></b><button class="btn ghost sm" onclick="mon(1)">›</button></div>
+  <div class="cal" id="cal"></div>
+</div>
+
+<div class="page" id="v-docs" hidden>
+  <div class="sub" id="dsub">
+    <button data-s="inv" class="on">🧾 Τιμολόγια πληρωμής</button>
+    <button data-s="files">Όλα τα έγγραφα</button>
+  </div>
+  <div class="drop" id="drop" onclick="pickFile({})"><b>⬆ Ανέβασε τιμολόγιο ή έγγραφο</b><small>Σύρε αρχεία εδώ ή πάτησε · PDF ή φωτογραφίες, έως 20 MB</small></div>
+  <div class="kpis" id="dsum" style="margin-top:16px"></div>
+  <div class="fl" id="dfl"></div>
+  <div id="dlist"></div>
+</div>
+</div>
+
+<div class="ov" id="ov" onclick="closeD()"></div>
+<aside class="drawer" id="drawer"></aside>
+<div class="modal" id="modal"><div class="mc" id="mc"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fin" accept="application/pdf,image/*" hidden>
+
+<script>
+const SB='https://cuagotbmdxmuxnwnoybu.supabase.co/functions/v1/';
+const KEY='bq_admin_dev';
+const VAT=0.24;
+const SL={hold:'Προκράτηση',new:'Νέο αίτημα',confirmed:'Προς προσφορά',offer_sent:'Αναμονή πελάτη',accepted:'Αποδεκτή',invoiced:'Τιμολογήθηκε',done:'Ολοκληρώθηκε',declined:'Ακυρώθηκε'};
+const COLS=[['hold','Προκρατήσεις'],['new','Νέα αιτήματα'],['confirmed','Προς προσφορά'],['offer_sent','Αναμονή πελάτη'],['accepted','Αποδεκτή · τιμολόγιο'],['invoiced','Τιμολογήθηκε'],['done','Ολοκληρώθηκε']];
+const DT={inv:'Τιμολόγιο',exp:'Έξοδο / απόδειξη',con:'Συμβόλαιο',off:'Προσφορά',oth:'Άλλο'};
+
+let DATA=null,ITEMS=[],DOCS=[],view='home',openId=null,dsub='inv',dfilter='all',calM=null,pickCtx=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>(+n||0).toLocaleString('el-GR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const num=v=>{const n=Number(String(v??'').replace(',','.'));return Number.isFinite(n)?n:0};
+const getDev=()=>{try{return localStorage.getItem(KEY)||''}catch(e){return''}};
+const setDev=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Athens'});
+const d=s=>new Date(s+'T12:00:00');
+const days=s=>Math.round((d(s)-d(today()))/864e5);
+const rel=s=>{const n=days(s);return n===0?'σήμερα':n===1?'αύριο':n===-1?'χθες':n>0?'σε '+n+' μέρες':'πριν '+(-n)+' μέρες'};
+const fd=s=>s?d(s).toLocaleDateString('el-GR',{weekday:'short',day:'numeric',month:'short'}):'—';
+const fdt=s=>s?new Date(s).toLocaleString('el-GR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3000)}
+
+/* ---------- σύνδεση (ίδια συσκευή με τις Εκκρεμότητες, κωδικός στο Telegram) ---------- */
+async function post(fn,body){const r=await fetch(SB+fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,dev:getDev()})});return r.json().catch(()=>({ok:false}))}
+async function login(){
+  $('gate').innerHTML='<div class="spin"></div><p>Σύνδεση…</p>';
+  const r=await post('admin-decide',{b:'LIST',d:'list',action:'decide'}).catch(()=>null);
+  if(!r){$('gate').innerHTML='<h1>Σφάλμα σύνδεσης</h1><p>Δοκίμασε ξανά σε λίγο.</p><button class="btn" onclick="login()">Δοκίμασε ξανά</button>';return}
+  if(r.ok){return reload()}
+  if(r.need_code){
+    $('gate').innerHTML='<h1>🔒 Πίνακας ελέγχου</h1><p>Στάλθηκε κωδικός στο Telegram σου. Βάλ\' τον για να καταχωρηθεί αυτή η συσκευή (μία φορά).</p><form id="cf" autocomplete="off"><input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus><button class="btn" id="cgo">Είσοδος</button></form>';
+    $('cf').onsubmit=async e=>{e.preventDefault();$('cgo').disabled=true;
+      const v=await post('admin-decide',{b:'LIST',d:'list',action:'verify',code:$('code').value.trim()});
+      if(v.ok&&v.dev){setDev(v.dev);reload()}else{$('cgo').disabled=false;toast(v.msg||'Λάθος κωδικός')}};
+    return;
+  }
+  if(r.need_passkey){$('gate').innerHTML='<h1>🔒 Πίνακας ελέγχου</h1><p>Άνοιξε πρώτα τις <a href="/list.html">Εκκρεμότητες</a> και επιβεβαίωσε με Touch ID / Face ID, μετά γύρνα εδώ.</p>';return}
+  $('gate').innerHTML='<h1>Δεν επιτρέπεται</h1><p>'+esc(r.msg||'')+'</p>';
+}
+async function reload(manual){
+  const r=await post('panel-api',{action:'load'}).catch(()=>null);
+  if(!r||r.need_login){$('app').hidden=true;$('gate').hidden=false;return login()}
+  if(!r.ok){toast('Σφάλμα φόρτωσης');return}
+  DATA=r;build();$('gate').hidden=true;$('app').hidden=false;renderAll();if(openId)renderDrawer();if(manual)toast('Ενημερώθηκε');
+}
+
+/* ---------- δεδομένα ---------- */
+function build(){
+  const off=Object.fromEntries((DATA.offers||[]).map(o=>[o.booking_id,o]));
+  const inv=Object.fromEntries((DATA.invoices||[]).map(o=>[o.booking_id,o]));
+  const notes=Object.fromEntries((DATA.notes||[]).map(o=>[o.booking_id,o]));
+  DOCS=DATA.docs||[];
+  const bks=(DATA.bookings||[]).filter(b=>!b.archived).map(b=>{
+    const [dd,tt]=String(b.start_display||'').split(' ');const o=off[b.booking_id];
+    const gross=o&&o.gross!=null?num(o.gross):num(b.total), net=o&&o.net!=null?num(o.net):num(b.subtotal);
+    return {kind:'bk',id:b.booking_id,name:b.name||'—',email:b.email||'',phone:b.phone||'',date:b.booking_date,time:tt||'',place:b.venue||'',guests:b.guests||'',
+      order:b.order_summary||'',cnotes:b.notes||'',status:b.status,cd:b.customer_decision,cdAt:b.customer_decided_at,paid:b.paid_amount,method:b.paid_method||'',
+      gross,net,offer:o,inv:inv[b.booking_id],pnote:(notes[b.booking_id]||{}).notes||'',created:b.created_at,decided:b.decided_at,reminded:b.reminded_at};
+  });
+  const holds=(DATA.holds||[]).map(h=>({kind:'hold',id:h.booking_id,name:h.name||'—',email:h.email||'',phone:h.phone||'',date:h.booking_date,status:h.status,holdUntil:(h.expires_at||'').slice(0,10),created:h.created_at,time:'',place:'',guests:'',gross:0,net:0}));
+  ITEMS=[...bks,...holds];
+}
+const docsOf=id=>DOCS.filter(x=>x.booking_id===id);
+const invDocs=id=>docsOf(id).filter(x=>x.type==='inv');
+function stage(b){
+  if(b.kind==='hold')return'hold';
+  if(b.status==='pending')return'new';
+  if(b.status==='rejected'||b.cd==='declined')return'declined';
+  if(b.paid!=null)return'done';
+  if(invDocs(b.id).length)return'invoiced';
+  if(b.cd==='accepted')return'accepted';
+  if(b.offer&&b.offer.status==='sent')return'offer_sent';
+  return'confirmed';
+}
+function need(b){
+  const s=stage(b);
+  if(s==='hold')return b.status==='active'?{ic:'📌',t:'Νέα προκράτηση: έγκρινε',a:[['Έγκριση','holdOk','ok'],['Απόρριψη','holdNo','bad']]}:null;
+  if(s==='new')return{ic:'📩',t:'Νέο αίτημα: έγκρινε για να φύγει η προσφορά',a:[['Έγκριση','approve','ok'],['Απόρριψη','reject','bad']]};
+  if(s==='declined')return b.status==='approved'?{ic:'↩️',t:'Ο πελάτης ακύρωσε: ελευθέρωσε την ημερομηνία',a:[['Διαγραφή κράτησης','delete','bad']]}:null;
+  if(s==='done')return null;
+  if(days(b.date)<0)return{ic:'💶',t:'Το πάρτι έγινε: καταχώρισε την πληρωμή',a:[['Πληρωμή','pay','ok']]};
+  if(s==='confirmed')return{ic:'📄',t:'Η προσφορά δεν έχει σταλεί ακόμα',a:[['Άνοιγμα προσφοράς','offer','']]};
+  if(s==='offer_sent'){const sd=(b.offer.sent_at||'').slice(0,10);return sd&&days(sd)<=-3?{ic:'🔔',t:'Χωρίς απάντηση '+(-days(sd))+' μέρες',a:[['Άνοιγμα προσφοράς','offer','ghost']],soft:true}:null}
+  if(s==='accepted')return{ic:'🧾',t:'Ο πελάτης δέχτηκε: ανέβασε και στείλε το τιμολόγιο',a:[['Τιμολόγιο','invUp','ok']]};
+  if(s==='invoiced'){const unsent=invDocs(b.id).find(x=>!x.sent_at);return unsent?{ic:'📤',t:'Το τιμολόγιο δεν έχει σταλεί',a:[['Αποστολή','invSend','ok']]}:null}
+  return null;
+}
+const qv=()=>$('q').value.trim().toLowerCase();
+const list=()=>ITEMS.filter(b=>!qv()||(b.name+' '+b.place+' '+b.email+' '+b.id).toLowerCase().includes(qv()));
+
+/* ---------- Σήμερα ---------- */
+function renderHome(){
+  const L=list(),all=L.map(b=>({b,n:need(b)})).filter(x=>x.n);
+  const todos=all.filter(x=>!x.n.soft).sort((a,c)=>a.b.date.localeCompare(c.b.date)),soft=all.filter(x=>x.n.soft);
+  const live=L.filter(b=>!['declined','hold','new'].includes(stage(b)));
+  const fut=live.filter(b=>days(b.date)>=0&&stage(b)!=='done').sort((a,c)=>a.date.localeCompare(c.date));
+  const month=today().slice(0,7);
+  const income=ITEMS.filter(b=>b.paid!=null&&(b.date||'').slice(0,7)===month).reduce((a,b)=>a+num(b.paid),0);
+  const open=ITEMS.filter(b=>stage(b)==='offer_sent').reduce((a,b)=>a+b.gross,0);
+  const unpaid=DOCS.filter(x=>x.type==='inv'&&x.status!=='paid').reduce((a,x)=>a+num(x.amount),0);
+  $('kpis').innerHTML=`<div class="kpi"><small>Περιμένουν εσένα</small><b>${todos.length}</b></div><div class="kpi"><small>Επόμενο πάρτι</small><b>${fut[0]?rel(fut[0].date):'—'}</b></div><div class="kpi"><small>Εισπράξεις μήνα</small><b>${eur(income)}</b></div><div class="kpi"><small>Ανοιχτές προσφορές</small><b>${eur(open)}</b></div><div class="kpi"><small>Απλήρωτα τιμολόγια</small><b style="color:var(--warn)">${eur(unpaid)}</b></div>`;
+  $('todos').innerHTML=todos.length?todos.map(({b,n})=>todoHtml(b,n)).join(''):'<div class="empty">Τίποτα δεν περιμένει. 👌</div>';
+  const w=soft.map(({b,n})=>todoHtml(b,n)).concat(L.filter(b=>stage(b)==='offer_sent'&&!need(b)).map(b=>todoHtml(b,{ic:'⏱',t:'Η προσφορά στάλθηκε '+rel((b.offer.sent_at||'').slice(0,10)),a:[['Άνοιγμα','open','ghost']]})));
+  $('waiting').innerHTML=w.join('')||'<div class="empty">Καμία προσφορά σε αναμονή.</div>';
+  $('upcoming').innerHTML=fut.length?fut.map(b=>`<div class="upc" onclick="openD('${esc(b.id)}')"><div class="d">${d(b.date).getDate()}</div><small>${fd(b.date)}${b.time?' · '+esc(b.time):''}</small><b>${esc(b.name)}</b><small>${esc(b.place||'—')}${b.guests?' · '+esc(b.guests)+' άτομα':''}</small><span class="chip s-${stage(b)}">${SL[stage(b)]}</span></div>`).join(''):'<div class="empty">Κανένα επερχόμενο πάρτι.</div>';
+}
+function todoHtml(b,n){return `<div class="todo"><div class="ic">${n.ic}</div><div class="bd" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${n.t} · ${fd(b.date)}${b.place?' · '+esc(b.place):''}${b.guests?' · '+esc(b.guests)+' άτομα':''}</small></div><div class="ac">${n.a.map(([l,a,c])=>`<button class="btn sm ${c}" onclick="act('${esc(b.id)}','${a}',this)">${l}</button>`).join('')}</div></div>`}
+
+/* ---------- Ροή ---------- */
+function renderFlow(){const L=list();
+  $('board').innerHTML=COLS.map(([s,l])=>{const it=L.filter(b=>stage(b)===s).sort((a,c)=>(s==='done'?c.date.localeCompare(a.date):a.date.localeCompare(c.date)));
+    return `<div class="col"><h4>${l}<span>${it.length}</span></h4>${it.map(b=>{const n=need(b);return `<div class="mini" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${fd(b.date)}${b.place?' · '+esc(b.place):''}</small>${b.gross?`<small>${eur(b.gross)} με ΦΠΑ${docsOf(b.id).length?' · 📎'+docsOf(b.id).length:''}</small>`:''}${n&&!n.soft?`<div class="need">● ${n.t}</div>`:''}</div>`}).join('')}</div>`}).join('')}
+
+/* ---------- Ημερολόγιο ---------- */
+function renderCal(){if(!calM){const t=d(today());calM=new Date(t.getFullYear(),t.getMonth(),1)}
+  $('calt').textContent=calM.toLocaleDateString('el-GR',{month:'long',year:'numeric'});
+  const start=new Date(calM);start.setDate(1-((calM.getDay()+6)%7));
+  let h=['Δευ','Τρι','Τετ','Πεμ','Παρ','Σαβ','Κυρ'].map(x=>`<div class="dn">${x}</div>`).join('');const t=today();
+  for(let i=0;i<42;i++){const x=new Date(start);x.setDate(start.getDate()+i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+    const ev=list().filter(b=>b.date===k&&stage(b)!=='declined');
+    h+=`<div class="cell ${x.getMonth()!==calM.getMonth()?'out':''} ${k===t?'today':''}"><span class="n">${x.getDate()}</span>${ev.map(b=>`<span class="ev s-${stage(b)}" onclick="openD('${esc(b.id)}')">${esc(b.time)} ${esc(b.name.split(' ')[0])}</span>`).join('')}</div>`}
+  $('cal').innerHTML=h}
+function mon(n){calM.setMonth(calM.getMonth()+n);renderCal()}
+
+/* ---------- Αρχείο ---------- */
+function renderDocs(){
+  document.querySelectorAll('#dsub button').forEach(x=>x.classList.toggle('on',x.dataset.s===dsub));
+  const q=qv(),bn=id=>{const b=ITEMS.find(x=>x.id===id);return b?b.name:''};
+  const match=x=>!q||(x.name+' '+(x.inv_no||'')+' '+(x.note||'')+' '+bn(x.booking_id)).toLowerCase().includes(q);
+  if(dsub==='inv'){
+    const all=DOCS.filter(x=>x.type==='inv'),st=x=>x.status==='paid'?'paid':'unpaid';
+    const sum=s=>all.filter(x=>st(x)===s).reduce((a,x)=>a+num(x.amount),0),cnt=s=>all.filter(x=>st(x)===s).length;
+    $('dsum').innerHTML=`<div class="kpi"><small>Τιμολόγια</small><b>${all.length}</b></div><div class="kpi"><small>Απλήρωτα (${cnt('unpaid')})</small><b style="color:var(--warn)">${eur(sum('unpaid'))}</b></div><div class="kpi"><small>Πληρωμένα (${cnt('paid')})</small><b style="color:var(--ok)">${eur(sum('paid'))}</b></div>`;
+    $('dfl').innerHTML=[['all','Όλα'],['unpaid','Απλήρωτα'],['paid','Πληρωμένα']].map(([k,l])=>`<button class="${dfilter===k?'on':''}" onclick="dfilter='${k}';renderDocs()">${l}</button>`).join('');
+    const L=all.filter(x=>(dfilter==='all'||st(x)===dfilter)&&match(x));
+    $('dlist').innerHTML=L.length?L.map(docRow).join(''):'<div class="empty">Δεν υπάρχουν τιμολόγια ακόμα. Ανέβασε το πρώτο από πάνω ή από το πάρτι.</div>';
+  }else{
+    $('dsum').innerHTML='';
+    const ks=['all',...Object.keys(DT)];if(!ks.includes(dfilter))dfilter='all';
+    $('dfl').innerHTML=ks.map(k=>`<button class="${dfilter===k?'on':''}" onclick="dfilter='${k}';renderDocs()">${k==='all'?'Όλα':DT[k]} ${k==='all'?DOCS.length:DOCS.filter(x=>x.type===k).length}</button>`).join('');
+    const L=DOCS.filter(x=>(dfilter==='all'||x.type===dfilter)&&match(x));
+    $('dlist').innerHTML=L.length?L.map(docRow).join(''):'<div class="empty">Δεν υπάρχουν έγγραφα.</div>';
+  }
+}
+function docRow(x){const b=ITEMS.find(y=>y.id===x.booking_id),pdf=(x.content_type||'').includes('pdf');
+  return `<div class="doc"><div class="fi ${esc(x.type)}">${pdf?'PDF':'IMG'}</div><div class="mt"><b>${esc(x.inv_no?x.inv_no+' · ':'')}${esc(x.name)}</b><small>${esc(DT[x.type]||'')}${b?' · '+esc(b.name):''} · ${fdt(x.created_at)}${x.note?' · '+esc(x.note):''}${x.sent_at?' · 📤 στάλθηκε '+fdt(x.sent_at):''}</small></div>
+  ${x.type==='inv'?`<span class="chip ${x.status==='paid'?'s-done':'s-accepted'}">${x.status==='paid'?'✓ Πληρωμένο':'Απλήρωτο'}</span><button class="btn ghost sm" onclick="docStatus('${x.id}','${x.status==='paid'?'unpaid':'paid'}')">${x.status==='paid'?'↩ Απλήρωτο':'✓ Πληρώθηκε'}</button><button class="btn ghost sm" onclick="sendInvoice('${x.id}')">📤 ${x.sent_at?'Ξανά':'Αποστολή'}</button>`:''}
+  ${x.amount!=null?`<div class="am">${eur(x.amount)}</div>`:''}<a class="btn ghost sm" href="${esc(x.url)}" target="_blank" rel="noopener">Άνοιγμα</a>${b?`<button class="btn ghost sm" onclick="openD('${esc(b.id)}')">Πάρτι</button>`:''}<button class="btn bad sm" onclick="docDelete('${x.id}')">✕</button></div>`}
+
+/* ---------- καρτέλα πάρτι ---------- */
+function openD(id){openId=id;renderDrawer();$('drawer').classList.add('on');$('ov').classList.add('on')}
+function closeD(){openId=null;$('drawer').classList.remove('on');$('ov').classList.remove('on')}
+function renderDrawer(){const b=ITEMS.find(x=>x.id===openId);if(!b){closeD();return}
+  const s=stage(b),order=['new','offer_sent','accepted','invoiced','done'],idx=order.indexOf(s==='confirmed'?'new':s),n=need(b),bd=docsOf(b.id),ci=b.inv;
+  const hints={new:'Με την έγκριση φεύγει αυτόματα στον πελάτη ένα email με την οικονομική προσφορά PDF και κουμπιά Αποδοχή / Ακύρωση. Με την απόρριψη ο πελάτης ενημερώνεται και η μέρα ελευθερώνεται.',
+    hold:'Η προκράτηση κρατά τη μέρα. Με την έγκριση ο πελάτης ενημερώνεται με email.',
+    accepted:'Ανέβασε το τιμολόγιο που έκοψες. Μετά πάτα «Αποστολή» για να το στείλεις στον πελάτη. Μένει στο αρχείο ως «Απλήρωτο».',
+    confirmed:'Άνοιξε την προσφορά, έλεγξέ τη και πάτα «Αποστολή».'};
+  $('drawer').innerHTML=`
+  <div class="dh"><h2>${esc(b.name)}</h2><span class="chip s-${s}">${SL[s]}</span>${b.kind==='bk'&&b.status!=='pending'?`<button class="btn bad sm" onclick="act('${esc(b.id)}','delete',this)">🗑 Διαγραφή</button>`:''}<button class="btn ghost sm" onclick="closeD()">✕</button></div>
+  <div class="db">
+    ${b.kind==='bk'?`<div class="steps">${order.map((x,i)=>`<i class="${i<idx||s==='done'?'f':i===idx?'c':''}" title="${SL[x]}"></i>`).join('')}</div>`:''}
+    ${n?`<div class="nextbox"><b>${n.ic} ${n.t}</b><p>${hints[s]||''}</p>${n.a.map(([l,a,c])=>`<button class="btn sm ${c}" onclick="act('${esc(b.id)}','${a}',this)">${l}</button> `).join('')}</div>`:''}
+    <div class="box"><h5>Στοιχεία</h5><div class="info">
+      <div><small>Ημερομηνία</small>${fd(b.date)}${b.time?' · '+esc(b.time):''} (${rel(b.date)})</div><div><small>Χώρος</small>${esc(b.place||'—')}</div>
+      <div><small>Άτομα</small>${esc(b.guests||'—')}</div><div><small>Τηλέφωνο</small>${b.phone?`<a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`:'—'}</div>
+      <div style="grid-column:1/-1"><small>Email</small>${b.email?`<a href="mailto:${esc(b.email)}">${esc(b.email)}</a>`:'—'}</div>
+      <div><small>Κωδικός</small>${esc(b.id)}</div>
+      ${b.kind==='hold'?`<div><small>Κρατάει έως</small>${fd(b.holdUntil)}</div>`:''}
+      ${b.paid!=null?`<div><small>Πληρωμή</small>${eur(b.paid)}${b.method?' · '+esc(b.method):''}</div>`:''}
+    </div></div>
+    ${b.kind==='bk'?`
+    <div class="box"><h5>Παραγγελία</h5><div class="order">${esc(b.order||'—')}</div>
+      <div class="tot"><span>Καθαρό</span><span>${eur(b.net)}</span><span>ΦΠΑ 24%</span><span>${eur(b.gross-b.net)}</span><b>Σύνολο</b><b>${eur(b.gross)}</b></div>
+      ${b.cnotes?`<p style="color:var(--mut);font-size:13.5px;white-space:pre-line;margin:10px 0 0">${esc(b.cnotes)}</p>`:''}</div>
+    <div class="box"><h5>Προσφορά</h5>
+      <div style="font-size:14px">${b.offer&&b.offer.status==='sent'?`📤 Στάλθηκε ${fdt(b.offer.sent_at)} στο ${esc(b.offer.sent_to||'')}`:'Δεν έχει σταλεί ακόμα.'}${b.cd?`<br>${b.cd==='accepted'?'✅ Ο πελάτης <b>δέχτηκε</b>':'❌ Ο πελάτης <b>ακύρωσε</b>'} ${fdt(b.cdAt)}`:''}</div>
+      <div style="margin-top:10px"><a class="btn ghost sm" href="/offer-admin.html?b=${encodeURIComponent(b.id)}" target="_blank" rel="noopener">📄 Άνοιγμα / επεξεργασία προσφοράς</a></div></div>
+    <div class="box"><h5>Παραστατικό πελάτη ${ci?`<span class="chip ${ci.doc_type==='invoice'?'s-accepted':'s-hold'}">${ci.doc_type==='invoice'?'Τιμολόγιο':'Απόδειξη'}</span>`:''}</h5>
+      ${ci&&ci.doc_type==='invoice'?`<div class="info">${[['Επωνυμία',ci.company],['ΑΦΜ',ci.afm],['ΔΟΥ',ci.doy],['Διεύθυνση',ci.address],['Δραστηριότητα',ci.activity],['Email τιμολογίου',ci.inv_email]].filter(x=>x[1]).map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('')}</div>${ci.file_url?`<div style="margin-top:10px"><a class="btn ghost sm" href="${esc(ci.file_url)}" target="_blank" rel="noopener">📎 Αρχείο πελάτη: ${esc(ci.file_name||'στοιχεία')}</a></div>`:''}`:`<div style="font-size:14px;color:var(--mut)">${ci?'Ο πελάτης θέλει απόδειξη.':'Δεν δηλώθηκε (παλιά κράτηση).'}</div>`}</div>
+    <div class="box"><h5>Έγγραφα πάρτι <span class="chip s-hold">${bd.length}</span></h5>
+      ${bd.length?bd.map(docRow).join(''):'<div style="color:var(--mut);font-size:14px">Κανένα έγγραφο ακόμα.</div>'}
+      <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost sm" onclick="pickFile({b:'${esc(b.id)}',type:'inv'})">⬆ Τιμολόγιο</button><button class="btn ghost sm" onclick="pickFile({b:'${esc(b.id)}',type:'exp'})">⬆ Απόδειξη / έξοδο</button><button class="btn ghost sm" onclick="pickFile({b:'${esc(b.id)}',type:'oth'})">⬆ Άλλο</button></div></div>
+    <div class="box"><h5>Δικές μου σημειώσεις</h5><textarea id="pnote" placeholder="Μόνο εσύ τις βλέπεις">${esc(b.pnote)}</textarea><div style="margin-top:8px;text-align:right"><button class="btn ghost sm" onclick="saveNote('${esc(b.id)}')">Αποθήκευση</button></div></div>
+    <div class="box"><h5>Ιστορικό</h5><div class="log">${[[b.created,'Ήρθε το αίτημα'],[b.decided,b.status==='approved'?'Εγκρίθηκε από εσένα':b.status==='rejected'?'Απορρίφθηκε':''],[b.offer&&b.offer.sent_at,'Στάλθηκε η προσφορά'],[b.cdAt,b.cd==='accepted'?'Ο πελάτης δέχτηκε':b.cd==='declined'?'Ο πελάτης ακύρωσε':''],...bd.map(x=>[x.created_at,'Αρχείο: '+(DT[x.type]||'')+' '+x.name]),...bd.filter(x=>x.sent_at).map(x=>[x.sent_at,'Στάλθηκε τιμολόγιο στο '+(x.sent_to||'')]),[b.reminded,'Στάλθηκε υπενθύμιση']].filter(x=>x[0]&&x[1]).sort((a,c)=>String(c[0]).localeCompare(String(a[0]))).map(([t,x])=>`<div><span>${fdt(t)}</span>${esc(x)}</div>`).join('')}</div></div>`:''}
+  </div>`;
+}
+
+/* ---------- ενέργειες (πάντα με επιβεβαίωση) ---------- */
+function ask(title,body,okLabel,fn,extra='',danger=false){
+  $('mc').innerHTML=`<h4>${title}</h4><p>${body}</p>${extra}<div class="row"><button class="btn ghost" onclick="closeM()">Άκυρο</button><button class="btn ${danger?'bad':'ok'}" id="mok">${okLabel}</button></div>`;
+  $('modal').classList.add('on');
+  $('mok').onclick=async()=>{const m=$('mok');m.disabled=true;m.textContent='Παρακαλώ περίμενε…';try{await fn()}catch(e){toast('Σφάλμα: '+(e.message||e))}finally{closeM()}};
+}
+function closeM(){$('modal').classList.remove('on')}
+async function decide(b,dcs,extra={}){
+  const r=await post('admin-decide',{b:b.id,d:dcs,t:b.kind==='hold'?'hold':'booking',action:'decide',...extra});
+  if(r.need_code||r.need_passkey||r.ok===false&&/συσκευή/i.test(r.msg||'')){toast('Χρειάζεται ξανά σύνδεση');login();return null}
+  toast((r.title||'')+(r.msg?' · '+String(r.msg).split('\n')[0]:''));return r;
+}
+async function act(id,a){
+  const b=ITEMS.find(x=>x.id===id);if(!b)return;
+  if(a==='open')return openD(id);
+  if(a==='offer'){window.open('/offer-admin.html?b='+encodeURIComponent(id),'_blank','noopener');return}
+  if(a==='approve')return ask('Έγκριση κράτησης',`${esc(b.name)} · ${fd(b.date)}<br><br>Θα φύγει <b>αυτόματα</b> στο ${esc(b.email)} το email με την οικονομική προσφορά PDF και κουμπιά Αποδοχή / Ακύρωση. Η μέρα μπαίνει στο ημερολόγιο.`,'Έγκριση & αποστολή',async()=>{await decide(b,'approve');await reload()});
+  if(a==='reject')return ask('Απόρριψη αιτήματος',`${esc(b.name)} · ${fd(b.date)}<br><br>Ο πελάτης θα λάβει email ότι δεν μπορούμε να εξυπηρετήσουμε την ημερομηνία. Η μέρα ελευθερώνεται.`,'Απόρριψη',async()=>{await decide(b,'reject');await reload()},'',true);
+  if(a==='holdOk')return ask('Έγκριση προκράτησης',`${esc(b.name)} · ${fd(b.date)}<br><br>Ο πελάτης ενημερώνεται με email ότι η μέρα κρατήθηκε.`,'Έγκριση',async()=>{await decide(b,'approve');await reload()});
+  if(a==='holdNo')return ask('Απόρριψη προκράτησης',`${esc(b.name)} · ${fd(b.date)}<br><br>Ο πελάτης ενημερώνεται με email και η μέρα ελευθερώνεται.`,'Απόρριψη',async()=>{await decide(b,'reject');await reload()},'',true);
+  if(a==='delete'){
+    if(b.status==='pending')return toast('Απόρριψε πρώτα το αίτημα');
+    return ask('Οριστική διαγραφή',`Η κράτηση «${esc(b.name)}» (${fd(b.date)}) σβήνεται από παντού και η ημερομηνία ελευθερώνεται στο site. Δεν αναιρείται. Στον πελάτη δεν στέλνεται τίποτα.`,'Διαγραφή',async()=>{const r=await decide(b,'delete');if(r&&r.ok!==false){closeD()}await reload()},'',true);
+  }
+  if(a==='pay'){
+    const unpaid=invDocs(b.id).filter(x=>x.status!=='paid');
+    return ask('Καταχώριση πληρωμής',`${esc(b.name)} · ${fd(b.date)}${unpaid.length?'<br>Το τιμολόγιο στο αρχείο θα σημειωθεί «Πληρωμένο».':''}`,'Αποθήκευση',async()=>{
+      const r=await decide(b,'pay',{amount:num($('pa').value),method:$('pm').value});
+      if(r&&r.ok!==false)for(const x of unpaid)await post('panel-api',{action:'doc_status',id:x.id,status:'paid'});
+      await reload()},
+      `<label>Ποσό που εισπράχθηκε (€)</label><input id="pa" type="number" step="0.01" value="${(b.gross||0).toFixed(2)}"><label>Τρόπος</label><select id="pm"><option>Τραπεζική κατάθεση</option><option>Μετρητά</option><option>Κάρτα</option><option>Stripe</option></select><div style="height:12px"></div>`);
+  }
+  if(a==='invUp')return pickFile({b:id,type:'inv'});
+  if(a==='invSend'){const x=invDocs(id).find(y=>!y.sent_at)||invDocs(id)[0];if(x)sendInvoice(x.id)}
+}
+
+/* ---------- αρχεία ---------- */
+function pickFile(ctx){pickCtx=ctx;$('fin').value='';$('fin').click()}
+$('fin').onchange=e=>{const f=e.target.files[0];if(f)uploadForm(f,pickCtx||{})};
+function uploadForm(f,ctx){
+  const b=ITEMS.find(x=>x.id===ctx.b),type=ctx.type||'inv';
+  const opts=ITEMS.filter(x=>x.kind==='bk').sort((a,c)=>c.date.localeCompare(a.date)).map(x=>`<option value="${esc(x.id)}" ${x.id===ctx.b?'selected':''}>${esc(x.name)} · ${fd(x.date)}</option>`).join('');
+  ask('Αποθήκευση στο αρχείο',`📎 ${esc(f.name)}`,'Αποθήκευση',async()=>{
+    if(f.size>20*1024*1024)throw new Error('το αρχείο ξεπερνά τα 20 MB');
+    const fd2=new FormData();fd2.append('dev',getDev());fd2.append('file',f,f.name);
+    ['type','b','amount','inv_no','note','status'].forEach(k=>fd2.append(k,($('u_'+k)||{}).value||''));
+    const r=await fetch(SB+'panel-api',{method:'POST',body:fd2}).then(x=>x.json()).catch(()=>({ok:false}));
+    if(!r.ok)return toast(r.msg||'Δεν αποθηκεύτηκε');
+    toast('Μπήκε στο αρχείο');await reload();
+    if(r.doc&&r.doc.type==='inv'&&r.doc.booking_id)setTimeout(()=>sendInvoice(r.doc.id),300);
+  },`<label>Είδος</label><select id="u_type">${Object.entries(DT).map(([k,l])=>`<option value="${k}" ${k===type?'selected':''}>${l}</option>`).join('')}</select>
+    <label>Πάρτι</label><select id="u_b"><option value="">— Χωρίς πάρτι —</option>${opts}</select>
+    <label>Αρ. τιμολογίου / παραστατικού</label><input id="u_inv_no" placeholder="π.χ. ΤΠΥ 0012">
+    <label>Ποσό € (με ΦΠΑ)</label><input id="u_amount" type="number" step="0.01" value="${type==='inv'&&b&&b.gross?b.gross.toFixed(2):''}">
+    <label>Πληρωμή (για τιμολόγια)</label><select id="u_status"><option value="unpaid">Απλήρωτο</option><option value="paid">Πληρωμένο</option></select>
+    <label>Σημείωση</label><input id="u_note"><div style="height:12px"></div>`);
+}
+function sendInvoice(id){
+  const x=DOCS.find(y=>y.id===id);if(!x)return;const b=ITEMS.find(y=>y.id===x.booking_id);
+  const to=(b&&b.inv&&b.inv.inv_email)||(b&&b.email)||'';
+  ask('Αποστολή τιμολογίου στον πελάτη',`📎 ${esc(x.name)}${x.amount!=null?' · '+eur(x.amount):''}<br>Φεύγει από το info@bardeque.gr με το αρχείο συνημμένο.`,'Έγκριση & αποστολή',async()=>{
+    const r=await post('panel-api',{action:'invoice_send',id,to:$('s_to').value.trim(),cc:$('s_cc').value.trim(),name:$('s_name').value.trim(),message:$('s_msg').value.trim()});
+    if(r.need_login)return login();
+    toast(r.ok?'Το τιμολόγιο στάλθηκε ✅':(r.msg||'Δεν στάλθηκε'));await reload()},
+    `<label>Προς</label><input id="s_to" type="email" value="${esc(to)}"><label>Κοινοποίηση (προαιρετικά)</label><input id="s_cc" placeholder="π.χ. accounting@εταιρεία.gr"><label>Όνομα στον χαιρετισμό</label><input id="s_name" value="${esc(b?b.name:'')}"><label>Μήνυμα (προαιρετικά)</label><textarea id="s_msg" placeholder="π.χ. Στοιχεία πληρωμής: IBAN …"></textarea><div style="height:12px"></div>`);
+}
+async function docStatus(id,s){const r=await post('panel-api',{action:'doc_status',id,status:s});toast(r.ok?(s==='paid'?'Σημειώθηκε πληρωμένο':'Σημειώθηκε απλήρωτο'):'Δεν αποθηκεύτηκε');await reload()}
+function docDelete(id){const x=DOCS.find(y=>y.id===id);if(!x)return;ask('Διαγραφή εγγράφου',`Το «${esc(x.name)}» σβήνεται οριστικά από το αρχείο.`,'Διαγραφή',async()=>{const r=await post('panel-api',{action:'doc_delete',id});toast(r.ok?'Διαγράφηκε':'Δεν διαγράφηκε');await reload()},'',true)}
+async function saveNote(id){const r=await post('panel-api',{action:'note_save',b:id,notes:$('pnote').value});toast(r.ok?'Αποθηκεύτηκε':'Δεν αποθηκεύτηκε');if(r.ok){const b=ITEMS.find(x=>x.id===id);if(b)b.pnote=$('pnote').value}}
+
+/* ---------- πλοήγηση ---------- */
+function renderAll(){if(!DATA)return;if(view==='home')renderHome();if(view==='flow')renderFlow();if(view==='cal')renderCal();if(view==='docs')renderDocs()}
+function setView(v){view=v;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));['home','flow','cal','docs'].forEach(x=>$('v-'+x).hidden=x!==v);renderAll();try{history.replaceState(null,'','#'+v)}catch(e){}}
+$('nav').onclick=e=>{const v=e.target.dataset.v;if(v)setView(v)};
+$('dsub').onclick=e=>{const s=e.target.dataset.s;if(s){dsub=s;dfilter='all';renderDocs()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeD()}});
+const drop=$('drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('hov')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('hov')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)uploadForm(f,{type:dsub==='inv'?'inv':'oth'})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DATA)reload()});
+const h0=location.hash.slice(1);if(['home','flow','cal','docs'].includes(h0))view=h0;
+setView(view);reload();
+</script>
+</body>
+</html>
