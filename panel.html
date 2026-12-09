@@ -129,6 +129,7 @@ textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-rad
     <button data-v="home" class="on">Σήμερα</button>
     <button data-v="flow">Ροή</button>
     <button data-v="cal">Ημερολόγιο</button>
+    <button data-v="done">✅ Ολοκληρωμένα</button>
     <button data-v="docs">Αρχείο</button>
   </div>
   <button class="refresh" onclick="reload(true)" title="Ανανέωση">↻</button>
@@ -144,6 +145,11 @@ textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-rad
   <div id="waiting"></div>
   <h3 id="doneH">Ολοκληρωμένα</h3>
   <div id="doneList"></div>
+</div>
+
+<div class="page" id="v-done" hidden>
+  <div class="kpis" id="donesum"></div>
+  <div id="doneAll"></div>
 </div>
 
 <div class="page" id="v-flow" hidden><div class="board" id="board"></div></div>
@@ -271,7 +277,7 @@ function renderHome(){
   const income=ITEMS.filter(b=>b.paid!=null&&(b.date||'').slice(0,7)===month).reduce((a,b)=>a+num(b.paid),0);
   const open=ITEMS.filter(b=>stage(b)==='offer_sent').reduce((a,b)=>a+b.gross,0);
   const unpaid=DOCS.filter(x=>x.type==='inv'&&x.status!=='paid').reduce((a,x)=>a+num(x.amount),0);
-  $('kpis').innerHTML=`<div class="kpi"><small>Περιμένουν εσένα</small><b>${todos.length}</b></div><div class="kpi"><small>Επόμενο πάρτι</small><b>${fut[0]?rel(fut[0].date):'—'}</b></div><div class="kpi"><small>Εισπράξεις μήνα</small><b>${eur(income)}</b></div><div class="kpi"><small>Ανοιχτές προσφορές</small><b>${eur(open)}</b></div><div class="kpi" style="cursor:pointer" onclick="document.getElementById('doneH').scrollIntoView({behavior:'smooth'})"><small>Ολοκληρωμένα ↓</small><b style="color:var(--ok)">${ITEMS.filter(b=>stage(b)==='done').length}</b></div><div class="kpi"><small>Απλήρωτα τιμολόγια</small><b style="color:var(--warn)">${eur(unpaid)}</b></div>`;
+  $('kpis').innerHTML=`<div class="kpi"><small>Περιμένουν εσένα</small><b>${todos.length}</b></div><div class="kpi"><small>Επόμενο πάρτι</small><b>${fut[0]?rel(fut[0].date):'—'}</b></div><div class="kpi"><small>Εισπράξεις μήνα</small><b>${eur(income)}</b></div><div class="kpi"><small>Ανοιχτές προσφορές</small><b>${eur(open)}</b></div><div class="kpi" style="cursor:pointer" onclick="setView('done')"><small>Ολοκληρωμένα ›</small><b style="color:var(--ok)">${ITEMS.filter(b=>stage(b)==='done').length}</b></div><div class="kpi"><small>Απλήρωτα τιμολόγια</small><b style="color:var(--warn)">${eur(unpaid)}</b></div>`;
   $('todos').innerHTML=todos.length?todos.map(({b,n})=>todoHtml(b,n)).join(''):'<div class="empty">Τίποτα δεν περιμένει. 👌</div>';
   const w=soft.map(({b,n})=>todoHtml(b,n)).concat(L.filter(b=>stage(b)==='offer_sent'&&!need(b)).map(b=>todoHtml(b,{ic:'⏱',t:'Η προσφορά στάλθηκε '+rel((b.offer.sent_at||'').slice(0,10)),a:[['Άνοιγμα','open','ghost']]})));
   $('waiting').innerHTML=w.join('')||'<div class="empty">Καμία προσφορά σε αναμονή.</div>';
@@ -280,6 +286,14 @@ function renderHome(){
   $('upcoming').innerHTML=fut.length?fut.map(b=>`<div class="upc" onclick="openD('${esc(b.id)}')"><div class="d">${d(b.date).getDate()}</div><small>${fd(b.date)}${b.time?' · '+esc(b.time):''}</small><b>${esc(b.name)}</b><small>${esc(b.place||'—')}${b.guests?' · '+esc(b.guests)+' άτομα':''}</small><span class="chip s-${stage(b)}">${SL[stage(b)]}</span></div>`).join(''):'<div class="empty">Κανένα επερχόμενο πάρτι.</div>';
 }
 function todoHtml(b,n){return `<div class="todo"><div class="ic">${n.ic}</div><div class="bd" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${n.t} · ${fd(b.date)}${b.place?' · '+esc(b.place):''}${b.guests?' · '+esc(b.guests)+' άτομα':''}</small></div><div class="ac">${n.a.map(([l,a,c])=>`<button class="btn sm ${c}" onclick="act('${esc(b.id)}','${a}',this)">${l}</button>`).join('')}</div></div>`}
+
+/* ---------- Ολοκληρωμένα ---------- */
+function renderDone(){
+  const dn=list().filter(b=>stage(b)==='done').sort((a,c)=>c.date.localeCompare(a.date));
+  const paid=dn.filter(b=>b.paid!=null);
+  $('donesum').innerHTML=`<div class="kpi"><small>Ολοκληρωμένα πάρτι</small><b>${dn.length}</b></div><div class="kpi"><small>Με πληρωμή</small><b style="color:var(--ok)">${paid.length} · ${eur(paid.reduce((a,b)=>a+num(b.paid),0))}</b></div><div class="kpi"><small>Χωρίς καταχωρημένη πληρωμή</small><b style="color:var(--warn)">${dn.length-paid.length}</b></div>`;
+  $('doneAll').innerHTML=dn.length?dn.map(b=>`<div class="todo"><div class="ic">✅</div><div class="bd" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${fd(b.date)}${b.time?' · '+esc(b.time):''}${b.place?' · '+esc(b.place):''}${b.guests?' · '+esc(b.guests)+' άτομα':''}${b.gross?' · '+eur(b.gross)+' με ΦΠΑ':''}</small></div><div class="ac">${b.paid!=null?`<span class="chip s-done">💶 ${eur(b.paid)}${b.method?' · '+esc(b.method):''}</span>`:`<button class="btn sm ok" onclick="act('${esc(b.id)}','pay',this)">Καταχώριση πληρωμής</button>`}</div></div>`).join(''):'<div class="empty">Κανένα ολοκληρωμένο πάρτι ακόμα.</div>';
+}
 
 /* ---------- Ροή ---------- */
 function renderFlow(){const L=list();
@@ -432,8 +446,8 @@ function docDelete(id){const x=DOCS.find(y=>y.id===id);if(!x)return;ask('Δια�
 async function saveNote(id){const r=await post('panel-api',{action:'note_save',b:id,notes:$('pnote').value});toast(r.ok?'Αποθηκεύτηκε':'Δεν αποθηκεύτηκε');if(r.ok){const b=ITEMS.find(x=>x.id===id);if(b)b.pnote=$('pnote').value}}
 
 /* ---------- πλοήγηση ---------- */
-function renderAll(){if(!DATA)return;if(view==='home')renderHome();if(view==='flow')renderFlow();if(view==='cal')renderCal();if(view==='docs')renderDocs()}
-function setView(v){view=v;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));['home','flow','cal','docs'].forEach(x=>$('v-'+x).hidden=x!==v);renderAll();try{history.replaceState(null,'','#'+v)}catch(e){}}
+function renderAll(){if(!DATA)return;if(view==='home')renderHome();if(view==='flow')renderFlow();if(view==='cal')renderCal();if(view==='docs')renderDocs();if(view==='done')renderDone()}
+function setView(v){view=v;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));['home','flow','cal','docs','done'].forEach(x=>$('v-'+x).hidden=x!==v);renderAll();try{history.replaceState(null,'','#'+v)}catch(e){}}
 $('nav').onclick=e=>{const v=e.target.dataset.v;if(v)setView(v)};
 $('dsub').onclick=e=>{const s=e.target.dataset.s;if(s){dsub=s;dfilter='all';renderDocs()}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeD()}});
@@ -442,7 +456,7 @@ const drop=$('drop');
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('hov')}));
 drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)uploadForm(f,{type:dsub==='inv'?'inv':'oth'})});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DATA)reload()});
-const h0=location.hash.slice(1);if(['home','flow','cal','docs'].includes(h0))view=h0;
+const h0=location.hash.slice(1);if(['home','flow','cal','docs','done'].includes(h0))view=h0;
 setView(view);reload();
 </script>
 </body>
