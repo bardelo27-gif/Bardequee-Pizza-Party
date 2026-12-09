@@ -225,6 +225,7 @@ section{position:relative}
 .sum-date{font-size:13px;color:var(--muted);margin-top:6px}
 .sum-body{padding:14px 30px}
 .sl{display:flex;justify-content:space-between;gap:16px;padding:10px 0;font-size:13.5px;color:#cdc4b4;border-bottom:1px solid var(--line2)}
+.sl{align-items:center}.sl-n{display:flex;align-items:center;gap:10px;min-width:0}.sl-ic{width:30px;height:30px;flex:0 0 30px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
 .sl b{font-weight:500;color:var(--ivory);white-space:nowrap}
 .sl.sub{color:var(--ivory)}
 .sl.vat{color:var(--gold2)}
@@ -339,27 +340,14 @@ footer{background:#040404;border-top:1px solid var(--line);padding:100px 0 40px}
 
 /* Pizza showcase */
 #bookingWizard,#bStepII{min-width:0;max-width:100%}#picker{min-width:0;max-width:100%}.show{padding:6px 0 4px;min-width:0;max-width:100%;overflow:hidden}.show-strip{max-width:100%}
-.show-stage{position:relative;display:flex;justify-content:center;align-items:center;height:min(62vw,330px);margin:6px 0 4px}
-.show-disc{position:absolute;width:min(58vw,300px);height:min(58vw,300px);border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(212,175,55,.28),rgba(212,175,55,.06) 70%,transparent);filter:blur(2px)}
+.show-stage{position:relative;display:flex;justify-content:center;align-items:center;height:min(78vw,400px);margin:6px 0 4px}
+.show-disc{position:absolute;width:min(78vw,400px);height:min(78vw,400px);border-radius:50%;background:radial-gradient(circle at 46% 42%,rgba(255,170,80,.16),rgba(212,150,60,.06) 46%,transparent 70%);pointer-events:none}
 .show-img{position:relative;width:min(56vw,290px);height:min(56vw,290px);object-fit:cover;border-radius:50%;box-shadow:0 22px 50px rgba(0,0,0,.55);transition:opacity .22s,transform .45s cubic-bezier(.2,.7,.2,1)}
-.show-build{position:absolute;width:min(56vw,290px);height:min(56vw,290px);opacity:0;transition:opacity .7s;pointer-events:none;filter:drop-shadow(0 18px 40px rgba(0,0,0,.5))}
+.show-build{position:absolute;width:min(72vw,370px);height:min(72vw,370px);opacity:0;transition:opacity .7s;pointer-events:none}
 .show-stage.building .show-build{opacity:1;transition:none}
 .show-img{transition:opacity .7s,transform .45s cubic-bezier(.2,.7,.2,1)}
 .show-stage.building .show-img{opacity:0;transition:none}
 .show-img{visibility:hidden}@media(prefers-reduced-motion:reduce){.show-img{visibility:visible}}
-.show-build *{transform-box:fill-box;transform-origin:center}
-.show-build .melt{transition:transform 1s ease-out;will-change:transform}
-.show-build.baking .melt{transform:scale(1.2)}
-.show-build{will-change:opacity}
-@keyframes bqdrop{0%{transform:translateY(-16px) scale(1.3);opacity:0}55%{opacity:1}80%{transform:translateY(1px) scale(.97)}100%{transform:none;opacity:1}}
-@keyframes bqfall{0%{transform:translateY(-10px);opacity:0}100%{transform:none;opacity:1}}
-@keyframes bqspread{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes bqladle{0%{transform:scale(.06) rotate(-200deg);opacity:.2}100%{transform:scale(1) rotate(0);opacity:1}}
-@keyframes bqfade{from{opacity:0}to{opacity:1}}
-@keyframes bqdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes bqflow{from{stroke-dashoffset:0}to{stroke-dashoffset:-.24}}
-@keyframes bqpool{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes bqheat{0%{opacity:0}45%{opacity:1}100%{opacity:.18}}
 .show-step{position:absolute;bottom:-4px;left:50%;transform:translate(-50%,6px);background:rgba(0,0,0,.7);border:1px solid rgba(212,175,55,.5);color:var(--gold);font-size:12px;letter-spacing:.06em;padding:5px 12px;border-radius:14px;opacity:0;white-space:nowrap;transition:opacity .25s,transform .25s;pointer-events:none}
 .show-step.in{opacity:1;transform:translate(-50%,0)}
 @keyframes showspin{to{rotate:360deg}}
@@ -373,10 +361,11 @@ footer{background:#040404;border-top:1px solid var(--line);padding:100px 0 40px}
 .show-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc(50% - 46px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .show-strip::-webkit-scrollbar{display:none}
 .show-card{position:relative;flex:0 0 92px;scroll-snap-align:center;background:none;border:0;cursor:pointer;color:var(--muted);text-align:center;font-size:11px;opacity:.55;transform:scale(.88);transition:.3s;font-family:var(--sans)}
-.show-card img{width:78px;height:78px;border-radius:50%;object-fit:cover;border:1px solid rgba(212,175,55,.3);display:block;margin:0 auto 6px}
+.show-card img{width:84px;height:84px;object-fit:contain;display:block;margin:0 auto 6px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
+.show-buy .pp{font-family:var(--serif);font-size:28px;line-height:1;color:var(--gold);text-align:center}.show-buy .pp small{display:block;margin-top:5px;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .show-card span{display:block;line-height:1.2}
 .show-card.on{opacity:1;transform:scale(1.08);color:var(--gold)}
-.show-card.on img{border-color:var(--gold);box-shadow:0 8px 22px rgba(212,175,55,.25)}
+.show-card.on img{transform:translateY(-2px);filter:drop-shadow(0 10px 18px rgba(212,150,60,.32))}
 .show-card .bdg{position:absolute;top:-2px;right:6px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#000;font-size:11px;font-weight:600;line-height:20px;font-style:normal;display:none}
 .show-card.has .bdg{display:block}
 .show-hint{text-align:center;font-size:11px;color:var(--dim);letter-spacing:.12em;margin-top:2px}
@@ -790,6 +779,7 @@ const pizzaIds = ALL.filter(([,,,,t])=>t==='Pizza').map(([id])=>id);
 const priceOf = id => BASE[id];
 /* Τιμή με ΦΠΑ για εμφάνιση στο μενού */
 const gross = n => new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.floor(Math.round(n*(1+CONFIG.vat)*100)/100));
+const PIZZA_THUMBS = Object.fromEntries(['pz-margherita','pz-mushrooms','pz-pesto','pz-chilly','pz-pistachio','pz-angus','pz-nutella','pn-margherita','pn-mushrooms','pn-prosciutto','pn-chilli','pn-pistachio','pn-nutella'].map(k=>[k,'assets/render/'+k+'.webp?v=1']));
 const PIZZA_IMGS = {
   'pz-margherita':'assets/pz-margherita.webp',
   'pz-mushrooms':'assets/pz-mushrooms.webp',
@@ -1022,183 +1012,35 @@ const sizeNote = id => {
   return `<p class="size-note">${t}</p>`;
 };
 const exV = () => lang==='en' ? 'excl. VAT' : 'χωρίς ΦΠΑ';
-/* ---------- Χτίσιμο πίτσας (ρεαλιστικό animation ~5") ---------- */
+/* ---------- Χτίσιμο πίτσας: ρεαλιστική απόδοση σε canvas (assets/pizza-real.js) ---------- */
 const BUILD_EXTRA={'pz-margherita':' · φρέσκος βασιλικός','pz-pesto':' · κουκουνάρι','pz-angus':' · φιλέτο rib eye','pz-pistachio':' · στρατσιατέλα'};
 const BUILD_EXTRA_EN={'pz-margherita':' · fresh basil','pz-pesto':' · pine nuts','pz-angus':' · rib eye steak','pz-pistachio':' · stracciatella'};
-const BQ_DEFS=`<defs>
-<radialGradient id="bqDough" cx="50%" cy="46%" r="52%"><stop offset="0" stop-color="#f4dfb2"/><stop offset=".72" stop-color="#ecc98f"/><stop offset=".86" stop-color="#dca463"/><stop offset=".95" stop-color="#b9763a"/><stop offset="1" stop-color="#8e5527"/></radialGradient>
-<radialGradient id="bqTom" cx="48%" cy="44%" r="55%"><stop offset="0" stop-color="#dc4a2f"/><stop offset=".7" stop-color="#c3341f"/><stop offset="1" stop-color="#9c2414"/></radialGradient>
-<radialGradient id="bqWhite" cx="48%" cy="44%" r="55%"><stop offset="0" stop-color="#fbf4e3"/><stop offset="1" stop-color="#e8d6b0"/></radialGradient>
-<radialGradient id="bqPesto" cx="48%" cy="44%" r="55%"><stop offset="0" stop-color="#66983a"/><stop offset="1" stop-color="#3b6420"/></radialGradient>
-<radialGradient id="bqPist" cx="48%" cy="44%" r="55%"><stop offset="0" stop-color="#c0cc7a"/><stop offset="1" stop-color="#8fa14a"/></radialGradient>
-<radialGradient id="bqNut" cx="48%" cy="44%" r="55%"><stop offset="0" stop-color="#74432a"/><stop offset="1" stop-color="#43220f"/></radialGradient>
-<radialGradient id="bqRib" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#ec9a98"/><stop offset=".45" stop-color="#d9706f"/><stop offset=".72" stop-color="#b24d43"/><stop offset=".88" stop-color="#7c3a22"/><stop offset="1" stop-color="#4f2512"/></radialGradient>
-<linearGradient id="bqPine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbedc6"/><stop offset=".55" stop-color="#e9c47e"/><stop offset="1" stop-color="#b9813f"/></linearGradient>
-<radialGradient id="bqMasc" cx="48%" cy="44%" r="55%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#efe2c4"/></radialGradient>
-<radialGradient id="bqMoz" cx="42%" cy="38%" r="60%"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#fbf3df"/><stop offset="1" stop-color="#ead4a6"/></radialGradient>
-<linearGradient id="bqLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fae45"/><stop offset=".55" stop-color="#2f7d2e"/><stop offset="1" stop-color="#1a521c"/></linearGradient>
-<linearGradient id="bqRuc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aa645"/><stop offset="1" stop-color="#2f6a24"/></linearGradient>
-<radialGradient id="bqSal" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#d04a36"/><stop offset=".8" stop-color="#a92f1f"/><stop offset="1" stop-color="#6f1a10"/></radialGradient>
-<radialGradient id="bqMort" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#f6c3bf"/><stop offset="1" stop-color="#dc918c"/></radialGradient>
-<radialGradient id="bqMush" cx="45%" cy="35%" r="65%"><stop offset="0" stop-color="#e6cfae"/><stop offset="1" stop-color="#b48d62"/></radialGradient>
-<radialGradient id="bqHeat" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#ff8a1e" stop-opacity="0"/><stop offset=".9" stop-color="#ff7a12" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a00" stop-opacity=".7"/></radialGradient>
-<filter id="bqRough" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter>
-<filter id="bqSoft" x="-50%" y="-50%" width="200%" height="200%"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="1" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feDropShadow in="d" dx="0" dy="1.3" stdDeviation="1.2" flood-color="#3a1a08" flood-opacity=".35"/></filter>
-<filter id="bqShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#000" flood-opacity=".42"/></filter>
-<radialGradient id="bqChar"><stop offset="0" stop-color="#2a1206" stop-opacity=".85"/><stop offset=".6" stop-color="#3b1d0c" stop-opacity=".45"/><stop offset="1" stop-color="#3b1d0c" stop-opacity="0"/></radialGradient>
-</defs>`;
 let buildTok=0;
 function buildPizza(stage,img,id,desc){
-  const tok=++buildTok, svg=stage.querySelector('.show-build'), lbl=stage.querySelector('.show-step');
-  img.src=PIZZA_IMGS[id]||'';
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){stage.classList.remove('building');return}
-  const pinsa=id.startsWith('pn-'), ry=pinsa?.7:1, en=lang==='en';
+  const tok=++buildTok, cv=stage.querySelector('.show-build'), lbl=stage.querySelector('.show-step');
+  if(!window.BQPizza||!cv||!cv.getContext){img.src=PIZZA_IMGS[id]||'';stage.classList.remove('building');return}
+  const en=lang==='en';
   const parts=(desc+(BUILD_EXTRA[id]||'')).split('·').map(x=>x.trim()).filter(Boolean);
   const enParts=en?(descOf(id,desc)+(BUILD_EXTRA_EN[id]||'')).split('·').map(x=>x.trim()):null;
-  let seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
-  const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
-  const R=(a,b)=>a+rnd()*(b-a);
-  const NS='http://www.w3.org/2000/svg';
-  const mk=(tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);return e};
-  svg.innerHTML=BQ_DEFS; svg.classList.remove('baking'); stage.classList.add('building');
-  const layer=f=>{const g=mk('g',{});if(f)g.dataset.f=f;svg.appendChild(g);return g};
-  const put=(L,x,y,rot,inner,delay,anim,dur,melt)=>{
-    const g=mk('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot|0})`});
-    const an=mk('g',{}); an.style.animation=`${anim||'bqdrop'} ${dur||.5}s cubic-bezier(.25,.8,.35,1) ${delay.toFixed(2)}s both`; g.appendChild(an);
-    let host=an; if(L.dataset.f){const fg=mk('g',{filter:`url(#${L.dataset.f})`});an.appendChild(fg);host=fg}
-    if(melt){const m=mk('g',{class:'melt'});host.appendChild(m);host=m}
-    inner.forEach(e=>host.appendChild(e));
-    L.appendChild(g); return g};
-  const pt=(Rad)=>{const a=rnd()*6.283,r=Math.sqrt(rnd())*Rad;return [100+Math.cos(a)*r,100+Math.sin(a)*r*ry]};
-  /* ζύμη: βάση, φουσκάλες κόρας, καψαλίσματα, αλεύρι */
-  const LD=layer();
-  put(LD,100,100,0,[mk('ellipse',{rx:95,ry:95*ry,fill:'url(#bqDough)'})],0,'bqspread',.55);
-  const LC=layer();
-  for(let k=0;k<13;k++){const a=R(0,6.283),r=R(83,91);
-    put(LC,100+Math.cos(a)*r,100+Math.sin(a)*r*ry,a*57.3,[mk('ellipse',{rx:R(5,9),ry:R(2.5,4),fill:'#f7dfae',opacity:R(.18,.38)})],.15+k*.012,'bqfade',.4)}
-  for(let k=0;k<11;k++){const a=R(0,6.283),r=R(86,93);
-    put(LC,100+Math.cos(a)*r,100+Math.sin(a)*r*ry,a*57.3,[mk('ellipse',{rx:R(2.5,6),ry:R(1.5,3),fill:'url(#bqChar)',opacity:R(.6,1)})],.2+k*.015,'bqfade',.4)}
-  for(let k=0;k<24;k++){const a=R(0,6.283),r=R(78,94);
-    put(LC,100+Math.cos(a)*r,100+Math.sin(a)*r*ry,0,[mk('circle',{r:R(.5,1.1),fill:'#fff',opacity:R(.35,.7)})],.3,'bqfade',.4)}
-  const T0=.5, SPAN=2.95, slot=SPAN/Math.max(1,parts.length);
-  let spreadDone=false;
-  const spread=(fill,t,extra)=>{spreadDone=true;const L=layer();put(L,100,100,0,[mk('path',{d:ringD(76,.045),fill})],t,'bqladle',Math.min(.75,slot));
-    if(extra)extra(L,t)};
-  const tomTex=(L,t)=>{for(let k=0;k<18;k++){const [x,y]=pt(70);put(L,x,y,R(0,360),[mk('ellipse',{rx:R(2,5),ry:R(1,2.5),fill:rnd()<.5?'#8f1f12':'#e86a47',opacity:.45})],t+.3,'bqfade',.4)}};
-  const swirl=c=>(L,t)=>{for(let k=0;k<3;k++){const r=20+k*18;put(L,100,100,R(0,360),[mk('path',{d:`M${-r},0 A${r},${r*ry} 0 1 1 ${r*.7},${r*ry*.7}`,fill:'none',stroke:c,'stroke-width':2.2,'stroke-linecap':'round',opacity:.55,pathLength:1,'stroke-dasharray':1})],t+.25+k*.08,'bqdraw',.5)}};
-  /* συμμετρική διάταξη υλικών σαν σωστή πίτσα: λίγα κομμάτια → κέντρο + ομόκεντροι κύκλοι με ίσες αποστάσεις,
-     πολλά μικρά (τρίμματα) → ομοιόμορφο μοτίβο ηλίανθου (golden angle). Μόνο μικρό "χέρι" jitter για φυσικότητα. */
-  let ringRot=R(0,6.283);
-  const layout=(n,Rad)=>{const P=[];ringRot+=1.1;
-    const at=(a,r)=>[100+Math.cos(a)*r,100+Math.sin(a)*r*ry];
-    if(n>20){const ga=2.39996;for(let k=0;k<n;k++){const r=Rad*1.04*Math.sqrt((k+.5)/n)*R(.97,1.03),a=ringRot+k*ga+R(-.08,.08);P.push(at(a,r))}return P}
-    const center=n>=5||n===1; if(center)P.push([100+R(-1.5,1.5),100+R(-1.5,1.5)*ry]);
-    let rem=n-(center?1:0); if(!rem)return P;
-    const m=rem<=7?1:rem<=11?2:3, w=m*(m+1)/2, cnt=[];
-    for(let j=1;j<=m;j++)cnt.push(Math.max(3,Math.round(rem*j/w)));
-    cnt[m-1]+=rem-cnt.reduce((a,b)=>a+b,0);
-    cnt.forEach((c,j)=>{const r=m===1?Rad*.78:Rad*(.4+.6*(j/(m-1))),off=ringRot+j*(Math.PI/c),step=6.283/c;
-      for(let i=0;i<c;i++)P.push(at(off+i*step+R(-.06,.06)*step,r*R(.96,1.04)))});
-    return P};
-  const scatter=(n,t,Rad,fn,f,melt,anim)=>{const L=layer(f===undefined?'bqShadow':f);const span=Math.min(slot*.75,1.1);
-    n=n<=20?Math.round(n*1.35):n; Rad=Math.min(74,Rad*1.08);
-    layout(n,Rad).forEach(([x,y],k)=>put(L,x,y,R(0,360),fn(),t+k*(span/n),anim,undefined,melt))};
-  const crumb=(cols,s1,s2)=>()=>{const r=R(s1,s2);return [mk('path',{d:`M${-r},${-r*.4} L${r*.2},${-r} L${r},${-r*.1} L${r*.5},${r*.8} L${-r*.6},${r*.6}Z`,fill:cols[(rnd()*cols.length)|0]})]};
-  const ringD=(r,v,n)=>{n=n||22;const p=[];for(let j=0;j<n;j++){const a=j/n*6.283,rr=r*(1+R(-v,v));p.push([Math.cos(a)*rr,Math.sin(a)*rr*ry])}let d=`M${((p[0][0]+p[n-1][0])/2).toFixed(1)},${((p[0][1]+p[n-1][1])/2).toFixed(1)}`;for(let j=0;j<n;j++){const q=p[j],nx=p[(j+1)%n];d+=` Q${q[0].toFixed(1)},${q[1].toFixed(1)} ${((q[0]+nx[0])/2).toFixed(1)},${((q[1]+nx[1])/2).toFixed(1)}`}return d+'Z'};
-  const blobD=(r)=>{const n=7,p=[];for(let j=0;j<n;j++){const a=j/n*6.283,rr=r*R(.75,1.15);p.push([Math.cos(a)*rr,Math.sin(a)*rr*R(.8,1)])}let d=`M${((p[0][0]+p[n-1][0])/2).toFixed(1)},${((p[0][1]+p[n-1][1])/2).toFixed(1)}`;for(let j=0;j<n;j++){const q=p[j],nx=p[(j+1)%n];d+=` Q${q[0].toFixed(1)},${q[1].toFixed(1)} ${((q[0]+nx[0])/2).toFixed(1)},${((q[1]+nx[1])/2).toFixed(1)}`}return d+'Z'};
-  const leafD=s=>`M0,${-12*s} C${8*s},${-8*s} ${8.5*s},${4*s} 0,${12*s} C${-8.5*s},${4*s} ${-8*s},${-8*s} 0,${-12*s}Z`;
-  const basil=()=>{const s=R(1.05,1.4),v=[mk('path',{d:leafD(s),fill:'url(#bqLeaf)'}),mk('path',{d:`M0,${-11*s} Q${1*s},0 0,${11*s}`,stroke:'#b9de9a','stroke-width':.8,fill:'none',opacity:.65})];
-    for(let j=-1;j<=1;j++){v.push(mk('path',{d:`M0,${j*5*s} q${4*s},${-2.5*s} ${6*s},${-5*s} M0,${j*5*s} q${-4*s},${-2.5*s} ${-6*s},${-5*s}`,stroke:'#a9d48a','stroke-width':.5,fill:'none',opacity:.5}))}
-    v.push(mk('ellipse',{cx:-2.5*s,cy:-4*s,rx:1.6*s,ry:4*s,fill:'#fff',opacity:.14}));return v};
-  /* Nutella που "τρέχει": συνεχές ζιγκ-ζαγκ περίχυμα, λιμνούλες στις στροφές, σταγόνες που κυλάνε και γυαλάδα που ρέει */
-  const chocPour=t=>{const L=layer('bqShadow'),rows=8,P=[],turns=[];
-    for(let i=0;i<rows;i++){const y=-60+i*(120/(rows-1)),h=Math.sqrt(Math.max(0,72*72-y*y))*R(.9,.97),dir=i%2?-1:1;
-      const a=[-h*dir,y+R(-2,2)],b=[h*dir,y+R(-2,2)];
-      P.push(a,[(-h*.35)*dir,y+R(-4,4)],[(h*.35)*dir,y+R(-4,4)],b);turns.push(b)}
-    let d=`M${P[0][0].toFixed(1)},${(P[0][1]*ry).toFixed(1)}`;
-    for(let j=1;j<P.length-1;j++){const q=P[j],nx=P[j+1];d+=` Q${q[0].toFixed(1)},${(q[1]*ry).toFixed(1)} ${((q[0]+nx[0])/2).toFixed(1)},${((q[1]+nx[1])/2*ry).toFixed(1)}`}
-    const e=P[P.length-1];d+=` L${e[0].toFixed(1)},${(e[1]*ry).toFixed(1)}`;
-    const rot=R(-22,-12),dur=Math.min(slot*.9,1.35),lin=g=>{g.firstChild.style.animationTimingFunction='linear';return g};
-    const line=(at,anim,dd,dl)=>lin(put(L,100,100,rot,[mk('path',Object.assign({d,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',pathLength:1},at))],t+(dl||0),anim,dd));
-    line({stroke:'#3a1a0a','stroke-width':8.5,'stroke-dasharray':1},'bqdraw',dur);
-    line({stroke:'#5a2c14','stroke-width':6,'stroke-dasharray':1},'bqdraw',dur,.02);
-    line({stroke:'#a8693f','stroke-width':1.6,'stroke-dasharray':1,opacity:.75,transform:'translate(-.7 -.9)'},'bqdraw',dur,.04);
-    const fl=put(L,100,100,rot,[mk('path',{d,fill:'none',stroke:'#e7b58a','stroke-width':1.5,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'.025 .095',opacity:.7,transform:'translate(-.7 -.9)'})],t+dur,'bqflow',3);
-    fl.firstChild.style.animationTimingFunction='linear';fl.firstChild.style.animationIterationCount='infinite';fl.firstChild.style.animationFillMode='none';
-    const c=Math.cos(rot/57.3),sn=Math.sin(rot/57.3),W=([x,y])=>[100+x*c-y*ry*sn,100+x*sn+y*ry*c];
-    turns.forEach((p,i)=>{const [x,y]=W(p),at=t+dur*((i+1)/rows);
-      put(L,x,y,0,[mk('path',{d:blobD(R(5.5,7)),fill:'#3f1d0b'}),mk('ellipse',{cx:-1.8,cy:-2,rx:2,ry:1.1,fill:'#c48a5c',opacity:.7})],at-.04,'bqpool',.45);
-      if(i%2===0){const len=R(9,15);
-        lin(put(L,x,y,0,[mk('path',{d:`M0,1 C${R(-1,1)},${len*.4} ${R(-1.5,1.5)},${len*.7} 0,${len}`,fill:'none',stroke:'#3f1d0b','stroke-width':3.6,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':1})],at+.1,'bqdraw',.9));
-        put(L,x,y+len+2,0,[mk('circle',{r:3,fill:'#3f1d0b'}),mk('circle',{cx:-.9,cy:-.9,r:.8,fill:'#d7a275',opacity:.8})],at+.85,'bqpool',.35)}});
-  };
-  const pine=()=>{const s=R(1.35,1.6);return [mk('path',{d:`M0,${-3.6*s} C${2.1*s},${-2.2*s} ${2*s},${2.4*s} 0,${3.3*s} C${-2*s},${2.4*s} ${-2.1*s},${-2.2*s} 0,${-3.6*s}Z`,fill:'url(#bqPine)',stroke:'#b88a4a','stroke-width':.3}),
-    mk('ellipse',{cx:0,cy:-3*s,rx:.7*s,ry:.5*s,fill:'#a87a3e',opacity:.55}),mk('ellipse',{cx:-.7*s,cy:-.6*s,rx:.5*s,ry:1.5*s,fill:'#fff',opacity:.45})]};
-  const kinds=[
-    [/ντομάτ|tomato/,t=>spread('url(#bqTom)',t,tomTex)],
-    [/λευκή σάλτσα|white sauce/,t=>spread('url(#bqWhite)',t)],
-    [/πέστο φιστ|pistachio pesto/,t=>spread('url(#bqPist)',t,(L,t)=>scatter(26,t+.3,68,crumb(['#7d9e3f','#a4bd5c'],.8,1.8),null))],
-    [/pesto|πέστο/,t=>spread('url(#bqPesto)',t,(L,t)=>scatter(30,t+.3,70,crumb(['#2f5718','#8bb25a','#e8d9a0'],.6,1.6),null))],
-    [/κρέμα nutella/,t=>spread('url(#bqNut)',t,swirl('#9a6440'))],
-    [/mascarpone|μασκαρπ/,t=>spreadDone?scatter(10,t,60,()=>[mk('path',{d:blobD(R(8,11)),fill:'url(#bqMasc)'})],'bqSoft'):spread('url(#bqMasc)',t,swirl('#fff'))],
-    [/^nutella/,t=>chocPour(t)],
-    [/κουκουν|pine nut/,t=>scatter(22,t,66,pine,'bqShadow',false,'bqfall')],
-    [/παρμεζ|parmesan/,t=>scatter(55,t,74,crumb(['#f7e6a8','#efd78a','#fff3c9'],.8,1.9),null,false,'bqfall')],
-    [/mozzarella|μοτσαρ/,t=>scatter(11,t,64,()=>[mk('path',{d:blobD(R(10,14)),fill:'url(#bqMoz)'}),mk('ellipse',{cx:R(-3,0),cy:R(-3,0),rx:R(2,4),ry:R(1.2,2.2),fill:'#fff',opacity:.55})],'bqSoft',true)],
-    [/στρατσ|stracc/,t=>scatter(9,t,60,()=>{const r=R(9,12),v=[mk('path',{d:blobD(r),fill:'url(#bqMoz)'})];
-      for(let j=0;j<3;j++){const a=R(0,6.283),d=r*R(.55,.8);v.push(mk('path',{d:blobD(r*R(.35,.5)),transform:`translate(${(Math.cos(a)*d).toFixed(1)} ${(Math.sin(a)*d).toFixed(1)})`,fill:'#fffaf0'}))}
-      for(let j=0;j<3;j++){const a=R(0,6.283);v.push(mk('path',{d:`M${(Math.cos(a)*r*.15).toFixed(1)},${(Math.sin(a)*r*.15).toFixed(1)} q${R(-2,2).toFixed(1)},${R(-2,2).toFixed(1)} ${(Math.cos(a)*r*.6).toFixed(1)},${(Math.sin(a)*r*.6).toFixed(1)}`,fill:'none',stroke:'#efe0c0','stroke-width':.6,'stroke-linecap':'round',opacity:.7}))}
-      v.push(mk('ellipse',{cx:-r*.3,cy:-r*.35,rx:r*.3,ry:r*.15,fill:'#fff',opacity:.85}));return v},'bqSoft',false)],
-    [/μανιτ|mushroom/,t=>scatter(11,t,64,()=>[mk('path',{d:'M-10,1 C-11,-8 11,-8 10,1 L4,1 L4.5,8 C4,10 -4,10 -4.5,8 L-4,1Z',fill:'url(#bqMush)',stroke:'#7a5435','stroke-width':1.1}),mk('path',{d:'M-7,0 C-7,-5 7,-5 7,0',fill:'none',stroke:'#f1e2c8','stroke-width':.8,opacity:.7})])],
-    [/τρούφ|truffle|ελαιόλαδ|olive oil/,t=>{const L=layer();for(let k=0;k<4;k++){const y=-40+k*26,c=/τρούφ|truffle/.test(t)?'#c79a2e':'#e2b84b';
-      put(L,100,100+y*ry,R(-12,12),[mk('path',{d:`M-62,0 C-40,-10 -20,10 0,0 C20,-10 40,10 62,0`,fill:'none',stroke:'#d9ad3c','stroke-width':1.8,'stroke-linecap':'round',opacity:.85,pathLength:1,'stroke-dasharray':1})],t+k*.12,'bqdraw',.55)}}],
-    [/spianata|σπιανάτ/,t=>scatter(9,t,62,()=>{const v=[mk('circle',{r:R(8.5,10),fill:'url(#bqSal)'})];for(let j=0;j<5;j++)v.push(mk('circle',{cx:R(-5,5),cy:R(-5,5),r:R(.7,1.4),fill:'#f2cfbf',opacity:.9}));return v},'bqShadow',true)],
-    [/chilli/,t=>scatter(12,t,64,()=>[mk('path',{d:'M0,-5 C4,-1 4,4 0,5 C-4,4 -4,-1 0,-5Z',fill:'#c83a12'}),mk('ellipse',{cx:-1,cy:-1,rx:.9,ry:1.6,fill:'#fff',opacity:.55})],'bqShadow')],
-    [/μορταδ|mortadel/,t=>scatter(6,t,54,()=>{const v=[mk('path',{d:'M-16,0 C-16,-10 16,-12 16,-1 C14,6 6,4 0,10 C-8,12 -16,8 -16,0Z',fill:'url(#bqMort)',stroke:'#c97f79','stroke-width':.8})];for(let j=0;j<6;j++)v.push(mk('circle',{cx:R(-10,10),cy:R(-6,6),r:R(.8,1.6),fill:'#fff6f2',opacity:.9}));return v},'bqShadow',true)],
-    [/φιστίκ|pistachio/,t=>scatter(34,t,68,()=>{const r=R(2.3,3.6),c=['#9ccc4e','#b2d963','#c4e27a','#86bb3c'][(rnd()*4)|0],v=[mk('path',{d:`M${-r},${-r*.3} L${-r*.2},${-r} L${r*.9},${-r*.5} L${r},${r*.4} L${r*.1},${r} L${-r*.8},${r*.6}Z`,fill:c,stroke:'#3f5c18','stroke-width':.45})];
-      if(rnd()<.45)v.push(mk('path',{d:`M${-r},${-r*.3} L${-r*.2},${-r} L${r*.2},${-r*.8}`,fill:'none',stroke:rnd()<.5?'#7a3b52':'#8c6a3e','stroke-width':1,'stroke-linecap':'round'}));
-      v.push(mk('circle',{cx:-r*.3,cy:-r*.3,r:r*.28,fill:'#f0f8c8',opacity:.7}));return v},'bqShadow',false,'bqfall')],
-    [/rib eye/,t=>scatter(6,t,54,()=>{const w=R(13,15.5),h=R(8.5,10),sk=R(-2,2);
-      const d=`M${-w},${-h*.35} C${-w*.6},${-h*1.05} ${w*.4},${-h*1.1+sk} ${w},${-h*.5} C${w*1.12},${h*.1} ${w*.8},${h*.95} ${w*.2},${h} C${-w*.4},${h*1.05} ${-w*1.1},${h*.6} ${-w},${-h*.35}Z`;
-      const v=[mk('path',{d,fill:'url(#bqRib)',stroke:'#3a1a0b','stroke-width':.9})];
-      v.push(mk('path',{d:`M${-w*.55},${R(-1,1)} C${-w*.2},${R(-3,-1)} ${w*.2},${R(1,3)} ${w*.6},${R(-1,1)}`,fill:'none',stroke:'#f8e3d8','stroke-width':.9,opacity:.75,'stroke-linecap':'round'}));
-      v.push(mk('path',{d:`M${-w*.4},${h*.3} C${-w*.1},${h*.5} ${w*.2},${h*.15} ${w*.45},${h*.4}`,fill:'none',stroke:'#f8e3d8','stroke-width':.6,opacity:.55,'stroke-linecap':'round'}));
-      v.push(mk('ellipse',{cx:-w*.25,cy:-h*.35,rx:w*.3,ry:h*.14,fill:'#fff',opacity:.16}));
-      for(let j=0;j<6;j++)v.push(mk('circle',{cx:R(-w*.7,w*.7),cy:R(-h*.5,h*.5),r:R(.3,.6),fill:rnd()<.5?'#fff':'#2a1206',opacity:.6}));return v},'bqShadow')],
-    [/κιμά|angus/,t=>scatter(26,t,68,()=>{const v=[];for(let j=0;j<3;j++)v.push(mk('circle',{cx:R(-3,3),cy:R(-3,3),r:R(1.8,3),fill:rnd()<.5?'#6a4330':'#4c2e1f'}));return v},'bqShadow')],
-    [/ροζ πιπ|pink pepper/,t=>scatter(22,t,70,()=>[mk('circle',{r:R(1.3,2),fill:'#c9455e'}),mk('circle',{cx:-.5,cy:-.5,r:.5,fill:'#fff',opacity:.6})],'bqShadow',false,'bqfall')],
-    [/προσούτ|prosciutto/,t=>scatter(7,t,58,()=>[mk('path',{d:'M-17,-3 C-9,-9 -1,2 8,-5 C12,-7 17,-3 17,2 C9,7 0,-3 -8,5 C-12,7 -17,3 -17,-3Z',fill:'#d4766f'}),mk('path',{d:'M-15,-2 C-8,-7 0,3 8,-3',fill:'none',stroke:'#f6d6cc','stroke-width':1.6,opacity:.8})],'bqShadow')],
-    [/ρόκα|rocket|arugula/,t=>scatter(15,t,66,()=>[mk('path',{d:'M0,-12 L3,-8 L6,-9 L4,-4 L7,-3 L3,1 L5,4 L1,5 L0,12 L-1,5 L-5,4 L-3,1 L-7,-3 L-4,-4 L-6,-9 L-3,-8Z',fill:'url(#bqRuc)'})],'bqShadow')],
-    [/βασιλ|basil/,t=>scatter(7,t,60,basil,'bqShadow')],
-  ];
-  const POST=/προσούτ|prosciutto|μορταδ|mortadel|ρόκα|rocket|στρατσ|stracc|φιστίκ|ροζ πιπ|τρούφ|ελαιόλαδ|chilli|nutella|mascarpone|μασκαρπ|κουκουν|pine nut|rib eye/;
-  const phase=p=>{const l=p.toLowerCase();return /φιστίκι αιγ|aegina pist/.test(l)?4:POST.test(l)?3:/σάλτσα|pesto|πέστο/.test(l)?0:/παρμεζ|mozzarella|μοτσαρ/.test(l)?1:2};
-  const seq=parts.map((p,i)=>({p,i,ph:phase(p)})).sort((a,b)=>a.ph-b.ph||a.i-b.i);
-  const say=(txt,t)=>setTimeout(()=>{if(tok!==buildTok)return; lbl.textContent=txt; lbl.classList.remove('in'); void lbl.offsetWidth; lbl.classList.add('in')},t*1000);
-  const BAKE=.85; let t=T0, baked=false;
-  const bake=()=>{baked=true; const tb=t;
-    const heat=layer(); put(heat,100,100,0,[mk('ellipse',{rx:97,ry:97*ry,fill:'url(#bqHeat)'})],tb,'bqheat',BAKE+.2);
-    setTimeout(()=>{if(tok===buildTok)svg.classList.add('baking')},tb*1000);
-    say(en?'🔥 Baking in the fire':'🔥 Ψήσιμο στη φωτιά',tb); t+=BAKE};
-  seq.forEach(({p,i,ph})=>{
-    if(ph>=3&&!baked) bake();
-    const k=kinds.find(([re])=>re.test(p.toLowerCase())); if(k)k[1](t);
-    say('+ '+((enParts&&enParts[i])||p),t); t+=slot;
+  const labels={}; parts.forEach((p,i)=>{labels[i]='+ '+((enParts&&enParts[i])||p)});
+  const css=cv.getBoundingClientRect().width||300, N=Math.max(320,Math.min(680,Math.round(css*Math.min(2,window.devicePixelRatio||1))));
+  stage.classList.add('building');
+  const say=txt=>{if(tok!==buildTok||!txt)return; lbl.textContent=txt; lbl.classList.remove('in'); void lbl.offsetWidth; lbl.classList.add('in')};
+  BQPizza.play(cv,{id,kind:id.startsWith('pn-')?'pinsa':'pizza',N,parts},{
+    labels, bakeLabel:en?'🔥 Baking in the fire':'🔥 Ψήσιμο στη φωτιά', onLabel:say,
+    onDone:()=>{if(tok===buildTok)lbl.classList.remove('in')} /* η πίτσα μένει ζωγραφισμένη στο τέλος (όχι φωτογραφία) */
   });
-  if(!baked) bake();
-  const END=Math.max(t+.15,4.3)*1000;
-  setTimeout(()=>{if(tok!==buildTok)return; lbl.classList.remove('in'); /* η ζωγραφισμένη πίτσα μένει στο τέλος (όχι φωτογραφία) */},END);
 }
 
 const actIdx={pizza:0,pinsa:0};
 function renderPicker(){
   const p=$('picker'); const items=MENUS[tab].items;
   if(actIdx[tab]>=items.length) actIdx[tab]=0;
-  p.innerHTML=`<div class="show"><div class="show-stage building"><div class="show-disc"></div><img class="show-img" alt=""><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="show-step"></div><button type="button" class="show-nav prv" aria-label="‹">‹</button><button type="button" class="show-nav nxt" aria-label="›">›</button></div><div class="show-info"></div><div class="show-strip" tabindex="0" aria-label="${items.length}"></div><p class="show-hint">${lang==='en'?'Scroll or swipe to browse':'Κάνε scroll ή σύρε για να δεις όλες'}</p></div>`;
+  p.innerHTML=`<div class="show"><div class="show-stage building"><div class="show-disc"></div><img class="show-img" alt=""><canvas class="show-build" aria-hidden="true"></canvas><div class="show-step"></div><button type="button" class="show-nav prv" aria-label="‹">‹</button><button type="button" class="show-nav nxt" aria-label="›">›</button></div><div class="show-info"></div><div class="show-strip" tabindex="0" aria-label="${items.length}"></div><p class="show-hint">${lang==='en'?'Scroll or swipe to browse':'Κάνε scroll ή σύρε για να δεις όλες'}</p></div>`;
   const stage=p.querySelector('.show-stage'),img=p.querySelector('.show-img'),info=p.querySelector('.show-info'),strip=p.querySelector('.show-strip');
   items.forEach(([id,n],i)=>{
     const c=document.createElement('button'); c.type='button'; c.className='show-card'; c.dataset.i=i;
-    c.innerHTML=`<img src="${PIZZA_IMGS[id]||''}" alt="${n}" loading="lazy"><span>${n}</span><em class="bdg"></em>`;
+    c.innerHTML=`<img src="${PIZZA_THUMBS[id]||PIZZA_IMGS[id]||''}" alt="${n}" loading="lazy"><span>${n}</span><em class="bdg"></em>`;
     c.onclick=()=>go(i,true); strip.appendChild(c);
   });
   let timer=null, lock=false;
@@ -1214,7 +1056,7 @@ function renderPicker(){
     if(ch) setImg(); infoR(); badges();
     if(scroll){const c=strip.children[i]; lock=true; strip.scrollTo({left:c.offsetLeft-(strip.clientWidth-c.clientWidth)/2,behavior:'smooth'}); setTimeout(()=>lock=false,500);}
   }
-  img.src=PIZZA_IMGS[items[actIdx[tab]][0]]||''; infoR(); badges();
+  if(!window.BQPizza) img.src=PIZZA_IMGS[items[actIdx[tab]][0]]||''; infoR(); badges();
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setImg()}},{threshold:.6});io.observe(stage)}
   requestAnimationFrame(()=>{const c=strip.children[actIdx[tab]]; if(c) strip.scrollLeft=c.offsetLeft-(strip.clientWidth-c.clientWidth)/2;});
   strip.addEventListener('scroll',()=>{ if(lock) return; clearTimeout(timer); timer=setTimeout(()=>{
@@ -1242,7 +1084,7 @@ function totals(){
 }
 function summary(){
   const t=totals();
-  const lines = ALL.filter(([id])=>qty[id]).map(([id,n,,p,type])=>`<div class="sl"><span>${qty[id]} × ${type} ${n}</span><b>${eur(qty[id]*priceOf(id))}</b></div>`).join('');
+  const lines = ALL.filter(([id])=>qty[id]).map(([id,n,,p,type])=>`<div class="sl"><span class="sl-n">${PIZZA_THUMBS[id]?`<img class="sl-ic" src="${PIZZA_THUMBS[id]}" alt="" loading="lazy">`:''}<span>${qty[id]} × ${type} ${n}</span></span><b>${eur(qty[id]*priceOf(id))}</b></div>`).join('');
   $('sumItems').innerHTML = (lines || `<div class="empty">${tr('noItems')}</div>`);
   $('liveP').textContent = eur(CONFIG.live);
   $('helpP').textContent = t.helpers ? eur(t.help) : '—';
@@ -1549,6 +1391,7 @@ b.addEventListener('click',function(){var o=c.classList.toggle('open');b.setAttr
 b.textContent=(document.documentElement.lang==='en')?(o?'Show less':'Read the full story'):(o?'Λιγότερα':'Διάβασε όλη την ιστορία');
 if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});})();
 </script>
+<script src="assets/pizza-real.js?v=1" defer></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
