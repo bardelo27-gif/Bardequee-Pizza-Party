@@ -142,7 +142,7 @@ textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-rad
   <div class="up" id="upcoming"></div>
   <h3>Αναμονή πελάτη</h3>
   <div id="waiting"></div>
-  <h3>Ολοκληρωμένα</h3>
+  <h3 id="doneH">Ολοκληρωμένα</h3>
   <div id="doneList"></div>
 </div>
 
@@ -271,7 +271,7 @@ function renderHome(){
   const income=ITEMS.filter(b=>b.paid!=null&&(b.date||'').slice(0,7)===month).reduce((a,b)=>a+num(b.paid),0);
   const open=ITEMS.filter(b=>stage(b)==='offer_sent').reduce((a,b)=>a+b.gross,0);
   const unpaid=DOCS.filter(x=>x.type==='inv'&&x.status!=='paid').reduce((a,x)=>a+num(x.amount),0);
-  $('kpis').innerHTML=`<div class="kpi"><small>Περιμένουν εσένα</small><b>${todos.length}</b></div><div class="kpi"><small>Επόμενο πάρτι</small><b>${fut[0]?rel(fut[0].date):'—'}</b></div><div class="kpi"><small>Εισπράξεις μήνα</small><b>${eur(income)}</b></div><div class="kpi"><small>Ανοιχτές προσφορές</small><b>${eur(open)}</b></div><div class="kpi"><small>Απλήρωτα τιμολόγια</small><b style="color:var(--warn)">${eur(unpaid)}</b></div>`;
+  $('kpis').innerHTML=`<div class="kpi"><small>Περιμένουν εσένα</small><b>${todos.length}</b></div><div class="kpi"><small>Επόμενο πάρτι</small><b>${fut[0]?rel(fut[0].date):'—'}</b></div><div class="kpi"><small>Εισπράξεις μήνα</small><b>${eur(income)}</b></div><div class="kpi"><small>Ανοιχτές προσφορές</small><b>${eur(open)}</b></div><div class="kpi" style="cursor:pointer" onclick="document.getElementById('doneH').scrollIntoView({behavior:'smooth'})"><small>Ολοκληρωμένα ↓</small><b style="color:var(--ok)">${ITEMS.filter(b=>stage(b)==='done').length}</b></div><div class="kpi"><small>Απλήρωτα τιμολόγια</small><b style="color:var(--warn)">${eur(unpaid)}</b></div>`;
   $('todos').innerHTML=todos.length?todos.map(({b,n})=>todoHtml(b,n)).join(''):'<div class="empty">Τίποτα δεν περιμένει. 👌</div>';
   const w=soft.map(({b,n})=>todoHtml(b,n)).concat(L.filter(b=>stage(b)==='offer_sent'&&!need(b)).map(b=>todoHtml(b,{ic:'⏱',t:'Η προσφορά στάλθηκε '+rel((b.offer.sent_at||'').slice(0,10)),a:[['Άνοιγμα','open','ghost']]})));
   $('waiting').innerHTML=w.join('')||'<div class="empty">Καμία προσφορά σε αναμονή.</div>';
