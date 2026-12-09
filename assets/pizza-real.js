@@ -188,26 +188,26 @@ function dough(sh, seed, baked) {
   const posAt = (th, t) => { const rr = sh.edge(th) - t * rim; return [cx + Math.cos(th) * rr, cy + Math.sin(th) * rr]; };
   if (baked) {
     // φουσκάλες (blisters): στην κόρα, λίγες στο κέντρο
-    const nBl = sh.pinsa ? 62 : 58;
+    const nBl = sh.pinsa ? 80 : 78;
     for (let k = 0; k < nBl + 18; k++) {
       const th = r() * TAU, centre = k >= nBl, t = centre ? 1.6 + r() * 5 : 0.1 + Math.pow(r(), 1.2) * 0.95;
       const [px, py] = posAt(th, t), rb = (centre ? 2.2 + r() * 4 : 3 + Math.pow(r(), 2.2) * 13) * S, hb = rb * (0.4 + r() * 0.55);
       stamp(px, py, rb, (i, d) => { const v = 1 - (d / rb) * (d / rb); b.H[i] += hb * v * Math.sqrt(v); BL[i] = Math.max(BL[i], v * (hb > 4.5 * S ? 1 : 0.45)); });
     }
     // leopard: κουκκίδες σε "σμήνη" (πυκνότερα όπου χτύπησε η φλόγα), διαφορετικά μεγέθη
-    const nSp = sh.pinsa ? 200 : 340;
+    const nSp = sh.pinsa ? 430 : 720;
     for (let k = 0, made = 0; k < nSp * 3 && made < nSp; k++) {
       const th = r() * TAU, u = r();
       const t = u < 0.78 ? 0.18 + (r() + r()) * 0.36 : u < 0.92 ? r() * 0.16 : 1.4 + r() * 6;
       const [px, py] = posAt(th, t);
-      const dens = nz(px * 0.25 + o2, py * 0.25 + o2); if (r() > sstep(0.28, 0.7, dens) * 0.95 + 0.06) continue;
+      const dens = nz(px * 0.25 + o2, py * 0.25 + o2); if (r() > sstep(0.2, 0.62, dens) * 0.8 + 0.22) continue;
       made++;
-      const ctr = t > 1.3; let rs = (0.7 + Math.pow(r(), 3.4) * 5) * S; if (!ctr && r() < 0.07) rs = (5 + r() * 9) * S; if (ctr) rs = (1 + r() * 2.2) * S;
-      const inten = (0.6 + r() * 0.4) * (ctr ? 0.55 : 1), so = r() * 256, el = ctr ? 1 : 1 + r() * 0.8, ra = r() * TAU, ca = Math.cos(ra), sa = Math.sin(ra);
+      const ctr = t > 1.3; let rs = (0.9 + Math.pow(r(), 2.6) * 5.5) * S; if (!ctr && r() < 0.12) rs = (5 + r() * 9) * S; if (ctr) rs = (1 + r() * 2.2) * S;
+      const inten = (0.72 + r() * 0.28) * (ctr ? 0.55 : 1), so = r() * 256, el = ctr ? 1 : 1 + r() * 0.8, ra = r() * TAU, ca = Math.cos(ra), sa = Math.sin(ra);
       stamp(px, py, rs * 3 * el, (i, d, x, y) => {
         const dx = x + 0.5 - px, dy = y + 0.5 - py, uu = (dx * ca + dy * sa) / el, vv = -dx * sa + dy * ca;
         const q = Math.hypot(uu, vv) / rs * (1 + (nz(so + x * 1.1, so + y * 1.1) - 0.5) * 1.4);
-        const core = sstep(1.05, 0.4, q) * inten, halo = sstep(3, 0.9, q) * 0.75;
+        const core = sstep(1.08, 0.38, q) * inten, halo = sstep(3.1, 0.9, q) * 0.85;
         if (core > C[i]) C[i] = core; if (halo > HL[i]) HL[i] = halo; b.H[i] += core * 0.7 * S;
       });
     }
@@ -237,8 +237,8 @@ function dough(sh, seed, baked) {
       c = brn < 0.5 ? mix3(cream, gold, brn * 2) : mix3(gold, brown, (brn - 0.5) * 2);
       const sp = nzh(x * 3.6 + o2, y * 3.6 + o1); // πιτσιλιές από ελαφρύ κάψιμο
       if (sp > 0.7) c = mix3(c, [0.4, 0.22, 0.09], sstep(0.7, 0.86, sp) * 0.6);
-      c = mix3(c, halo, HL[i] * 0.7);
-      const cc = Math.max(C[i], sstep(0.5, 0.95, BL[i]) * 0.9);
+      c = mix3(c, halo, HL[i] * 0.85);
+      const cc = Math.max(C[i], sstep(0.42, 0.9, BL[i]) * 0.95);
       const cn = 0.7 + 0.6 * nzh(x * 2.2 + o1, y * 2.2 + o2);
       c = mix3(c, [charc[0] * cn, charc[1] * cn, charc[2] * cn], cc);
       const fl = nzh(x * 2.9 + o1, y * 2.9 + o2); if (t < 0.5 && fl > 0.78) c = mix3(c, [0.95, 0.92, 0.86], sstep(0.78, 0.9, fl) * 0.6 * (1 - cc));
@@ -646,7 +646,12 @@ function parse(parts) {
     if (!t) return;
     out.push({ type: t[1], i, ph: PHASE[t[1]] == null ? 3 : PHASE[t[1]] });
   });
-  return out.sort((a, b) => a.ph - b.ph || a.i - b.i);
+  out.sort((a, b) => a.ph - b.ph || a.i - b.i);
+  // γλυκιά πίτσα (μασκαρπόνε + Nutella χωρίς κρέμα από κάτω): πρώτα άπλωμα Nutella, μετά μασκαρπόνε, και από πάνω περίχυμα Nutella
+  const nut = out.find(s => s.type === 'nutella'), masc = out.findIndex(s => s.type === 'mascarpone');
+  if (nut && masc >= 0 && !out.some(s => s.type === 'nutcream')) out.splice(masc, 0, { type: 'nutcream', i: nut.i, ph: 3, extra: true });
+  out.forEach((s, k) => { s.k = k; });
+  return out;
 }
 
 /* ---------- διάταξη: συμμετρικά δαχτυλίδια + κέντρο ή ηλίανθος ---------- */
@@ -710,7 +715,7 @@ async function build(spec, emit, ctl) {
   const rot0 = r() * TAU, inn = spec.kind === 'pinsa' ? 0.8 : 0.86;
   const items = [];
   let A = { sauceRaw };
-  const ser = async it => ({ i: it.step.i, type: it.type, anim: it.anim, post: it.post, shadowed: !!it.shadowed, width: it.width || 0, paths: it.paths || null,
+  const ser = async it => ({ k: it.step.k, type: it.type, anim: it.anim, post: it.post, shadowed: !!it.shadowed, width: it.width || 0, paths: it.paths || null,
     canvas: it.canvas ? await out(it.canvas) : null,
     pieces: it.pieces ? await Promise.all(it.pieces.map(async p => ({ x: p.x, y: p.y, raw: { c: await out(p.raw.c), ox: p.raw.ox, oy: p.raw.oy } }))) : null });
   let bakedC = null;
@@ -807,7 +812,7 @@ async function build(spec, emit, ctl) {
         it.anim = 'draw';
         const isN = s.type === 'nutella', paths = [];
         if (isN) {
-          const rows = 6.5, rotN = -0.35 + (r() - 0.5) * 0.2, pts = [];
+          const rows = 6, rotN = -0.35 + (r() - 0.5) * 0.2, pts = [];
           for (let j = 0; j <= 520; j++) {
             const t = j / 520, yy = -0.74 + 1.48 * t + Math.sin(t * 23 + 1.3) * 0.012;
             const half = Math.sqrt(Math.max(0, 0.86 * 0.86 - yy * yy)) * 0.94;
@@ -816,9 +821,9 @@ async function build(spec, emit, ctl) {
           }
           const cr = Math.cos(rotN), sr = Math.sin(rotN), Rx = sh.inner(0), Ry = sh.inner(Math.PI / 2);
           paths.push(pts.map(([x, yy, j]) => [sh.cx + (x * cr - yy * sr) * Rx, sh.cy + (x * sr + yy * cr) * Ry, 0.75 + 0.5 * nz(j * 0.05 + 9, 3.3)]));
-          const L = tubeLayer(sh, paths, 7 * S, [0.2, 0.09, 0.04], 1, 0.7, 1.2);
+          const L = tubeLayer(sh, paths, 9.5 * S, [0.16, 0.07, 0.03], 1, 0.75, 1.3);
           it.canvas = toCanvas(shade(L, { sh2: 70 }));
-          it.width = 8 * S;
+          it.width = 10 * S;
         } else {
           for (let k = 0; k < 3; k++) {
             const pts = [], ph = r() * TAU, y0 = -0.45 + k * 0.45;
@@ -947,7 +952,7 @@ function play(canvas, spec, opts) {
   run.stop = request(spec, (stage, p) => {
     if (run.cancelled) return;
     if (stage === 'dough') { A.sh = E.shapeFromInfo(p.shape); A.doughRaw = p.doughRaw; }
-    if (stage === 'pre' || stage === 'post') p.items.forEach(it => { A.items[it.i] = it; });
+    if (stage === 'pre' || stage === 'post') p.items.forEach(it => { A.items[it.k] = it; });
     if (stage === 'baked') A.baked = p.baked;
     if (stage === 'post') { A.final = p.final; if (reduce) { drawFinal(); RUNS.delete(canvas); opts.onEnd && opts.onEnd(); } }
     A.ready[stage] = true;
@@ -966,7 +971,7 @@ function play(canvas, spec, opts) {
     ctx.drawImage(spr.c, -spr.ox, -spr.oy); ctx.restore();
   }
   function drawItem(ctx, Ev, k, final) {
-    const it = A.items[Ev.step.i]; if (!it) return;
+    const it = A.items[Ev.step.k]; if (!it) return;
     if (it.anim === 'ladle') {
       if (final || k >= 1) { ctx.drawImage(it.canvas, 0, 0); return; }
       const e = easeOut(clamp(k, 0, 1));
