@@ -241,6 +241,13 @@ section{position:relative}
 .bot{display:none}
 .algy{display:flex;gap:26px;padding:6px 0 4px}.algy label{display:flex;align-items:center;gap:8px;font-size:16px;letter-spacing:0;text-transform:none;color:inherit;margin:0;cursor:pointer}.algy input{width:18px;height:18px;accent-color:var(--gold);margin:0}
 #allergyTxt{display:none;margin-top:10px}
+.inv-box{margin-top:16px;padding:2px 18px 20px;border:1px solid rgba(212,175,55,.35);border-radius:6px}
+.inv-box[hidden]{display:none!important}
+.inv-p{margin:16px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.field .inv-up{display:flex;flex-direction:column;gap:6px;align-items:center;margin:4px 0 0;padding:16px;border:1px dashed rgba(212,175,55,.55);border-radius:6px;cursor:pointer;font-size:15px;letter-spacing:0;text-transform:none;color:inherit;text-align:center;transition:.25s}
+.field .inv-up:hover{border-color:var(--gold);background:rgba(212,175,55,.06)}
+.inv-up input{display:none}
+.inv-up em{font-style:normal;color:var(--gold);font-size:14px;word-break:break-all}
 
 .done{display:none;text-align:center;padding:110px 30px;border:1px solid var(--gold);margin-top:80px;background:linear-gradient(170deg,#12100b,#080807)}
 .done h3{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,70px);margin:18px 0}
@@ -634,6 +641,24 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div class="field"><label>Email *</label><input autocomplete="email" id="email" type="email"/></div>
 <div class="field"><label data-i18n="l_venue">Χώρος event (διεύθυνση)</label><input id="venue"/></div>
 </div>
+<div class="field"><label data-i18n="l_doc">Παραστατικό *</label><div class="algy"><label><input checked="" name="doc" type="radio" value="receipt"/> <span data-i18n="doc_r">Απόδειξη</span></label><label><input name="doc" type="radio" value="invoice"/> <span data-i18n="doc_i">Τιμολόγιο</span></label></div></div>
+<div class="inv-box" id="invBox" hidden>
+<p class="inv-p" data-i18n="inv_p">Συμπλήρωσε τα στοιχεία τιμολογίου <b>ή</b> ανέβασε μια φωτογραφία ή ένα αρχείο με αυτά.</p>
+<div class="row">
+<div class="field"><label data-i18n="l_company">Επωνυμία *</label><input autocomplete="organization" id="invCompany"/></div>
+<div class="field"><label data-i18n="l_afm">ΑΦΜ *</label><input id="invAfm" inputmode="numeric" maxlength="14"/></div>
+</div>
+<div class="row">
+<div class="field"><label data-i18n="l_doy">ΔΟΥ</label><input id="invDoy"/></div>
+<div class="field"><label data-i18n="l_invaddr">Διεύθυνση έδρας</label><input id="invAddr"/></div>
+</div>
+<div class="row">
+<div class="field"><label data-i18n="l_activity">Δραστηριότητα</label><input id="invAct"/></div>
+<div class="field"><label data-i18n="l_invemail">Email για το τιμολόγιο</label><input id="invEmail" type="email"/></div>
+</div>
+<div class="field"><label data-i18n="l_invfile">Ή ανέβασε φωτογραφία / αρχείο με τα στοιχεία</label>
+<label class="inv-up"><input accept="image/*,application/pdf" id="invFile" type="file"/><span data-i18n="inv_pick">📎 Επιλογή φωτογραφίας ή PDF (έως 10 MB)</span><em id="invFileName"></em></label></div>
+</div>
 <label class="bot"><input id="botcheck" type="checkbox"/> bot</label>
 <button class="submit" id="submit" type="button" data-i18n="submit">Αποστολή αιτήματος</button>
 </div>
@@ -787,6 +812,13 @@ const cursor = new Date(); cursor.setDate(1);
 
 /* ---------- Language (EL / EN) ---------- */
 const I18N_EN = {"mt_book": "Booking", "how_p": "From booking to the last pizza, everything stays simple. You enjoy your guests.", "how1_h": "Pick your date", "how1_p": "Choose the day, time and number of guests. The calculator tells you how many pizzas you need.", "how2_h": "Build your menu", "how2_p": "Neapolitan pizza and Pinsa Romana, with dough fermented for 96 hours. You get an email with your quote.", "how3_h": "We bake live", "how3_p": "We bring the oven to your place and bake in front of your guests.", "how_menu": "See the menu", "story_more": "Read the full story", "story_less": "Show less", "nav_how": "How it works", "nav_menu": "Menu", "calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_men": "Men", "calc_women": "Women", "calc_kids": "Children", "calc_note": "Estimate only: 1 pizza per man, ½ pizza per woman, 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. Fire, dough and people become the heart of your event.", "hero_cta": "Book a date", "story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardeque</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardeque on Instagram.", "book_p": "Pick an available date, build your menu and send your request. After sending, you will receive an email with your quote. Booking takes just a few steps, and final confirmation follows once we’ve reviewed your event.", "step1": "Date", "step2": "Menu", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "★ Leave us a Google review", "vatnote": "<b>Pricing note:</b> All prices shown exclude VAT. VAT at 24% is calculated separately and added only to the Grand Total.", "foot_p": "Live Pizza &amp; Pinsa Romana cooking experience for private &amp; corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›"};
+Object.assign(I18N_EN, {
+  l_doc: "Receipt or invoice *", doc_r: "Receipt", doc_i: "Invoice",
+  inv_p: "Fill in your invoice details <b>or</b> upload a photo or a file with them.",
+  l_company: "Company name *", l_afm: "VAT number *", l_doy: "Tax office", l_invaddr: "Registered address",
+  l_activity: "Business activity", l_invemail: "Email for the invoice",
+  l_invfile: "Or upload a photo / file with the details", inv_pick: "📎 Choose a photo or PDF (up to 10 MB)"
+});
 const T = {
   el:{noDate:'Δεν έχει επιλεγεί ημερομηνία',noItems:'Δεν έχουν επιλεγεί πίτσες ακόμη.',helpName:'Βοηθητικό προσωπικό',busy:'Κλεισμένη ημερομηνία',tag:'Κλεισμένη',
       dow:['ΔΕ','ΤΡ','ΤΕ','ΠΕ','ΠΑ','ΣΑ','ΚΥ'],less:'λιγότερα',more:'περισσότερα',sending:'Αποστολή…',submit:'Αποστολή αιτήματος',
@@ -1257,6 +1289,40 @@ document.querySelectorAll('input[name=algy]').forEach(r=>r.addEventListener('cha
   $('allergyTxt').style.display=y?'block':'none'; if(y) $('allergyTxt').focus();
 }));
 
+/* ---------- Απόδειξη / Τιμολόγιο ---------- */
+Object.assign(T.el,{eInv:'Για τιμολόγιο συμπλήρωσε Επωνυμία και ΑΦΜ ή ανέβασε φωτογραφία/αρχείο με τα στοιχεία.',eAfm:'Ο ΑΦΜ πρέπει να έχει 9 ψηφία.',eFile:'Το αρχείο πρέπει να είναι φωτογραφία ή PDF έως 10 MB.'});
+Object.assign(T.en,{eInv:'For an invoice, fill in company name and VAT number, or upload a photo/file with the details.',eAfm:'The Greek VAT number (ΑΦΜ) has 9 digits.',eFile:'The file must be a photo or PDF up to 10 MB.'});
+const docType=()=>(document.querySelector('input[name=doc]:checked')||{}).value||'receipt';
+document.querySelectorAll('input[name=doc]').forEach(r=>r.addEventListener('change',()=>{$('invBox').hidden=docType()!=='invoice'}));
+$('invFile').addEventListener('change',()=>{const f=$('invFile').files[0];$('invFileName').textContent=f?'✓ '+f.name:''});
+const invVal=id=>$(id).value.trim();
+function invErrors(){
+  if(docType()!=='invoice') return [];
+  const e=[], f=$('invFile').files[0], afm=invVal('invAfm').replace(/\s/g,'').replace(/^EL/i,'');
+  if(!f && !(invVal('invCompany') && afm)) e.push(tr('eInv'));
+  if(afm && /^\d+$/.test(afm) && afm.length!==9) e.push(tr('eAfm'));
+  if(f && (f.size>10*1024*1024 || !/^(image\/|application\/pdf)/.test(f.type))) e.push(tr('eFile'));
+  return e;
+}
+function invText(){
+  if(docType()!=='invoice') return 'Παραστατικό: Απόδειξη';
+  const f=$('invFile').files[0];
+  return ['Παραστατικό: ΤΙΜΟΛΟΓΙΟ',
+    invVal('invCompany')&&'Επωνυμία: '+invVal('invCompany'), invVal('invAfm')&&'ΑΦΜ: '+invVal('invAfm'),
+    invVal('invDoy')&&'ΔΟΥ: '+invVal('invDoy'), invVal('invAddr')&&'Διεύθυνση έδρας: '+invVal('invAddr'),
+    invVal('invAct')&&'Δραστηριότητα: '+invVal('invAct'), invVal('invEmail')&&'Email τιμολογίου: '+invVal('invEmail'),
+    f&&'Ανέβηκε αρχείο με στοιχεία: '+f.name].filter(Boolean).join('\n');
+}
+async function saveInvoice(id){
+  const fd=new FormData(); fd.append('b',id); fd.append('doc',docType());
+  if(docType()==='invoice'){
+    fd.append('company',invVal('invCompany')); fd.append('afm',invVal('invAfm')); fd.append('doy',invVal('invDoy'));
+    fd.append('address',invVal('invAddr')); fd.append('activity',invVal('invAct')); fd.append('inv_email',invVal('invEmail'));
+    const f=$('invFile').files[0]; if(f) fd.append('file',f,f.name);
+  }
+  try{const r=await fetch(CONFIG.supabaseUrl+'/functions/v1/invoice-upload',{method:'POST',body:fd});return r.ok}catch(e){return false}
+}
+
 $('submit').onclick = async ()=>{
   const err=[];
   if(!selected) err.push(tr('eDate'));
@@ -1266,6 +1332,7 @@ $('submit').onclick = async ()=>{
   if(!/^\S+@\S+\.\S+$/.test($('email').value.trim())) err.push(tr('eEmail'));
   const alg=document.querySelector('input[name=algy]:checked');
   if(!alg) err.push(tr('eAlg')); else if(alg.value==='yes' && !$('allergyTxt').value.trim()) err.push(tr('eAlgTxt'));
+  err.push(...invErrors());
   $('err').textContent = err.join('\n'); if(err.length) return;
 
   $('submit').disabled=true; $('submit').textContent=tr('sending');
@@ -1279,7 +1346,9 @@ $('submit').onclick = async ()=>{
   if(!r.ok){ $('err').textContent = r.conflict?tr('eTaken'):tr('eFail'); reset(); await loadAvailability(); return; }
   blocked.add(selected);
 
-  const text=orderText(id,t);
+  const invOk = await saveInvoice(id);
+  const invNote = invText() + (!invOk && docType()==='invoice' && $('invFile').files[0] ? '\n⚠️ Το αρχείο δεν ανέβηκε, ζήτα τα στοιχεία από τον πελάτη.' : '');
+  const text=orderText(id,t)+'\n'+invNote;
   /* Outlook Calendar μέσω Make */
   try{
     const items = ALL.filter(([i])=>qty[i]).map(([i,n,,p,type])=>`${qty[i]} x ${type} ${n}`).join(', ');
@@ -1292,7 +1361,7 @@ $('submit').onclick = async ()=>{
         name:$('name').value, phone:$('phone').value, email:$('email').value,
         helpers:String(t.helpers||0), menu:items, order:items, offer_lines:offerLines,
         subtotal:t.subtotal.toFixed(2), vat:t.vat.toFixed(2), total:t.total.toFixed(2), discount:t.discount.toFixed(2),
-        notes:notesAll(), lang:lang, details:text
+        notes:[notesAll(),invNote].filter(Boolean).join('\n'), lang:lang, details:text
       })});
   }catch(e){console.warn(e)}
 
