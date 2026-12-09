@@ -47,6 +47,11 @@ function nz(x, y) {
   return ab + (c + (d - c) * tx - ab) * ty;
 }
 
+// θόρυβος υψηλής συχνότητας χωρίς ορατό "μοτίβο πλακιδίων": περιστροφή + δεύτερη, ασύμμετρη κλίμακα
+function nzh(x, y) {
+  const a = nz(x * 0.8 + y * 0.6, -x * 0.6 + y * 0.8), b = nz(x * 0.7731 + 37.1, y * 0.7731 + 91.7);
+  return clamp(0.5 + ((a + b) * 0.5 - 0.5) * 1.42, 0, 1);
+}
 /* ---------- buffers υλικού ---------- */
 function Buf(w, h) {
   const n = w * h;
@@ -173,7 +178,7 @@ function dough(sh, seed, baked) {
     const mod = (0.6 + 0.75 * lobe) * (0.85 + 0.3 * lobe2);
     const hump = t <= 0 ? 0 : t >= 1.3 ? 0 : Math.pow(Math.sin(Math.PI * Math.pow(t / 1.3, 0.72)), 0.75);
     HN[i] = hump * mod;
-    b.H[i] = baseH * sstep(0, 0.6, t) + rimH * mod * hump + (nz(x * 1.6 + o2, y * 1.6 + o2) - 0.5) * (baked ? 2.2 : 1.1) * S * (1 - 0.7 * sstep(1.1, 1.6, t))
+    b.H[i] = baseH * sstep(0, 0.6, t) + rimH * mod * hump + (nzh(x * 1.6 + o2, y * 1.6 + o2) - 0.5) * (baked ? 2.2 : 1.1) * S * (1 - 0.7 * sstep(1.1, 1.6, t))
       + (nz(x * 0.6 + o3, y * 0.6 + o3) - 0.5) * (sh.pinsa ? (baked ? 6 : 3) : 2.5) * S * sstep(1.1, 1.8, t);
   }
   const stamp = (px, py, rad, fn) => {
@@ -221,7 +226,7 @@ function dough(sh, seed, baked) {
     if (!baked) {
       c = [0.97, 0.9, 0.76]; const f = 0.96 + 0.07 * v; c = [c[0] * f, c[1] * f, c[2] * f];
       if (t < 0.22) c = mix3(c, [0.93, 0.82, 0.66], (0.22 - t) / 0.22 * 0.6);
-      const fl = nz(x * 3.1 + o1, y * 3.1 + o1); if (fl > 0.74) c = mix3(c, [0.99, 0.985, 0.97], sstep(0.74, 0.86, fl) * 0.7);
+      const fl = nzh(x * 3.1 + o1, y * 3.1 + o1); if (fl > 0.74) c = mix3(c, [0.99, 0.985, 0.97], sstep(0.74, 0.86, fl) * 0.7);
       b.GL[i] = 0.12; b.SS[i] = 0.25;
     } else {
       const hn = HN[i], v1 = nz(x * 0.33 + o3, y * 0.33 + o4), v2 = nz(x * 1.1 + o1, y * 1.1 + o2);
@@ -230,13 +235,13 @@ function dough(sh, seed, baked) {
       if (t > 1.25) brn = 0.12 + 0.32 * sstep(0.45, 0.85, v1) + (v2 - 0.5) * 0.15;
       brn = clamp(brn, 0, 1);
       c = brn < 0.5 ? mix3(cream, gold, brn * 2) : mix3(gold, brown, (brn - 0.5) * 2);
-      const sp = nz(x * 3.6 + o2, y * 3.6 + o1); // πιτσιλιές από ελαφρύ κάψιμο
+      const sp = nzh(x * 3.6 + o2, y * 3.6 + o1); // πιτσιλιές από ελαφρύ κάψιμο
       if (sp > 0.7) c = mix3(c, [0.4, 0.22, 0.09], sstep(0.7, 0.86, sp) * 0.6);
       c = mix3(c, halo, HL[i] * 0.7);
       const cc = Math.max(C[i], sstep(0.5, 0.95, BL[i]) * 0.9);
-      const cn = 0.7 + 0.6 * nz(x * 2.2 + o1, y * 2.2 + o2);
+      const cn = 0.7 + 0.6 * nzh(x * 2.2 + o1, y * 2.2 + o2);
       c = mix3(c, [charc[0] * cn, charc[1] * cn, charc[2] * cn], cc);
-      const fl = nz(x * 2.9 + o1, y * 2.9 + o2); if (t < 0.5 && fl > 0.78) c = mix3(c, [0.95, 0.92, 0.86], sstep(0.78, 0.9, fl) * 0.6 * (1 - cc));
+      const fl = nzh(x * 2.9 + o1, y * 2.9 + o2); if (t < 0.5 && fl > 0.78) c = mix3(c, [0.95, 0.92, 0.86], sstep(0.78, 0.9, fl) * 0.6 * (1 - cc));
       b.GL[i] = 0.07 + cc * 0.05; b.SS[i] = 0.1;
     }
     b.R[i] = c[0]; b.G[i] = c[1]; b.B[i] = c[2];
@@ -296,7 +301,7 @@ function spread(b, sh, seed, type, baked, layerOnly) {
     if (m <= 0.003) continue;
     const rr = sh.edge(th) - e;
     const s = nz(rr * 0.3 + o3, (th / TAU) * 768 + o3);
-    const v = nz(x * 0.95 + o, y * 0.95 + o), f = nz(x * 2.7 + o2, y * 2.7 + o3);
+    const v = nzh(x * 0.95 + o, y * 0.95 + o), f = nzh(x * 2.7 + o2, y * 2.7 + o3);
     const edgeF = 1 - sstep(es, es + rim * 0.9, e);
     const c = P.col(v, s, f, edgeF, baked);
     const hAdd = (H0[0] + H0[1] * v + H0[2] * s + H0[3] * f) * S * (0.4 + 0.6 * m);
@@ -365,7 +370,7 @@ const PIECES = {
         const qe = q + (nz(x * 0.75 + o, y * 0.75 + o * 2) - 0.5) * 0.3;
         const a = clamp((1 - qe) * rad * 0.9 + 0.5, 0, 1); if (a <= 0) return;
         const thin = sstep(0.66, 0.8, nz(x * 0.7 + o * 3, y * 0.7 + o)) * sstep(0.45, 0.85, qe);
-        const bub = sstep(0.6, 0.9, nz(x * 1.6 + o * 3, y * 1.6 + o * 2));
+        const bub = sstep(0.6, 0.9, nzh(x * 1.6 + o * 3, y * 1.6 + o * 2));
         b.H[i] = 3.6 * S * Math.pow(Math.max(0, 1 - Math.pow(Math.min(1, qe), 3)), 0.6) * (1 - thin * 0.6) + (n1 - 0.5) * 1.4 * S + bub * 0.9 * S;
         let c = mix3([0.97, 0.87, 0.68], [0.995, 0.98, 0.94], sstep(1, 0.5, qe) * (0.8 + 0.2 * n1));
         const br = nz(x * 0.8 + o * 2, y * 0.8 + o);
@@ -420,7 +425,7 @@ const PIECES = {
         if (q < 1.04) {
           const h = 3 * S + rc * 0.42 * Math.pow(Math.max(0, 1 - q * q), 0.6) + (capOnly ? rc * 0.1 : ws * 0.7);
           if (h > best) {
-            const m = nz(x * 2.6 + o, y * 2.6 + o), m2 = nz(x * 1.2 + o * 2, y * 1.2 + o);
+            const m = nzh(x * 2.6 + o, y * 2.6 + o), m2 = nz(x * 1.2 + o * 2, y * 1.2 + o);
             let col = mix3([capC[0] * 0.62, capC[1] * 0.56, capC[2] * 0.5], capC, sstep(0, 0.85, q) * 0.5 + m2 * 0.5);
             if (m > 0.62) col = mix3(col, [0.82, 0.72, 0.58], sstep(0.62, 0.8, m) * 0.45 * (1 - q * 0.5));
             col = mix3(col, [0.84, 0.76, 0.62], sstep(0.82, 1, q) * 0.6);
@@ -436,7 +441,7 @@ const PIECES = {
     const size = rad * 2.3 + 8;
     return sprite(size, size, (b, cx, cy) => blobPiece(b, cx, cy, rad * (baked ? 0.92 : 1), 1, 0, blob, (i, q, u, v, x, y, dist) => {
       const a = clamp(dist + 0.5, 0, 1); if (a <= 0) return;
-      const n = nz(x * 1.5 + o, y * 1.5 + o);
+      const n = nzh(x * 1.5 + o, y * 1.5 + o);
       let col = mix3([0.46, 0.06, 0.05], [0.72, 0.14, 0.1], n), f = 0;
       for (const [fx, fy, fr] of fat) { const d = Math.hypot(u - fx, v - fy); if (d < fr) { f = Math.max(f, sstep(fr, fr * 0.4, d)); } }
       if (!baked) {
@@ -457,7 +462,7 @@ const PIECES = {
     const size = rad * el * 2.6 + 8;
     return sprite(size, size, (b, cx, cy) => blobPiece(b, cx, cy, rad, el, rot, blob, (i, q, u, v, x, y, dist) => {
       const a = clamp(dist + 0.5, 0, 1); if (a <= 0) return;
-      const f = nz(x * 3 + o, y * 3 + o);
+      const f = nzh(x * 3 + o, y * 3 + o);
       let col = mix3([0.42, 0.04, 0.02], [0.78, 0.15, 0.04], sstep(0.2, 1, q) * 0.5 + nz(x + o, y) * 0.5);
       if (f > 0.8) col = mix3(col, [0.3, 0.02, 0.01], 0.85); else if (f < 0.12) col = mix3(col, [0.98, 0.84, 0.5], 0.7);
       b.H[i] = 2.2 * S * Math.pow(Math.max(0, 1 - q * q), 0.4) + (f - 0.5) * 0.4 * S;
@@ -484,7 +489,7 @@ const PIECES = {
     const size = rad * el * 2.5 + 10;
     return sprite(size, size, (b, cx, cy) => blobPiece(b, cx, cy, rad, el, rot, blob, (i, q, u, v, x, y, dist) => {
       const a = clamp(dist / 1.4 + 0.5, 0, 1); if (a <= 0) return;
-      const fib = nz(u * 0.45 + o, v * 1.9 + o), n = nz(x * 1.6 + o, y * 1.6 + o);
+      const fib = nz(u * 0.45 + o, v * 1.9 + o), n = nzh(x * 1.6 + o, y * 1.6 + o);
       b.H[i] = 6.5 * S * Math.pow(Math.max(0, 1 - q * q), 0.5) + (fib - 0.5) * 2.8 * S + (n - 0.5) * 1.2 * S;
       const col = mix3([0.9, 0.88, 0.8], [1, 0.995, 0.98], 0.45 + fib * 0.55);
       setPx(b, i, col, a * mix(1, 0.72, sstep(0.75, 1, q)), 0.6, 0.7, 0.55);
@@ -516,7 +521,7 @@ const PIECES = {
         const dx = x + 0.5 - cx, dy = y + 0.5 - cy, i = y * b.w + x; let best = 0, bq = 9;
         for (const [lx, ly, lr] of lumps) { const q = Math.hypot(dx - lx, dy - ly) / lr * (1 + (nz(x * 1.4 + o + lx, y * 1.4 + o) - 0.5) * 0.5); if (q < 1) { const h = lr * 0.5 * Math.sqrt(1 - q * q); if (h > best) { best = h; bq = q; } } }
         if (bq > 1) continue;
-        const n = nz(x * 2.6 + o, y * 2.6 + o);
+        const n = nzh(x * 2.6 + o, y * 2.6 + o);
         b.H[i] = 2 * S + best + (n - 0.5) * 2.2 * S;
         const col = baked ? mix3([0.24, 0.12, 0.06], [0.52, 0.31, 0.18], n * 0.75 + (1 - bq) * 0.3) : mix3([0.55, 0.25, 0.21], [0.76, 0.42, 0.37], n);
         setPx(b, i, col, clamp((1 - bq) * 6, 0, 1), 0.4, baked ? 0.5 : 0.25, 0.05);
@@ -533,7 +538,7 @@ const PIECES = {
         const vn = (v + Math.sin(un * 1.7) * Wr * 0.2) / wloc;
         const k = Math.pow(Math.pow(Math.abs(un), 5) + Math.pow(Math.abs(vn), 5), 0.2) + (nz(x * 0.9 + o, y * 0.9 + o) - 0.5) * 0.12;
         if (k > 1.03) continue;
-        const i = y * b.w + x, n = nz(x * 1.6 + o, y * 1.6 + o), grain = nz(u * 0.22 + o, v * 2 + o);
+        const i = y * b.w + x, n = nzh(x * 1.6 + o, y * 1.6 + o), grain = nz(u * 0.22 + o, v * 2 + o);
         const crust = Math.max(sstep(vn > 0 ? 0.55 : 0.75, 0.95, Math.abs(vn)), sstep(0.84, 0.99, Math.abs(un)) * 0.85);
         let col = mix3([0.62, 0.17, 0.17], [0.8, 0.32, 0.32], n * 0.5 + grain * 0.5);
         if (grain > 0.76) col = mix3(col, [0.93, 0.8, 0.74], sstep(0.76, 0.86, grain) * 0.5);

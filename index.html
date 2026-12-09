@@ -779,7 +779,7 @@ const pizzaIds = ALL.filter(([,,,,t])=>t==='Pizza').map(([id])=>id);
 const priceOf = id => BASE[id];
 /* Τιμή με ΦΠΑ για εμφάνιση στο μενού */
 const gross = n => new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.floor(Math.round(n*(1+CONFIG.vat)*100)/100));
-const PIZZA_THUMBS = Object.fromEntries(['pz-margherita','pz-mushrooms','pz-pesto','pz-chilly','pz-pistachio','pz-angus','pz-nutella','pn-margherita','pn-mushrooms','pn-prosciutto','pn-chilli','pn-pistachio','pn-nutella'].map(k=>[k,'assets/render/'+k+'.webp?v=1']));
+const PIZZA_THUMBS = Object.fromEntries(['pz-margherita','pz-mushrooms','pz-pesto','pz-chilly','pz-pistachio','pz-angus','pz-nutella','pn-margherita','pn-mushrooms','pn-prosciutto','pn-chilli','pn-pistachio','pn-nutella'].map(k=>[k,'assets/render/'+k+'.webp?v=2']));
 const PIZZA_IMGS = {
   'pz-margherita':'assets/pz-margherita.webp',
   'pz-mushrooms':'assets/pz-mushrooms.webp',
@@ -1391,7 +1391,7 @@ b.addEventListener('click',function(){var o=c.classList.toggle('open');b.setAttr
 b.textContent=(document.documentElement.lang==='en')?(o?'Show less':'Read the full story'):(o?'Λιγότερα':'Διάβασε όλη την ιστορία');
 if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});})();
 </script>
-<script src="assets/pizza-real.js?v=1" defer></script>
+<script src="assets/pizza-real.js?v=2" defer></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
