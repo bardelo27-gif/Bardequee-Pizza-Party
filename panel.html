@@ -240,6 +240,10 @@ function build(){
   const holds=(DATA.holds||[]).map(h=>({kind:'hold',id:h.booking_id,name:h.name||'—',email:h.email||'',phone:h.phone||'',date:h.booking_date,status:h.status,holdUntil:(h.expires_at||'').slice(0,10),created:h.created_at,time:'',place:'',guests:'',gross:0,net:0}));
   ITEMS=[...bks,...holds];
 }
+/* σύνολο πιτσών από το «N x Pizza …, M x Pinsa …» */
+function pz(o){let p=0,q=0;String(o||'').split(',').forEach(x=>{const m=x.match(/(\d+)\s*x\s*(.*)/i);if(!m)return;const n=+m[1],t=m[2].toLowerCase();if(t.startsWith('pinsa'))q+=n;else if(t.startsWith('pizza'))p+=n});return{p,q,t:p+q}}
+const pzTxt=b=>{if(!b||b.kind!=='bk')return'';const z=pz(b.order);if(!z.t)return'';return '🍕 '+z.p+' πίτσες'+(z.q?' + '+z.q+' pinsa':'')};
+const pzS=b=>{const t=pzTxt(b);return t?' · '+t:''};
 const docsOf=id=>DOCS.filter(x=>x.booking_id===id);
 const invDocs=id=>docsOf(id).filter(x=>x.type==='inv');
 function stage(b){
@@ -282,23 +286,23 @@ function renderHome(){
   const w=soft.map(({b,n})=>todoHtml(b,n)).concat(L.filter(b=>stage(b)==='offer_sent'&&!need(b)).map(b=>todoHtml(b,{ic:'⏱',t:'Η προσφορά στάλθηκε '+rel((b.offer.sent_at||'').slice(0,10)),a:[['Άνοιγμα','open','ghost']]})));
   $('waiting').innerHTML=w.join('')||'<div class="empty">Καμία προσφορά σε αναμονή.</div>';
   const dn=L.filter(b=>stage(b)==='done').sort((a,c)=>c.date.localeCompare(a.date));
-  $('doneList').innerHTML=dn.length?dn.map(b=>`<div class="todo"><div class="ic">✅</div><div class="bd" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${fd(b.date)}${b.place?' · '+esc(b.place):''}${b.guests?' · '+esc(b.guests)+' άτομα':''}</small></div><div class="ac">${b.paid!=null?`<span class="chip s-done">💶 ${eur(b.paid)}${b.method?' · '+esc(b.method):''}</span>`:`<button class="btn sm ok" onclick="act('${esc(b.id)}','pay',this)">Καταχώριση πληρωμής</button>`}</div></div>`).join(''):'<div class="empty">Κανένα ολοκληρωμένο πάρτι ακόμα.</div>';
-  $('upcoming').innerHTML=fut.length?fut.map(b=>`<div class="upc" onclick="openD('${esc(b.id)}')"><div class="d">${d(b.date).getDate()}</div><small>${fd(b.date)}${b.time?' · '+esc(b.time):''}</small><b>${esc(b.name)}</b><small>${esc(b.place||'—')}${b.guests?' · '+esc(b.guests)+' άτομα':''}</small><span class="chip s-${stage(b)}">${SL[stage(b)]}</span></div>`).join(''):'<div class="empty">Κανένα επερχόμενο πάρτι.</div>';
+  $('doneList').innerHTML=dn.length?dn.map(b=>`<div class="todo"><div class="ic">✅</div><div class="bd" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${fd(b.date)}${b.place?' · '+esc(b.place):''}${b.guests?' · '+esc(b.guests)+' άτομα':''}${pzS(b)}</small></div><div class="ac">${b.paid!=null?`<span class="chip s-done">💶 ${eur(b.paid)}${b.method?' · '+esc(b.method):''}</span>`:`<button class="btn sm ok" onclick="act('${esc(b.id)}','pay',this)">Καταχώριση πληρωμής</button>`}</div></div>`).join(''):'<div class="empty">Κανένα ολοκληρωμένο πάρτι ακόμα.</div>';
+  $('upcoming').innerHTML=fut.length?fut.map(b=>`<div class="upc" onclick="openD('${esc(b.id)}')"><div class="d">${d(b.date).getDate()}</div><small>${fd(b.date)}${b.time?' · '+esc(b.time):''}</small><b>${esc(b.name)}</b><small>${esc(b.place||'—')}${b.guests?' · '+esc(b.guests)+' άτομα':''}${pzS(b)}</small><span class="chip s-${stage(b)}">${SL[stage(b)]}</span></div>`).join(''):'<div class="empty">Κανένα επερχόμενο πάρτι.</div>';
 }
-function todoHtml(b,n){return `<div class="todo"><div class="ic">${n.ic}</div><div class="bd" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${n.t} · ${fd(b.date)}${b.place?' · '+esc(b.place):''}${b.guests?' · '+esc(b.guests)+' άτομα':''}</small></div><div class="ac">${n.a.map(([l,a,c])=>`<button class="btn sm ${c}" onclick="act('${esc(b.id)}','${a}',this)">${l}</button>`).join('')}</div></div>`}
+function todoHtml(b,n){return `<div class="todo"><div class="ic">${n.ic}</div><div class="bd" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${n.t} · ${fd(b.date)}${b.place?' · '+esc(b.place):''}${b.guests?' · '+esc(b.guests)+' άτομα':''}${pzS(b)}</small></div><div class="ac">${n.a.map(([l,a,c])=>`<button class="btn sm ${c}" onclick="act('${esc(b.id)}','${a}',this)">${l}</button>`).join('')}</div></div>`}
 
 /* ---------- Ολοκληρωμένα ---------- */
 function renderDone(){
   const dn=list().filter(b=>stage(b)==='done').sort((a,c)=>c.date.localeCompare(a.date));
   const paid=dn.filter(b=>b.paid!=null);
   $('donesum').innerHTML=`<div class="kpi"><small>Ολοκληρωμένα πάρτι</small><b>${dn.length}</b></div><div class="kpi"><small>Με πληρωμή</small><b style="color:var(--ok)">${paid.length} · ${eur(paid.reduce((a,b)=>a+num(b.paid),0))}</b></div><div class="kpi"><small>Χωρίς καταχωρημένη πληρωμή</small><b style="color:var(--warn)">${dn.length-paid.length}</b></div>`;
-  $('doneAll').innerHTML=dn.length?dn.map(b=>`<div class="todo"><div class="ic">✅</div><div class="bd" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${fd(b.date)}${b.time?' · '+esc(b.time):''}${b.place?' · '+esc(b.place):''}${b.guests?' · '+esc(b.guests)+' άτομα':''}${b.gross?' · '+eur(b.gross)+' με ΦΠΑ':''}</small></div><div class="ac">${b.paid!=null?`<span class="chip s-done">💶 ${eur(b.paid)}${b.method?' · '+esc(b.method):''}</span>`:`<button class="btn sm ok" onclick="act('${esc(b.id)}','pay',this)">Καταχώριση πληρωμής</button>`}</div></div>`).join(''):'<div class="empty">Κανένα ολοκληρωμένο πάρτι ακόμα.</div>';
+  $('doneAll').innerHTML=dn.length?dn.map(b=>`<div class="todo"><div class="ic">✅</div><div class="bd" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${fd(b.date)}${b.time?' · '+esc(b.time):''}${b.place?' · '+esc(b.place):''}${b.guests?' · '+esc(b.guests)+' άτομα':''}${pzS(b)}${b.gross?' · '+eur(b.gross)+' με ΦΠΑ':''}</small></div><div class="ac">${b.paid!=null?`<span class="chip s-done">💶 ${eur(b.paid)}${b.method?' · '+esc(b.method):''}</span>`:`<button class="btn sm ok" onclick="act('${esc(b.id)}','pay',this)">Καταχώριση πληρωμής</button>`}</div></div>`).join(''):'<div class="empty">Κανένα ολοκληρωμένο πάρτι ακόμα.</div>';
 }
 
 /* ---------- Ροή ---------- */
 function renderFlow(){const L=list();
   $('board').innerHTML=COLS.map(([s,l])=>{const it=L.filter(b=>stage(b)===s).sort((a,c)=>(s==='done'?c.date.localeCompare(a.date):a.date.localeCompare(c.date)));
-    return `<div class="col"><h4>${l}<span>${it.length}</span></h4>${it.map(b=>{const n=need(b);return `<div class="mini" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${fd(b.date)}${b.place?' · '+esc(b.place):''}</small>${b.gross?`<small>${eur(b.gross)} με ΦΠΑ${docsOf(b.id).length?' · 📎'+docsOf(b.id).length:''}</small>`:''}${n&&!n.soft?`<div class="need">● ${n.t}</div>`:''}</div>`}).join('')}</div>`}).join('')}
+    return `<div class="col"><h4>${l}<span>${it.length}</span></h4>${it.map(b=>{const n=need(b);return `<div class="mini" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${fd(b.date)}${b.place?' · '+esc(b.place):''}${pzS(b)}</small>${b.gross?`<small>${eur(b.gross)} με ΦΠΑ${docsOf(b.id).length?' · 📎'+docsOf(b.id).length:''}</small>`:''}${n&&!n.soft?`<div class="need">● ${n.t}</div>`:''}</div>`}).join('')}</div>`}).join('')}
 
 /* ---------- Ημερολόγιο ---------- */
 function renderCal(){if(!calM){const t=d(today());calM=new Date(t.getFullYear(),t.getMonth(),1)}
@@ -307,7 +311,7 @@ function renderCal(){if(!calM){const t=d(today());calM=new Date(t.getFullYear(),
   let h=['Δευ','Τρι','Τετ','Πεμ','Παρ','Σαβ','Κυρ'].map(x=>`<div class="dn">${x}</div>`).join('');const t=today();
   for(let i=0;i<42;i++){const x=new Date(start);x.setDate(start.getDate()+i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
     const ev=list().filter(b=>b.date===k&&stage(b)!=='declined');
-    h+=`<div class="cell ${x.getMonth()!==calM.getMonth()?'out':''} ${k===t?'today':''}"><span class="n">${x.getDate()}</span>${ev.map(b=>`<span class="ev s-${stage(b)}" onclick="openD('${esc(b.id)}')">${esc(b.time)} ${esc(b.name.split(' ')[0])}</span>`).join('')}</div>`}
+    h+=`<div class="cell ${x.getMonth()!==calM.getMonth()?'out':''} ${k===t?'today':''}"><span class="n">${x.getDate()}</span>${ev.map(b=>`<span class="ev s-${stage(b)}" onclick="openD('${esc(b.id)}')">${esc(b.time)} ${esc(b.name.split(' ')[0])}${pz(b.order).t?' · '+pz(b.order).t+'🍕':''}</span>`).join('')}</div>`}
   $('cal').innerHTML=h}
 function mon(n){calM.setMonth(calM.getMonth()+n);renderCal()}
 
@@ -352,7 +356,7 @@ function renderDrawer(){const b=ITEMS.find(x=>x.id===openId);if(!b){closeD();ret
     ${n?`<div class="nextbox"><b>${n.ic} ${n.t}</b><p>${hints[s]||''}</p>${n.a.map(([l,a,c])=>`<button class="btn sm ${c}" onclick="act('${esc(b.id)}','${a}',this)">${l}</button> `).join('')}</div>`:''}
     <div class="box"><h5>Στοιχεία</h5><div class="info">
       <div><small>Ημερομηνία</small>${fd(b.date)}${b.time?' · '+esc(b.time):''} (${rel(b.date)})</div><div><small>Χώρος</small>${esc(b.place||'—')}</div>
-      <div><small>Άτομα</small>${esc(b.guests||'—')}</div><div><small>Τηλέφωνο</small>${b.phone?`<a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`:'—'}</div>
+      <div><small>Άτομα</small>${esc(b.guests||'—')}</div>${pzTxt(b)?`<div><small>Σύνολο πιτσών</small><b>${pzTxt(b)}</b></div>`:''}<div><small>Τηλέφωνο</small>${b.phone?`<a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`:'—'}</div>
       <div style="grid-column:1/-1"><small>Email</small>${b.email?`<a href="mailto:${esc(b.email)}">${esc(b.email)}</a>`:'—'}</div>
       <div><small>Κωδικός</small>${esc(b.id)}</div>
       ${b.kind==='hold'?`<div><small>Κρατάει έως</small>${fd(b.holdUntil)}</div>`:''}
@@ -360,6 +364,7 @@ function renderDrawer(){const b=ITEMS.find(x=>x.id===openId);if(!b){closeD();ret
     </div></div>
     ${b.kind==='bk'?`
     <div class="box"><h5>Παραγγελία</h5><div class="order">${esc(b.order||'—')}</div>
+      ${pzTxt(b)?`<div style="margin-top:8px;font-weight:700;color:var(--gold,#E9CF83)">Σύνολο: ${pzTxt(b)}</div>`:''}
       <div class="tot"><span>Καθαρό</span><span>${eur(b.net)}</span><span>ΦΠΑ 24%</span><span>${eur(b.gross-b.net)}</span><b>Σύνολο</b><b>${eur(b.gross)}</b></div>
       ${b.cnotes?`<p style="color:var(--mut);font-size:13.5px;white-space:pre-line;margin:10px 0 0">${esc(b.cnotes)}</p>`:''}</div>
     <div class="box"><h5>Προσφορά</h5>

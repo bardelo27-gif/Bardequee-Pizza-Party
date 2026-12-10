@@ -101,6 +101,12 @@
     var vat = Math.round(net * 0.24 * 100) / 100;
     return { net: net, vat: vat, gross: Math.round((net + vat) * 100) / 100 };
   }
+  function pizzas(lines) {
+    var p = 0, q = 0;
+    (lines || []).forEach(function (l) { var d = String(l.desc || '').toLowerCase(), n = num(l.qty);
+      if (d.indexOf('pinsa') === 0) q += n; else if (d.indexOf('pizza') === 0) p += n; });
+    return { p: p, q: q, t: p + q, txt: (p + q) ? '🍕 ' + p + ' πίτσες' + (q ? ' + ' + q + ' pinsa' : '') : '' };
+  }
   function post(body) {
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.assign({ dev: getDev(), b: id }, body)) })
@@ -149,9 +155,10 @@
       '<div class="muted">Ημερομηνία: <b style="color:#F4EFE6">' + esc(D.event_date) + ' · ' + esc(D.event_time) + '</b></div>' +
       '<div class="muted">Χώρος: <b style="color:#F4EFE6">' + esc(D.venue || '—') + '</b></div>' +
       '<div class="muted">Καλεσμένοι: <b style="color:#F4EFE6">' + esc(D.guests || '—') + '</b></div>' +
+      (pizzas(D.lines).t ? '<div class="muted">Σύνολο πιτσών: <b style="color:#E9CF83">' + pizzas(D.lines).txt + '</b></div>' : '') +
       '<div class="muted">Έκδοση: ' + esc(D.issue_date) + ' · Αρ. ' + esc(D.offer_no) + '</div></div></div>' +
       '<h2>Είδη</h2><div class="card" style="overflow-x:auto"><table><tr><th>#</th><th>Περιγραφή</th><th class="c">Ποσ.</th><th class="r">Τιμή</th><th class="r">Σύνολο</th></tr>' + rows + '</table>' +
-      '<div style="max-width:320px;margin:14px 0 0 auto"><div class="tot"><span class="muted">Καθαρή αξία</span><span>' + eur(t.net) + '</span></div>' +
+      (pizzas(D.lines).t ? '<div style="margin-top:10px;font-weight:700;color:#E9CF83">Σύνολο: ' + pizzas(D.lines).txt + '</div>' : '') + '<div style="max-width:320px;margin:14px 0 0 auto"><div class="tot"><span class="muted">Καθαρή αξία</span><span>' + eur(t.net) + '</span></div>' +
       '<div class="tot"><span class="muted">ΦΠΑ 24%</span><span>' + eur(t.vat) + '</span></div>' +
       '<div class="tot g"><span>Σύνολο</span><span>' + eur(t.gross) + '</span></div></div>' +
       '<p class="muted" style="margin-top:10px">Όλες οι τιμές αναγράφονται χωρίς ΦΠΑ 24%.' + (D.terms_note ? '<br>' + esc(D.terms_note) : '') + '</p></div>' +
@@ -267,7 +274,8 @@
 
   function renderBar() {
     var t = totals(D.lines);
-    var sum = '<div class="sum"><span>Καθαρή ' + '<b>' + eur(t.net) + '</b> · ΦΠΑ ' + eur(t.vat) + '</span><span>Σύνολο <b style="color:#E9CF83">' + eur(t.gross) + '</b></span></div>';
+    var pzz = pizzas(D.lines);
+    var sum = '<div class="sum">' + (pzz.t ? '<span><b style="color:#E9CF83">' + pzz.txt + '</b></span>' : '') + '<span>Καθαρή ' + '<b>' + eur(t.net) + '</b> · ΦΠΑ ' + eur(t.vat) + '</span><span>Σύνολο <b style="color:#E9CF83">' + eur(t.gross) + '</b></span></div>';
     var btns = editing
       ? '<button type="button" class="ghost" id="bCancel">Άκυρο</button><button type="button" class="ghost" id="bPdf">👁 PDF</button><button type="button" id="bSave">💾 Αποθήκευση</button>'
       : '<button type="button" class="ghost" id="bEdit">✏️ Επεξεργασία</button><button type="button" class="ghost" id="bPdf">👁 PDF</button><button type="button" class="ghost" id="bMail">✉️ Email</button>' +
