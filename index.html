@@ -14,9 +14,11 @@
 <meta name="twitter:image" content="https://bardeque.gr/assets/hero-oven.webp"/>
 <link rel="canonical" href="https://bardeque.gr/"/>
 <link rel="preload" as="image" href="assets/hero-oven.webp?v=3" fetchpriority="high"/>
-<link rel="stylesheet" href="assets/fx.css?v=1796590588"/>
+<link rel="stylesheet" href="assets/fx.css?v=1796920101"/>
 <link rel="stylesheet" href="assets/react-bits.css?v=1796590588"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
+<script>/* hero intro: start in the dark (fx.js lights the fire); never for reduced motion, and a safety net if scripts fail */
+(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
 <meta property="og:url" content="https://bardeque.gr/"/>
 <meta property="og:site_name" content="Bardeque · The Moving Pizza Co."/>
 <meta property="og:locale" content="el_GR"/>
@@ -76,25 +78,108 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .burger i{position:absolute;left:0;right:0;height:1px;background:var(--gold);transition:.3s}
 .burger i:nth-child(1){top:0}.burger i:nth-child(2){top:9px}.burger i:nth-child(3){top:18px}
 
-/* HERO */
-.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:
+/* HERO · "Made by fire" — the fire ignites in the dark and its light spills over the scene.
+   Every layer that belongs to the photo lives inside .hero-stage, a box with the photo's own 3:2 shape that covers
+   the screen the way object-fit:cover would, so the oven mouth, the light and the pizzas stay aligned at any size. */
+
+.hero{position:relative;min-height:100vh;min-height:100svh;padding-top:118px;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#050505}
+@media(max-width:1000px){.hero{padding-top:156px}}
+.hero-bg{position:absolute;inset:0;overflow:hidden;background:
   radial-gradient(ellipse at 72% 55%,rgba(212,120,40,.28),transparent 45%),
   radial-gradient(ellipse at 80% 70%,rgba(160,60,20,.25),transparent 40%),
-  linear-gradient(180deg,#0a0907,#050505);}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% center;opacity:.7;transform:scale(1.08);animation:zoom 18s ease-out forwards}
-@keyframes zoom{to{transform:scale(1)}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.55) 50%,rgba(5,5,5,.15)),linear-gradient(0deg,#070707 0%,transparent 35%)}
-.hero-in{position:relative;z-index:2;padding:0 0 11vh}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,11vw,176px);line-height:.86;letter-spacing:-.02em;margin:26px 0 30px}
-.hero h1 em{font-style:italic;color:var(--gold)}
-.hero p{max-width:470px;color:#cfc6b6;font-size:16px}
-.hero-cta{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
-.hero-meta{position:absolute;right:5vw;bottom:11vh;z-index:2;text-align:right;display:flex;flex-direction:column;gap:22px}
-.hero-meta div{font-family:var(--serif);font-size:44px;line-height:1;color:var(--gold)}
-.hero-meta small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--muted);margin-top:6px}
-.scroll{position:absolute;left:50%;bottom:28px;z-index:2;width:1px;height:56px;background:linear-gradient(var(--gold),transparent);animation:sc 2.2s infinite}
-@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  linear-gradient(180deg,#0a0907,#050505)}
+.hero-cam{position:absolute;inset:-2.5%;container-type:size;transform-origin:66% 46%}
+html:not(.fx) .hero-cam{animation:heroZoom 18s ease-out forwards}
+@keyframes heroZoom{from{transform:scale(1.07)}to{transform:none}}
+.hero-stage{position:absolute;inset:0}
+@supports (width:1cqw){.hero-stage{inset:auto;width:max(100cqw,150cqh);height:max(100cqh,66.667cqw);left:calc((100cqw - max(100cqw,150cqh)) * .72);top:calc((100cqh - max(100cqh,66.667cqw)) * .55)}}
+.hero-stage>img,.hero-stage>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 55%}
+.hero-stage>img{opacity:.9}
+.hero-stage>canvas{mix-blend-mode:screen;pointer-events:none}
+.hero-stage>div{position:absolute;inset:0;pointer-events:none}
+/* the brand flag in the photo sat right under the logo and read as a ghost logo: hush it */
+.hero-shade{background:radial-gradient(17% 26% at 10.8% 20%,rgba(6,5,4,.98),rgba(6,5,4,.94) 42%,rgba(6,5,4,.55) 70%,rgba(6,5,4,0) 100%)}
+/* intro darkness with a hole at the oven mouth; --r opens it until the whole scene is lit */
+.hero-night{--r:140;opacity:0;visibility:hidden;background:radial-gradient(circle at 79.5% 45.5%,rgba(5,4,3,0) calc(var(--r) * 1%),rgba(5,4,3,.6) calc(var(--r) * 1% + 8%),rgba(5,4,3,.985) calc(var(--r) * 1% + 30%))}
+html.hero-intro .hero-night{opacity:1;visibility:visible;--r:-30}
+html:not(.fx) .hero-night{transition:opacity 1.4s ease,visibility 0s linear 1.4s}
+html.hero-intro .hero-glow,html.hero-intro #oven-fire{opacity:0}
+html:not(.fx) .hero-glow,html:not(.fx) #oven-fire{transition:opacity 1.2s ease}
+/* firelight: warm light thrown by the flames, pulsing with them */
+.hero-glow{mix-blend-mode:screen;opacity:.72;will-change:opacity;background:
+  radial-gradient(17% 15% at 80.5% 46%,rgba(255,150,62,.62),rgba(255,112,34,.2) 52%,rgba(255,90,20,0) 100%),
+  radial-gradient(38% 34% at 77% 33%,rgba(255,136,58,.13),rgba(255,120,40,0) 72%),
+  radial-gradient(30% 20% at 64% 79%,rgba(255,150,72,.14),rgba(255,120,40,0) 72%),
+  radial-gradient(26% 18% at 41% 70%,rgba(255,150,72,.07),rgba(255,120,40,0) 72%)}
+.hero-air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(90deg,rgba(5,5,5,.9) 0%,rgba(5,5,5,.6) 30%,rgba(5,5,5,.18) 58%,rgba(5,5,5,0) 78%),
+  linear-gradient(0deg,#070707 0%,rgba(7,7,7,.55) 16%,rgba(7,7,7,0) 40%),
+  radial-gradient(120% 90% at 76% 46%,rgba(5,5,5,0) 55%,rgba(5,5,5,.5) 100%)}
+.hero-in{position:relative;z-index:2;padding:0 0 clamp(56px,11vh,120px)}
+html.hero-intro .hero-in,html.hero-intro .hero-scroll{opacity:0}
+.hero-in,.hero-scroll{transition:opacity .9s ease}
+.fx .hero-in,.fx .hero-scroll{transition:none}
+.hero-kicker{display:flex;align-items:center;gap:14px}
+.hk-line{display:block;width:54px;height:1px;background:var(--gold);transform-origin:left center}
+.hk-dot{position:relative;display:block;width:7px;height:7px;border-radius:50%;background:#ff7f30;box-shadow:0 0 10px 2px rgba(255,120,40,.75)}
+.hk-dot:after{content:"";position:absolute;inset:-3px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,140,60,.85),0 0 10px 1px rgba(255,120,40,.45);animation:hkPulse 2.2s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes hkPulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.5);opacity:0}}
+.hero .hero-kicker .eyebrow{padding:0}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,min(11vw,17.5vh),176px);line-height:.86;letter-spacing:-.02em;margin:clamp(16px,3.2vh,26px) 0 clamp(18px,3.8vh,30px);text-shadow:0 2px 40px rgba(0,0,0,.35)}
+.hero h1 em{font-style:italic;color:var(--gold);text-shadow:0 0 34px rgba(240,170,70,.38)}
+.hero p{max-width:480px;color:#d3cabb;font-size:17px;line-height:1.75}
+.hero-cta{display:flex;align-items:center;gap:20px 34px;margin-top:clamp(24px,4.8vh,40px);flex-wrap:wrap}
+.hero-book{gap:16px}
+.hero-cta .btn{transition:background-color .35s,color .35s,border-color .35s}
+.hero-book svg{width:18px;height:10px;flex:none;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.hero-book:hover svg{transform:translateX(5px)}
+.hero-play{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:16px;color:var(--ivory);font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+.hp-ring{position:relative;flex:none;width:52px;height:52px;border-radius:50%;border:1px solid rgba(201,164,77,.65);display:grid;place-items:center;background:rgba(7,7,7,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .4s,border-color .4s}
+.hp-ring:before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(201,164,77,.55);animation:hpPulse 2.8s ease-out infinite}
+@keyframes hpPulse{from{transform:scale(1);opacity:.85}to{transform:scale(1.6);opacity:0}}
+.hp-ring svg{width:12px;height:14px;margin-left:3px;fill:var(--gold2);transition:fill .4s}
+.hero-play:hover .hp-ring{background:var(--gold);border-color:var(--gold)}
+.hero-play:hover .hp-ring svg{fill:#000}
+.hero-play .hp-t{transition:color .3s;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero-play:hover .hp-t{color:var(--gold2)}
+.hero-scroll{position:absolute;left:max(18px,2.2vw);bottom:0;z-index:2;width:24px;height:min(150px,19vh)}
+.hero-scroll i{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(rgba(201,164,77,0),rgba(201,164,77,.55) 70%,rgba(201,164,77,.15))}
+.hero-scroll i:after{content:"";position:absolute;left:-2px;top:0;width:5px;height:5px;border-radius:50%;background:#ffd590;box-shadow:0 0 8px 2px rgba(255,160,60,.85);animation:heroSpark 2.6s cubic-bezier(.55,0,.45,1) infinite}
+@keyframes heroSpark{0%{top:0;opacity:0}18%{opacity:1}80%{opacity:1}100%{top:100%;opacity:0}}
+/* motion layer (set up by fx.js) */
+.fx .hero-bg{inset:-6% 0;transform-origin:70% 44%;will-change:transform}
+.fx .hero-cam{will-change:transform}
+.fx .hero h1 .ln{display:block;overflow:hidden;padding:.04em .08em .1em;margin:-.04em -.08em -.1em}
+.fx .hero h1 .ln.open{overflow:visible}
+.fx .hero h1 .ln>span{display:inline-block}
+.hero h1 em.fire{position:relative;display:inline-block;color:inherit;text-shadow:none}
+.fire-t,.fire-g{display:inline-block;padding:.08em .16em .22em .12em;margin:-.08em -.16em -.22em -.12em}
+.fire-t{position:relative;z-index:1;background:linear-gradient(180deg,#F8E4A8 0%,#E6C06A 9%,#C99A45 19%,#FFF4D2 27%,#FFC46A 36%,#F07420 48%,#A8300C 62%,#4A1406 78%,#1C0904 100%);background-size:100% 520%;background-position:50% 0%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.fire-g{position:absolute;left:0;top:0;z-index:0;color:#ff9838;filter:blur(.13em);opacity:0;pointer-events:none;user-select:none;-webkit-user-select:none;will-change:opacity}
+@media(max-width:760px){
+ @supports (width:1cqw){.hero-stage{left:calc((100cqw - max(100cqw,150cqh)) * .78);top:calc((100cqh - max(100cqh,66.667cqw)) * .4)}}
+ .hero-stage>img,.hero-stage>canvas{object-position:78% 40%}
+ .hero:after{background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,.78) 28%,rgba(7,7,7,.3) 55%,rgba(7,7,7,.08) 75%),linear-gradient(90deg,rgba(5,5,5,.45),rgba(5,5,5,0) 70%)}
+ .hero-in{padding-bottom:max(8vh,56px)}
+ .hero h1{font-size:clamp(58px,18vw,98px);margin:20px 0 22px}
+ .hero p{font-size:15.5px;line-height:1.7}
+ .hero-cta{gap:18px 24px;margin-top:30px}
+ .hero-kicker{gap:10px}.hk-line{width:26px}
+ .hp-ring{width:46px;height:46px}
+ .hero-scroll{display:none}
+}
+/* "Watch us live" video */
+.vmodal{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.vmodal.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.vm-back{position:absolute;inset:0;background:rgba(4,4,4,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.vm-box{position:relative;margin:0;width:min(92vw,calc(84vh * 9 / 16),484px);aspect-ratio:9/16;background:#000;border:1px solid var(--line);box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 140px rgba(255,120,40,.14);transform:scale(.94) translateY(16px);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+@supports (height:1svh){.vm-box{width:min(92vw,calc(84svh * 9 / 16),484px)}}
+.vmodal.on .vm-box{transform:none}
+.vm-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.vm-x{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;z-index:2;width:48px;height:48px;border:1px solid var(--line);background:rgba(7,7,7,.6);color:var(--gold);font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.3s}
+.vm-x:hover{background:var(--gold);color:#000}
+html.vm-open,html.vm-open body{overflow:hidden}
 
 /* SECTIONS */
 section{position:relative}
@@ -287,7 +372,6 @@ footer{background:#040404;border-top:1px solid var(--line);padding:100px 0 40px}
   .steps{grid-template-columns:1fr 1fr}
   .step:nth-child(3){padding-left:0;border-left:0}
   .summary{position:relative;top:0}
-  .hero-meta{display:none}
   .gallery{grid-auto-rows:20vw}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
@@ -311,8 +395,6 @@ footer{background:#040404;border-top:1px solid var(--line);padding:100px 0 40px}
 /* Bardeque EDITORIAL REFINEMENT */
 :root{--gold:#C9A44D;--gold2:#E3C77A;--ivory:#F4EFE6}
 .nav-in{height:92px}.logo img{height:78px;width:78px;transition:transform .35s ease}.logo:hover img{transform:scale(1.04)}
-.hero:after{background:linear-gradient(90deg,rgba(5,5,5,.86) 0%,rgba(5,5,5,.42) 48%,rgba(5,5,5,.12)),linear-gradient(0deg,#070707 0%,transparent 38%)}
-.hero p{font-size:17px;line-height:1.75}.hero .eyebrow{padding-left:76px;position:relative}.hero .eyebrow:before{content:"";position:absolute;left:0;top:50%;width:54px;height:1px;background:var(--gold)}
 .h2{max-width:900px}.lead{line-height:1.85}.process .h2{max-width:980px}
 .step{transition:.35s ease}.step:hover{background:rgba(212,175,55,.035);transform:translateY(-4px)}
 .gallery{gap:10px}.g .frame img{filter:saturate(.92) contrast(1.04)}
@@ -321,7 +403,7 @@ footer{background:#040404;border-top:1px solid var(--line);padding:100px 0 40px}
 .social-proof{display:grid;grid-template-columns:1.25fr .75fr;gap:7vw;align-items:end;padding:90px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .social-proof blockquote{font-family:var(--serif);font-size:clamp(34px,4vw,58px);font-weight:400;line-height:1.05}.social-proof blockquote em{color:var(--gold);font-weight:400}.social-proof p{color:var(--muted);font-size:14px;line-height:1.8}.proof-tag{margin-top:22px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 @media(max-width:1000px){.social-proof{grid-template-columns:1fr}.nav-in{height:80px}}
-@media(max-width:640px){.hero .eyebrow{padding-left:0}.hero .eyebrow:before{display:none}.logo img{height:66px;width:66px}.social-proof{padding:65px 0}}
+@media(max-width:640px){.logo img{height:66px;width:66px}.social-proof{padding:65px 0}}
 
 /* Final logo treatment */
 .logo{border:0!important;border-right:0!important}.logo:before,.logo:after{content:none!important;display:none!important}
@@ -440,10 +522,6 @@ section[id]{scroll-margin-top:96px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:mq 34s linear infinite!important}.badge span{animation:spin 30s linear infinite reverse!important}}
 .opt-help{cursor:default}.opt-help>div:first-child{flex:1}.opt-help .qty{flex:none!important;width:auto;display:inline-flex}.opt-help .qty button{width:40px;height:40px;background:none;border:0;color:var(--gold);font-size:18px;cursor:pointer}.opt-help .qty b{min-width:30px;text-align:center;color:var(--ivory)}
-.hero-bg img{opacity:.85!important;object-position:72% 55%!important}
-@media(max-width:760px){.hero-bg img{object-position:78% 40%!important}}
-.hero-bg canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 55%;transform:scale(1.08);animation:zoom 18s ease-out forwards;mix-blend-mode:screen;opacity:1;pointer-events:none}
-@media(max-width:760px){.hero-bg canvas{object-position:78% 40%}}
 
 
 /* Booking stepper */
@@ -564,17 +642,29 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 </header>
 <!-- HERO -->
 <section class="hero" id="top">
-<div class="hero-bg"><img alt="Bardeque live pizza oven με φωτιά και Neapolitan pizzas σε event" fetchpriority="high" decoding="async" onerror="this.remove()" src="assets/hero-oven.webp?v=3"/><canvas id="oven-fire" width="768" height="512" aria-hidden="true"></canvas></div>
+<div class="hero-bg"><div class="hero-cam"><div class="hero-stage">
+<img alt="Bardeque live pizza oven με φωτιά και Neapolitan pizzas σε event" fetchpriority="high" decoding="async" onerror="this.remove()" src="assets/hero-oven.webp?v=3"/>
+<div class="hero-shade"></div>
+<div class="hero-night"></div>
+<canvas id="oven-fire" width="768" height="512" aria-hidden="true"></canvas>
+<div class="hero-glow"></div>
+</div></div></div>
 <div class="wrap hero-in">
-<div class="eyebrow" data-rb="shine">Live cooking experience</div>
+<div class="hero-kicker"><i class="hk-line" aria-hidden="true"></i><i class="hk-dot" aria-hidden="true"></i><span class="eyebrow" data-rb="shine">Live cooking experience</span></div>
 <h1>Made<br/>by <em>fire.</em></h1>
 <p data-i18n="hero_p">Pizza και Pinsa Romana, ζυμωμένες με χρόνο και ψημένες live στον χώρο σου. Η φωτιά, η ζύμη και οι άνθρωποι γίνονται το κέντρο του event.</p>
 <div class="hero-cta">
-<a class="btn solid" href="#book" data-i18n="hero_cta">Κλείσε ημερομηνία</a>
+<a class="btn solid hero-book" href="#book"><span data-i18n="hero_cta">Κλείσε ημερομηνία</span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+<button class="hero-play" type="button" id="heroPlay" aria-haspopup="dialog" aria-controls="heroVideo"><span class="hp-ring"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></span><span class="hp-t" data-i18n="hero_watch">Δες μας live</span></button>
 </div>
 </div>
-<div class="scroll"></div>
+<a class="hero-scroll" href="#how" aria-label="Scroll"><i></i></a>
 </section>
+<div class="vmodal" id="heroVideo" role="dialog" aria-modal="true" aria-label="Bardeque live" aria-hidden="true">
+<div class="vm-back"></div>
+<figure class="vm-box"><video muted loop playsinline preload="none" aria-label="Bardeque: ψήσιμο live σε βίλα"></video></figure>
+<button class="vm-x" type="button" aria-label="Κλείσιμο / Close">×</button>
+</div>
 <!-- HOW IT WORKS -->
 <section class="pad how" id="how">
 <div class="wrap">
@@ -835,7 +925,7 @@ const cursor = new Date(); cursor.setDate(1);
 
 
 /* ---------- Language (EL / EN) ---------- */
-const I18N_EN = {"mt_book": "Booking", "how_p": "From booking to the last pizza, everything stays simple. You enjoy your guests.", "how1_h": "Pick your date", "how1_p": "Choose the day, time and number of guests. The calculator tells you how many pizzas you need.", "how2_h": "Build your menu", "how2_p": "Neapolitan pizza and Pinsa Romana, with dough fermented for 96 hours. You get an email with your quote.", "how3_h": "We bake live", "how3_p": "We bring the oven to your place and bake in front of your guests.", "how_menu": "See the menu", "story_more": "Read the full story", "story_less": "Show less", "nav_how": "How it works", "nav_menu": "Menu", "calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_men": "Men", "calc_women": "Women", "calc_kids": "Children", "calc_note": "Estimate only: 1 pizza per man, ½ pizza per woman, 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. Fire, dough and people become the heart of your event.", "hero_cta": "Book a date", "story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardeque</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardeque on Instagram.", "book_p": "Pick an available date, build your menu and send your request. After sending, you will receive an email with your quote. Booking takes just a few steps, and final confirmation follows once we’ve reviewed your event.", "step1": "Date", "step2": "Menu", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "★ Leave us a Google review", "vatnote": "<b>Pricing note:</b> All prices shown exclude VAT. VAT at 24% is calculated separately and added only to the Grand Total.", "foot_p": "Live Pizza &amp; Pinsa Romana cooking experience for private &amp; corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›"};
+const I18N_EN = {"mt_book": "Booking", "how_p": "From booking to the last pizza, everything stays simple. You enjoy your guests.", "how1_h": "Pick your date", "how1_p": "Choose the day, time and number of guests. The calculator tells you how many pizzas you need.", "how2_h": "Build your menu", "how2_p": "Neapolitan pizza and Pinsa Romana, with dough fermented for 96 hours. You get an email with your quote.", "how3_h": "We bake live", "how3_p": "We bring the oven to your place and bake in front of your guests.", "how_menu": "See the menu", "story_more": "Read the full story", "story_less": "Show less", "nav_how": "How it works", "nav_menu": "Menu", "calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_men": "Men", "calc_women": "Women", "calc_kids": "Children", "calc_note": "Estimate only: 1 pizza per man, ½ pizza per woman, 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. Fire, dough and people become the heart of your event.", "hero_cta": "Book a date", "hero_watch": "Watch us live","story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardeque</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardeque on Instagram.", "book_p": "Pick an available date, build your menu and send your request. After sending, you will receive an email with your quote. Booking takes just a few steps, and final confirmation follows once we’ve reviewed your event.", "step1": "Date", "step2": "Menu", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "★ Leave us a Google review", "vatnote": "<b>Pricing note:</b> All prices shown exclude VAT. VAT at 24% is calculated separately and added only to the Grand Total.", "foot_p": "Live Pizza &amp; Pinsa Romana cooking experience for private &amp; corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›"};
 Object.assign(I18N_EN, {
   l_doc: "Receipt or invoice *", doc_r: "Receipt", doc_i: "Invoice",
   inv_p: "Fill in your invoice details <b>or</b> upload a photo or a file with them.",
@@ -1717,6 +1807,7 @@ applyLang(); loadAvailability().then(loadHoldFromLink);
     if(a.id==='submit')l='submit_booking';
     else if(a.id==='waFloat'||a.id==='waBtn'||/wa\.me|whatsapp/.test(h))l='whatsapp';
     else if(/instagram/.test(h))l='instagram';
+    else if(a.id==='heroPlay')l='hero_video';
     else if(/#book$/.test(h))l='book_cta';
     else if(/gallery\.html/.test(h))l='gallery_link';
     else if(a.id==='langBtn')l='lang';
@@ -1725,6 +1816,27 @@ applyLang(); loadAvailability().then(loadHoldFromLink);
     else if(/^mailto:/.test(h))l='email';
     else if(/^tel:/.test(h))l='phone';
     if(l)send('click',l)},true);
+})();
+</script>
+<script>
+/* Hero "Δες μας live": the villa video in a lightbox. Loaded only when opened. Works without GSAP. */
+(function(){
+var b=document.getElementById('heroPlay'),m=document.getElementById('heroVideo');if(!b||!m)return;
+var v=m.querySelector('video'),x=m.querySelector('.vm-x'),back=null,root=document.documentElement;
+function open(){
+ if(!v.getAttribute('src')){v.poster='gallery/video/hero-villa.jpg';v.src='gallery/video/hero-villa.mp4'}
+ back=document.activeElement;m.classList.add('on');m.setAttribute('aria-hidden','false');root.classList.add('vm-open');
+ try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});
+ if(window.__lenis)window.__lenis.stop();setTimeout(function(){try{x.focus({preventScroll:true})}catch(e){}},60);
+}
+function close(){
+ if(!m.classList.contains('on'))return;
+ m.classList.remove('on');m.setAttribute('aria-hidden','true');root.classList.remove('vm-open');v.pause();
+ if(window.__lenis)window.__lenis.start();if(back&&back.focus)try{back.focus({preventScroll:true})}catch(e){}
+}
+b.addEventListener('click',open);x.addEventListener('click',close);m.querySelector('.vm-back').addEventListener('click',close);
+v.addEventListener('click',function(){v.paused?v.play():v.pause()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();if(e.key==='Tab'&&m.classList.contains('on')){e.preventDefault();x.focus()}});
 })();
 </script>
 <script>
@@ -1792,7 +1904,7 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/fx.js?v=1796590588" defer></script>
+<script src="assets/fx.js?v=1796920101" defer></script>
 <script src="assets/react-bits.js?v=1796590588" defer></script>
 <script src="/track.js?v=5"></script>
 </body>
