@@ -187,6 +187,13 @@ html.hero-intro .hero-in,html.hero-intro .hero-scroll{opacity:0}
 .vm-nav:hover{background:var(--gold);color:#000}
 .vm-prev{left:max(12px,calc(50% - 300px))}.vm-next{right:max(12px,calc(50% - 300px))}
 @media(max-width:700px){.vm-nav{display:none}}
+.vm-box video{filter:contrast(1.03) saturate(1.06)}
+.vm-del{position:absolute;left:12px;top:12px;z-index:3;padding:9px 14px;border:1px solid rgba(255,120,100,.55);background:rgba(20,6,4,.72);color:#ff9d8a;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.vm-del:hover{background:#b5341e;color:#fff;border-color:#b5341e}
+.vm-del[hidden]{display:none}
+.vm-toast{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;display:flex;gap:16px;align-items:center;padding:12px 18px;background:rgba(7,7,7,.92);border:1px solid var(--line);color:#e8e0d0;font-size:13px}
+.vm-toast[hidden]{display:none}
+.vm-toast button{background:none;border:0;color:var(--gold);font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
 html.vm-open,html.vm-open body{overflow:hidden}
 
 /* SECTIONS */
@@ -1833,19 +1840,62 @@ applyLang(); loadAvailability().then(loadHoldFromLink);
 (function(){
 var b=document.getElementById('heroPlay'),m=document.getElementById('heroVideo');if(!b||!m)return;
 var v=m.querySelector('video'),x=m.querySelector('.vm-x'),dots=document.getElementById('vmDots'),back=null,root=document.documentElement;
+var D='gallery/video/';
+function V(s,t,fit){return {s:s,t:t,f:D+s+'.mp4',p:D+s+'.jpg',fit:!!fit}}
 var L=[
- {s:'hero-villa',t:'Live σε βίλα'},
- {s:'live-cooking',t:'Live cooking'},
- {s:'mortadella-top',t:'Mortadella'},
- {s:'mortadella-garden',t:'Mortadella στον κήπο'},
- {s:'sauce-dough',t:'Σάλτσα και ζύμη',fit:1}
-],i=0;
-L.forEach(function(it,k){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label',it.t);d.addEventListener('click',function(){go(k)});dots.appendChild(d)});
+ V('hero-villa','Live σε βίλα'),
+ V('live-cooking','Live cooking'),
+ V('mortadella-top','Mortadella'),
+ V('mortadella-garden','Mortadella στον κήπο'),
+ V('sauce-dough','Σάλτσα και ζύμη',1),
+ V('acropolis-oven','Ο φούρνος με θέα την Ακρόπολη'),
+ V('chef-prep','Προετοιμασία πίτσας'),
+ V('oven-checkered','Ο φούρνος στο event'),
+ V('chef-oven','Live ψήσιμο στον φούρνο'),
+ V('garden-oven','Live στον κήπο'),
+ V('topping-one','Γέμιση πίτσας'),
+ V('topping-two','Πίτσα έτοιμη για τον φούρνο'),
+ V('slicing','Κόψιμο πίτσας'),
+ V('topping-closeup','Σάλτσα και μοτσαρέλα'),
+ V('on-the-peel','Στο φτυάρι')
+],i=0,fromDb=false;
+var SBU='https://cuagotbmdxmuxnwnoybu.supabase.co',SBK='sb_publishable_NFVoZ-H9gVsIw5oSm7zgCg_y5wUVTlg',KEY='bq_admin_dev';
+function dev(){try{return localStorage.getItem(KEY)||''}catch(e){return''}}
+function buildDots(){dots.innerHTML='';L.forEach(function(it,k){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label',it.t);d.addEventListener('click',function(){go(k)});dots.appendChild(d)})}
+buildDots();
+/* Playlist comes from Supabase (site_videos) so videos can be hidden from the site; the list above is the fallback. */
+function loadList(then){
+ try{fetch(SBU+'/rest/v1/site_videos?select=id,title,file,poster,fit&hidden=eq.false&order=sort.asc',{headers:{apikey:SBK,Authorization:'Bearer '+SBK}}).then(function(r){return r.ok?r.json():null}).then(function(rows){
+  if(rows&&rows.length){L=rows.map(function(r){return {id:r.id,t:r.title,f:r.file,p:r.poster||'',fit:!!r.fit}});fromDb=true;if(i>=L.length)i=0;buildDots()}
+  if(then)then()}).catch(function(){if(then)then()})}catch(e){if(then)then()}
+}
+if('requestIdleCallback' in window)requestIdleCallback(function(){loadList()},{timeout:4000});else setTimeout(function(){loadList()},2500);
+/* Owner-only delete button: shown only on the owner's trusted device (same token as the control panel) and only when the list comes from the database. */
+var del=document.createElement('button');del.type='button';del.className='vm-del';del.textContent='Διαγραφή βίντεο';del.hidden=true;m.querySelector('.vm-box').appendChild(del);
+var toast=document.createElement('div');toast.className='vm-toast';toast.hidden=true;m.appendChild(toast);
+function admin(body){return fetch(SBU+'/functions/v1/video-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({dev:dev()},body))}).then(function(r){return r.json()}).catch(function(){return {ok:false}})}
+function say(html,undoId){
+ toast.innerHTML='';var t=document.createElement('span');t.textContent=html;toast.appendChild(t);
+ if(undoId){var u=document.createElement('button');u.type='button';u.textContent='Αναίρεση';u.addEventListener('click',function(){u.disabled=true;admin({action:'restore',id:undoId}).then(function(r){toast.hidden=true;if(r.ok)loadList(function(){go(i)})})});toast.appendChild(u)}
+ toast.hidden=false;clearTimeout(say.t);say.t=setTimeout(function(){toast.hidden=true},7000);
+}
+del.addEventListener('click',function(){
+ var it=L[i];if(!it||!it.id)return;
+ if(!window.confirm('Να διαγραφεί το βίντεο «'+it.t+'» από το site;'))return;
+ del.disabled=true;
+ admin({action:'hide',id:it.id}).then(function(r){
+  del.disabled=false;
+  if(r&&r.ok){L.splice(i,1);buildDots();if(!L.length){close();return}go(i>=L.length?0:i);say('Το βίντεο διαγράφηκε από το site.',it.id)}
+  else if(r&&r.need_login)say('Αυτή η συσκευή δεν είναι εγκεκριμένη. Μπες πρώτα στο πάνελ.');
+  else say('Δεν διαγράφηκε. Δοκίμασε ξανά.');
+ });
+});
 function go(k){
  i=(k+L.length)%L.length;var it=L[i];
  v.classList.toggle('fit',!!it.fit);
- v.poster='gallery/video/'+it.s+'.jpg';v.src='gallery/video/'+it.s+'.mp4';v.setAttribute('aria-label','Bardeque: '+it.t);
+ v.poster=it.p||'';v.src=it.f;v.setAttribute('aria-label','Bardeque: '+it.t);
  Array.prototype.forEach.call(dots.children,function(d,n){d.classList.toggle('on',n===i)});
+ del.hidden=!(fromDb&&it.id&&dev());
  try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});
 }
 function open(){
