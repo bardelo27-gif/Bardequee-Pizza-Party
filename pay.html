@@ -32,6 +32,10 @@
   .qr div:first-child{background:#fff;padding:6px;border-radius:8px;flex:none}
   .qr p{margin:0;font-size:13.5px}
   .note{font-size:13px;margin-top:16px}
+  button.go{display:block;width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#D4AF37;color:#0b0b0a;font-weight:700;font-size:15.5px;cursor:pointer}
+  button.go:disabled{opacity:.5}
+  .ok{margin-top:16px;padding:12px 14px;border-left:3px solid #D4AF37;background:rgba(212,175,55,.07);border-radius:6px;color:#F4EFE6;font-size:14px}
+  .err{color:#e88;font-size:13.5px;margin-top:8px}
   .spin{width:34px;height:34px;border:3px solid #333;border-top-color:#D4AF37;border-radius:50%;margin:10px auto;animation:s 1s linear infinite}
   @keyframes s{to{transform:rotate(360deg)}}
   @media(max-width:460px){.opts{grid-template-columns:1fr}}
@@ -52,11 +56,13 @@
 
   function render(r) {
     if (!r || r.state === 'invalid') return msg('Μη έγκυρο link / Invalid link', 'Επικοινωνήστε μαζί μας στο info@bardeque.gr<br>Please contact us at info@bardeque.gr');
+    if (r.state === 'paid') return msg('✅ Η κράτησή σας είναι οριστική<br>Your booking is confirmed', 'Λάβαμε την προκαταβολή σας (' + eur(r.deposit) + '). Η ημερομηνία ' + esc(r.event_date) + ' είναι κλεισμένη για εσάς. Σας ευχαριστούμε!<br>We have received your deposit. Your date is reserved. Thank you!');
     if (r.state === 'closed') return msg('Η κράτηση δεν είναι ενεργή<br>Booking not active', 'Για οποιαδήποτε απορία γράψτε στο info@bardeque.gr ή καλέστε στο +30 697 229 5910.');
     var ref = 'Προκαταβολή ' + r.id;
     box.innerHTML =
       '<h1>Προκαταβολή κράτησης<br><span style="font-size:16px;color:#9C9384;font-weight:400">Booking deposit</span></h1>' +
       '<p class="who">' + esc(r.name) + (r.event_date ? ' · ' + esc(r.event_date) + (r.event_time ? ' ' + esc(r.event_time) : '') : '') + '<br>' + esc(r.id) + '</p>' +
+      (r.due ? '<p>Προθεσμία πληρωμής / Due by: <b style="color:#F4EFE6">' + esc(r.due) + '</b></p>' : '') +
       '<div class="amt"><span>Προκαταβολή ' + r.pct + '%<small>του συνόλου ' + eur(r.gross) + ' (με ΦΠΑ)</small></span><b>' + eur(r.deposit) + '</b></div>' +
       '<div class="lbl">Τρόπος πληρωμής / Payment method</div>' +
       '<div class="opts">' +
@@ -78,6 +84,8 @@
         '<button class="copy" type="button" data-c="' + esc(r.iban_raw) + '">Αντιγραφή IBAN</button>' +
       '</div>' +
       '<p class="note">Ανοίξτε το app της τράπεζάς σας και στείλτε το ποσό με αιτιολογία τον κωδικό κράτησης. Μόλις λάβουμε την προκαταβολή, η ημερομηνία κλείνει οριστικά για εσάς.<br>Open your banking app and send the amount with your booking code as reference. Your date is confirmed once we receive the deposit.</p>' +
+      '<button class="go" id="claim" type="button">✔︎ Έκανα την πληρωμή / I have paid</button><div class="err" id="cerr"></div>' +
+      (r.state === 'claimed' ? '<div class="ok">Μας ενημερώσατε ότι πληρώσατε. Μόλις επιβεβαιώσουμε την κατάθεση, η κράτηση γίνεται οριστική.<br>Thank you, we will confirm once the payment arrives.</div>' : '') +
       '<div class="qr"><div id="qr"></div><p><b style="color:#F4EFE6">Scan me</b><br>Σκανάρετε για να ανοίξει αυτή η σελίδα στο κινητό σας.</p></div>';
 
     document.querySelectorAll('input[name=m]').forEach(function (x) {
@@ -93,12 +101,26 @@
           .then(function () { setTimeout(function () { bt.textContent = old; }, 2000); });
       };
     });
+    if (r.method) { var pre = document.querySelector('input[name=m][value="' + r.method + '"]'); if (pre) { pre.checked = true; pre.dispatchEvent(new Event('change')); } }
+    document.getElementById('claim').onclick = function () {
+      var m = (document.querySelector('input[name=m]:checked') || {}).value, btn = this, er = document.getElementById('cerr');
+      if (!m) { er.textContent = 'Διαλέξτε πρώτα τρόπο πληρωμής. / Choose a payment method first.'; return; }
+      btn.disabled = true; er.textContent = '';
+      call({ action: 'claim', method: m }).then(function (x) {
+        if (!x.ok) { btn.disabled = false; er.textContent = x.msg || 'Σφάλμα'; return; }
+        load();
+      }).catch(function () { btn.disabled = false; er.textContent = 'Σφάλμα σύνδεσης / Connection error'; });
+    };
     try { new QRCode(document.getElementById('qr'), { text: location.href, width: 96, height: 96, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {}
   }
 
+  function call(extra) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, base, extra || {})) })
+      .then(function (r) { return r.json(); });
+  }
+  function load() { call().then(render).catch(fail); }
   if (!base.b || !base.t) render({ state: 'invalid' });
-  else fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(base) })
-    .then(function (r) { return r.json(); }).then(render).catch(fail);
+  else load();
 })();
 </script>
 </body>

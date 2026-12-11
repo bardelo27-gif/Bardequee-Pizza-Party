@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Bardeque · Προκαταβολή (διαχείριση)</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  body{font:16px/1.5 system-ui,-apple-system,Arial,sans-serif;background:#070707;color:#F4EFE6;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  main{max-width:440px;width:100%;margin:16px;padding:26px;background:#111110;border:1px solid #2a2a27;border-radius:14px}
+  h1{font-size:21px;color:#E9CF83;margin:0 0 14px;font-weight:600}
+  p{color:#9C9384;margin:8px 0}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #2a2a27;font-size:14.5px}
+  .row span{color:#9C9384}.row b{font-weight:500;text-align:right}
+  label{display:block;font-size:12px;color:#9C9384;margin:16px 0 6px;letter-spacing:.06em;text-transform:uppercase}
+  input,select{width:100%;box-sizing:border-box;padding:12px;background:#0b0b0a;border:1px solid #3a3833;border-radius:8px;color:#F4EFE6;font-size:16px}
+  button{display:block;width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#2e7d32;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+  button:disabled{opacity:.5}
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12.5px;background:#2a2a27}
+  .ok{color:#8fd694}.warn{color:#E9CF83}
+  .msg{margin-top:14px;font-size:14px}
+</style>
+</head>
+<body>
+<main id="box"><p>Φόρτωση…</p></main>
+<script>
+(function () {
+  var API = 'https://cuagotbmdxmuxnwnoybu.supabase.co/functions/v1/deposit-pay';
+  var id = new URLSearchParams(location.search).get('b') || '';
+  var box = document.getElementById('box');
+  function dev() { try { return localStorage.getItem('bq_admin_dev') || ''; } catch (e) { return ''; } }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function eur(n) { return Number(n || 0).toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
+  function call(extra) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ b: id, dev: dev() }, extra)) }).then(function (r) { return r.json(); });
+  }
+  var ST = { none: 'Δεν έχει πληρωθεί', claimed: 'Ο πελάτης δηλώνει ότι πλήρωσε', received: 'Ελήφθη · οριστική' };
+  function render(r, note) {
+    if (!r.ok) { box.innerHTML = '<h1>Προκαταβολή</h1><p>' + esc(r.msg || 'Σφάλμα') + '</p>' + (r.need_device ? '<p><a href="list.html" style="color:#E9CF83">Άνοιγμα Εκκρεμοτήτων</a></p>' : ''); return; }
+    var done = r.deposit_status === 'received';
+    box.innerHTML = '<h1>Προκαταβολή · ' + esc(r.id) + '</h1>' +
+      '<div class="row"><span>Πελάτης</span><b>' + esc(r.name) + '</b></div>' +
+      '<div class="row"><span>Event</span><b>' + esc(r.event_date) + (r.event_time ? ' ' + esc(r.event_time) : '') + '</b></div>' +
+      (r.phone ? '<div class="row"><span>Τηλέφωνο</span><b>' + esc(r.phone) + '</b></div>' : '') +
+      '<div class="row"><span>Σύνολο προσφοράς</span><b>' + eur(r.gross) + '</b></div>' +
+      '<div class="row"><span>Προκαταβολή</span><b>' + eur(r.deposit) + '</b></div>' +
+      (r.deposit_method ? '<div class="row"><span>Τρόπος</span><b>' + esc(r.deposit_method) + '</b></div>' : '') +
+      (r.due && !done ? '<div class="row"><span>Προθεσμία</span><b>' + esc(r.due) + '</b></div>' : '') +
+      '<div class="row"><span>Κατάσταση</span><b class="' + (done ? 'ok' : 'warn') + '">' + esc(ST[r.deposit_status] || r.deposit_status) + '</b></div>' +
+      (done ? '' :
+        '<label>Ποσό που ήρθε (€)</label><input id="amt" inputmode="decimal" value="' + String(r.deposit).replace('.', ',') + '">' +
+        '<label>Τρόπος</label><select id="met"><option value="iris">Iris</option><option value="bank">Τραπεζική κατάθεση</option></select>' +
+        '<button id="go" type="button">✅ Ελήφθη · Οριστική κράτηση</button>' +
+        '<p style="font-size:13px">Με το πάτημα η κράτηση γίνεται οριστική και στέλνεται το event στο ημερολόγιο (info@bardeque.gr).</p>') +
+      (note ? '<p class="msg ' + (done ? 'ok' : 'warn') + '">' + esc(note) + '</p>' : '');
+    if (done) return;
+    if (/κατάθεση/i.test(r.deposit_method)) document.getElementById('met').value = 'bank';
+    document.getElementById('go').onclick = function () {
+      this.disabled = true;
+      call({ action: 'receive', amount: document.getElementById('amt').value, method: document.getElementById('met').value })
+        .then(function (x) { render(x.ok ? x : r, x.msg); }).catch(function () { render(r, 'Σφάλμα σύνδεσης, δοκίμασε ξανά.'); });
+    };
+  }
+  if (!id) { box.innerHTML = '<p>Λείπει ο κωδικός κράτησης.</p>'; return; }
+  call({ action: 'admin' }).then(function (r) { render(r); }).catch(function () { render({ ok: false, msg: 'Σφάλμα σύνδεσης.' }); });
+})();
+</script>
+</body>
+</html>
