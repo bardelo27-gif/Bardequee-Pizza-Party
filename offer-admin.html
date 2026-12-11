@@ -348,7 +348,8 @@
       var bin = atob(r.pdf), u = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
       var url = URL.createObjectURL(new Blob([u], { type: 'application/pdf' }));
-      l.innerHTML = '<a class="btn ghost" style="width:100%;margin-top:6px" href="' + url + '" target="_blank" rel="noopener">📄 Άνοιγμα ' + esc(r.filename) + (r.pages > 1 ? ' (' + r.pages + ' σελίδες)' : '') + '</a>';
+      l.innerHTML = '<a class="btn ghost" style="width:100%;margin-top:6px" href="' + url + '" target="_blank" rel="noopener">📄 Άνοιγμα ' + esc(r.filename) + (r.pages > 1 ? ' (' + r.pages + ' σελίδες)' : '') + '</a>' +
+        '<a class="btn" style="width:100%;margin-top:6px" href="' + url + '" download="' + esc(r.filename) + '">⬇ Λήψη PDF (Download)</a>';
     }).catch(function () { busy(false, ''); alert('Σφάλμα σύνδεσης.'); });
   }
   // Shows the email exactly as the customer will get it (buttons inactive here).
