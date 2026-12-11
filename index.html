@@ -591,7 +591,7 @@ section[id]{scroll-margin-top:96px}
 .booking-wizard .submit:hover:not(:disabled){background:var(--gold2);color:#000}
 .booking-wizard .err{padding:16px 0 4px}
 /* No prices anywhere on the public site; costs appear only in the offer sent by email */
-#liveLbl,#helpLbl,[data-i18n="help_p2"],
+#helpLbl,[data-i18n="help_p2"],
 .summary .sl.sub,.summary .sl.vat,.summary .grand,
 .mbar,.mbar.show{display:none!important}
 
@@ -737,7 +737,6 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 </div>
 <div class="bstep" id="bStepIII">
 <div class="bstep-h"><b>III.</b><h3 data-i18n="h_services">Υπηρεσίες</h3></div>
-<label class="opt"><input checked="" disabled="" type="checkbox"/><div><h4>Live Cooking Experience</h4><p data-i18n="live_p">Παρουσία chef &amp; επαγγελματικός εξοπλισμός · περιλαμβάνεται σε κάθε κράτηση</p></div><span class="pp" id="liveLbl"></span></label>
 <div class="opt opt-help"><div><h4 data-i18n="help_h">Βοηθητικό προσωπικό</h4><p><span data-i18n="help_p1">Υποστήριξη προετοιμασίας &amp; service</span> <span id="helpLbl"></span> <span data-i18n="help_p2">ανά άτομο</span></p><p style="margin-top:8px;font-size:.86rem;line-height:1.55;opacity:.82" data-i18n="help_rules"><strong>Απαιτούμενο προσωπικό ανά συνολικό αριθμό Pizza &amp; Pinsa:</strong><br>Έως 18 τεμάχια: χωρίς επιπλέον βοηθό · 19–35: 1 άτομο · 36–50: 2 άτομα · 51–80: 3 άτομα · πάνω από 80: 4 άτομα.</p></div><div class="qty" id="helpQty"><button type="button" data-a="-" aria-label="λιγότεροι βοηθοί">−</button><b id="helpN">0</b><button type="button" data-a="+" aria-label="περισσότεροι βοηθοί">+</button></div></div>
 </div>
 <div class="bstep" id="bStepIV">
@@ -783,8 +782,6 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 </div>
 <div class="sum-body">
 <div id="sumItems"></div>
-<div class="sl"><span>Live Cooking Experience</span><b id="liveP"></b></div>
-<div class="sl"><span id="helpName">Βοηθητικό προσωπικό</span><b id="helpP">—</b></div>
 <div class="sl sl-total"><span id="totLbl">Σύνολο τεμαχίων</span><b id="totP"></b></div>
 </div>
 </aside>
@@ -979,7 +976,6 @@ function applyLang(){
   document.querySelectorAll('#langBtn span').forEach(s=>s.classList.toggle('on',s.dataset.l===lang));
   document.querySelectorAll('.wizard-btn').forEach(b=>b.textContent = b.classList.contains('next')?tr('next'):tr('back'));
   if($('helpLbl')) $('helpLbl').textContent = '';
-  if($('liveLbl')) $('liveLbl').textContent = '';
   if(!$('submit').disabled) $('submit').textContent = tr('submit');
   renderPicker(); summary(); renderCal(); updateDate(); calcPizza();
 }
@@ -1015,13 +1011,11 @@ if($('menuBlocks')) $('menuBlocks').innerHTML = ['pizza','pinsa'].map((k,i)=>{
       <h3 class="menu-title">${m.title} <em>${k==='pinsa'?'Romana':''}</em></h3>
       <p class="menu-desc">${(lang==='en'&&m.desc_en)||m.desc}</p>
       ${m.items.map(([id,n,d,p])=>`<div class="dish"><div><h4>${n}</h4>${d?`<p>${d}</p>`:''}</div></div>`).join('')}
-      <div class="live-line"><span>Live Cooking Experience</span></div>
     </div>
   </div>`;
 }).join('');
 
 
-$('liveLbl').textContent = '';
 $('helpLbl').textContent = '';
 $('fMail').textContent = CONFIG.ownerEmail; $('fMail').href = 'mailto:'+CONFIG.ownerEmail;
 const waNum = CONFIG.ownerWhatsApp;
@@ -1571,12 +1565,9 @@ function summary(){
   const t=totals();
   const lines = ALL.filter(([id])=>qty[id]).map(([id,n,,p,type])=>`<div class="sl"><span>${qty[id]} × ${type} ${n}</span></div>`).join('');
   $('sumItems').innerHTML = (lines || `<div class="empty">${tr('noItems')}</div>`);
-  $('liveP').textContent = '✓';
-  $('helpP').textContent = t.helpers ? '✓' : '—';
   $('totP').textContent = ALL.reduce((a,[id])=>a+qty[id],0);
   $('totLbl').textContent = lang==='en' ? 'Total items' : 'Σύνολο τεμαχίων';
   $('helpN').textContent = t.helpers;
-  $('helpName').textContent = t.helpers ? `${t.helpers} × ${tr('helpName')}` : tr('helpName');
 }
 let helpers = 0;
 $('helpQty').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;helpers=Math.max(0,Math.min(10,helpers+(b.dataset.a==='+'?1:-1)));summary();});
