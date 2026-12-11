@@ -22,6 +22,7 @@
   .opt{display:flex;gap:10px;align-items:flex-start;padding:14px;border:1px solid #2a2a27;border-radius:10px;cursor:pointer}
   .opt input{accent-color:#D4AF37;width:18px;height:18px;margin:2px 0 0;flex:none}
   .opt b{display:block;font-weight:600}.opt small{display:block;color:#9C9384;font-size:12.5px}
+  .opt.wide{grid-column:1/-1}
   .opt:has(input:checked){border-color:#D4AF37;background:rgba(212,175,55,.07)}
   .info{margin-top:14px;padding:4px 16px;border:1px solid rgba(212,175,55,.35);border-radius:10px}
   .info[hidden]{display:none}
@@ -66,9 +67,11 @@
       '<div class="amt"><span>Προκαταβολή ' + r.pct + '%<small>του συνόλου ' + eur(r.gross) + ' (με ΦΠΑ)</small></span><b>' + eur(r.deposit) + '</b></div>' +
       '<div class="lbl">Τρόπος πληρωμής / Payment method</div>' +
       '<div class="opts">' +
+        (r.stripe ? '<label class="opt wide"><input type="radio" name="m" value="stripe"><span><b>Κάρτα · Apple Pay · Google Pay</b><small>Άμεση επιβεβαίωση · Instant confirmation</small></span></label>' : '') +
         '<label class="opt"><input type="radio" name="m" value="iris"><span><b>Iris</b><small>Με αριθμό κινητού</small></span></label>' +
         '<label class="opt"><input type="radio" name="m" value="bank"><span><b>Τραπεζική κατάθεση</b><small>Bank transfer (IBAN)</small></span></label>' +
       '</div>' +
+      '<div id="iStripe" hidden><button class="go" id="stripeGo" type="button">💳 Πληρωμή ' + eur(r.deposit) + ' / Pay now</button><p class="note">Θα μεταφερθείτε στη σελίδα ασφαλούς πληρωμής του Stripe. Η κράτηση γίνεται οριστική αυτόματα μόλις ολοκληρωθεί η πληρωμή.<br>You will be taken to Stripe’s secure checkout. Your booking is confirmed automatically.</p><div class="err" id="serr"></div></div>' +
       '<div class="info" id="iIris" hidden>' +
         '<div class="row"><span>Κινητό Iris</span><b>' + esc(r.iris) + '</b></div>' +
         '<div class="row"><span>Δικαιούχος</span><b>' + esc(r.beneficiary) + '</b></div>' +
@@ -83,8 +86,8 @@
         '<div class="row"><span>Αιτιολογία</span><b>' + esc(ref) + '</b></div>' +
         '<button class="copy" type="button" data-c="' + esc(r.iban_raw) + '">Αντιγραφή IBAN</button>' +
       '</div>' +
-      '<p class="note">Ανοίξτε το app της τράπεζάς σας και στείλτε το ποσό με αιτιολογία τον κωδικό κράτησης. Μόλις λάβουμε την προκαταβολή, η ημερομηνία κλείνει οριστικά για εσάς.<br>Open your banking app and send the amount with your booking code as reference. Your date is confirmed once we receive the deposit.</p>' +
-      '<button class="go" id="claim" type="button">✔︎ Έκανα την πληρωμή / I have paid</button><div class="err" id="cerr"></div>' +
+      '<p class="note" id="mnote">Ανοίξτε το app της τράπεζάς σας και στείλτε το ποσό με αιτιολογία τον κωδικό κράτησης. Μόλις λάβουμε την προκαταβολή, η ημερομηνία κλείνει οριστικά για εσάς.<br>Open your banking app and send the amount with your booking code as reference. Your date is confirmed once we receive the deposit.</p>' +
+      '<div id="manual"><button class="go" id="claim" type="button">✔︎ Έκανα την πληρωμή / I have paid</button><div class="err" id="cerr"></div></div>' +
       (r.state === 'claimed' ? '<div class="ok">Μας ενημερώσατε ότι πληρώσατε. Μόλις επιβεβαιώσουμε την κατάθεση, η κράτηση γίνεται οριστική.<br>Thank you, we will confirm once the payment arrives.</div>' : '') +
       '<div class="qr"><div id="qr"></div><p><b style="color:#F4EFE6">Scan me</b><br>Σκανάρετε για να ανοίξει αυτή η σελίδα στο κινητό σας.</p></div>';
 
@@ -92,6 +95,9 @@
       x.addEventListener('change', function () {
         document.getElementById('iIris').hidden = x.value !== 'iris';
         document.getElementById('iBank').hidden = x.value !== 'bank';
+        document.getElementById('iStripe').hidden = x.value !== 'stripe';
+        document.getElementById('manual').hidden = x.value === 'stripe';
+        document.getElementById('mnote').hidden = x.value === 'stripe';
       });
     });
     document.querySelectorAll('button.copy').forEach(function (bt) {
@@ -102,6 +108,14 @@
       };
     });
     if (r.method) { var pre = document.querySelector('input[name=m][value="' + r.method + '"]'); if (pre) { pre.checked = true; pre.dispatchEvent(new Event('change')); } }
+    document.getElementById('stripeGo').onclick = function () {
+      var btn = this, er = document.getElementById('serr');
+      btn.disabled = true; er.textContent = '';
+      call({ action: 'stripe' }).then(function (x) {
+        if (x.ok && x.url) { location.href = x.url; return; }
+        btn.disabled = false; er.textContent = x.msg || 'Σφάλμα';
+      }).catch(function () { btn.disabled = false; er.textContent = 'Σφάλμα σύνδεσης / Connection error'; });
+    };
     document.getElementById('claim').onclick = function () {
       var m = (document.querySelector('input[name=m]:checked') || {}).value, btn = this, er = document.getElementById('cerr');
       if (!m) { er.textContent = 'Διαλέξτε πρώτα τρόπο πληρωμής. / Choose a payment method first.'; return; }
@@ -118,7 +132,19 @@
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, base, extra || {})) })
       .then(function (r) { return r.json(); });
   }
-  function load() { call().then(render).catch(fail); }
+  var tries = 0, back = q.get('paid') === '1';
+  function load() {
+    call().then(function (r) {
+      if (back && r && r.state !== 'paid' && r.state !== 'closed' && r.state !== 'invalid' && tries < 8) {
+        tries++; msg('Ολοκλήρωση πληρωμής…<br>Finishing your payment…', 'Περιμένουμε την επιβεβαίωση από το Stripe. / Waiting for Stripe to confirm.');
+        setTimeout(load, 2500); return;
+      }
+      if (back && r && r.state !== 'paid' && tries >= 8) {
+        return msg('Η πληρωμή καταγράφεται<br>Payment is being processed', 'Η επιβεβαίωση αργεί λίγο. Θα ενημερωθούμε αυτόματα και η κράτηση θα γίνει οριστική. Μπορείτε να ανανεώσετε τη σελίδα σε λίγο.<br>Confirmation is taking a little longer. Refresh this page shortly.');
+      }
+      render(r);
+    }).catch(fail);
+  }
   if (!base.b || !base.t) render({ state: 'invalid' });
   else load();
 })();
