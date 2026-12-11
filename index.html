@@ -1551,8 +1551,11 @@ function renderPicker(){
 }
 
 /* ---------- Totals ---------- */
+/* Βοηθητικό προσωπικό: αυτόματα από τον συνολικό αριθμό Pizza & Pinsa (έως 18: 0 · 19–35: 1 · 36–50: 2 · 51–80: 3 · άνω των 80: 4) */
+const helpersFor = n => n<=18?0:n<=35?1:n<=50?2:n<=80?3:4;
 function totals(){
   const items = ALL.reduce((a,[id])=>a+qty[id]*priceOf(id),0);
+  const helpers = helpersFor(ALL.reduce((a,[id])=>a+qty[id],0));
   const help = helpers * CONFIG.helper;
   const gross_ = items + CONFIG.live + help;
   const discount = 0;
