@@ -485,6 +485,11 @@ footer{background:#040404;border-top:1px solid var(--line);padding:100px 0 40px}
 .show-card.has .bdg{display:block}
 .show-hint{text-align:center;font-size:11px;color:var(--dim);letter-spacing:.12em;margin-top:2px}
 @media(prefers-reduced-motion:reduce){.show-img{animation:none}}
+/* Order summary: drawn pizza thumbnails */
+.sum-thumb{position:relative;display:inline-block;width:46px;height:46px;flex:none}
+.sum-thumb .show-build{position:absolute;left:0;top:0;width:100%;height:100%;opacity:1;transition:none;overflow:visible}
+.sum-thumb .show-step{display:none}
+.sl.sl-it{padding:5px 0}.sl-it .sit{display:flex;align-items:center;gap:12px}
 /* Menu prices */
 .pick .pp small{display:block;font-size:11px;color:var(--muted);font-family:var(--sans);letter-spacing:.02em}
 .dish .pr small{display:block;font-size:12px;color:var(--muted);font-family:var(--sans);text-align:right}
@@ -610,7 +615,7 @@ section[id]{scroll-margin-top:96px}
 .hold-terms{font-size:.8rem;line-height:1.5;color:var(--muted);margin:8px 0 12px}
 .mode-hint{margin:0 0 14px;font-size:.85rem;line-height:1.5;color:var(--muted)}
 .mode-btn.on{background:var(--gold2);border-color:var(--gold2);color:#090909;font-weight:700}
-body.mode-hold #bookingStepper,body.mode-hold #bStepII,body.mode-hold #bStepIII,body.mode-hold #bStepIV,body.mode-hold #sumAnchor,body.mode-hold #bookRow{display:none!important}
+body.mode-hold #bookingStepper,body.mode-hold #bStepII,body.mode-hold #bStepIV,body.mode-hold #sumAnchor,body.mode-hold #bookRow{display:none!important}
 body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 @media(max-width:560px){.day.busy::after{font-size:6.5px;letter-spacing:.04em}}
 </style>
@@ -690,8 +695,7 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div class="booking-stepper" id="bookingStepper" aria-label="Βήματα κράτησης">
 <div class="step-dot active" data-step="0"><span>1</span><em data-i18n="step1">Ημερομηνία</em></div>
 <div class="step-dot" data-step="1"><span>2</span><em data-i18n="step2">Menu</em></div>
-<div class="step-dot" data-step="2"><span>3</span><em data-i18n="step3">Υπηρεσίες</em></div>
-<div class="step-dot" data-step="3"><span>4</span><em data-i18n="step4">Στοιχεία</em></div>
+<div class="step-dot" data-step="2"><span>3</span><em data-i18n="step4">Στοιχεία</em></div>
 </div>
 <div class="book-grid" id="form">
 <div class="booking-wizard" id="bookingWizard">
@@ -735,12 +739,8 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div class="tabs"><button class="tab on" data-t="pizza">Pizza</button><button class="tab" data-t="pinsa">Pinsa Romana</button></div>
 <div id="picker"></div>
 </div>
-<div class="bstep" id="bStepIII">
-<div class="bstep-h"><b>III.</b><h3 data-i18n="h_services">Υπηρεσίες</h3></div>
-<div class="opt opt-help"><div><h4 data-i18n="help_h">Βοηθητικό προσωπικό</h4><p><span data-i18n="help_p1">Υποστήριξη προετοιμασίας &amp; service</span> <span id="helpLbl"></span> <span data-i18n="help_p2">ανά άτομο</span></p><p style="margin-top:8px;font-size:.86rem;line-height:1.55;opacity:.82" data-i18n="help_rules"><strong>Απαιτούμενο προσωπικό ανά συνολικό αριθμό Pizza &amp; Pinsa:</strong><br>Έως 18 τεμάχια: χωρίς επιπλέον βοηθό · 19–35: 1 άτομο · 36–50: 2 άτομα · 51–80: 3 άτομα · πάνω από 80: 4 άτομα.</p></div><div class="qty" id="helpQty"><button type="button" data-a="-" aria-label="λιγότεροι βοηθοί">−</button><b id="helpN">0</b><button type="button" data-a="+" aria-label="περισσότεροι βοηθοί">+</button></div></div>
-</div>
 <div class="bstep" id="bStepIV">
-<div class="bstep-h"><b>IV.</b><h3 data-i18n="h_details">Τα στοιχεία σου</h3></div>
+<div class="bstep-h"><b>III.</b><h3 data-i18n="h_details">Τα στοιχεία σου</h3></div>
 <div class="row">
 <div class="field"><label data-i18n="l_name">Ονοματεπώνυμο / Εταιρεία *</label><input autocomplete="name" id="name"/></div>
 <div class="field"><label data-i18n="l_phone">Τηλέφωνο *</label><input autocomplete="tel" id="phone" type="tel"/></div>
@@ -975,7 +975,6 @@ function applyLang(){
   });
   document.querySelectorAll('#langBtn span').forEach(s=>s.classList.toggle('on',s.dataset.l===lang));
   document.querySelectorAll('.wizard-btn').forEach(b=>b.textContent = b.classList.contains('next')?tr('next'):tr('back'));
-  if($('helpLbl')) $('helpLbl').textContent = '';
   if(!$('submit').disabled) $('submit').textContent = tr('submit');
   renderPicker(); summary(); renderCal(); updateDate(); calcPizza();
 }
@@ -1016,7 +1015,6 @@ if($('menuBlocks')) $('menuBlocks').innerHTML = ['pizza','pinsa'].map((k,i)=>{
 }).join('');
 
 
-$('helpLbl').textContent = '';
 $('fMail').textContent = CONFIG.ownerEmail; $('fMail').href = 'mailto:'+CONFIG.ownerEmail;
 const waNum = CONFIG.ownerWhatsApp;
 $('fWa').textContent = 'WhatsApp · +' + waNum.replace(/^30/,'30 ');
@@ -1179,10 +1177,11 @@ const BQ_DEFS='<defs>'+[
   bqL('bqPine',[[0,'#fbedc6'],[.55,'#e9c47e'],[1,'#b9813f']])
 ].join('')+'</defs>';
 let buildTok=0;
-function buildPizza(stage,img,id,desc,dir){
-  const tok=++buildTok, svgs=stage.querySelectorAll('.show-build'), svg=svgs[0], svgT=svgs[1]||svg, lbl=stage.querySelector('.show-step');
+let thumbSeq=0;
+function buildPizza(stage,img,id,desc,dir,force){
+  const tok=force?1e6+(++thumbSeq):++buildTok, svgs=stage.querySelectorAll('.show-build'), svg=svgs[0], svgT=svgs[1]||svg, lbl=stage.querySelector('.show-step');
   img.src=PIZZA_IMGS[id]||'';
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still=!!force||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pinsa=id.startsWith('pn-'), ry=pinsa?.7:1, en=lang==='en', K=pinsa?'N':'Z', sz=pinsa?.9:1, TAU=6.2832;
   const parts=(desc+(BUILD_EXTRA[id]||'')).split('·').map(x=>x.trim()).filter(Boolean);
   const enParts=en?(descOf(id,desc)+(BUILD_EXTRA_EN[id]||'')).split('·').map(x=>x.trim()):null;
@@ -1561,16 +1560,28 @@ function totals(){
   const vat = Math.round(subtotal*CONFIG.vat*100)/100;
   return {helpers,items,help,before:gross_,discount,subtotal,vat,total:Math.round((subtotal+vat)*100)/100};
 }
+/* μικρογραφία της σχεδιασμένης πίτσας (ίδια γραφικά με το βήμα παραγγελίας, έτοιμη/ψημένη) για τη σύνοψη */
+const THUMBS=new Map();
+function thumbFor(id){
+  if(THUMBS.has(id)) return THUMBS.get(id);
+  let el=null;
+  try{
+    const it=ALL.find(x=>x[0]===id); if(!it) return null;
+    el=document.createElement('span'); el.className='sum-thumb';
+    el.innerHTML='<svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="show-step"></div>';
+    buildPizza(el,{},id,it[2],0,true);
+  }catch(e){console.warn('thumb',id,e); el=null}
+  THUMBS.set(id,el); return el;
+}
 function summary(){
   const t=totals();
-  const lines = ALL.filter(([id])=>qty[id]).map(([id,n,,p,type])=>`<div class="sl"><span>${qty[id]} × ${type} ${n}</span></div>`).join('');
+  const lines = ALL.filter(([id])=>qty[id]).map(([id,n,,p,type])=>`<div class="sl sl-it"><span class="sit"><i class="sum-thumb" data-id="${id}"></i><span>${qty[id]} × ${type} ${n}</span></span></div>`).join('');
   $('sumItems').innerHTML = (lines || `<div class="empty">${tr('noItems')}</div>`);
+  $('sumItems').querySelectorAll('.sum-thumb[data-id]').forEach(ph=>{const th=thumbFor(ph.dataset.id); if(th) ph.replaceWith(th); else ph.remove();});
   $('totP').textContent = ALL.reduce((a,[id])=>a+qty[id],0);
   $('totLbl').textContent = lang==='en' ? 'Total items' : 'Σύνολο τεμαχίων';
-  $('helpN').textContent = t.helpers;
 }
 let helpers = 0;
-$('helpQty').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;helpers=Math.max(0,Math.min(10,helpers+(b.dataset.a==='+'?1:-1)));summary();});
 
 /* ---------- Submit ---------- */
 $('hBtn').onclick = placeHold;
@@ -1587,7 +1598,6 @@ Email: ${$('email').value}
 
 ${items}
 Live Cooking Experience: ${eurEL(CONFIG.live)}
-Βοηθητικό προσωπικό: ${t.helpers?`${t.helpers} άτομα · ${eurEL(t.help)}`:'—'}
 Καθαρή αξία: ${eurEL(t.subtotal)}
 + ΦΠΑ 24%: ${eurEL(t.vat)}
 ΓΕΝΙΚΟ ΣΥΝΟΛΟ: ${eurEL(t.total)}
