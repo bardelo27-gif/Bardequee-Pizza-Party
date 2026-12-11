@@ -194,11 +194,12 @@ html.hero-intro .hero-in,html.hero-intro .hero-scroll{opacity:0}
 .vm-toast{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;display:flex;gap:16px;align-items:center;padding:12px 18px;background:rgba(7,7,7,.92);border:1px solid var(--line);color:#e8e0d0;font-size:13px}
 .vm-toast[hidden]{display:none}
 .vm-toast button{background:none;border:0;color:var(--gold);font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
-.rev-badge{display:flex;justify-content:center;margin:0 0 46px}
-.rev-badge a{display:inline-flex;align-items:center;gap:16px;padding:17px 30px;background:var(--gold);color:#000;border:1px solid var(--gold);box-shadow:0 10px 34px rgba(212,175,55,.22);font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;transition:.35s}
-.rev-badge a:hover{background:transparent;color:var(--gold);box-shadow:0 10px 34px rgba(212,175,55,.38)}
-.rb-stars{letter-spacing:.16em;font-size:14px}
-@media(max-width:640px){.rev-badge a{padding:15px 22px;gap:12px;font-size:11px;letter-spacing:.18em}}
+.rev-badge{display:flex;align-items:center;gap:28px;margin:0 0 54px}
+.rev-badge:before,.rev-badge:after{content:"";flex:1;height:1px;background:var(--line)}
+.rev-badge a{display:inline-flex;align-items:center;gap:14px;padding:13px 26px;border:1px solid var(--line);color:var(--gold2);font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;transition:.35s}
+.rev-badge a:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.06)}
+.rb-ar{transition:transform .35s}.rev-badge a:hover .rb-ar{transform:translateX(4px)}
+@media(max-width:640px){.rev-badge{gap:16px;margin-bottom:42px}.rev-badge a{padding:12px 18px;letter-spacing:.2em;font-size:10.5px}}
 html.vm-open,html.vm-open body{overflow:hidden}
 
 /* SECTIONS */
@@ -847,7 +848,7 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <footer>
 <div class="wrap">
 <div class="foot-big"><img loading="lazy" decoding="async" alt="Bardeque · The Moving Pizza Co." src="assets/logo.webp"/></div>
-<div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-stars" aria-hidden="true">★★★★★</span><span class="rb-t" data-i18n="review_link">Αφήστε μια κριτική</span></a></div>
+<div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t" data-i18n="review_link">Αφήστε μια κριτική</span><span class="rb-ar" aria-hidden="true">→</span></a></div>
 <div class="foot-grid">
 <div><h5>The Moving Pizza Co.</h5><p data-i18n="foot_p">Live Pizza &amp; Pinsa Romana cooking experience για private &amp; corporate events.</p></div>
 <div><h5>Contact</h5><a id="fMail"></a><a id="fWa" rel="noopener" target="_blank"></a></div>
