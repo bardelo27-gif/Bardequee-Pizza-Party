@@ -47,7 +47,7 @@
     if (r.state === 'closed') return msg('Ευχαριστούμε / Thank you', 'Η κράτηση έχει ήδη εξεταστεί από εμάς. Για αλλαγές γράψτε στο info@bardeque.gr<br>We have already reviewed this booking. For changes write to info@bardeque.gr', r);
     if (r.state === 'done') {
       return accept
-        ? msg('✅ Η κράτησή σας ολοκληρώθηκε με επιτυχία!<br>Your booking is confirmed!', 'Σας ευχαριστούμε θερμά που επιλέξατε το Bardeque! 🍕 Η ημερομηνία είναι κλεισμένη για εσάς και ανυπομονούμε να ψήσουμε για εσάς και τους καλεσμένους σας. Το πρωί της εκδήλωσης θα λάβετε μια σύντομη υπενθύμιση. Για αλλαγές στην παραγγελία, έως 3 ημέρες πριν, απαντήστε στο email της προσφοράς.<br><br>Thank you so much for choosing Bardeque! 🍕 Your date is reserved and we look forward to baking for you and your guests. You will get a short reminder on the morning of the event. For changes to your order, up to 3 days before, simply reply to the offer email.', r)
+        ? msg('✅ Αποδεχτήκατε την προσφορά!<br>Offer accepted!', 'Σας ευχαριστούμε θερμά που επιλέξατε το Bardeque! 🍕 Ανυπομονούμε να ψήσουμε για εσάς και τους καλεσμένους σας. Το πρωί της εκδήλωσης θα λάβετε μια σύντομη υπενθύμιση. Για αλλαγές στην παραγγελία, έως 3 ημέρες πριν, απαντήστε στο email της προσφοράς.<br><br>Thank you so much for choosing Bardeque! 🍕 We look forward to baking for you and your guests. You will get a short reminder on the morning of the event. For changes to your order, up to 3 days before, simply reply to the offer email.', r) || payBtn()
         : msg('Η προσφορά ακυρώθηκε<br>Offer declined', 'Σας ευχαριστούμε που μας ενημερώσατε. Η κράτηση δεν θα προχωρήσει. Αν αλλάξετε γνώμη ή θέλετε μια διαφορετική πρόταση, απαντήστε στο email μας ή καλέστε μας στο +30 697 229 5910.<br><br>Thank you for letting us know. The booking will not go ahead. If you change your mind or would like a different proposal, just reply to our email.', r);
     }
     // state "ask": show a confirm button so a mail scanner opening the link cannot decide for the customer.
@@ -58,6 +58,11 @@
       this.disabled = true;
       call('decide').then(render).catch(fail);
     };
+  }
+  function payBtn() {
+    var url = 'pay.html?b=' + encodeURIComponent(base.b) + '&t=' + encodeURIComponent(base.t);
+    box.insertAdjacentHTML('beforeend', '<p style="color:#F4EFE6;margin-top:18px"><b>Επόμενο βήμα: η προκαταβολή 30%.</b> Η ημερομηνία κλείνει οριστικά μόλις τη λάβουμε.<br>Next step: the 30% deposit. Your date is final once we receive it.</p>' +
+      '<a href="' + url + '" style="display:block;margin-top:12px;padding:14px;border-radius:10px;background:#D4AF37;color:#0b0b0a;font-weight:700;text-decoration:none">💶 Πληρωμή προκαταβολής / Pay deposit</a>');
   }
   function fail() { msg('Σφάλμα σύνδεσης / Connection error', 'Δοκιμάστε ξανά σε λίγο.<br>Please try again shortly.'); }
 

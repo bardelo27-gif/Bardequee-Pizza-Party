@@ -361,10 +361,6 @@ section{position:relative}
 #allergyTxt{display:none;margin-top:10px}
 .inv-box{margin-top:16px;padding:2px 18px 20px;border:1px solid rgba(212,175,55,.35);border-radius:6px}
 .inv-box[hidden]{display:none!important}
-.dep-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.dep-opt{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:6px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;color:inherit;transition:.25s}.dep-opt input{width:18px;height:18px;accent-color:var(--gold);margin:2px 0 0}.dep-opt b{display:block;font-weight:500}.dep-opt small{display:block;color:var(--muted);font-size:13px;margin-top:2px}.dep-opt:has(input:checked){border-color:var(--gold);background:rgba(212,175,55,.06)}
-.dep-info{margin-top:16px;padding:6px 18px;border:1px solid rgba(212,175,55,.35);border-radius:6px}.dep-info[hidden]{display:none!important}.dep-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.dep-row:last-child{border-bottom:0}.dep-row span{color:var(--muted)}.dep-row b{font-weight:500;text-align:right;word-break:break-all}
-@media(max-width:600px){.dep-opts{grid-template-columns:1fr}}
-.field label.dep-opt{display:flex;flex-direction:row;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ivory);opacity:1;margin:0;font-weight:400}.field .dep-opt input{width:18px;height:18px;padding:0;border:0;flex:none}.dep-opt b{letter-spacing:.04em}.dep-opt small{letter-spacing:0;text-transform:none}
 .inv-p{margin:16px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
 .field .inv-up{display:flex;flex-direction:column;gap:6px;align-items:center;margin:4px 0 0;padding:16px;border:1px dashed rgba(212,175,55,.55);border-radius:6px;cursor:pointer;font-size:15px;letter-spacing:0;text-transform:none;color:inherit;text-align:center;transition:.25s}
 .field .inv-up:hover{border-color:var(--gold);background:rgba(212,175,55,.06)}
@@ -652,7 +648,7 @@ section[id]{scroll-margin-top:96px}
 .hold-terms{font-size:.8rem;line-height:1.5;color:var(--muted);margin:8px 0 12px}
 .mode-hint{margin:0 0 14px;font-size:.85rem;line-height:1.5;color:var(--muted)}
 .mode-btn.on{background:var(--gold2);border-color:var(--gold2);color:#090909;font-weight:700}
-body.mode-hold #bookingStepper,body.mode-hold #bStepII,body.mode-hold #bStepIV,body.mode-hold #bStepV,body.mode-hold #sumAnchor,body.mode-hold #bookRow{display:none!important}
+body.mode-hold #bookingStepper,body.mode-hold #bStepII,body.mode-hold #bStepIV,body.mode-hold #sumAnchor,body.mode-hold #bookRow{display:none!important}
 body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 @media(max-width:560px){.day.busy::after{font-size:6.5px;letter-spacing:.04em}}
 </style>
@@ -734,7 +730,6 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div class="step-dot active" data-step="0"><span>1</span><em data-i18n="step1">Ημερομηνία</em></div>
 <div class="step-dot" data-step="1"><span>2</span><em data-i18n="step2">Menu</em></div>
 <div class="step-dot" data-step="2"><span>3</span><em data-i18n="step4">Στοιχεία</em></div>
-<div class="step-dot" data-step="3"><span>4</span><em data-i18n="step5">Προκαταβολή</em></div>
 </div>
 <div class="book-grid" id="form">
 <div class="booking-wizard" id="bookingWizard">
@@ -809,24 +804,6 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <label class="inv-up"><input accept="image/*,application/pdf" id="invFile" type="file"/><span data-i18n="inv_pick">📎 Επιλογή φωτογραφίας ή PDF (έως 10 MB)</span><em id="invFileName"></em></label></div>
 </div>
 <label class="bot"><input id="botcheck" type="checkbox"/> bot</label>
-</div>
-<div class="bstep" id="bStepV">
-<div class="bstep-h"><b>IV.</b><h3 data-i18n="h_dep">Προκαταβολή</h3></div>
-<p class="inv-p" data-i18n="dep_p">Για να οριστικοποιηθεί η κράτηση απαιτείται προκαταβολή <b>30%</b> της προσφοράς. Διάλεξε πώς θα την πληρώσεις. Το ακριβές ποσό θα το λάβεις στο email της προσφοράς.</p>
-<div class="field" style="margin-top:22px"><label data-i18n="l_dep">Τρόπος πληρωμής προκαταβολής *</label>
-<div class="dep-opts">
-<label class="dep-opt"><input name="dep" type="radio" value="iris"/><span><b>Iris</b><small data-i18n="dep_iris_d">Άμεση μεταφορά με αριθμό κινητού</small></span></label>
-<label class="dep-opt"><input name="dep" type="radio" value="bank"/><span><b data-i18n="dep_bank">Τραπεζική κατάθεση</b><small data-i18n="dep_bank_d">Κατάθεση ή έμβασμα σε IBAN</small></span></label>
-</div></div>
-<div class="dep-info" id="depIris" hidden>
-<div class="dep-row"><span data-i18n="dep_mobile">Κινητό Iris</span><b>6972295910</b></div>
-<div class="dep-row"><span data-i18n="dep_benef">Δικαιούχος</span><b>Παναγιώτης Μπάρδης</b></div>
-</div>
-<div class="dep-info" id="depBank" hidden>
-<div class="dep-row"><span data-i18n="dep_benef">Δικαιούχος</span><b>Παναγιώτης Μπάρδης</b></div>
-<div class="dep-row"><span>IBAN</span><b class="dep-iban">GR10 0110 0670 0000 0670 0986 638</b></div>
-</div>
-<small class="pcalc-note" data-i18n="dep_note">Μην πληρώσεις τώρα. Περίμενε πρώτα το email με την προσφορά και το ποσό της προκαταβολής.</small>
 <button class="submit" id="submit" type="button" data-i18n="submit">Αποστολή αιτήματος</button>
 </div>
 <div class="err" id="err"></div>
@@ -979,9 +956,6 @@ const cursor = new Date(); cursor.setDate(1);
 /* ---------- Language (EL / EN) ---------- */
 const I18N_EN = {"mt_book": "Booking", "how_p": "From booking to the last pizza, everything stays simple. You enjoy your guests.", "how1_h": "Pick your date", "how1_p": "Choose the day, time and number of guests. The calculator tells you how many pizzas you need.", "how2_h": "Build your menu", "how2_p": "Neapolitan pizza and Pinsa Romana, with dough fermented for 96 hours. You get an email with your quote.", "how3_h": "We bake live", "how3_p": "We bring the oven to your place and bake in front of your guests.", "how_menu": "See the menu", "story_more": "Read the full story", "story_less": "Show less", "nav_how": "How it works", "nav_menu": "Menu", "calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_adults": "Adults", "calc_app": "Group appetite", "calc_app1": "Light", "calc_app2": "Normal", "calc_app3": "Hearty", "calc_kids": "Children", "calc_note": "Estimate only: ½ pizza per adult for a light appetite, ¾ for normal, 1 for hearty, and 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. Fire, dough and people become the heart of your event.", "hero_cta": "Book a date", "hero_watch": "Tap to watch the film","story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardeque</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardeque on Instagram.", "book_p": "Pick an available date, build your menu and send your request. After sending, you will receive an email with your quote. Booking takes just a few steps, and final confirmation follows once we’ve reviewed your event.", "step1": "Date", "step2": "Menu", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "Leave a review", "foot_p": "Live Pizza &amp; Pinsa Romana cooking experience for private &amp; corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›"};
 Object.assign(I18N_EN, {
-  step5: "Deposit", h_dep: "Deposit", dep_p: "A <b>30%</b> deposit on the quote confirms your booking. Choose how you will pay it. You will receive the exact amount in the quote email.",
-  l_dep: "Deposit payment method *", dep_iris_d: "Instant transfer to a mobile number", dep_bank: "Bank transfer", dep_bank_d: "Deposit or transfer to an IBAN",
-  dep_mobile: "Iris mobile", dep_benef: "Beneficiary", dep_note: "Please don’t pay yet. Wait for the quote email with the deposit amount first.",
   l_doc: "Receipt or invoice *", doc_r: "Receipt", doc_i: "Invoice",
   inv_p: "Fill in your invoice details <b>or</b> upload a photo or a file with them.",
   l_company: "Company name *", l_afm: "VAT number *", l_doy: "Tax office", l_invaddr: "Registered address",
@@ -1681,13 +1655,6 @@ document.querySelectorAll('input[name=algy]').forEach(r=>r.addEventListener('cha
   $('allergyTxt').style.display=y?'block':'none'; if(y) $('allergyTxt').focus();
 }));
 
-/* ---------- Προκαταβολή ---------- */
-Object.assign(T.el,{eDep:'Διάλεξε τρόπο πληρωμής για την προκαταβολή.'});
-Object.assign(T.en,{eDep:'Choose a payment method for the deposit.'});
-const depMethod=()=>(document.querySelector('input[name=dep]:checked')||{}).value||'';
-const depLabel=()=>({iris:'Iris',bank:'Τραπεζική κατάθεση'})[depMethod()]||'';
-document.querySelectorAll('input[name=dep]').forEach(r=>r.addEventListener('change',()=>{$('depIris').hidden=depMethod()!=='iris';$('depBank').hidden=depMethod()!=='bank'}));
-
 /* ---------- Απόδειξη / Τιμολόγιο ---------- */
 Object.assign(T.el,{eInv:'Για τιμολόγιο συμπλήρωσε Επωνυμία και ΑΦΜ ή ανέβασε φωτογραφία/αρχείο με τα στοιχεία.',eAfm:'Ο ΑΦΜ πρέπει να έχει 9 ψηφία.',eFile:'Το αρχείο πρέπει να είναι φωτογραφία ή PDF έως 10 MB.'});
 Object.assign(T.en,{eInv:'For an invoice, fill in company name and VAT number, or upload a photo/file with the details.',eAfm:'The Greek VAT number (ΑΦΜ) has 9 digits.',eFile:'The file must be a photo or PDF up to 10 MB.'});
@@ -1732,7 +1699,6 @@ $('submit').onclick = async ()=>{
   const alg=document.querySelector('input[name=algy]:checked');
   if(!alg) err.push(tr('eAlg')); else if(alg.value==='yes' && !$('allergyTxt').value.trim()) err.push(tr('eAlgTxt'));
   err.push(...invErrors());
-  if(!depMethod()) err.push(tr('eDep'));
   $('err').textContent = err.join('\n'); if(err.length) return;
 
   $('submit').disabled=true; $('submit').textContent=tr('sending');
@@ -1748,7 +1714,7 @@ $('submit').onclick = async ()=>{
 
   const invOk = await saveInvoice(id);
   const invNote = invText() + (!invOk && docType()==='invoice' && $('invFile').files[0] ? '\n⚠️ Το αρχείο δεν ανέβηκε, ζήτα τα στοιχεία από τον πελάτη.' : '');
-  const text=orderText(id,t)+'\n'+invNote+'\nΠροκαταβολή (30%): '+depLabel();
+  const text=orderText(id,t)+'\n'+invNote;
   /* Outlook Calendar μέσω Make */
   try{
     const items = ALL.filter(([i])=>qty[i]).map(([i,n,,p,type])=>`${qty[i]} x ${type} ${n}`).join(', ');
@@ -1761,8 +1727,7 @@ $('submit').onclick = async ()=>{
         name:$('name').value, phone:$('phone').value, email:$('email').value,
         helpers:String(t.helpers||0), menu:items, order:items, offer_lines:offerLines,
         subtotal:t.subtotal.toFixed(2), vat:t.vat.toFixed(2), total:t.total.toFixed(2), discount:t.discount.toFixed(2),
-        notes:[notesAll(),invNote,'Προκαταβολή (30%): '+depLabel()].filter(Boolean).join('\n'), lang:lang, details:text,
-        deposit_method:depMethod(), deposit_pct:'30'
+        notes:[notesAll(),invNote].filter(Boolean).join('\n'), lang:lang, details:text
       })});
   }catch(e){console.warn(e)}
 
