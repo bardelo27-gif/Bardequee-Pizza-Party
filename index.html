@@ -593,7 +593,7 @@ section[id]{scroll-margin-top:96px}
 .booking-wizard .submit{background:var(--gold);color:#000;border:0;margin-top:38px;font-weight:600}
 .booking-wizard .submit:hover:not(:disabled){background:var(--gold2);color:#000}
 .booking-wizard .err{padding:16px 0 4px}
-/* Prices excl. VAT shown at the order step; VAT/gross stay hidden (full costs come by email) */
+/* No prices anywhere on the public site; costs appear only in the offer sent by email */
 #liveLbl,#helpLbl,[data-i18n="help_p2"],
 .summary .sl.sub,.summary .sl.vat,.summary .grand,
 .vatnote,.mbar,.mbar.show{display:none!important}
@@ -788,7 +788,7 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div id="sumItems"></div>
 <div class="sl"><span>Live Cooking Experience</span><b id="liveP"></b></div>
 <div class="sl"><span id="helpName">Βοηθητικό προσωπικό</span><b id="helpP">—</b></div>
-<div class="sl sl-total"><span id="totLbl">Σύνολο χωρίς ΦΠΑ</span><b id="totP"></b></div>
+<div class="sl sl-total"><span id="totLbl">Σύνολο τεμαχίων</span><b id="totP"></b></div>
 </div>
 </aside>
 </div>
@@ -1531,7 +1531,7 @@ function renderPicker(){
   function badges(){strip.querySelectorAll('.show-card').forEach((c,i)=>{const q=qty[items[i][0]];c.classList.toggle('on',i===actIdx[tab]);c.classList.toggle('has',q>0);c.querySelector('.bdg').textContent=q>0?q:'';});}
   function infoR(){
     const [id,n,d,pr]=items[actIdx[tab]]; const dd=descOf(id,d);
-    info.innerHTML=`<h4 class="show-name">${n}</h4>${dd?`<p class="show-desc">${dd}</p>`:''}${sizeNote(id)}<div class="show-buy"><span class="pp">${eur(pr)}<small>${exV()}</small></span><div class="qty"><button type="button" data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button type="button" data-a="+" aria-label="${tr('more')}">+</button></div></div>`;
+    info.innerHTML=`<h4 class="show-name">${n}</h4>${dd?`<p class="show-desc">${dd}</p>`:''}${sizeNote(id)}<div class="show-buy"><div class="qty"><button type="button" data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button type="button" data-a="+" aria-label="${tr('more')}">+</button></div></div>`;
     info.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{qty[id]=Math.max(0,qty[id]+(bt.dataset.a==='+'?1:-1));infoR();badges();summary();
       if(bt.dataset.a==='+'){stage.classList.remove('bq-pop');void stage.offsetWidth;stage.classList.add('bq-pop');clearTimeout(stage._pop);stage._pop=setTimeout(()=>stage.classList.remove('bq-pop'),420)}});
   }
@@ -1572,12 +1572,12 @@ function totals(){
 }
 function summary(){
   const t=totals();
-  const lines = ALL.filter(([id])=>qty[id]).map(([id,n,,p,type])=>`<div class="sl"><span>${qty[id]} × ${type} ${n}</span><b>${eur(qty[id]*priceOf(id))}</b></div>`).join('');
+  const lines = ALL.filter(([id])=>qty[id]).map(([id,n,,p,type])=>`<div class="sl"><span>${qty[id]} × ${type} ${n}</span></div>`).join('');
   $('sumItems').innerHTML = (lines || `<div class="empty">${tr('noItems')}</div>`);
-  $('liveP').textContent = eur(CONFIG.live);
-  $('helpP').textContent = t.helpers ? eur(t.help) : '—';
-  $('totP').textContent = eur(t.subtotal);
-  $('totLbl').textContent = lang==='en' ? 'Total excl. VAT' : 'Σύνολο χωρίς ΦΠΑ';
+  $('liveP').textContent = '✓';
+  $('helpP').textContent = t.helpers ? '✓' : '—';
+  $('totP').textContent = ALL.reduce((a,[id])=>a+qty[id],0);
+  $('totLbl').textContent = lang==='en' ? 'Total items' : 'Σύνολο τεμαχίων';
   $('helpN').textContent = t.helpers;
   $('helpName').textContent = t.helpers ? `${t.helpers} × ${tr('helpName')}` : tr('helpName');
 }
