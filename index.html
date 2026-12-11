@@ -943,6 +943,7 @@ const PIZZA_IMGS = {
   'pz-pistachio':'assets/pz-pistachio.webp',
   'pz-angus':'assets/pz-angus.webp',
   'pz-nutella':'assets/pz-nutella.webp',
+  'pz-pineapple':'assets/pz-pineapple.webp',
   'pn-margherita':'assets/pn-margherita.webp',
   'pn-mushrooms':'assets/pn-mushrooms.webp',
   'pn-prosciutto':'assets/pn-prosciutto.webp',
@@ -1211,7 +1212,12 @@ const BQ_DEFS='<defs>'+[
   bqR('bqSteam',[[0,'#fff',.5],[.55,'#fff',.18],[1,'#fff',0]],BQ_C),
   bqR('bqSteel',[[0,'#ffffff'],[.35,'#e3e7eb'],[.8,'#a7afb7'],[1,'#7b838c']]),
   bqL('bqSteelL',[[0,'#f2f4f6'],[.5,'#b9c0c7'],[1,'#7f8790']]),
-  bqL('bqPine',[[0,'#fbedc6'],[.55,'#e9c47e'],[1,'#b9813f']])
+  bqL('bqPine',[[0,'#fbedc6'],[.55,'#e9c47e'],[1,'#b9813f']]),
+  bqR('bqParmC',[[0,'#fbefcc'],[.6,'#f3dca2'],[1,'#e6c27c']],BQ_C+' fx=".46" fy=".42"'),
+  bqR('bqAnan',[[0,'#fff7b0'],[.38,'#ffdc3f'],[.76,'#f9b915'],[1,'#e8940c']],'fx=".36" fy=".3"'),
+  bqR('bqPanc',[[0,'#ee8f86'],[.55,'#d35d59'],[1,'#a83c3a']]),
+  bqR('bqGrat',[[0,'#b06a22',.7],[.55,'#cf9142',.42],[1,'#e2b46a',0]]),
+  bqR('bqHoney',[[0,'#ffe08a'],[.5,'#eaa52e'],[1,'#b8640e']])
 ].join('')+'</defs>';
 let buildTok=0;
 let thumbSeq=0;
@@ -1258,7 +1264,7 @@ function buildPizza(stage,img,id,desc,dir,force){
   const doughD=loop(RM+2);
   Ld.appendChild(mk('path',{d:doughD,fill:'url(#bqDoughRaw)'}));
   const doughB=Ld.appendChild(mk('path',{d:doughD,fill:'url(#bqDoughBake)'}));
-  if(!/ντομάτ|tomato|σάλτσα|sauce|pesto|πέστο|nutella|mascarpone|μασκαρπ/i.test(parts.join(' '))) doughB.setAttribute('fill','url(#bqDoughBianca)');
+  if(!/ντομάτ|tomato|σάλτσα|sauce|pesto|πέστο|nutella|mascarpone|μασκαρπ|κρέμα|cream/i.test(parts.join(' '))) doughB.setAttribute('fill','url(#bqDoughBianca)');
   /* η κόρα: παχιά "μαξιλαρένια" στεφάνη. Φουσκώνει στον φούρνο (stroke W1 → W2) */
   const rimD=loop(RM,72);
   const strk=(L,w,paint,op,tx,ty)=>{const at={d:rimD,fill:'none',stroke:paint,'stroke-width':f(w),opacity:op};if(tx||ty)at.transform=`translate(${tx} ${ty})`;return L.appendChild(mk('path',at))};
@@ -1293,7 +1299,7 @@ function buildPizza(stage,img,id,desc,dir,force){
   spotG.forEach(g=>Lr.appendChild(g));
   /* βάσεις (σάλτσες/κρέμες): απλώνονται σε σπείρα με την κουτάλα */
   const sauceD=loop(RS,56), onBake=[];
-  let cpN=0, hasSpread=false, ringRot=R(0,TAU), mortRing=null;
+  let cpN=0, hasSpread=false, ringRot=R(0,TAU), mortRing=null, occ=[];
   const clipG=L=>{const cid=`bqc${tok}_${++cpN}`;root.appendChild(mk('clipPath',{id:cid},[mk('path',{d:sauceD})]));return L.appendChild(mk('g',{'clip-path':`url(#${cid})`}))};
   const arcD=(r,a1,a2)=>{const x1=100+Math.cos(a1)*r,y1=100+Math.sin(a1)*r*ry,x2=100+Math.cos(a2)*r,y2=100+Math.sin(a2)*r*ry;return `M${f(x1)},${f(y1)}A${f(r)},${f(r*ry)} 0 ${a2-a1>Math.PI?1:0} 1 ${f(x2)},${f(y2)}`};
   const polar=(rmax)=>{const q=R(0,TAU),r=Math.sqrt(rnd())*rmax;return [100+Math.cos(q)*r,100+Math.sin(q)*r*ry]};
@@ -1354,7 +1360,7 @@ function buildPizza(stage,img,id,desc,dir,force){
     P.forEach(([x,y],k)=>{const r=R(7.8,9.8)*sz,a=R(0,TAU),cd=blob(r,r*R(.74,.92),.26,9,a);
       const chunk=mk('g',{},[mk('path',{d:cd,fill:'url(#bqMozC)'}),mk('path',{d:ell(r*.3,r*.14,-.5,-r*.28,-r*.32),fill:'#fff',opacity:.6})]);
       const p=place(L1,x,y,[mk('path',{d:cd})],[chunk],t+k*dur*.8/n,'bqdrop',.5,[1.2,1.7]);
-      const pr=r*R(1.5,1.68),pool=p.g.appendChild(mk('g',{class:'bq-a'},[mk('path',{d:blob(pr,pr*R(.8,.95),.3,10,a),fill:`url(#${pg})`})]));
+      const pr=r*R(1.5,1.68);occ.push([x,y,pr*.8]);const pool=p.g.appendChild(mk('g',{class:'bq-a'},[mk('path',{d:blob(pr,pr*R(.8,.95),.3,10,a),fill:`url(#${pg})`})]));
       for(let j=1+((rnd()*3)|0);j>0;j--){const q=R(0,TAU),qd=R(.1,.5)*pr;pool.appendChild(mk('path',{d:blob(R(1.3,2.6),R(1,2),.3,6,R(0,3),Math.cos(q)*qd,Math.sin(q)*qd),fill:'url(#bqBrown)'}))}
       pool.appendChild(mk('path',{d:ell(pr*.26,pr*.08,-.5,-pr*.22,-pr*.3),fill:'#fff',opacity:.4}));
       items.push([p,chunk,pool,k])});
@@ -1482,10 +1488,70 @@ function buildPizza(stage,img,id,desc,dir,force){
       for(let j=0;j<8;j++){const q=j/8*TAU;kids.push(mk('path',{d:`M${f(Math.cos(q)*r*.55)},${f(Math.sin(q)*r*.55)}L${f(Math.cos(q+.25)*r*.98)},${f(Math.sin(q+.25)*r*.98)}`,stroke:'#e4d2ad','stroke-width':.6,opacity:.6}))}
       kids.push(mk('path',{d:ell(r*.3,r*.16,-.5,-r*.3,-r*.36),fill:'#fff',opacity:.95}));
       place(L2,x,y,[mk('path',{d:o})],kids,t+k*dur*.8/n,'bqdrop',.5,[1.4,1.9])})};
+  /* ομόκεντροι κύκλοι, ο καθένας στραμμένος ώστε τα κομμάτια να πέφτουν στα κενά ανάμεσα σε ό,τι υπάρχει ήδη (συμμετρικά, χωρίς επικαλύψεις) */
+  const ringsAvoid=(rings,Rad,rIt)=>{const P=[];
+    rings.forEach(([c,fr])=>{let best=null,bs=-1e9;const r=Rad*fr;
+      for(let s=0;s<48;s++){const off=s/48*TAU/c,Q=[];for(let i=0;i<c;i++){const a=off+i*TAU/c;Q.push([100+Math.cos(a)*r,100+Math.sin(a)*r*ry])}
+        let sc=1e9;Q.forEach(([x,y])=>{occ.forEach(([ox,oy,or])=>{sc=Math.min(sc,Math.hypot(x-ox,(y-oy)/ry)-or-rIt)});P.forEach(([ox,oy])=>{sc=Math.min(sc,Math.hypot(x-ox,(y-oy)/ry)-2*rIt)})});
+        if(sc>bs+.01){bs=sc;best=Q}}
+      best.forEach(([x,y])=>P.push([x+R(-.8,.8),y+R(-.8,.8)*ry]))});
+    P.forEach(([x,y])=>occ.push([x,y,rIt]));return P};
+  /* κρέμα παρμεζάνας: βελούδινη, ελαφρώς κιτρινωπή βάση με τριμμένη παρμεζάνα· στον φούρνο παίρνει χρυσαφένιες "γκρατέν" πινελιές */
+  const parmCream=(t,dur)=>{spread('url(#bqParmC)',t,.82,g=>{swirls(g,[['#e3c27c',.38],['#fffaf0',.55]]);flecks(g,54,['#f8e7ad','#ecd086','#fff4d2','#e2c070'],.35,.95,.65)},['#b9722a',.08,'#e2a955']);
+    onBake.push(tb=>{const og=clipG(Lb);for(let k=0;k<26;k++){const [x,y]=polar(RS-5),r=R(2,4.4);og.appendChild(mk('path',{d:blob(r*R(1.1,1.5),r,.3,7,R(0,3),x,y),fill:'url(#bqGrat)',opacity:f(R(.6,1))}))}A(og,['bqin',.6,tb+BAKE*.5,'ease'])})};
+  /* παντσέτα: λεπτές φέτες σε λωρίδες, με ρίγες λίπους και πτυχώσεις· στον φούρνο τραγανίζουν (ροδισμένες άκρες, χρυσαφένιο λίπος) */
+  const panc=(t,dur)=>{const n=pinsa?5:6, P=ringsAvoid([[n,pinsa?.56:.58]],RS,12*sz), cooks=[];
+    P.forEach(([x,y],k)=>{const a=Math.atan2((y-100)/ry,x-100)+Math.PI/2+R(-.45,.45), Lh=R(25,28)*sz, w=R(9.6,10.8)*sz, N=14, p0=R(0,TAU), amp=R(1.2,1.9), top=[], bot=[], mid=[];
+      for(let j=0;j<=N;j++){const u=j/N, xx=-Lh/2+Lh*u, yy=amp*Math.sin(u*TAU*.85+p0), tp=Math.pow(Math.sin(Math.PI*(.02+.96*u)),.14);
+        top.push([xx+(j===0||j===N?R(-.6,.6):0),yy-w/2*tp+R(-.45,.45)]); bot.push([xx+(j===0||j===N?R(-.6,.6):0),yy+w/2*tp+R(-.45,.45)]); mid.push([xx,yy,tp])}
+      const o=smooth(rot([...top,...bot.slice().reverse()],a));
+      const band=(off,col,wd,op,tr)=>{const at={d:openSmooth(rot(mid.slice(1,-1).map(([xx,yy,tp])=>[xx,yy+off*tp]),a)),fill:'none',stroke:col,'stroke-width':f(wd),'stroke-linecap':'round','stroke-linejoin':'round',opacity:op};if(tr)at.transform=tr;return mk('path',at)};
+      const kids=[mk('path',{d:o,fill:'url(#bqPanc)'}),
+        band(-w*.28,'#fdf1e7',w*.22,.95), band(w*.08,'#fbe6dc',w*.1,.88), band(w*.3,'#f7dccf',w*.06,.72),
+        band(-w*.1,'#8a2420',.5,.32), band(w*.19,'#8a2420',.42,.28)];
+      for(let j=1;j<4;j++){const u=j/4+R(-.05,.05),xx=-Lh/2+Lh*u,yy=amp*Math.sin(u*TAU*.85+p0);
+        kids.push(mk('path',{d:pth(a,['M',xx,yy-w*.44,'Q',xx+1.8,yy,xx+.5,yy+w*.44]),fill:'none',stroke:'#6a1612','stroke-width':2.4,opacity:.24,'stroke-linecap':'round'}),
+          mk('path',{d:pth(a,['M',xx-1.4,yy-w*.42,'Q',xx+.4,yy,xx-1,yy+w*.42]),fill:'none',stroke:'#ffe0d8','stroke-width':.9,opacity:.3,'stroke-linecap':'round'}))}
+      kids.push(band(-w*.03,'#ffffff',.65,.26,'translate(-.3 -.4)'), mk('path',{d:o,fill:'none',stroke:'#93302c','stroke-width':.5,opacity:.6}));
+      const cook=mk('g',{},[mk('path',{d:o,fill:'#a0461f',opacity:.1}),band(-w*.28,'#f7d6a0',w*.22,.36),band(w*.08,'#f3d0a0',w*.1,.28),mk('path',{d:o,fill:'none',stroke:'#7a2a14','stroke-width':.75,opacity:.5})]);
+      for(let j=0;j<5;j++){const u=R(.06,.94),xx=-Lh/2+Lh*u,sd=rnd()<.5?-1:1,yy=amp*Math.sin(u*TAU*.85+p0)+sd*w*.43,[px,py]=rot([[xx,yy]],a)[0];cook.appendChild(mk('path',{d:blob(R(.8,1.3),R(.5,.9),.3,5,R(0,3),px,py),fill:'url(#bqChar)',opacity:.55}))}
+      kids.push(cook);place(L1,x,y,[mk('path',{d:o})],kids,t+k*dur*.8/n,'bqdrop',.5,[1.2,1.6]);cooks.push([cook,k])});
+    onBake.push(tb=>cooks.forEach(([c,k])=>A(c,['bqin',.6,tb+.4+k*.03,'ease'])))};
+  /* ανανάς: ζουμερά κομματάκια-σφήνες από ροδέλα, με ίνες και γυαλάδα· στον φούρνο καραμελώνουν στις άκρες */
+  const anan=(t,dur)=>{const P=ringsAvoid(pinsa?[[3,.32],[6,.8]]:[[3,.33],[6,.81],[3,.6]],RS,8.5*sz), n=P.length, cooks=[];
+    P.forEach(([x,y],k)=>{const a=R(0,TAU), s=R(.95,1.08)*sz, ri=7.6*s, ro=ri+R(10,11)*s, ha=R(.37,.42), rc=(ri+ro)/2, arc=(r,h,m,sc)=>{sc=sc||1;const p=[];for(let j=0;j<=m;j++){const q=-h+2*h*j/m;p.push([(Math.cos(q)*r-rc)*sc,Math.sin(q)*r*sc])}return p};
+      const sh=sc=>smooth(rot([...arc(ro,ha,4,sc),...arc(ri,ha*.94,2,sc).reverse()],a)), o=sh(1);
+      const kids=[mk('path',{d:o,fill:'url(#bqAnan)'}),mk('path',{d:sh(.74),fill:'#fff3a8',opacity:.4})];
+      for(let j=0;j<7;j++){const q=-ha*.78+ha*1.56*j/6+R(-.03,.03),bw=R(-.5,.5);kids.push(mk('path',{d:pth(a,['M',Math.cos(q)*ri*1.12-rc,Math.sin(q)*ri*1.12,'Q',Math.cos(q)*(ri+ro)/2-rc+bw,Math.sin(q)*(ri+ro)/2+bw,Math.cos(q)*ro*.93-rc,Math.sin(q)*ro*.93]),fill:'none',stroke:j%2?'#e6a41c':'#fff7cc','stroke-width':j%2?.35:.45,opacity:j%2?.42:.62,'stroke-linecap':'round'}))}
+      kids.push(mk('path',{d:openSmooth(rot(arc(ri*1.07,ha*.8,3),a)),fill:'none',stroke:'#fffbe6','stroke-width':1.3,opacity:.75,'stroke-linecap':'round'}),
+        mk('path',{d:openSmooth(rot(arc(ro*.95,ha*.86,4),a)),fill:'none',stroke:'#e09612','stroke-width':1,opacity:.5,'stroke-linecap':'round'}),
+        mk('path',{d:o,fill:'none',stroke:'#d39012','stroke-width':.45,opacity:.6}),
+        mk('path',{d:ell(2.7,1.1,-.5,-1.9,-1.8),fill:'#fff',opacity:.62}),mk('circle',{cx:f(R(.8,2.4)),cy:f(R(-.4,1)),r:.55,fill:'#fff',opacity:.8}),mk('circle',{cx:f(R(-2.5,-.5)),cy:f(R(.8,2.2)),r:.4,fill:'#fff',opacity:.7}));
+      const cook=mk('g',{},[mk('path',{d:o,fill:'#d4780e',opacity:.13}),mk('path',{d:o,fill:'none',stroke:'#b8620c','stroke-width':.6,opacity:.5})]);
+      for(let j=0,m=2+((rnd()*2)|0);j<m;j++){const q=R(-ha*.85,ha*.85),[px,py]=rot([[Math.cos(q)*ro*.9-rc,Math.sin(q)*ro*.9]],a)[0],r=R(1.6,2.5);cook.appendChild(mk('path',{d:blob(r*1.3,r,.3,6,R(0,3),px,py),fill:'url(#bqBrown)',opacity:.95}))}
+      kids.push(cook);place(L1,x,y,[mk('path',{d:o})],kids,t+k*dur*.8/n,'bqdrop',.45,[1,1.3]);cooks.push([cook,k])});
+    onBake.push(tb=>cooks.forEach(([c,k])=>A(c,['bqin',.6,tb+.45+k*.02,'ease'])))};
+  /* hot honey: μια κεχριμπαρένια κλωστή μελιού σε χαλαρό ζιγκ-ζαγκ, διάφανη με γυαλάδα που κυλάει, σταγόνες που πήζουν και νιφάδες τσίλι μέσα στο μέλι */
+  const honey=(t,dur)=>{const G=L2.appendChild(mk('g',{})), Rc=RS-10, pts=[];
+    const pass=(rr,t0,d0,rows,wd)=>{const P=[],c=Math.cos(rr),sn=Math.sin(rr),W=([x,y])=>[100+x*c-y*sn,100+(x*sn+y*c)*ry];
+      for(let i=0;i<rows;i++){const y=-Rc*.82+i*(Rc*1.64/(rows-1))+R(-3.5,3.5),h=Math.sqrt(Math.max(0,Rc*Rc-y*y))*R(.78,.93),dr=i%2?-1:1;
+        P.push([-h*dr,y+R(-1.5,1.5)],[-h*.45*dr,y+R(-3,3)],[h*.1*dr,y+R(-3.5,3.5)],[h*.6*dr,y+R(-3,3)],[h*dr,y+R(-2,2)])}
+      const Q=P.map(W), d=openSmooth(Q);
+      [['#f2b544',wd*2.4,0,.16],['#7a3a06',wd*1.2,0,.18,'translate(.4 .55)'],['#e08a14',wd,0,.92],['#f8b52e',wd*.55,.02,.95],['#fff6d2',wd*.24,.04,.92,'translate(-.25 -.35)']].forEach(([col,w,dl,op,tr])=>{const at={d,fill:'none',stroke:col,'stroke-width':f(w),'stroke-linecap':'round','stroke-linejoin':'round',opacity:op,pathLength:1,'stroke-dasharray':'1 1'};if(tr)at.transform=tr;A(G.appendChild(mk('path',at)),['bqdraw',d0,t0+dl,'linear'])});
+      A(G.appendChild(mk('path',{d,fill:'none',stroke:'#fff8dc','stroke-width':f(wd*.4),'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'.02 .1',opacity:.65,transform:'translate(-.25 -.35)'})),['bqflow',2.6,t0+d0,'linear','2 both']);
+      for(let j=1;j<Q.length-1;j++){const S=j===1?Q[0]:[(Q[j-1][0]+Q[j][0])/2,(Q[j-1][1]+Q[j][1])/2],C=Q[j],E=[(Q[j][0]+Q[j+1][0])/2,(Q[j][1]+Q[j+1][1])/2];
+        for(const u of [R(.1,.4),R(.6,.9)]){const v=1-u,x=v*v*S[0]+2*v*u*C[0]+u*u*E[0],y=v*v*S[1]+2*v*u*C[1]+u*u*E[1],an=Math.atan2(v*(C[1]-S[1])+u*(E[1]-C[1]),v*(C[0]-S[0])+u*(E[0]-C[0]));pts.push([x,y,an,t0+d0*(j-1+u)/(Q.length-2),wd])}}};
+    pass(R(-24,-14)*Math.PI/180,t,dur*.72,pinsa?5:6,1.2);
+    /* σταγόνες μελιού (πιο χοντρά σημεία) και νιφάδες τσίλι, πάνω στην κλωστή */
+    pts.forEach(([x,y,an,at,wd])=>{const z=rnd();
+      if(z<.2){const rx=wd*R(1.05,1.6),r2=wd*R(.62,.78);A(G.appendChild(mk('g',{class:'bq-a'},[mk('path',{d:ell(rx,r2,an,x,y),fill:'url(#bqHoney)'}),mk('path',{d:ell(rx*.45,r2*.32,an,x-.35,y-.45),fill:'#fff',opacity:.8})])),['bqspot',.3,at+.05,'ease-out'])}
+      else if(z<.44){const r=R(.75,1.25),a=R(0,TAU),m=5+((rnd()*2)|0),pp=[];for(let j=0;j<m;j++){const q=a+j/m*TAU+R(-.25,.25),k=r*R(.55,1.05);pp.push(f(x+Math.cos(q)*k)+','+f(y+Math.sin(q)*k))}
+        A(G.appendChild(mk('g',{class:'bq-a'},[mk('path',{d:'M'+pp.join('L')+'Z',fill:pick(['#c71f12','#d9351a','#b3180e','#e5521f','#9e140b']),stroke:'#6e0c05','stroke-width':.22}),mk('circle',{cx:f(x-r*.25),cy:f(y-r*.3),r:f(r*.2),fill:'#ffc1a8',opacity:.55})])),['bqspot',.3,at+.05,'ease-out'])}})};
   /* υλικά: [regex, φάση (0 βάση · 1 τυρί · 2 πριν τον φούρνο · 3 μετά · 4 φινίρισμα), χρόνος, σχέδιο] */
   const KINDS=[
     [/πέστο φιστ|pistachio pesto/,0,.75,(t,d)=>spread('url(#bqPist)',t,.82,g=>{swirls(g,[['#7c8f36',.2],['#e4e8b0',.2]]);flecks(g,40,['#7d9e3f','#a4bd5c','#5f7d2c','#d6dc9a'],.7,1.8)},['#3d4a12',.12,'#eef3b8'])],
     [/ντομάτ|tomato/,0,.75,(t,d)=>spread('url(#bqTom)',t,.82,tomTex,['#4a0c04',.16,'#ffb347'])],
+    [/κρέμα παρμεζ|parmesan cream/,0,.75,parmCream],
     [/λευκή σάλτσα|white sauce/,0,.75,(t,d)=>spread('url(#bqWhite)',t,.82,g=>{swirls(g,[['#e2cda2',.4],['#ffffff',.45]])},['#c98a3e',.12,'#fff3d0'])],
     [/pesto|πέστο/,0,.75,(t,d)=>spread('url(#bqPesto)',t,.82,g=>{swirls(g,[['#2c5a17',.22],['#9cc565',.2]]);flecks(g,46,['#2b5217','#8bb85a','#1f3f10','#a9c86a'],.5,1.4,.7)},['#1c3a0c',.14,'#e2eb9a'])],
     [/κρέμα nutella|nutella cream/,3,.75,(t,d)=>spread('url(#bqNutS)',t,.82,g=>swirls(g,[['#8e5636',.38],['#c0895f',.22],['#ffffff',.1]]))],
@@ -1507,7 +1573,10 @@ function buildPizza(stage,img,id,desc,dir,force){
     [/ροζ πιπ|pink pepper/,4,.45,pep],
     [/προσούτ|prosciutto/,3,.6,pros],
     [/ρόκα|rocket|arugula/,3,.55,ruc],
-    [/βασιλ|basil/,3,.55,basil]
+    [/βασιλ|basil/,3,.55,basil],
+    [/παντσέτ|pancetta/,2,.6,panc],
+    [/ανανά|pineapple/,2,.6,anan],
+    [/hot honey|μέλι|honey/,4,1,honey]
   ];
   const kindOf=p=>KINDS.find(k=>k[0].test(p.toLowerCase()));
   const seq=parts.map((p,i)=>{const k=kindOf(p);return {p,i,k,ph:k?k[1]:2}}).sort((a,b)=>a.ph-b.ph||a.i-b.i);
