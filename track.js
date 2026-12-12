@@ -23,7 +23,7 @@
       t: 'We use visit statistics to improve our site. No ads. If you have booked with us, we recognise your first name.',
       a: 'Accept', d: 'Essential only', m: 'Learn more'
     } : {
-      t: 'Χρησιμοποιούμε στατιστικά επισκέψεων για να βελτιώνουμε το σάιτ. Χωρίς διαφημίσεις. Αν έχετε κάνει κράτηση, αναγνωρίζουμε το μικρό σας όνομα.',
+      t: 'Χρησιμοποιούμε στατιστικά επισκέψεων για να βελτιώνουμε το site. Χωρίς διαφημίσεις. Αν έχεις κάνει κράτηση, αναγνωρίζουμε το μικρό σου όνομα.',
       a: 'Αποδοχή', d: 'Μόνο απαραίτητα', m: 'Περισσότερα'
     };
     var css = document.createElement('style');

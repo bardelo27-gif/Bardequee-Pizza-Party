@@ -72,7 +72,7 @@
       (V.venue ? ' · ' + esc(V.venue) : '') + ' · ' + esc(V.id) + '</span></div>';
     if (V.state === 'closed') {
       app.innerHTML = head + '<div class="msg err">Δεν γίνονται πλέον αλλαγές από εδώ' + (V.last_day ? ' (έως ' + esc(V.last_day) + ')' : '') +
-        '. Για οτιδήποτε γράψτε μας στο <a href="mailto:info@bardeque.gr" style="color:#f3c4c4">info@bardeque.gr</a>.<br><span class="en">Changes are no longer possible here. Please email info@bardeque.gr.</span></div>';
+        '. Για οτιδήποτε γράψε μας στο <a href="mailto:info@bardeque.gr" style="color:#f3c4c4">info@bardeque.gr</a>.<br><span class="en">Changes are no longer possible here. Please email info@bardeque.gr.</span></div>';
       return;
     }
     var rows = V.menu.map(function (m) {
@@ -87,19 +87,19 @@
     }).join('');
     app.innerHTML = head +
       (flash ? '<div class="msg ' + (flash.ok ? 'ok' : 'err') + '">' + flash.text + '</div>' : '') +
-      (V.pending && !flash ? '<div class="msg ok">Έχουμε ήδη λάβει ένα αίτημα αλλαγής σας. Αν στείλετε νέο, θα αντικαταστήσει το προηγούμενο.<br><span class="en">We already have a change request from you; a new one replaces it.</span></div>' : '') +
-      '<p>Διορθώστε ό,τι χρειάζεται και πατήστε «Αποστολή αιτήματος». Θα ελέγξουμε τις αλλαγές και θα σας στείλουμε νέα προσφορά.' +
+      (V.pending && !flash ? '<div class="msg ok">Έχουμε ήδη λάβει ένα αίτημα αλλαγής σου. Αν στείλεις νέο, θα αντικαταστήσει το προηγούμενο.<br><span class="en">We already have a change request from you; a new one replaces it.</span></div>' : '') +
+      '<p>Διόρθωσε ό,τι χρειάζεται και πάτησε «Αποστολή αιτήματος». Θα δούμε τις αλλαγές και θα σου στείλουμε νέα προσφορά.' +
       (V.last_day ? ' Αλλαγές γίνονται έως <b style="color:#F4EFE6">' + esc(V.last_day) + '</b>.' : '') +
       '<br><span class="en">Adjust your order and send the request. We will review it and send you an updated offer.</span></p>' +
       '<h2>Μενού <span class="en">/ Menu</span></h2><div class="card">' + rows + '</div>' +
-      (fixed ? '<h2>Υπηρεσίες <span class="en">/ Services</span></h2><div class="card">' + fixed + '<p class="en" style="margin-top:8px">Τις υπηρεσίες τις προσαρμόζουμε εμείς ανάλογα με την παραγγελία. / We adjust services to your order.</p></div>' : '') +
+      (fixed ? '<h2>Υπηρεσίες <span class="en">/ Services</span></h2><div class="card">' + fixed + '<p class="en" style="margin-top:8px">Τις υπηρεσίες τις προσαρμόζουμε εμείς ανάλογα με την παραγγελία. / We adjust the services to your order.</p></div>' : '') +
       '<div class="sum"><span class="fixed">Εκτίμηση χωρίς ΦΠΑ / Estimate excl. VAT</span><b id="tot">' + eur(total()) + '</b></div>' +
       '<h2>Εκδήλωση <span class="en">/ Event</span></h2><div class="card"><div class="grid">' +
-      '<label>Συμμετέχοντες / Guests<input class="f" id="g" inputmode="numeric" value="' + attr(V.guests) + '"></label>' +
+      '<label>Αριθμός ατόμων / Guests<input class="f" id="g" inputmode="numeric" value="' + attr(V.guests) + '"></label>' +
       '<label>Ώρα / Time<input class="f" id="tm" placeholder="ωω:λλ" value="' + attr(V.event_time) + '"></label></div>' +
       '<label>Χώρος / Venue<input class="f" id="vn" value="' + attr(V.venue) + '"></label>' +
       '<label>Σχόλια (π.χ. αλλαγή ημερομηνίας, αλλεργίες) / Comments<textarea id="cm"></textarea></label>' +
-      '<label>Το όνομά σας (προαιρετικό) / Your name<input class="f" id="ct"></label></div>' +
+      '<label>Το όνομά σου (προαιρετικό) / Your name<input class="f" id="ct"></label></div>' +
       '<button type="button" class="go" id="send">✏️ Αποστολή αιτήματος / Send request</button>';
     bind();
   }
@@ -127,22 +127,22 @@
         .then(function (r) {
           sending = false;
           if (r.ok && r.state === 'sent') {
-            app.innerHTML = '<div class="box"><h1>✅ Ευχαριστούμε!</h1><p>Λάβαμε το αίτημα αλλαγής. Θα το ελέγξουμε και θα σας στείλουμε νέα προσφορά.<br><span class="en">We received your change request and will send you an updated offer.</span></p></div>';
+            app.innerHTML = '<div class="box"><h1>✅ Ευχαριστούμε!</h1><p>Λάβαμε το αίτημα αλλαγής. Θα το δούμε και θα σου στείλουμε νέα προσφορά.<br><span class="en">We received your change request and will send you an updated offer.</span></p></div>';
             return;
           }
           if (r.state === 'closed') { V = Object.assign(V, r); V.state = 'closed'; render(); return; }
-          render({ ok: false, text: esc(r.msg || 'Σφάλμα. Δοκιμάστε ξανά. / Error, please try again.') });
+          render({ ok: false, text: esc(r.msg || 'Σφάλμα. Δοκίμασε ξανά. / Error, please try again.') });
         }).catch(function () { sending = false; render({ ok: false, text: 'Σφάλμα σύνδεσης. / Connection error.' }); });
     };
   }
 
-  if (!base.b || !base.t) { box('Μη έγκυρο link / Invalid link', 'Γράψτε μας στο info@bardeque.gr'); return; }
+  if (!base.b || !base.t) { box('Μη έγκυρος σύνδεσμος / Invalid link', 'Γράψε μας στο info@bardeque.gr<br>Please write to info@bardeque.gr'); return; }
   call({ action: 'change_info' }).then(function (r) {
-    if (!r || r.state === 'invalid' || !r.menu) { box('Μη έγκυρο link / Invalid link', 'Γράψτε μας στο info@bardeque.gr<br>Please write to info@bardeque.gr'); return; }
+    if (!r || r.state === 'invalid' || !r.menu) { box('Μη έγκυρος σύνδεσμος / Invalid link', 'Γράψε μας στο info@bardeque.gr<br>Please write to info@bardeque.gr'); return; }
     V = r;
     r.lines.forEach(function (l) { if (l.menu) QTY[l.desc] = (QTY[l.desc] || 0) + l.qty; });
     render();
-  }).catch(function () { box('Σφάλμα σύνδεσης / Connection error', 'Δοκιμάστε ξανά σε λίγο.'); });
+  }).catch(function () { box('Σφάλμα σύνδεσης / Connection error', 'Δοκίμασε ξανά σε λίγο.<br>Please try again shortly.'); });
 })();
 </script>
 </body>

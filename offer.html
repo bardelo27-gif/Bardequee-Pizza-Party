@@ -43,23 +43,23 @@
       body: JSON.stringify(Object.assign({}, base, { action: action })) }).then(function (r) { return r.json(); });
   }
   function render(r) {
-    if (!r || r.state === 'invalid') return msg('Μη έγκυρο link / Invalid link', 'Επικοινωνήστε μαζί μας στο info@bardeque.gr<br>Please contact us at info@bardeque.gr');
-    if (r.state === 'closed') return msg('Ευχαριστούμε / Thank you', 'Η κράτηση έχει ήδη εξεταστεί από εμάς. Για αλλαγές γράψτε στο info@bardeque.gr<br>We have already reviewed this booking. For changes write to info@bardeque.gr', r);
+    if (!r || r.state === 'invalid') return msg('Μη έγκυρος σύνδεσμος / Invalid link', 'Επικοινώνησε μαζί μας στο info@bardeque.gr<br>Please contact us at info@bardeque.gr');
+    if (r.state === 'closed') return msg('Ευχαριστούμε / Thank you', 'Έχουμε ήδη εξετάσει αυτή την κράτηση. Για αλλαγές γράψε μας στο info@bardeque.gr<br>We have already reviewed this booking. For any changes, please write to info@bardeque.gr', r);
     if (r.state === 'done') {
       return accept
-        ? msg('✅ Η κράτησή σας ολοκληρώθηκε με επιτυχία!<br>Your booking is confirmed!', 'Σας ευχαριστούμε θερμά που επιλέξατε το Bardeque! 🍕 Η ημερομηνία είναι κλεισμένη για εσάς και ανυπομονούμε να ψήσουμε για εσάς και τους καλεσμένους σας. Το πρωί της εκδήλωσης θα λάβετε μια σύντομη υπενθύμιση. Για αλλαγές στην παραγγελία, έως 3 ημέρες πριν, απαντήστε στο email της προσφοράς.<br><br>Thank you so much for choosing Bardeque! 🍕 Your date is reserved and we look forward to baking for you and your guests. You will get a short reminder on the morning of the event. For changes to your order, up to 3 days before, simply reply to the offer email.', r)
-        : msg('Η προσφορά ακυρώθηκε<br>Offer declined', 'Σας ευχαριστούμε που μας ενημερώσατε. Η κράτηση δεν θα προχωρήσει. Αν αλλάξετε γνώμη ή θέλετε μια διαφορετική πρόταση, απαντήστε στο email μας ή καλέστε μας στο +30 697 229 5910.<br><br>Thank you for letting us know. The booking will not go ahead. If you change your mind or would like a different proposal, just reply to our email.', r);
+        ? msg('✅ Η κράτησή σου ολοκληρώθηκε!<br>Your booking is confirmed!', 'Σε ευχαριστούμε θερμά που επέλεξες το Bardeque! 🍕 Η ημερομηνία είναι κλεισμένη για σένα και ανυπομονούμε να ψήσουμε για σένα και τους καλεσμένους σου. Το πρωί του event θα λάβεις μια σύντομη υπενθύμιση. Για αλλαγές στην παραγγελία, έως 3 ημέρες πριν, απάντησε στο email της προσφοράς.<br><br>Thank you so much for choosing Bardeque! 🍕 Your date is reserved and we look forward to baking for you and your guests. You will get a short reminder on the morning of the event. For changes to your order, up to 3 days before, simply reply to the quote email.', r)
+        : msg('Η προσφορά ακυρώθηκε<br>Offer declined', 'Σε ευχαριστούμε που μας ενημέρωσες. Η κράτηση δεν θα προχωρήσει. Αν αλλάξεις γνώμη ή θέλεις μια διαφορετική πρόταση, απάντησε στο email μας ή πάρε μας τηλέφωνο στο +30 697 229 5910.<br><br>Thank you for letting us know. The booking will not go ahead. If you change your mind or would like a different proposal, just reply to our email or call us on +30 697 229 5910.', r);
     }
     // state "ask": show a confirm button so a mail scanner opening the link cannot decide for the customer.
     box.innerHTML = '<h1>' + (accept ? 'Αποδοχή προσφοράς<br>Accept the offer' : 'Ακύρωση προσφοράς<br>Decline the offer') + '</h1>' + details(r) +
-      '<p>Πατήστε για επιβεβαίωση.<br>Press to confirm.</p>' +
-      '<button id="go" type="button" class="' + (accept ? 'yes' : 'no') + '">' + (accept ? '✅ Αποδοχή προσφοράς / Accept' : '❌ Ακύρωση προσφοράς / Decline') + '</button>';
+      '<p>Πάτησε το κουμπί για επιβεβαίωση.<br>Tap the button to confirm.</p>' +
+      '<button id="go" type="button" class="' + (accept ? 'yes' : 'no') + '">' + (accept ? '✅ Αποδοχή προσφοράς / Accept offer' : '❌ Ακύρωση προσφοράς / Decline offer') + '</button>';
     document.getElementById('go').onclick = function () {
       this.disabled = true;
       call('decide').then(render).catch(fail);
     };
   }
-  function fail() { msg('Σφάλμα σύνδεσης / Connection error', 'Δοκιμάστε ξανά σε λίγο.<br>Please try again shortly.'); }
+  function fail() { msg('Σφάλμα σύνδεσης / Connection error', 'Δοκίμασε ξανά σε λίγο.<br>Please try again shortly.'); }
 
   if (!base.b || !base.t || (base.d !== 'accept' && base.d !== 'decline')) render({ state: 'invalid' });
   else call('info').then(render).catch(fail);
