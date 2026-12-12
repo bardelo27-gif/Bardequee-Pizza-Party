@@ -1,7 +1,4 @@
 User-agent: *
-Disallow: /panel.html
 Allow: /
-Disallow: /admin.html
-Disallow: /list.html
 
 Sitemap: https://bardeque.gr/sitemap.xml
