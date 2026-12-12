@@ -200,18 +200,6 @@ html.hero-intro .hero-in,html.hero-intro .hero-scroll{opacity:0}
 .rev-badge a:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.06)}
 .rb-ar{transition:transform .35s}.rev-badge a:hover .rb-ar{transform:translateX(4px)}
 @media(max-width:640px){.rev-badge{gap:16px;margin-bottom:42px}.rev-badge a{padding:12px 18px;letter-spacing:.2em;font-size:10.5px}}
-.od-tab{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2147482990;padding:9px 20px;border:1px solid var(--line);border-top:0;background:rgba(7,7,7,.92);color:var(--gold2);font:500 10.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;cursor:pointer;transition:.3s}
-.od-tab:hover{color:var(--gold);background:#111}
-.od{position:fixed;inset:0;z-index:2147483000;visibility:hidden;pointer-events:none}
-.od.on{visibility:visible;pointer-events:auto}
-.od-back{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .4s ease}
-.od.on .od-back{opacity:1}
-.od-box{position:absolute;left:0;right:0;top:0;height:min(88vh,980px);background:#070707;border-bottom:1px solid var(--gold);box-shadow:0 30px 90px rgba(0,0,0,.7);transform:translateY(-102%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.od.on .od-box{transform:none}
-.od-box iframe{display:block;width:100%;height:100%;border:0;background:#070707}
-.od-x{position:absolute;right:16px;bottom:-44px;height:44px;padding:0 20px;border:1px solid var(--gold);background:#070707;color:var(--gold);font:500 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
-.od-x:hover{background:var(--gold);color:#000}
-@media(max-width:640px){.od-box{height:92vh}.od-tab{padding:8px 14px;letter-spacing:.18em;font-size:10px}}
 html.vm-open,html.vm-open body{overflow:hidden}
 
 /* SECTIONS */
@@ -651,6 +639,8 @@ section[id]{scroll-margin-top:96px}
 body.mode-hold #bookingStepper,body.mode-hold #bStepII,body.mode-hold #bStepIV,body.mode-hold #sumAnchor,body.mode-hold #bookRow{display:none!important}
 body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 @media(max-width:560px){.day.busy::after{font-size:6.5px;letter-spacing:.04em}}
+.links a.nav-admin,.mtabs a.nav-admin{color:var(--gold2)!important}
+@media(max-width:1000px){.mtabs.adm{grid-template-columns:1fr 1fr 1fr 1.2fr!important;gap:6px!important}.mtabs.adm a{letter-spacing:.12em!important}}
 </style>
 </head>
 <body>
@@ -2084,28 +2074,14 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/react-bits.js?v=1796590588" defer></script>
 <script src="/track.js?v=5"></script>
 <script>
-/* Owner-only control panel drawer: opens on top of the site when this device is the trusted admin device (same token as panel.html). Customers never get it. */
+/* Owner-only "Πίνακας ελέγχου" tab: shown only on the trusted admin device (same token as panel.html); opens panel.html in a new browser tab. Customers never see it. */
 (function(){
 var tok='';try{tok=localStorage.getItem('bq_admin_dev')||''}catch(e){}
 if(tok.length<32)return;
-var root=document.documentElement,box=document.createElement('div'),fr=null;
-box.className='od';box.setAttribute('role','dialog');box.setAttribute('aria-label','Πίνακας ελέγχου');
-box.innerHTML='<div class="od-back"></div><div class="od-box"><button type="button" class="od-x">Κλείσιμο ✕</button></div>';
-var tab=document.createElement('button');tab.type='button';tab.className='od-tab';tab.textContent='Πίνακας ελέγχου ▾';
-document.body.appendChild(box);document.body.appendChild(tab);
-function open(){
- if(!fr){fr=document.createElement('iframe');fr.title='Πίνακας ελέγχου';fr.src='panel.html';box.querySelector('.od-box').insertBefore(fr,box.querySelector('.od-x'))}
- box.classList.add('on');tab.style.display='none';root.style.overflow='hidden';if(window.__lenis)window.__lenis.stop();
- try{sessionStorage.removeItem('bq_od_closed')}catch(e){}
-}
-function close(){
- box.classList.remove('on');tab.style.display='';root.style.overflow='';if(window.__lenis)window.__lenis.start();
- try{sessionStorage.setItem('bq_od_closed','1')}catch(e){}
-}
-tab.addEventListener('click',open);box.querySelector('.od-x').addEventListener('click',close);box.querySelector('.od-back').addEventListener('click',close);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
-var closed='';try{closed=sessionStorage.getItem('bq_od_closed')||''}catch(e){}
-if(!closed)setTimeout(open,700);
+function mk(){var a=document.createElement('a');a.href='panel.html';a.target='_blank';a.rel='noopener';a.className='nav-admin';a.textContent='Πίνακας ελέγχου';return a}
+var links=document.getElementById('links'),mt=document.querySelector('.mtabs');
+if(links){var bk=links.querySelector('a.btn');links.insertBefore(mk(),bk||null)}
+if(mt){var m=mk();m.textContent='Πίνακας';mt.classList.add('adm');mt.insertBefore(m,mt.firstChild)}
 })();
 </script>
 </body>
