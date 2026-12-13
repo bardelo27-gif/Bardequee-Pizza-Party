@@ -797,6 +797,11 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 /* Ημερολόγιο: οι ημέρες σε κύκλο */
 .day{border-radius:50%!important;aspect-ratio:1/1!important;height:auto!important;max-height:none!important}
 .day.busy::after,.day.hold::after{bottom:14%}
+/* Τραπέζι πιτσών: στρογγυλό, γυρίζει στην επιλογή */
+.show-strip.ring{display:block!important;position:relative;height:230px;overflow:visible!important;perspective:1000px;padding:0!important;margin:0 auto;max-width:100%;scroll-snap-type:none!important;touch-action:pan-y;cursor:grab}
+.ring-wheel{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ring .show-card{position:absolute;left:-44px;top:-62px;width:88px;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d}
+@media(max-width:560px){.show-strip.ring{height:190px}.ring .show-card{width:70px;left:-35px;top:-50px}.ring .show-card img{width:52px;height:52px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Πώς κλείνω ημερομηνία;", "acceptedAnswer": {"@type": "Answer", "text": "Διαλέγεις ημερομηνία, φτιάχνεις το μενού σου και στέλνεις το αίτημα σε λίγα απλά βήματα. Αφού δούμε το event σου, λαμβάνεις email με την προσφορά και την αποδέχεσαι ή την απορρίπτεις με ένα κουμπί."}}, {"@type": "Question", "name": "Πόσες πίτσες χρειάζομαι;", "acceptedAnswer": {"@type": "Answer", "text": "Ο υπολογιστής στην αρχή της κράτησης σού δίνει μια ενδεικτική εκτίμηση με βάση τα άτομα και την όρεξη της παρέας. Κάθε πίτσα είναι 30 εκ. και κόβεται σε 8 κομμάτια."}}, {"@type": "Question", "name": "Γιατί δεν βλέπω τιμές στο site;", "acceptedAnswer": {"@type": "Answer", "text": "Κάθε event είναι διαφορετικό, γι’ αυτό σου στέλνουμε αναλυτική προσφορά με email για το δικό σου μενού. Οι τιμές της προσφοράς δεν περιλαμβάνουν ΦΠΑ 24%."}}, {"@type": "Question", "name": "Μπορώ να κρατήσω μια ημερομηνία πριν αποφασίσω;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, με την προκράτηση. Κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή και μπορείς να την ανανεώσεις για έναν ακόμη μήνα, έως 2 μήνες συνολικά."}}, {"@type": "Question", "name": "Μπορώ να αλλάξω την παραγγελία μου;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, έως 3 ημέρες πριν από το event. Απάντησε στο email της προσφοράς ή γράψε μας στο info@bardeque.gr με την τελική σου παραγγελία."}}, {"@type": "Question", "name": "Τι γίνεται με τις αλλεργίες;", "acceptedAnswer": {"@type": "Answer", "text": "Στη φόρμα κράτησης δηλώνεις αλλεργίες ή διατροφικούς περιορισμούς των καλεσμένων σου, ώστε να τα λάβουμε υπόψη πριν από το event."}}, {"@type": "Question", "name": "Εκδίδετε τιμολόγιο;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι. Στη φόρμα κράτησης επιλέγεις απόδειξη ή τιμολόγιο και μας δίνεις τα στοιχεία της εταιρείας."}}]}</script>
 </head>
@@ -1833,6 +1838,7 @@ function buildPizza(stage,img,id,desc,dir,force){
 }
 
 const actIdx={pizza:0,pinsa:0};
+function ringRadius(n, el){ const w=el.clientWidth||340; const maxR=Math.max(90,w/2-52); return Math.min(maxR, Math.max(120, Math.round(n*11))); }
 function renderPicker(){
   const p=$('picker'); const items=MENUS[tab].items;
   if(actIdx[tab]>=items.length) actIdx[tab]=0;
@@ -1843,6 +1849,11 @@ function renderPicker(){
     c.innerHTML=`<img src="${PIZZA_IMGS[id]||''}" alt="${n}" loading="lazy"><span>${n}</span><em class="bdg"></em>`;
     c.onclick=()=>go(i,true); strip.appendChild(c);
   });
+  strip.classList.add('ring'); const wheel=document.createElement('div'); wheel.className='ring-wheel'; while(strip.firstChild) wheel.appendChild(strip.firstChild); strip.appendChild(wheel);
+  const R=ringRadius(items.length, strip), STEP=360/items.length; let ang=-actIdx[tab]*STEP;
+  [...wheel.children].forEach((c,i)=>{c.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`});
+  function spin(){wheel.style.transform=`rotateX(-16deg) rotateY(${ang}deg)`}
+  spin();
   let timer=null, lock=false;
   function badges(){strip.querySelectorAll('.show-card').forEach((c,i)=>{const q=qty[items[i][0]];c.classList.toggle('on',i===actIdx[tab]);c.classList.toggle('has',q>0);c.querySelector('.bdg').textContent=q>0?q:'';});}
   function infoR(){
@@ -1853,21 +1864,14 @@ function renderPicker(){
   }
   function setImg(dir){ const it=items[actIdx[tab]]; img.alt=it[1]; buildPizza(stage,img,it[0],it[2],dir||0); }
   function go(i,scroll){
-    i=Math.max(0,Math.min(items.length-1,i)); const dir=i-actIdx[tab], ch=dir!==0; actIdx[tab]=i;
+    const n0=items.length; i=((i%n0)+n0)%n0; let dir=i-actIdx[tab]; if(Math.abs(dir)>n0/2) dir-=Math.sign(dir)*n0; const ch=dir!==0; actIdx[tab]=i; ang-=dir*STEP;
     if(ch) setImg(dir); infoR(); badges();
-    if(scroll){const c=strip.children[i]; lock=true; strip.scrollTo({left:c.offsetLeft-(strip.clientWidth-c.clientWidth)/2,behavior:'smooth'}); setTimeout(()=>lock=false,500);}
+    spin();
   }
   img.src=PIZZA_IMGS[items[actIdx[tab]][0]]||''; infoR(); badges();
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setImg()}},{threshold:.6});io.observe(stage)}
-  requestAnimationFrame(()=>{const c=strip.children[actIdx[tab]]; if(c) strip.scrollLeft=c.offsetLeft-(strip.clientWidth-c.clientWidth)/2;});
-  strip.addEventListener('scroll',()=>{ if(lock) return; clearTimeout(timer); timer=setTimeout(()=>{
-    const mid=strip.scrollLeft+strip.clientWidth/2; let best=0,bd=1e9;
-    [...strip.children].forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.clientWidth/2-mid); if(d<bd){bd=d;best=i}});
-    if(best!==actIdx[tab]) go(best,false);
-  },70)},{passive:true});
-  strip.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
-    const atS=strip.scrollLeft<=0&&e.deltaY<0, atE=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2&&e.deltaY>0;
-    if(!atS&&!atE){e.preventDefault();strip.scrollLeft+=e.deltaY;} } },{passive:false});
+  let sx=null; strip.addEventListener('pointerdown',e=>{sx=e.clientX});
+  strip.addEventListener('pointerup',e=>{ if(sx===null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)>40) go(actIdx[tab]+(dx<0?1:-1),true); });
   strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(actIdx[tab]+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();go(actIdx[tab]-1,true)}});
   p.querySelector('.prv').onclick=()=>go(actIdx[tab]-1,true);
   p.querySelector('.nxt').onclick=()=>go(actIdx[tab]+1,true);
