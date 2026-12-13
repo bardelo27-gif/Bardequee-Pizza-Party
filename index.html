@@ -789,14 +789,9 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 .booking-wizard .day.busy::after{position:static;margin-top:3px;font-size:8px;letter-spacing:.1em}
 @media(max-width:560px){.booking-wizard .day.busy::after{font-size:6px;letter-spacing:.02em;margin-top:2px}}
 .wizard-btn{white-space:nowrap}
-/* Ημερολόγιο: οι ημέρες σε κύκλο */
-.day{border-radius:50%!important;aspect-ratio:1/1!important;height:auto!important;max-height:none!important}
+/* Ημερολόγιο: οι ημέρες σε κύκλο (ύψος όπως πριν, πλάτος = ύψος, ώστε το βήμα να χωράει στην οθόνη) */
+.day{border-radius:50%!important;aspect-ratio:1/1;width:auto;max-width:100%;justify-self:center}
 .day.busy::after,.day.hold::after{bottom:14%}
-/* Τραπέζι πιτσών: στρογγυλό, γυρίζει στην επιλογή */
-.show-strip.ring{display:block!important;position:relative;height:230px;overflow:visible!important;perspective:1000px;padding:0!important;margin:0 auto;max-width:100%;scroll-snap-type:none!important;touch-action:pan-y;cursor:grab}
-.ring-wheel{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.ring .show-card{position:absolute;left:-44px;top:-62px;width:88px;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d}
-@media(max-width:560px){.show-strip.ring{height:190px}.ring .show-card{width:70px;left:-35px;top:-50px}.ring .show-card img{width:52px;height:52px}}
 /* ===== Ημερολόγιο: ενιαίο σχέδιο & χρώματα (χρυσό / ελεφαντόδοντο) ===== */
 :root{--gold-rgb:201,164,77;--ivory-rgb:244,239,230}
 .cal{background:linear-gradient(180deg,rgba(var(--gold-rgb),.035),transparent 40%),#080807;border:1px solid rgba(var(--gold-rgb),.22)}
@@ -837,6 +832,50 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 .hold-box{border:1px solid rgba(var(--gold-rgb),.3);border-radius:0;background:rgba(var(--gold-rgb),.04)}
 .hold-box h4{color:var(--gold);font-weight:500}
 .hold-terms b{color:var(--ivory)}
+/* Στρογγυλό τραπέζι με τις ζωγραφιστές πίτσες: γυρίζει σαν carousel */
+.show-strip.tbl{position:relative;display:block;width:100%;max-width:100%;height:clamp(150px,calc((100vh - 366px)*.5),280px);margin:2px 0 0;padding:0!important;overflow:visible;scroll-snap-type:none;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;outline:0;-webkit-tap-highlight-color:transparent}
+.show-strip.tbl.drag{cursor:grabbing}
+.show-strip.tbl:focus-visible{outline:1px solid rgba(212,175,55,.45);outline-offset:2px;border-radius:14px}
+.booking-wizard .show-stage{height:clamp(150px,calc((100vh - 366px)*.5),290px)}
+.booking-wizard .show-stage::before{width:calc(clamp(150px,calc((100vh - 366px)*.5),290px) + 30px);height:calc(clamp(150px,calc((100vh - 366px)*.5),290px) + 30px)}
+.booking-wizard .show-disc,.booking-wizard .show-img,.booking-wizard .show-stage .show-build{width:calc(clamp(150px,calc((100vh - 366px)*.5),290px) - 10px);height:calc(clamp(150px,calc((100vh - 366px)*.5),290px) - 10px)}
+@media(max-height:760px){
+  .show-strip.tbl{height:clamp(140px,calc((100vh - 331px)*.47),240px)}
+  .booking-wizard .show-stage{height:clamp(140px,calc((100vh - 331px)*.53),290px)}
+  .booking-wizard .show-stage::before{width:calc(clamp(140px,calc((100vh - 331px)*.53),290px) + 30px);height:calc(clamp(140px,calc((100vh - 331px)*.53),290px) + 30px)}
+  .booking-wizard .show-disc,.booking-wizard .show-img,.booking-wizard .show-stage .show-build{width:calc(clamp(140px,calc((100vh - 331px)*.53),290px) - 10px);height:calc(clamp(140px,calc((100vh - 331px)*.53),290px) - 10px)}
+}
+@media(max-width:700px){
+  .show-strip.tbl{height:clamp(112px,calc((100vh - 387px)*.5),250px)}
+  .booking-wizard .show-stage{height:clamp(130px,calc((100vh - 387px)*.5),46vw)!important}
+  .booking-wizard .show-stage::before{width:calc(clamp(130px,calc((100vh - 387px)*.5),46vw) + 12px)!important;height:calc(clamp(130px,calc((100vh - 387px)*.5),46vw) + 12px)!important}
+  .booking-wizard .show-disc,.booking-wizard .show-img,.booking-wizard .show-stage .show-build{width:calc(clamp(130px,calc((100vh - 387px)*.5),46vw) - 10px)!important;height:calc(clamp(130px,calc((100vh - 387px)*.5),46vw) - 10px)!important;min-width:110px;min-height:110px}
+}
+.tbl-glow{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,156,72,.13),rgba(255,120,40,.05) 55%,transparent);pointer-events:none}
+.tbl-leg{position:absolute;pointer-events:none;background:linear-gradient(90deg,#070402 0%,#1f1108 22%,#3a2312 42%,#2c190b 62%,#0f0804 86%,#050302 100%)}
+.tbl-leg:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.25) 40px,transparent 80px)}
+.tbl-edge{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tbl-3d{position:absolute;inset:0;pointer-events:none}
+.tbl-plane{position:absolute;transform-origin:50% 50%;pointer-events:none}
+.tbl-wood,.tbl-sheen,.tbl-pzs,.tbl-shade{position:absolute;inset:0;border-radius:50%}
+.tbl-wood,.tbl-pzs{will-change:transform}
+.tbl-wood{background:#3a2313 url(assets/table-wood.webp) center/cover;filter:saturate(1.18) brightness(1.05);box-shadow:inset 0 0 0 1px rgba(255,214,160,.22),inset 0 0 26px rgba(0,0,0,.5)}
+.tbl-sheen{pointer-events:none;background:radial-gradient(circle at 50% 80%,rgba(255,196,128,.26),rgba(255,170,90,.08) 24%,transparent 40%),radial-gradient(ellipse 70% 52% at 46% 28%,rgba(255,232,196,.16),transparent 70%),radial-gradient(circle,transparent 60%,rgba(0,0,0,.42) 100%)}
+.tbl-sheen:after{content:"";position:absolute;inset:3.4%;border-radius:50%;border:1px solid rgba(201,164,77,.5);box-shadow:0 0 0 3px rgba(0,0,0,.18),inset 0 0 0 3px rgba(0,0,0,.14)}
+.tbl-shade{pointer-events:none;background:radial-gradient(circle at 50% 78%,transparent 38%,rgba(0,0,0,.34) 100%)}
+.tbl-pzs{pointer-events:none}
+.tbl-pz{position:absolute;margin:0;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.tbl-pz .sum-thumb{display:block;width:100%;height:100%}
+@media(hover:hover){.tbl-pz{transition:scale .3s cubic-bezier(.2,.7,.2,1)}.tbl-pz:hover{scale:1.06}}
+.booking-wizard .tbl-pz .sum-thumb .show-build{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important}
+.tbl-pz:before{content:"";position:absolute;inset:-3%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,.2) 72%,transparent);transform:translate(4%,6%)}
+.tbl-pz.pn:before{inset:12% -2%}
+.tbl-pz:after{content:"";position:absolute;inset:-6%;border-radius:50%;border:1.5px solid rgba(212,175,55,0);transition:border-color .45s,box-shadow .45s;pointer-events:none}
+.tbl-pz.pn:after{inset:11% -6%}
+.tbl-pz.on:after{border-color:rgba(226,190,92,.9);box-shadow:0 0 16px rgba(212,175,55,.5),inset 0 0 10px rgba(212,175,55,.25)}
+.tbl-tags{position:absolute;inset:0;pointer-events:none}
+.tbl-tags .bdg{position:absolute;left:0;top:0;display:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:#000;font:600 11px/20px var(--sans);font-style:normal;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.55)}
+.tbl-tags .bdg.show{display:block}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Πώς κλείνω ημερομηνία;", "acceptedAnswer": {"@type": "Answer", "text": "Διαλέγεις ημερομηνία, φτιάχνεις το μενού σου και στέλνεις το αίτημα σε λίγα απλά βήματα. Αφού δούμε το event σου, λαμβάνεις email με την προσφορά και την αποδέχεσαι ή την απορρίπτεις με ένα κουμπί."}}, {"@type": "Question", "name": "Πόσες πίτσες χρειάζομαι;", "acceptedAnswer": {"@type": "Answer", "text": "Ο υπολογιστής στην αρχή της κράτησης σού δίνει μια ενδεικτική εκτίμηση με βάση τα άτομα και την όρεξη της παρέας. Κάθε πίτσα είναι 30 εκ. και κόβεται σε 8 κομμάτια."}}, {"@type": "Question", "name": "Γιατί δεν βλέπω τιμές στο site;", "acceptedAnswer": {"@type": "Answer", "text": "Κάθε event είναι διαφορετικό, γι’ αυτό σου στέλνουμε αναλυτική προσφορά με email για το δικό σου μενού. Οι τιμές της προσφοράς δεν περιλαμβάνουν ΦΠΑ 24%."}}, {"@type": "Question", "name": "Μπορώ να κρατήσω μια ημερομηνία πριν αποφασίσω;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, με την προκράτηση. Κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή και μπορείς να την ανανεώσεις για έναν ακόμη μήνα, έως 2 μήνες συνολικά."}}, {"@type": "Question", "name": "Μπορώ να αλλάξω την παραγγελία μου;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, έως 3 ημέρες πριν από το event. Απάντησε στο email της προσφοράς ή γράψε μας στο info@bardeque.gr με την τελική σου παραγγελία."}}, {"@type": "Question", "name": "Τι γίνεται με τις αλλεργίες;", "acceptedAnswer": {"@type": "Answer", "text": "Στη φόρμα κράτησης δηλώνεις αλλεργίες ή διατροφικούς περιορισμούς των καλεσμένων σου, ώστε να τα λάβουμε υπόψη πριν από το event."}}, {"@type": "Question", "name": "Εκδίδετε τιμολόγιο;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι. Στη φόρμα κράτησης επιλέγεις απόδειξη ή τιμολόγιο και μας δίνεις τα στοιχεία της εταιρείας."}}]}</script>
 </head>
@@ -1873,24 +1912,86 @@ function buildPizza(stage,img,id,desc,dir,force){
 }
 
 const actIdx={pizza:0,pinsa:0};
-function ringRadius(n, el){ const w=el.clientWidth||340; const maxR=Math.max(90,w/2-52); return Math.min(maxR, Math.max(120, Math.round(n*11))); }
+/* ---------- Στρογγυλό τραπέζι με τις ζωγραφιστές πίτσες: γυρίζει σαν carousel ---------- */
+function tblHull(pts){pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+  for(const q of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+  for(let i=pts.length-1;i>=0;i--){const q=pts[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+  lo.pop();up.pop();return lo.concat(up)}
 function renderPicker(){
-  const p=$('picker'); const items=MENUS[tab].items;
-  if(actIdx[tab]>=items.length) actIdx[tab]=0;
-  p.innerHTML=`<div class="show"><div class="show-stage building"><div class="show-disc"></div><img class="show-img" alt=""><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="show-step"></div><button type="button" class="show-nav prv" aria-label="‹">‹</button><button type="button" class="show-nav nxt" aria-label="›">›</button></div><div class="show-info"></div><div class="show-strip" tabindex="0" aria-label="${items.length}"></div><p class="show-hint">${lang==='en'?'Scroll or swipe to browse':'Κάνε scroll ή σύρε για να δεις όλες'}</p></div>`;
+  const p=$('picker'), items=MENUS[tab].items, n=items.length, STEP=360/n, en=lang==='en';
+  if(actIdx[tab]>=n) actIdx[tab]=0;
+  const hint=en?'Spin the table or tap a pizza':'Γύρισε το τραπέζι ή πάτα μια πίτσα';
+  p.innerHTML=`<div class="show"><div class="show-stage building"><div class="show-disc"></div><img class="show-img" alt=""><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="show-step"></div><button type="button" class="show-nav prv" aria-label="‹">‹</button><button type="button" class="show-nav nxt" aria-label="›">›</button></div><div class="show-info"></div><div class="show-strip tbl" tabindex="0" role="group" aria-label="${hint}" title="${hint}"><div class="tbl-glow"></div><div class="tbl-leg"></div><svg class="tbl-edge" aria-hidden="true"></svg><div class="tbl-3d"><div class="tbl-plane"><div class="tbl-wood"></div><div class="tbl-sheen"></div><div class="tbl-pzs"></div><div class="tbl-shade"></div></div></div><div class="tbl-tags" aria-hidden="true"></div></div></div>`;
   const stage=p.querySelector('.show-stage'),img=p.querySelector('.show-img'),info=p.querySelector('.show-info'),strip=p.querySelector('.show-strip');
-  items.forEach(([id,n],i)=>{
-    const c=document.createElement('button'); c.type='button'; c.className='show-card'; c.dataset.i=i;
-    c.innerHTML=`<img src="${PIZZA_IMGS[id]||''}" alt="${n}" loading="lazy"><span>${n}</span><em class="bdg"></em>`;
-    c.onclick=()=>go(i,true); strip.appendChild(c);
-  });
-  strip.classList.add('ring'); const wheel=document.createElement('div'); wheel.className='ring-wheel'; while(strip.firstChild) wheel.appendChild(strip.firstChild); strip.appendChild(wheel);
-  const R=ringRadius(items.length, strip), STEP=360/items.length; let ang=-actIdx[tab]*STEP;
-  [...wheel.children].forEach((c,i)=>{c.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`});
-  function spin(){wheel.style.transform=`rotateX(-16deg) rotateY(${ang}deg)`}
-  spin();
-  let timer=null, lock=false;
-  function badges(){strip.querySelectorAll('.show-card').forEach((c,i)=>{const q=qty[items[i][0]];c.classList.toggle('on',i===actIdx[tab]);c.classList.toggle('has',q>0);c.querySelector('.bdg').textContent=q>0?q:'';});}
+  const Q=x=>strip.querySelector(x), d3=Q('.tbl-3d'), plane=Q('.tbl-plane'), wood=Q('.tbl-wood'), pzs=Q('.tbl-pzs'), tags=Q('.tbl-tags'), edge=Q('.tbl-edge'), leg=Q('.tbl-leg'), glow=Q('.tbl-glow');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, RAD=Math.PI/180;
+  let ang=actIdx[tab]*STEP, tgt=ang, G=null, raf=0, bi=0, filling=false, drag=null, dragged=false, intro=0;
+  const btns=items.map(([id,nm],i)=>{const b=document.createElement('button');b.type='button';b.className='tbl-pz'+(id.startsWith('pn-')?' pn':'');b.title=nm;b.onclick=()=>{if(!dragged)go(i)};return pzs.appendChild(b)});
+  const bdgs=items.map(()=>{const e=document.createElement('em');e.className='bdg';return tags.appendChild(e)});
+  /* γεωμετρία: πάχος καπακιού, ορατό πόδι, απόσταση κάμερας (σε ακτίνες τραπεζιού) */
+  const TH=.075, LEGV=.16, PK=4.4, RMAX=265;
+  /* οι ζωγραφιστές πίτσες μπαίνουν στο τραπέζι μία-μία (σε ελεύθερο χρόνο ή ανά καρέ), για να μην κολλάει η σελίδα */
+  const fillOne=()=>{ if(bi>=n) return false; try{ if(!btns[bi].firstChild){const th=thumbFor(items[bi][0]); if(th) btns[bi].appendChild(th.cloneNode(true));} bi++; return bi<n; }catch(e){ return false; } };
+  const ric=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:3000}):f=>setTimeout(f,150);
+  const idleFill=dl=>{ if(!strip.isConnected) return; let more; do{ more=fillOne(); }while(more&&dl&&dl.timeRemaining&&dl.timeRemaining()>12); if(more) ric(idleFill); };
+  const rafFill=()=>{ if(!strip.isConnected||!fillOne()){filling=false;return} requestAnimationFrame(rafFill); };
+  function fill(){ if(bi>=n||filling) return; filling=true; requestAnimationFrame(rafFill); }
+  function bbox(t){const c=Math.cos(t),s=Math.sin(t);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    for(let j=0;j<120;j++){const a=j/120*2*Math.PI,x=Math.sin(a),y=Math.cos(a);for(const h of [0,-TH]){const k=PK/(PK-(y*s+h*c)),X=x*k,Y=(y*c-h*s)*k;if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y}}
+    return {x0,x1,y0,y1}}
+  function layout(){
+    const W=strip.clientWidth, H=strip.clientHeight; if(W<60||H<60) return;
+    fill();
+    const mt=14, mb=2, ms=6, Wa=W-2*ms, Ha=H-mt-mb;
+    /* η πιο "από πάνω" γωνία (να φαίνονται οι πίτσες) που δίνει αρκετά μεγάλο τραπέζι στον χώρο που υπάρχει */
+    const cands=[]; for(let dg=54;dg<=68;dg++){const t=dg*RAD,b=bbox(t);cands.push({t,b,R:Math.min(Wa/(b.x1-b.x0),Ha/(b.y1-b.y0+LEGV),RMAX)})}
+    const Rm=Math.max(...cands.map(x=>x.R)), pk=cands.find(x=>x.R>=Rm*(Rm<170?.95:.84));
+    const t=pk.t, b=pk.b, R=Math.floor(pk.R), c=Math.cos(t), s=Math.sin(t), P=PK*R;
+    const cx=W/2-(b.x0+b.x1)/2*R, cy=mt-b.y0*R;
+    const g=1.06, r=.92*R/(1+Math.PI/(n*g)), d=Math.min(2*Math.PI*r/(n*g),.64*R);
+    G={R,c,s,P,cx,cy,r,d,degPx:57.2958/(r*P/(P-r*s))};
+    d3.style.perspective=P+'px'; d3.style.perspectiveOrigin=cx+'px '+cy+'px';
+    Object.assign(plane.style,{left:(cx-R)+'px',top:(cy-R)+'px',width:2*R+'px',height:2*R+'px',transform:'rotateX('+(t/RAD).toFixed(2)+'deg)'});
+    btns.forEach((bt,i)=>{const th=i*STEP*RAD;Object.assign(bt.style,{width:d+'px',height:d+'px',left:(R+r*Math.sin(th)-d/2).toFixed(1)+'px',top:(R+r*Math.cos(th)-d/2).toFixed(1)+'px',transform:'rotate('+(-i*STEP).toFixed(2)+'deg)'})});
+    /* πάχος καπακιού: η κυρτή περιβάλλουσα πάνω και κάτω στεφάνης, με το καπάκι από πάνω */
+    const pr=(x,y,h)=>{const k=P/(P-(y*s+h*c));return [cx+x*k,cy+(y*c-h*s)*k]}, L=a=>a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L');
+    const rim=h=>{const o=[];for(let j=0;j<144;j++){const a=j/144*2*Math.PI;o.push(pr(R*Math.sin(a),R*Math.cos(a),h))}return o};
+    const arc=h=>{const o=[];for(let j=0;j<=72;j++){const a=-Math.PI/2+j/72*Math.PI;o.push(pr(R*Math.sin(a),R*Math.cos(a),h))}return o};
+    const bot=rim(-TH*R);
+    edge.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    edge.innerHTML=`<defs><linearGradient id="tblEH" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#080402"/><stop offset=".2" stop-color="#26140a"/><stop offset=".44" stop-color="#4a2b15"/><stop offset=".6" stop-color="#3a2110"/><stop offset=".85" stop-color="#150b04"/><stop offset="1" stop-color="#060302"/></linearGradient></defs><path d="M${L(tblHull(rim(0).concat(bot)))}Z" fill="url(#tblEH)"/><path d="M${L(arc(-TH*R*.18))}" fill="none" stroke="rgba(255,214,160,.3)" stroke-width="1.1"/><path d="M${L(arc(-TH*R))}" fill="none" stroke="rgba(0,0,0,.7)" stroke-width="1.5"/>`;
+    /* πόδι (κολόνα) κάτω από το κέντρο, που χάνεται στο σκοτάδι */
+    const lt=pr(0,0,-TH*R), fb=Math.max(...bot.map(q=>q[1])), lw=Math.max(14,.19*R), vis=Math.max(0,fb-lt[1]), lh=Math.max(0,H-lt[1]);
+    Object.assign(leg.style,{left:(cx-lw/2).toFixed(1)+'px',top:lt[1].toFixed(1)+'px',width:lw.toFixed(1)+'px',height:lh.toFixed(1)+'px'});
+    leg.style.webkitMaskImage=leg.style.maskImage=`linear-gradient(#000 ${vis.toFixed(0)}px,rgba(0,0,0,.7) ${(vis+(lh-vis)*.35).toFixed(0)}px,transparent ${lh.toFixed(0)}px)`;
+    Object.assign(glow.style,{left:cx+'px',top:(cy+R*.12)+'px',width:(2.7*R)+'px',height:(1.7*R)+'px'});
+    paint(); doIntro();
+  }
+  function paint(){
+    if(!G) return;
+    const tf='rotate('+ang.toFixed(2)+'deg)'; wood.style.transform=tf; pzs.style.transform=tf;
+    const {c,s,P,cx,cy,r,d}=G;
+    for(let i=0;i<n;i++){const e=bdgs[i]; if(!e.classList.contains('show')) continue;
+      const ph=(i*STEP-ang)*RAD, x=r*Math.sin(ph), y=r*Math.cos(ph), k=P/(P-y*s), rho=d/2*k;
+      e.style.transform=`translate(${(cx+x*k+rho*.62).toFixed(1)}px,${(cy+y*c*k-rho*c*.95).toFixed(1)}px) translate(-50%,-50%) scale(${Math.min(1.08,.72+.3*k).toFixed(3)})`;
+      e.style.zIndex=String(Math.round(200+y));}
+  }
+  const easeOut=u=>1-Math.pow(1-u,3), easeBack=u=>1+1.7*Math.pow(u-1,3)+.7*Math.pow(u-1,2);
+  function turnTo(a,ms,ease){
+    tgt=a; cancelAnimationFrame(raf);
+    if(reduce||!G){ang=a;paint();return}
+    const a0=ang, t0=performance.now(), D=ms||Math.min(1500,560+Math.abs(a-a0)*4), E=ease||easeBack;
+    const tick=now=>{ if(!strip.isConnected) return; const u=Math.min(1,(now-t0)/D); ang=a0+(a-a0)*E(u); paint(); if(u<1) raf=requestAnimationFrame(tick); };
+    raf=requestAnimationFrame(tick);
+  }
+  function doIntro(){ if(intro!==1||!G) return; intro=2; if(reduce) return; const a=tgt; ang=a-140; paint(); turnTo(a,1500,easeOut); }
+  function badges(){
+    items.forEach(([id,nm],i)=>{const q=qty[id]||0, bt=btns[i];
+      bt.classList.toggle('on',i===actIdx[tab]); bt.classList.toggle('has',q>0);
+      bt.setAttribute('aria-label',q?`${nm} (${q})`:nm); bt.setAttribute('aria-pressed',i===actIdx[tab]?'true':'false');
+      bdgs[i].textContent=q||''; bdgs[i].classList.toggle('show',q>0);});
+    paint();
+  }
   function infoR(){
     const [id,n,d,pr]=items[actIdx[tab]]; const dd=descOf(id,d);
     info.innerHTML=`<h4 class="show-name">${n}</h4>${dd?`<p class="show-desc">${dd}</p>`:''}${sizeNote(id)}<div class="show-buy"><div class="qty"><button type="button" data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button type="button" data-a="+" aria-label="${tr('more')}">+</button></div></div>`;
@@ -1898,18 +1999,37 @@ function renderPicker(){
       if(bt.dataset.a==='+'){stage.classList.remove('bq-pop');void stage.offsetWidth;stage.classList.add('bq-pop');clearTimeout(stage._pop);stage._pop=setTimeout(()=>stage.classList.remove('bq-pop'),420)}});
   }
   function setImg(dir){ const it=items[actIdx[tab]]; img.alt=it[1]; buildPizza(stage,img,it[0],it[2],dir||0); }
-  function go(i,scroll){
-    const n0=items.length; i=((i%n0)+n0)%n0; let dir=i-actIdx[tab]; if(Math.abs(dir)>n0/2) dir-=Math.sign(dir)*n0; const ch=dir!==0; actIdx[tab]=i; ang-=dir*STEP;
-    if(ch) setImg(dir); infoR(); badges();
-    spin();
+  /* επιλογή: η πίτσα έρχεται μπροστά, το τραπέζι γυρίζει από τον πιο κοντινό δρόμο */
+  function select(ni,a){
+    let dir=ni-actIdx[tab]; if(Math.abs(dir)>n/2) dir-=Math.sign(dir)*n;
+    if(dir){actIdx[tab]=ni; setImg(dir);} infoR(); badges(); turnTo(a);
   }
+  function go(i){ const ni=((i%n)+n)%n; let dir=ni-actIdx[tab]; if(Math.abs(dir)>n/2) dir-=Math.sign(dir)*n; select(ni,tgt+dir*STEP); }
   img.src=PIZZA_IMGS[items[actIdx[tab]][0]]||''; infoR(); badges();
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setImg()}},{threshold:.6});io.observe(stage)}
-  let sx=null; strip.addEventListener('pointerdown',e=>{sx=e.clientX});
-  strip.addEventListener('pointerup',e=>{ if(sx===null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)>40) go(actIdx[tab]+(dx<0?1:-1),true); });
-  strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(actIdx[tab]+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();go(actIdx[tab]-1,true)}});
-  p.querySelector('.prv').onclick=()=>go(actIdx[tab]-1,true);
-  p.querySelector('.nxt').onclick=()=>go(actIdx[tab]+1,true);
+  /* σύρσιμο: το τραπέζι ακολουθεί το δάχτυλο και σταματά σε πίτσα */
+  strip.addEventListener('pointerdown',e=>{ if(e.button>0||!G) return; dragged=false; drag={x:e.clientX,y:e.clientY,a:ang,id:e.pointerId,moved:false,h:[[performance.now(),ang]]}; });
+  strip.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(!drag.moved){ if(Math.abs(dx)<7) return; if(Math.abs(dy)>Math.abs(dx)){drag=null;return} drag.moved=true; dragged=true; cancelAnimationFrame(raf); drag.a=ang; drag.x=e.clientX; try{strip.setPointerCapture(e.pointerId)}catch(_){} strip.classList.add('drag'); return; }
+    ang=drag.a-(e.clientX-drag.x)*G.degPx; paint();
+    drag.h.push([performance.now(),ang]); if(drag.h.length>6) drag.h.shift();
+  });
+  const endDrag=e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    const dd=drag; drag=null; strip.classList.remove('drag'); if(!dd.moved) return;
+    const h=dd.h, f=h[0], l=h[h.length-1], v=(l[1]-f[1])/Math.max(16,l[0]-f[0]);
+    const k=Math.round((ang+Math.max(-1.2,Math.min(1.2,v))*240)/STEP);
+    select(((k%n)+n)%n,k*STEP);
+  };
+  strip.addEventListener('pointerup',endDrag); strip.addEventListener('pointercancel',endDrag);
+  strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(actIdx[tab]+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(actIdx[tab]-1)}});
+  p.querySelector('.prv').onclick=()=>go(actIdx[tab]-1);
+  p.querySelector('.nxt').onclick=()=>go(actIdx[tab]+1);
+  if('ResizeObserver' in window){const ro=new ResizeObserver(()=>{if(!strip.isConnected){ro.disconnect();return}layout()});ro.observe(strip)}else addEventListener('resize',layout);
+  if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io2.disconnect();intro=1;doIntro()}},{threshold:.35});io2.observe(strip)}
+  layout(); ric(idleFill);
   /* πάτημα πάνω στην πίτσα: ξαναφτιάχνεται από την αρχή */
   stage.title=lang==='en'?'Tap to watch it again':'Πάτα για να τη δεις ξανά';
   stage.addEventListener('click',e=>{ if(!e.target.closest('.show-nav')) setImg(0); });
