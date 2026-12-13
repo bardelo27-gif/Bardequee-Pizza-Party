@@ -645,6 +645,7 @@ section[id]{scroll-margin-top:96px}
 .mode-hint{margin:0 0 14px;font-size:.85rem;line-height:1.5;color:var(--muted)}
 .mode-btn.on{background:var(--gold2);border-color:var(--gold2);color:#090909;font-weight:700}
 body.mode-hold #bookingStepper,body.mode-hold #bStepII,body.mode-hold #bStepIV,body.mode-hold #sumAnchor,body.mode-hold #bookRow{display:none!important}
+body.mode-hold #bookingWizard > .bstep{display:none!important}body.mode-hold #bookingWizard > #bStepDate{display:block!important}
 body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 @media(max-width:560px){.day.busy::after{font-size:6.5px;letter-spacing:.04em}}
 .links a.nav-admin,.mtabs a.nav-admin{color:var(--gold2)!important}
@@ -663,8 +664,138 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 @media(max-width:900px){.faq-wrap{grid-template-columns:1fr;gap:40px}.faq-i summary{padding:20px 0}}
 .foot-grid a.f-vcf{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:10px 16px;border:1px solid var(--line);color:var(--gold2);font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:.3s}
 .foot-grid a.f-vcf:hover{border-color:var(--gold);color:var(--gold)}
+
+
+.booking .book-grid{margin-top:8px}
+.booking-wizard .bstep{border-top:0}
+.pcalc-res:empty{display:none}
+.pcalc-note{font-size:11px;line-height:1.4}
+.booking-wizard .time-hint{display:none}
+/* ===== Booking: every step fits on one screen ===== */
+.booking-stepper{margin:24px 0 14px}
+.step-dot span{width:32px;height:32px;margin-bottom:5px}
+.booking-stepper:before{top:16px}
+.booking-wizard .bstep{padding:14px 0 0}
+.booking-wizard .bstep-h{margin-bottom:12px}
+.booking-wizard .bstep-h h3{font-size:clamp(24px,2.4vw,30px)}
+.booking-wizard .field{margin-top:12px}
+.booking-wizard .field label{margin-bottom:6px}
+.booking-wizard .field input:not([type=radio]):not([type=checkbox]),.booking-wizard .field textarea{padding:10px 14px}
+.booking-wizard .field textarea{min-height:70px}
+.booking-wizard .submit{margin-top:18px}
+.wizard-nav{margin-top:14px;padding-top:12px}
+.pcalc{margin:0 0 6px;padding:16px 18px}
+.pcalc-res{margin-top:10px}.pcalc-note{margin-top:6px}
+.mode-tabs{margin:0 0 6px}.mode-btn{padding:9px 10px}
+.mode-hint{margin:0 0 8px;font-size:.78rem;line-height:1.4}
+.cal-h{padding:5px 12px}
+.cal-h span{font-size:22px}
+.cal-h button{width:30px;height:30px;font-size:16px}
+.cal-grid{gap:4px;padding:8px 12px}
+.dow{padding:2px 0}
+.day{aspect-ratio:auto;height:clamp(32px,calc((100vh - 530px)/6),58px);font-size:17px}
+.legend{padding:8px 14px}
+.inv-box .field{margin-top:8px}
+/* menu: live pizza + qty + choices in one view */
+.booking-wizard .tabs{margin-bottom:6px}.booking-wizard .tab{padding:10px}
+.show-stage{height:clamp(140px,calc(100vh - 495px),300px);margin:2px 0}
+.show-stage::before{width:calc(min(clamp(140px,calc(100vh - 495px),300px),68vw) + 40px);height:calc(min(clamp(140px,calc(100vh - 495px),300px),68vw) + 40px);margin:0;transform:translate(-50%,-50%)}
+.show-disc,.show-img,.show-build{width:min(clamp(130px,calc(100vh - 505px),290px),56vw);height:min(clamp(130px,calc(100vh - 505px),290px),56vw)}
+.show-info{min-height:0;padding:2px 8px 0}
+.show-name{font-size:clamp(24px,3.2vw,32px)}
+.show-desc{margin-top:4px;font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.show-info .size-note{margin-top:2px}
+.show-buy{margin-top:8px}
+.show-strip{padding-top:6px;padding-bottom:4px}
+.show-card{flex-basis:76px}.show-card img{width:58px;height:58px;margin-bottom:4px}
+@media(min-width:0px){
+  .booking-wizard .show{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;column-gap:10px}
+  .booking-wizard .show-stage{grid-column:1;grid-row:1;height:clamp(150px,calc(100vh - 495px),290px)}
+  .booking-wizard .show-stage::before{width:calc(clamp(150px,calc(100vh - 495px),290px) + 30px);height:calc(clamp(150px,calc(100vh - 495px),290px) + 30px)}
+  .booking-wizard .show-disc,.booking-wizard .show-img,.booking-wizard .show-build{width:clamp(140px,calc(100vh - 505px),280px);height:clamp(140px,calc(100vh - 505px),280px)}
+  .booking-wizard .show-info{grid-column:2;grid-row:1;text-align:left;padding:0}
+  .booking-wizard .show-desc{margin-left:0;-webkit-line-clamp:3}
+  .booking-wizard .show-buy{justify-content:flex-start}
+  .booking-wizard .show-strip,.booking-wizard .show-hint{grid-column:1/-1}
+  .booking-wizard .show-hint{margin:0;font-size:11px}
+  .inv-box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px}
+  .inv-box>.row{display:contents}
+  .inv-box>.inv-p,.inv-box>.field:last-child{grid-column:1/-1}
+}
+.inv-box[hidden]{display:none!important}
+.inv-p{margin:6px 0 0;font-size:13px}
+.booking-wizard .field .inv-up{padding:9px;font-size:13px}
+.wizard-nav .submit{margin:0 0 0 auto!important;width:auto;padding:13px 28px}
+@media(max-width:1000px){.booking-wizard .bstep{scroll-margin-top:90px}}
+@media(max-width:640px){
+  .booking-stepper{margin:14px 0 8px}
+  .pcalc{padding:12px}.pcalc h4{font-size:19px}.pcalc-sub{font-size:13px}.pcalc-note{display:none}
+  .day{height:clamp(30px,calc((100vh - 430px)/6),48px);font-size:15px}
+  .cal-grid{padding:6px}
+  .legend{gap:12px;font-size:10px}
+  .show-stage{height:clamp(130px,calc(100vh - 495px),260px)}
+  .show-disc,.show-img,.show-build{width:min(clamp(120px,calc(100vh - 505px),250px),56vw);height:min(clamp(120px,calc(100vh - 505px),250px),56vw)}
+  .booking-wizard .field textarea{min-height:56px}
+}
+@media(max-height:760px){
+  .booking-stepper{margin:10px 0 6px}
+  .step-dot em{font-size:.6rem}
+  .step-dot span{width:26px;height:26px;margin-bottom:3px;font-size:12px}
+  .booking-stepper:before{top:13px}
+  .booking-wizard .bstep{padding-top:6px}
+  .booking-wizard .bstep-h{margin-bottom:8px}
+  .booking-wizard .bstep-h h3{font-size:22px}
+  .pcalc-note{display:none}
+  .pcalc{padding:12px 16px}
+  .mode-btn{padding:7px 10px}
+  .mode-hint{font-size:.72rem;margin-bottom:6px}
+  .legend{display:none}
+  .wizard-nav{margin-top:10px;padding-top:10px}
+  .wizard-btn{padding:10px 20px}
+  .inv-p{display:none}
+  .inv-box{padding-bottom:12px}
+}
+@media(max-width:700px){
+  .booking-wizard #bookRow{grid-template-columns:1fr 1fr;gap:12px}
+  .pcalc-sub{display:none}
+  .pcalc h4{font-size:18px}
+  .pcalc-row .field{margin-top:8px}
+  .booking-wizard .field label{font-size:10px;letter-spacing:.12em}
+  .booking-wizard .field input:not([type=radio]):not([type=checkbox]),.booking-wizard .field textarea{padding:8px 10px;font-size:16px}
+  .mode-hint{font-size:.7rem;line-height:1.35}
+  .day{height:clamp(29px,calc((100vh - 450px)/6),46px)!important;font-size:15px}
+  .cal-h span{font-size:19px}
+  .booking-wizard .show{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:6px}
+  .booking-wizard .show-stage{height:min(46vw,calc(100vh - 420px))!important;min-height:130px}
+  .booking-wizard .show-stage::before{width:min(50vw,calc(100vh - 400px))!important;height:min(50vw,calc(100vh - 400px))!important}
+  .booking-wizard .show-disc,.booking-wizard .show-img,.booking-wizard .show-build{width:min(42vw,calc(100vh - 430px))!important;height:min(42vw,calc(100vh - 430px))!important;min-width:120px;min-height:120px}
+  .booking-wizard .show-nav{width:30px;height:30px;font-size:17px}
+  .booking-wizard .show-name{font-size:24px}
+  .booking-wizard .show-desc{font-size:11px}
+  .booking-wizard .show-hint{display:none}
+  .inv-box{grid-template-columns:1fr 1fr!important;column-gap:10px;padding:0 12px 10px}
+  .inv-p{display:none}
+  .booking-wizard .field{margin-top:8px}
+  .booking-wizard .bstep-h h3{font-size:22px}
+  .booking-wizard .bstep-h{margin-bottom:6px}
+  .booking-wizard .field textarea{min-height:50px}
+}
+@media(max-width:700px){
+  .inv-box>.field:last-child>label:first-child{display:none}
+  .inv-box{border:0;padding:0;margin-top:2px}
+  #bStepInv .inv-box>.field:last-child>label:first-child{display:none!important}
+  #bStepInv .field .inv-up{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:4px;font-size:12px}
+  #bStepInv .field{margin-top:6px}
+  .booking-wizard .field .inv-up{padding:8px;margin-top:10px}
+  .mode-tabs{margin-bottom:4px}
+}
+@media(max-height:700px){.mode-btn{padding:6px 10px}}
+.booking-wizard .day{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0}
+.booking-wizard .day.busy::after{position:static;margin-top:3px;font-size:8px;letter-spacing:.1em}
+@media(max-width:560px){.booking-wizard .day.busy::after{font-size:6px;letter-spacing:.02em;margin-top:2px}}
+.wizard-btn{white-space:nowrap}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Πώς κλείνω ημερομηνία;", "acceptedAnswer": {"@type": "Answer", "text": "Διαλέγεις ημερομηνία, φτιάχνεις το μενού σου και στέλνεις το αίτημα σε 3 απλά βήματα. Αφού δούμε το event σου, λαμβάνεις email με την προσφορά και την αποδέχεσαι ή την απορρίπτεις με ένα κουμπί."}}, {"@type": "Question", "name": "Πόσες πίτσες χρειάζομαι;", "acceptedAnswer": {"@type": "Answer", "text": "Ο υπολογιστής στην αρχή της κράτησης σού δίνει μια ενδεικτική εκτίμηση με βάση τα άτομα και την όρεξη της παρέας. Κάθε πίτσα είναι 30 εκ. και κόβεται σε 8 κομμάτια."}}, {"@type": "Question", "name": "Γιατί δεν βλέπω τιμές στο site;", "acceptedAnswer": {"@type": "Answer", "text": "Κάθε event είναι διαφορετικό, γι’ αυτό σου στέλνουμε αναλυτική προσφορά με email για το δικό σου μενού. Οι τιμές της προσφοράς δεν περιλαμβάνουν ΦΠΑ 24%."}}, {"@type": "Question", "name": "Μπορώ να κρατήσω μια ημερομηνία πριν αποφασίσω;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, με την προκράτηση. Κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή και μπορείς να την ανανεώσεις για έναν ακόμη μήνα, έως 2 μήνες συνολικά."}}, {"@type": "Question", "name": "Μπορώ να αλλάξω την παραγγελία μου;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, έως 3 ημέρες πριν από το event. Απάντησε στο email της προσφοράς ή γράψε μας στο info@bardeque.gr με την τελική σου παραγγελία."}}, {"@type": "Question", "name": "Τι γίνεται με τις αλλεργίες;", "acceptedAnswer": {"@type": "Answer", "text": "Στη φόρμα κράτησης δηλώνεις αλλεργίες ή διατροφικούς περιορισμούς των καλεσμένων σου, ώστε να τα λάβουμε υπόψη πριν από το event."}}, {"@type": "Question", "name": "Εκδίδετε τιμολόγιο;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι. Στη φόρμα κράτησης επιλέγεις απόδειξη ή τιμολόγιο και μας δίνεις τα στοιχεία της εταιρείας."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Πώς κλείνω ημερομηνία;", "acceptedAnswer": {"@type": "Answer", "text": "Διαλέγεις ημερομηνία, φτιάχνεις το μενού σου και στέλνεις το αίτημα σε λίγα απλά βήματα. Αφού δούμε το event σου, λαμβάνεις email με την προσφορά και την αποδέχεσαι ή την απορρίπτεις με ένα κουμπί."}}, {"@type": "Question", "name": "Πόσες πίτσες χρειάζομαι;", "acceptedAnswer": {"@type": "Answer", "text": "Ο υπολογιστής στην αρχή της κράτησης σού δίνει μια ενδεικτική εκτίμηση με βάση τα άτομα και την όρεξη της παρέας. Κάθε πίτσα είναι 30 εκ. και κόβεται σε 8 κομμάτια."}}, {"@type": "Question", "name": "Γιατί δεν βλέπω τιμές στο site;", "acceptedAnswer": {"@type": "Answer", "text": "Κάθε event είναι διαφορετικό, γι’ αυτό σου στέλνουμε αναλυτική προσφορά με email για το δικό σου μενού. Οι τιμές της προσφοράς δεν περιλαμβάνουν ΦΠΑ 24%."}}, {"@type": "Question", "name": "Μπορώ να κρατήσω μια ημερομηνία πριν αποφασίσω;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, με την προκράτηση. Κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή και μπορείς να την ανανεώσεις για έναν ακόμη μήνα, έως 2 μήνες συνολικά."}}, {"@type": "Question", "name": "Μπορώ να αλλάξω την παραγγελία μου;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, έως 3 ημέρες πριν από το event. Απάντησε στο email της προσφοράς ή γράψε μας στο info@bardeque.gr με την τελική σου παραγγελία."}}, {"@type": "Question", "name": "Τι γίνεται με τις αλλεργίες;", "acceptedAnswer": {"@type": "Answer", "text": "Στη φόρμα κράτησης δηλώνεις αλλεργίες ή διατροφικούς περιορισμούς των καλεσμένων σου, ώστε να τα λάβουμε υπόψη πριν από το event."}}, {"@type": "Question", "name": "Εκδίδετε τιμολόγιο;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι. Στη φόρμα κράτησης επιλέγεις απόδειξη ή τιμολόγιο και μας δίνεις τα στοιχεία της εταιρείας."}}]}</script>
 </head>
 <body>
 <!-- NAV -->
@@ -740,13 +871,18 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <p class="lead" data-i18n="book_p">Διάλεξε διαθέσιμη ημερομηνία, φτιάξε το μενού σου και στείλε το αίτημα. Αφού δούμε το event σου, θα λάβεις την προσφορά με email.</p>
 </div>
 <div class="booking-stepper" id="bookingStepper" aria-label="Βήματα κράτησης">
-<div class="step-dot active" data-step="0"><span>1</span><em data-i18n="step1">Ημερομηνία</em></div>
-<div class="step-dot" data-step="1"><span>2</span><em data-i18n="step2">Μενού</em></div>
-<div class="step-dot" data-step="2"><span>3</span><em data-i18n="step4">Στοιχεία</em></div>
+<div class="step-dot active" data-step="0"><span>1</span><em data-i18n="st_guests">Άτομα</em></div>
+<div class="step-dot" data-step="1"><span>2</span><em data-i18n="step1">Ημερομηνία</em></div>
+<div class="step-dot" data-step="2"><span>3</span><em data-i18n="step2">Μενού</em></div>
+<div class="step-dot" data-step="3"><span>4</span><em data-i18n="step4">Στοιχεία</em></div>
+<div class="step-dot" data-step="4"><span>5</span><em data-i18n="st_extra">Αλλεργίες</em></div>
+<div class="step-dot" data-step="5"><span>6</span><em data-i18n="st_doc">Παραστατικό</em></div>
+<div class="step-dot" data-step="6" id="dotInv" hidden><span>7</span><em data-i18n="st_inv">Τιμολόγιο</em></div>
 </div>
 <div class="book-grid" id="form">
 <div class="booking-wizard" id="bookingWizard">
-<div class="bstep">
+<div class="bstep" id="bStepGuests">
+<div class="bstep-h"><b>I.</b><h3 data-i18n="h_guests">Άτομα &amp; ώρα</h3></div>
 <div class="pcalc" id="pizzaCalc">
 <h4 data-i18n="calc_h">Υπολογιστής πίτσας</h4>
 <p class="pcalc-sub" data-i18n="calc_sub">Πόσες πίτσες χρειάζεσαι; Συμπλήρωσε πόσοι θα είστε.</p>
@@ -758,7 +894,13 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div class="pcalc-res" id="pcalcRes" aria-live="polite"></div>
 <small class="pcalc-note" data-i18n="calc_note">Ενδεικτικός υπολογισμός: ½ πίτσα ανά ενήλικα αν η όρεξη είναι ελαφριά, ¾ αν είναι κανονική, 1 αν είναι μεγάλη, και 3 κομμάτια ανά παιδί (8 κομμάτια ανά πίτσα).</small>
 </div>
-<div class="bstep-h"><b>I.</b><h3 data-i18n="h_date">Ημερομηνία &amp; ώρα</h3></div>
+<div class="row" id="bookRow">
+<div class="field"><label data-i18n="l_time">Ώρα έναρξης</label><select id="time" class="time-select" aria-label="Ώρα έναρξης"></select><small class="time-hint" data-i18n="time_hint">24ωρη μορφή · 00:00 – 23:30</small></div>
+<div class="field"><label data-i18n="l_guests">Αριθμός ατόμων</label><input id="guests" min="1" placeholder="π.χ. 30" data-i18n-ph="ph_guests" type="number"/></div>
+</div>
+</div>
+<div class="bstep" id="bStepDate">
+<div class="bstep-h"><b>II.</b><h3 data-i18n="h_date2">Ημερομηνία</h3></div>
 <div class="cal">
 <div class="mode-tabs"><button type="button" class="mode-btn on" data-m="book" data-i18n="mode_book">Κράτηση</button><button type="button" class="mode-btn" data-m="hold" data-i18n="mode_hold">Προκράτηση</button></div><p class="mode-hint" id="modeHint">Κράτηση: στέλνεις το αίτημα και το επιβεβαιώνουμε μαζί σου. Προκράτηση: κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή, μέχρι να επιβεβαιώσεις.</p>
 <div class="cal-h"><button aria-label="Προηγούμενος" id="prev">‹</button><span id="month"></span><button aria-label="Επόμενος" id="next">›</button></div>
@@ -776,29 +918,36 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <button class="submit" id="hBtn" type="button" data-i18n="hold_btn">Προκράτηση για 1 μήνα</button>
 <div class="err" id="hErr"></div>
 </div>
-<div class="row" id="bookRow">
-<div class="field"><label data-i18n="l_time">Ώρα έναρξης</label><select id="time" class="time-select" aria-label="Ώρα έναρξης"></select><small class="time-hint" data-i18n="time_hint">24ωρη μορφή · 00:00 – 23:30</small></div>
-<div class="field"><label data-i18n="l_guests">Αριθμός ατόμων</label><input id="guests" min="1" placeholder="π.χ. 30" data-i18n-ph="ph_guests" type="number"/></div>
-</div>
 </div>
 <div class="bstep" id="bStepII">
-<div class="bstep-h"><b>II.</b><h3 data-i18n="h_menu">Το μενού σου</h3></div>
+<div class="bstep-h"><b>III.</b><h3 data-i18n="h_menu">Το μενού σου</h3></div>
 <div class="tabs"><button class="tab on" data-t="pizza">Pizza</button><button class="tab" data-t="pinsa">Pinsa Romana</button></div>
 <div id="picker"></div>
 </div>
 <div class="bstep" id="bStepIV">
-<div class="bstep-h"><b>III.</b><h3 data-i18n="h_details">Τα στοιχεία σου</h3></div>
+<div class="bstep-h"><b>IV.</b><h3 data-i18n="h_details">Τα στοιχεία σου</h3></div>
 <div class="row">
 <div class="field"><label data-i18n="l_name">Ονοματεπώνυμο / Εταιρεία *</label><input autocomplete="name" id="name"/></div>
 <div class="field"><label data-i18n="l_phone">Τηλέφωνο *</label><input autocomplete="tel" id="phone" type="tel"/></div>
 </div>
-<div class="field"><label data-i18n="l_allergy">Υπάρχει κάποια αλλεργία ή διατροφικός περιορισμός; *</label><div class="algy"><label><input name="algy" type="radio" value="no"/> <span data-i18n="a_no">Όχι</span></label><label><input name="algy" type="radio" value="yes"/> <span data-i18n="a_yes">Ναι</span></label></div><input id="allergyTxt" data-i18n-ph="ph_allergy" placeholder="Γράψε ποια, π.χ. γλουτένη, λακτόζη, ξηροί καρποί"/></div>
-<div class="field"><label data-i18n="l_notes">Σχόλια</label><textarea id="notes" rows="3" data-i18n-ph="ph_notes" placeholder="Ό,τι άλλο θέλεις να ξέρουμε για το event σου"></textarea></div>
 <div class="row">
 <div class="field"><label>Email *</label><input autocomplete="email" id="email" type="email"/></div>
 <div class="field"><label data-i18n="l_venue">Χώρος event (διεύθυνση)</label><input id="venue"/></div>
 </div>
+</div>
+<div class="bstep" id="bStepExtra">
+<div class="bstep-h"><b>V.</b><h3 data-i18n="h_extra">Αλλεργίες &amp; σχόλια</h3></div>
+<div class="field"><label data-i18n="l_allergy">Υπάρχει κάποια αλλεργία ή διατροφικός περιορισμός; *</label><div class="algy"><label><input name="algy" type="radio" value="no"/> <span data-i18n="a_no">Όχι</span></label><label><input name="algy" type="radio" value="yes"/> <span data-i18n="a_yes">Ναι</span></label></div><input id="allergyTxt" data-i18n-ph="ph_allergy" placeholder="Γράψε ποια, π.χ. γλουτένη, λακτόζη, ξηροί καρποί"/></div>
+<div class="field"><label data-i18n="l_notes">Σχόλια</label><textarea id="notes" rows="3" data-i18n-ph="ph_notes" placeholder="Ό,τι άλλο θέλεις να ξέρουμε για το event σου"></textarea></div>
+</div>
+<div class="bstep" id="bStepDoc">
+<div class="bstep-h"><b>VI.</b><h3 data-i18n="h_doc">Παραστατικό</h3></div>
 <div class="field"><label data-i18n="l_doc">Παραστατικό *</label><div class="algy"><label><input checked="" name="doc" type="radio" value="receipt"/> <span data-i18n="doc_r">Απόδειξη</span></label><label><input name="doc" type="radio" value="invoice"/> <span data-i18n="doc_i">Τιμολόγιο</span></label></div></div>
+<label class="bot"><input id="botcheck" type="checkbox"/> bot</label>
+<button class="submit" id="submit" type="button" data-i18n="submit">Αποστολή αιτήματος</button>
+</div>
+<div class="bstep" id="bStepInv">
+<div class="bstep-h"><b>VII.</b><h3 data-i18n="h_inv">Στοιχεία τιμολογίου</h3></div>
 <div class="inv-box" id="invBox" hidden>
 <p class="inv-p" data-i18n="inv_p">Συμπλήρωσε τα στοιχεία τιμολογίου <b>ή</b> ανέβασε μια φωτογραφία ή ένα αρχείο με αυτά.</p>
 <div class="row">
@@ -816,8 +965,6 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <div class="field"><label data-i18n="l_invfile">Ή ανέβασε φωτογραφία / αρχείο με τα στοιχεία</label>
 <label class="inv-up"><input accept="image/*,application/pdf" id="invFile" type="file"/><span data-i18n="inv_pick">📎 Επιλογή φωτογραφίας ή PDF (έως 10 MB)</span><em id="invFileName"></em></label></div>
 </div>
-<label class="bot"><input id="botcheck" type="checkbox"/> bot</label>
-<button class="submit" id="submit" type="button" data-i18n="submit">Αποστολή αιτήματος</button>
 </div>
 <div class="err" id="err"></div>
 </div>
@@ -895,7 +1042,7 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 <p class="lead" style="margin-top:22px" data-i18n="faq_p">Ό,τι χρειάζεται να ξέρεις πριν κλείσεις.</p>
 </div>
 <div class="faq-list rv">
-<details class="faq-i"><summary data-i18n="faq1_q">Πώς κλείνω ημερομηνία;</summary><p data-i18n="faq1_a">Διαλέγεις ημερομηνία, φτιάχνεις το μενού σου και στέλνεις το αίτημα σε 3 απλά βήματα. Αφού δούμε το event σου, λαμβάνεις email με την προσφορά και την αποδέχεσαι ή την απορρίπτεις με ένα κουμπί.</p></details>
+<details class="faq-i"><summary data-i18n="faq1_q">Πώς κλείνω ημερομηνία;</summary><p data-i18n="faq1_a">Διαλέγεις ημερομηνία, φτιάχνεις το μενού σου και στέλνεις το αίτημα σε λίγα απλά βήματα. Αφού δούμε το event σου, λαμβάνεις email με την προσφορά και την αποδέχεσαι ή την απορρίπτεις με ένα κουμπί.</p></details>
 <details class="faq-i"><summary data-i18n="faq2_q">Πόσες πίτσες χρειάζομαι;</summary><p data-i18n="faq2_a">Ο υπολογιστής στην αρχή της κράτησης σού δίνει μια ενδεικτική εκτίμηση με βάση τα άτομα και την όρεξη της παρέας. Κάθε πίτσα είναι 30 εκ. και κόβεται σε 8 κομμάτια.</p></details>
 <details class="faq-i"><summary data-i18n="faq3_q">Γιατί δεν βλέπω τιμές στο site;</summary><p data-i18n="faq3_a">Κάθε event είναι διαφορετικό, γι’ αυτό σου στέλνουμε αναλυτική προσφορά με email για το δικό σου μενού. Οι τιμές της προσφοράς δεν περιλαμβάνουν ΦΠΑ 24%.</p></details>
 <details class="faq-i"><summary data-i18n="faq4_q">Μπορώ να κρατήσω μια ημερομηνία πριν αποφασίσω;</summary><p data-i18n="faq4_a">Ναι, με την προκράτηση. Κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή και μπορείς να την ανανεώσεις για έναν ακόμη μήνα, έως 2 μήνες συνολικά.</p></details>
@@ -1004,7 +1151,7 @@ const cursor = new Date(); cursor.setDate(1);
 
 
 /* ---------- Language (EL / EN) ---------- */
-const I18N_EN = {"mt_book": "Booking", "how_p": "From booking to the last pizza, everything is simple. You just enjoy your guests.", "how1_h": "Pick your date", "how1_p": "Choose the day, time and number of guests. The calculator tells you how many pizzas you need.", "how2_h": "Build your menu", "how2_p": "Neapolitan pizza and Pinsa Romana, with dough fermented for 96 hours. Then you get your quote by email.", "how3_h": "We bake live", "how3_p": "We bring the oven to your place and bake in front of your guests.", "how_menu": "See the menu", "story_more": "Read the full story", "story_less": "Show less", "nav_how": "How it works", "nav_menu": "Menu", "calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_adults": "Adults", "calc_app": "Group appetite", "calc_app1": "Light", "calc_app2": "Normal", "calc_app3": "Hearty", "calc_kids": "Children", "calc_note": "Estimate only: ½ pizza per adult for a light appetite, ¾ for normal, 1 for hearty, and 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. Fire, dough and people become the heart of your event.", "hero_cta": "Book a date", "hero_watch": "Tap to watch the film", "story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardeque</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardeque on Instagram.", "book_p": "Pick an available date, build your menu and send your request. Once we’ve reviewed your event, you’ll receive your quote by email.", "step1": "Date", "step2": "Menu", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "Leave a review", "foot_p": "Live Pizza &amp; Pinsa Romana cooking for private and corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›", "vcf": "Save contact", "faq1_q": "How do I book a date?", "faq1_a": "Pick a date, build your menu and send your request in 3 simple steps. Once we have reviewed your event, you receive an email with your quote and accept or decline it with one click.", "faq2_q": "How many pizzas do I need?", "faq2_a": "The calculator at the start of the booking gives you an estimate based on your guests and their appetite. Every pizza is 30 cm and cut into 8 slices.", "faq3_q": "Why are there no prices on the site?", "faq3_a": "Every event is different, so we email you a detailed quote for your own menu. Quoted prices exclude 24% VAT.", "faq4_q": "Can I hold a date before I decide?", "faq4_a": "Yes, with a pre-booking. We hold the day for 1 month with no deposit, and you can renew it for one more month, up to 2 months in total.", "faq5_q": "Can I change my order?", "faq5_a": "Yes, up to 3 days before the event. Reply to the quote email or write to info@bardeque.gr with your final order.", "faq6_q": "What about allergies?", "faq6_a": "In the booking form you tell us about any allergies or dietary restrictions among your guests, so we can take them into account before the event.", "faq7_q": "Do you issue invoices?", "faq7_a": "Yes. In the booking form you choose receipt or invoice and give us your company details.", "corp1_h": "Formal quote", "corp1_p": "A detailed quote as a PDF by email, ready for internal approval.", "corp2_h": "Invoice", "corp2_p": "Choose invoice when booking and give us your company details.", "corp3_h": "Date on hold", "corp3_p": "We hold the day for up to 2 months with no deposit while approvals run.", "corp_p": "Live pizza for corporate events, team building and launches, at your offices or any venue you choose. We bring the oven and bake in front of your team.", "corp_cta": "Request a quote", "faq_p": "Everything you need to know before you book.", "mode_book": "Booking", "mode_hold": "Pre-booking", "hold_h": "Pre-book a date", "hold_p": "We hold the date you picked for 1 month, until you confirm. When it’s close to expiring, you can renew it for one more month (up to 2 months in total). You’ll receive an email with instructions.", "hold_terms": "<b>Pre-booking terms:</b> The date is held provisionally for 1 month, with no deposit. In the last 7 days before it expires you can renew it for one more month (up to 2 months in total). If you confirm within this period, the booking becomes final.", "hl_name": "Full name *", "hold_btn": "Pre-book for 1 month", "stat_fire": "Fire &amp; oven", "stat_doughs": "Signature doughs", "f_corp": "Corporate events", "f_faq": "FAQ"};
+const I18N_EN = {"mt_book": "Booking", "how_p": "From booking to the last pizza, everything is simple. You just enjoy your guests.", "how1_h": "Pick your date", "how1_p": "Choose the day, time and number of guests. The calculator tells you how many pizzas you need.", "how2_h": "Build your menu", "how2_p": "Neapolitan pizza and Pinsa Romana, with dough fermented for 96 hours. Then you get your quote by email.", "how3_h": "We bake live", "how3_p": "We bring the oven to your place and bake in front of your guests.", "how_menu": "See the menu", "story_more": "Read the full story", "story_less": "Show less", "nav_how": "How it works", "nav_menu": "Menu", "calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_adults": "Adults", "calc_app": "Group appetite", "calc_app1": "Light", "calc_app2": "Normal", "calc_app3": "Hearty", "calc_kids": "Children", "calc_note": "Estimate only: ½ pizza per adult for a light appetite, ¾ for normal, 1 for hearty, and 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. Fire, dough and people become the heart of your event.", "hero_cta": "Book a date", "hero_watch": "Tap to watch the film", "story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardeque</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardeque on Instagram.", "book_p": "Pick an available date, build your menu and send your request. Once we’ve reviewed your event, you’ll receive your quote by email.", "step1": "Date", "step2": "Menu", "st_guests": "Guests", "st_extra": "Allergies", "st_doc": "Receipt", "st_inv": "Invoice", "h_inv": "Invoice details", "h_guests": "Guests &amp; time", "h_date2": "Date", "h_extra": "Allergies &amp; comments", "h_doc": "Receipt or invoice", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "Leave a review", "foot_p": "Live Pizza &amp; Pinsa Romana cooking for private and corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›", "vcf": "Save contact", "faq1_q": "How do I book a date?", "faq1_a": "Pick a date, build your menu and send your request in a few simple steps. Once we have reviewed your event, you receive an email with your quote and accept or decline it with one click.", "faq2_q": "How many pizzas do I need?", "faq2_a": "The calculator at the start of the booking gives you an estimate based on your guests and their appetite. Every pizza is 30 cm and cut into 8 slices.", "faq3_q": "Why are there no prices on the site?", "faq3_a": "Every event is different, so we email you a detailed quote for your own menu. Quoted prices exclude 24% VAT.", "faq4_q": "Can I hold a date before I decide?", "faq4_a": "Yes, with a pre-booking. We hold the day for 1 month with no deposit, and you can renew it for one more month, up to 2 months in total.", "faq5_q": "Can I change my order?", "faq5_a": "Yes, up to 3 days before the event. Reply to the quote email or write to info@bardeque.gr with your final order.", "faq6_q": "What about allergies?", "faq6_a": "In the booking form you tell us about any allergies or dietary restrictions among your guests, so we can take them into account before the event.", "faq7_q": "Do you issue invoices?", "faq7_a": "Yes. In the booking form you choose receipt or invoice and give us your company details.", "corp1_h": "Formal quote", "corp1_p": "A detailed quote as a PDF by email, ready for internal approval.", "corp2_h": "Invoice", "corp2_p": "Choose invoice when booking and give us your company details.", "corp3_h": "Date on hold", "corp3_p": "We hold the day for up to 2 months with no deposit while approvals run.", "corp_p": "Live pizza for corporate events, team building and launches, at your offices or any venue you choose. We bring the oven and bake in front of your team.", "corp_cta": "Request a quote", "faq_p": "Everything you need to know before you book.", "mode_book": "Booking", "mode_hold": "Pre-booking", "hold_h": "Pre-book a date", "hold_p": "We hold the date you picked for 1 month, until you confirm. When it’s close to expiring, you can renew it for one more month (up to 2 months in total). You’ll receive an email with instructions.", "hold_terms": "<b>Pre-booking terms:</b> The date is held provisionally for 1 month, with no deposit. In the last 7 days before it expires you can renew it for one more month (up to 2 months in total). If you confirm within this period, the booking becomes final.", "hl_name": "Full name *", "hold_btn": "Pre-book for 1 month", "stat_fire": "Fire &amp; oven", "stat_doughs": "Signature doughs", "f_corp": "Corporate events", "f_faq": "FAQ"};
 Object.assign(I18N_EN, {
   l_doc: "Receipt or invoice *", doc_r: "Receipt", doc_i: "Invoice",
   inv_p: "Fill in your invoice details <b>or</b> upload a photo or a file with them.",
@@ -1211,7 +1358,6 @@ function setMode(m){
   if(hint) hint.textContent = tr(m==='hold'?'hintHold':'hintBook');
   document.body.classList.toggle('mode-hold', m==='hold');
   document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('on', b.dataset.m===m));
-  if(m==='hold'){ const first=document.querySelector('#bookingStepper .step-dot'); if(first) first.click(); }
   updateDate();
 }
 document.querySelectorAll('.mode-btn').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
@@ -1921,15 +2067,20 @@ new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide',e.
     if(i<steps.length-1){const next=document.createElement('button');next.type='button';next.className='wizard-btn next';next.textContent=tr('next');next.onclick=()=>{ if(canContinue(i)) show(i+1) };nav.appendChild(next)}
     step.appendChild(nav);
   });
+  const docStep=steps.findIndex(s=>s.id==='bStepDoc');
+  function syncInv(){const inv=typeof docType==='function'&&docType()==='invoice';const last=inv?steps.length-1:docStep;const sb=$('submit'),ln=steps[last]&&steps[last].querySelector('.wizard-nav');if(sb&&ln)ln.appendChild(sb);const nx=steps[docStep]&&steps[docStep].querySelector('.wizard-btn.next');if(nx)nx.style.display=inv?'':'none';const d=$('dotInv');if(d)d.hidden=!inv;if(!inv&&current>docStep)show(docStep)}
+  document.querySelectorAll('input[name=doc]').forEach(r=>r.addEventListener('change',syncInv));
   function canContinue(i){
     $('err').textContent='';
-    if(i===0 && !selected){$('err').textContent=tr('cDate');return false}
-    if(i===1 && !ALL.some(([id])=>qty[id])){$('err').textContent=tr('cItems');return false}
+    const sid=steps[i]&&steps[i].id;
+    if(sid==='bStepDate' && !selected){$('err').textContent=tr('cDate');return false}
+    if(sid==='bStepII' && !ALL.some(([id])=>qty[id])){$('err').textContent=tr('cItems');return false}
     return true;
   }
-  function show(i){current=Math.max(0,Math.min(steps.length-1,i));{const st=steps[current],nv=st.querySelector('.wizard-nav');st.insertBefore($('err'),nv)}steps.forEach((s,n)=>s.classList.toggle('wizard-active',n===current));dots.forEach((d,n)=>{d.classList.toggle('active',n===current);d.classList.toggle('done',n<current)});const top=$('bookingStepper').getBoundingClientRect().top+scrollY-95;if(scrollY>top+250)scrollTo({top,behavior:'smooth'})}
+  function show(i){current=Math.max(0,Math.min(steps.length-1,i));{const st=steps[current],nv=st.querySelector('.wizard-nav');st.insertBefore($('err'),nv)}steps.forEach((s,n)=>s.classList.toggle('wizard-active',n===current));dots.forEach((d,n)=>{d.classList.toggle('active',n===current);d.classList.toggle('done',n<current)});if(!quiet){const nv=document.querySelector('.nav-in');const top=$('bookingStepper').getBoundingClientRect().top+scrollY-((nv?nv.getBoundingClientRect().height:90)+10);if(Math.abs(scrollY-top)>4)scrollTo({top,behavior:'smooth'})}quiet=false}
+  let quiet=true; window.bookShow=i=>show(i);
   dots.forEach((d,i)=>d.addEventListener('click',()=>{if(i<=current || canContinue(current))show(i)}));
-  show(0);
+  show(0); syncInv();
 })();
 
 
