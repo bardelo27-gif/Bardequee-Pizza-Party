@@ -23,7 +23,7 @@ a{color:var(--gold2)}
 .nav button{border:0;background:none;padding:6px 10px;border-radius:8px;cursor:pointer;color:var(--mut);font-weight:400;font-size:12.5px}
 .nav button.on{background:var(--card2);color:var(--gold2)}
 .refresh{border:1px solid var(--line);background:none;border-radius:8px;padding:5px 9px;cursor:pointer;color:var(--mut);font-size:12px}
-@media(max-width:720px){.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);justify-content:space-around;padding:8px 6px;z-index:30}.nav button{flex:1;padding:9px 4px}}
+@media(max-width:720px){.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);justify-content:space-around;padding:8px 6px;z-index:30}.nav button{flex:1 1 auto;min-width:0;padding:9px 2px;font-size:10.5px;white-space:nowrap}.nav .ni{display:none}}
 
 .page{max-width:1000px;margin:0 auto;padding:14px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px}
@@ -92,6 +92,18 @@ h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--mu
 .doc .fi.inv{background:#2e7d4f}.doc .fi.exp{background:#a5650f}.doc .fi.con{background:#6b4fa0}.doc .fi.off{background:#2c5d9e}
 .doc .mt{flex:1;min-width:170px}.doc .mt b{display:block;word-break:break-word;font-size:12px;font-weight:500}.doc .mt small{color:var(--mut)}
 .doc .am{font-size:12px;font-weight:600;min-width:80px;text-align:right}
+.inch{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.inch p{margin:0;color:var(--mut);font-size:11.5px}
+.irow{display:grid;grid-template-columns:110px minmax(0,1fr) 140px 110px 70px;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);cursor:pointer}
+.irow:first-child{border-top:0}.irow:hover{background:var(--card2)}
+.irow.th{cursor:default;color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em}.irow.th:hover{background:none}
+.irow>div{min-width:0;overflow-wrap:anywhere}.irow small{display:block;color:var(--mut);font-size:11.5px}
+.irow .am{text-align:right;font-weight:600;color:var(--ok);white-space:nowrap}
+.irow .ia{display:flex;gap:6px;justify-content:flex-end}
+.irow .ia button{width:30px;height:30px;padding:0;border-radius:8px;background:none;cursor:pointer;font-size:13px;line-height:1}
+.irow .ia .e{border:1px solid #444;color:var(--ink)}.irow .ia .x{border:1px solid #7a2a2a;color:var(--bad)}
+.irow .ia .x:hover{background:var(--badbg)}
+@media(max-width:720px){.irow.th{display:none}.irow{grid-template-columns:1fr auto;gap:2px 10px}.irow .c-d{grid-column:1}.irow .am{grid-column:2;grid-row:1}.irow .c-t{grid-column:1/-1}.irow .c-m{grid-column:1}.irow .ia{grid-column:2;grid-row:3}}
 
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none}.ov.on{display:block}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(660px,100%);background:var(--bg);z-index:41;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;border-left:1px solid var(--line)}
@@ -144,8 +156,9 @@ textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-rad
     <button data-v="home" class="on">Σήμερα</button>
     <button data-v="flow">Ροή</button>
     <button data-v="cal">Ημερολόγιο</button>
-    <button data-v="done">✅ Ολοκληρωμένα</button>
+    <button data-v="done"><span class="ni">✅ </span>Ολοκληρωμένα</button>
     <button data-v="docs">Αρχείο</button>
+    <button data-v="inc"><span class="ni">💶 </span>Εισπράξεις</button>
   </div>
   <button class="refresh" onclick="reload(true)" title="Ανανέωση">↻</button>
 </div>
@@ -178,6 +191,13 @@ textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-rad
   <div class="fl" id="dfl"></div>
   <div id="dlist"></div>
 </div>
+
+<div class="page" id="v-inc" hidden>
+  <div class="inch"><p>🔒 Μόνο εσύ βλέπεις αυτή την ενότητα. Τα ποσά δεν εμφανίζονται πουθενά αλλού.</p><button class="btn" onclick="incForm()">+ Νέα είσπραξη</button></div>
+  <div class="kpis" id="isum"></div>
+  <div class="fl" id="ifl"></div>
+  <div id="ilist"></div>
+</div>
 </div>
 
 <div class="ov" id="ov" onclick="closeD()"></div>
@@ -194,7 +214,7 @@ const SL={hold:'Προκράτηση',new:'Νέο αίτημα',confirmed:'Πρ�
 const COLS=[['hold','Προκρατήσεις'],['new','Νέα αιτήματα'],['confirmed','Προς προσφορά'],['offer_sent','Αναμονή πελάτη'],['accepted','Αποδεκτή · τιμολόγιο'],['invoiced','Τιμολογήθηκε'],['done','Ολοκληρώθηκε']];
 const DT={inv:'Τιμολόγιο',exp:'Έξοδο / απόδειξη',con:'Συμβόλαιο',off:'Προσφορά',oth:'Άλλο'};
 
-let DATA=null,ITEMS=[],DOCS=[],view='home',openId=null,dsub='inv',dfilter='all',calM=null,pickCtx=null;
+let DATA=null,ITEMS=[],DOCS=[],INC=[],ifilter='all',view='home',openId=null,dsub='inv',dfilter='all',calM=null,pickCtx=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>(+n||0).toLocaleString('el-GR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
@@ -238,7 +258,7 @@ function build(){
   const off=Object.fromEntries((DATA.offers||[]).map(o=>[o.booking_id,o]));
   const inv=Object.fromEntries((DATA.invoices||[]).map(o=>[o.booking_id,o]));
   const notes=Object.fromEntries((DATA.notes||[]).map(o=>[o.booking_id,o]));
-  DOCS=DATA.docs||[];
+  DOCS=DATA.docs||[];INC=DATA.income||[];
   const bks=(DATA.bookings||[]).filter(b=>!b.archived).map(b=>{
     const [dd,tt]=String(b.start_display||'').split(' ');const o=off[b.booking_id];
     const gross=o&&o.gross!=null?num(o.gross):num(b.total), net=o&&o.net!=null?num(o.net):num(b.subtotal);
@@ -475,9 +495,47 @@ async function docStatus(id,s){const r=await post('panel-api',{action:'doc_statu
 function docDelete(id){const x=DOCS.find(y=>y.id===id);if(!x)return;ask('Διαγραφή εγγράφου',`Το «${esc(x.name)}» σβήνεται οριστικά από το αρχείο.`,'Διαγραφή',async()=>{const r=await post('panel-api',{action:'doc_delete',id});toast(r.ok?'Διαγράφηκε':'Δεν διαγράφηκε');await reload()},'',true)}
 async function saveNote(id){const r=await post('panel-api',{action:'note_save',b:id,notes:$('pnote').value});toast(r.ok?'Αποθηκεύτηκε':'Δεν αποθηκεύτηκε');if(r.ok){const b=ITEMS.find(x=>x.id===id);if(b)b.pnote=$('pnote').value}}
 
+/* ---------- Εισπράξεις (ιδιωτικές, μόνο για τον ιδιοκτήτη) ---------- */
+const IM=['Μετρητά','Τραπεζική κατάθεση','IRIS','Κάρτα','Άλλο'];
+function renderInc(){
+  const t=today(),m=t.slice(0,7),y=t.slice(0,4),sum=a=>a.reduce((s,x)=>s+num(x.amount),0);
+  const years=[...new Set(INC.map(x=>String(x.entry_date).slice(0,4)))].sort().reverse();
+  if(ifilter!=='all'&&!years.includes(ifilter))ifilter='all';
+  $('isum').innerHTML=`<div class="kpi"><small>Αυτόν τον μήνα</small><b style="color:var(--ok)">${eur(sum(INC.filter(x=>String(x.entry_date).slice(0,7)===m)))}</b></div><div class="kpi"><small>Φέτος (${y})</small><b>${eur(sum(INC.filter(x=>String(x.entry_date).slice(0,4)===y)))}</b></div><div class="kpi"><small>Σύνολο όλων</small><b>${eur(sum(INC))}</b></div><div class="kpi"><small>Καταχωρίσεις</small><b>${INC.length}</b></div>`;
+  $('ifl').innerHTML=years.length>1?[['all','Όλα'],...years.map(x=>[x,x])].map(([k,l])=>`<button class="${ifilter===k?'on':''}" onclick="ifilter='${k}';renderInc()">${l}</button>`).join(''):'';
+  const q=qv(),bn=id=>{const b=ITEMS.find(x=>x.id===id);return b?b.name:''};
+  const L=INC.filter(x=>(ifilter==='all'||String(x.entry_date).startsWith(ifilter))&&(!q||((x.description||'')+' '+(x.method||'')+' '+bn(x.booking_id)+' '+x.amount).toLowerCase().includes(q)));
+  L.sort((a,c)=>String(c.entry_date).localeCompare(String(a.entry_date))||String(c.created_at||'').localeCompare(String(a.created_at||'')));
+  if(!L.length){$('ilist').innerHTML=`<div class="empty">${INC.length?'Καμία είσπραξη με αυτό το φίλτρο.':'Δεν υπάρχουν εισπράξεις ακόμα. Πάτα «+ Νέα είσπραξη».'}</div>`;return}
+  const groups={};L.forEach(x=>{const k=String(x.entry_date).slice(0,7);(groups[k]=groups[k]||[]).push(x)});
+  $('ilist').innerHTML='<div class="tbl"><div class="irow th"><div>Ημερομηνία</div><div>Περιγραφή</div><div>Τρόπος</div><div style="text-align:right">Ποσό</div><div></div></div>'+
+    Object.keys(groups).sort().reverse().map(k=>{const r=groups[k],lbl=d(k+'-01').toLocaleDateString('el-GR',{month:'long',year:'numeric'});
+      return `<div class="sec">${lbl} · ${eur(sum(r))}</div>`+r.map(x=>{const b=x.booking_id?ITEMS.find(y=>y.id===x.booking_id):null;
+        return `<div class="irow" onclick="incForm('${x.id}')"><div class="c-d">${fd(x.entry_date)}</div><div class="c-t">${esc(x.description||'—')}${b?`<small>🍕 ${esc(b.name)} · ${esc(b.id)}</small>`:''}</div><div class="c-m"><small style="font-size:12px">${esc(x.method||'—')}</small></div><div class="am">${eur(x.amount)}</div><div class="ia" onclick="event.stopPropagation()"><button class="e" title="Επεξεργασία" aria-label="Επεξεργασία" onclick="incForm('${x.id}')">✎</button><button class="x" title="Διαγραφή" aria-label="Διαγραφή" onclick="incDelete('${x.id}')">✕</button></div></div>`}).join('')}).join('')+'</div>';
+}
+function incForm(id){
+  const x=id?INC.find(y=>y.id===id):null;if(id&&!x)return;
+  const opts=ITEMS.filter(b=>b.kind==='bk').sort((a,c)=>c.date.localeCompare(a.date)).map(b=>`<option value="${esc(b.id)}" ${x&&x.booking_id===b.id?'selected':''}>${esc(b.name)} · ${fd(b.date)}</option>`).join('');
+  const meth=x&&x.method&&!IM.includes(x.method)?[x.method,...IM]:IM;
+  ask(x?'Επεξεργασία είσπραξης':'Νέα είσπραξη','🔒 Μόνο εσύ το βλέπεις.',x?'Αποθήκευση αλλαγών':'Αποθήκευση',async()=>{
+    const r=await post('panel-api',{action:'income_save',id:x?x.id:'',date:$('i_date').value,amount:$('i_amount').value,description:$('i_desc').value,method:$('i_method').value,b:$('i_b').value});
+    if(r.need_login)return login();
+    if(!r.ok)return toast(r.msg||'Δεν αποθηκεύτηκε');
+    toast(x?'Η είσπραξη ενημερώθηκε':'Η είσπραξη καταχωρίστηκε');await reload();},
+    `<label>Ημερομηνία</label><input id="i_date" type="date" value="${esc(x?x.entry_date:today())}" required>
+    <label>Ποσό (€)</label><input id="i_amount" type="number" inputmode="decimal" step="0.01" min="0.01" value="${x?num(x.amount).toFixed(2):''}" placeholder="0,00">
+    <label>Περιγραφή</label><input id="i_desc" maxlength="300" value="${esc(x?x.description||'':'')}" placeholder="π.χ. Πάρτι Κηφισιά, υπόλοιπο">
+    <label>Τρόπος</label><select id="i_method">${meth.map(m=>`<option ${x&&x.method===m?'selected':''}>${esc(m)}</option>`).join('')}</select>
+    <label>Πάρτι (προαιρετικά)</label><select id="i_b"><option value="">— Χωρίς πάρτι —</option>${opts}</select><div style="height:12px"></div>`);
+  const go=$('mok').onclick;$('mok').onclick=()=>{if(!(num($('i_amount').value)>0)){toast('Βάλε ποσό');$('i_amount').focus();return}if(!$('i_date').value){toast('Βάλε ημερομηνία');return}go()};
+  setTimeout(()=>{const a=$('i_amount');if(a&&!x)a.focus()},50);
+}
+function incDelete(id){const x=INC.find(y=>y.id===id);if(!x)return;
+  ask('Διαγραφή είσπραξης',`${fd(x.entry_date)} · <b>${eur(x.amount)}</b>${x.description?' · '+esc(x.description):''}<br><br>Σβήνεται οριστικά.`,'Διαγραφή',async()=>{const r=await post('panel-api',{action:'income_delete',id});if(r.need_login)return login();toast(r.ok?'Διαγράφηκε':'Δεν διαγράφηκε');await reload()},'',true)}
+
 /* ---------- πλοήγηση ---------- */
-function renderAll(){if(!DATA)return;if(view==='home')renderHome();if(view==='flow')renderFlow();if(view==='cal')renderCal();if(view==='docs')renderDocs();if(view==='done')renderDone()}
-function setView(v){view=v;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));['home','flow','cal','docs','done'].forEach(x=>$('v-'+x).hidden=x!==v);renderAll();try{history.replaceState(null,'','#'+v)}catch(e){}}
+function renderAll(){if(!DATA)return;if(view==='home')renderHome();if(view==='flow')renderFlow();if(view==='cal')renderCal();if(view==='docs')renderDocs();if(view==='done')renderDone();if(view==='inc')renderInc()}
+function setView(v){view=v;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));['home','flow','cal','docs','done','inc'].forEach(x=>$('v-'+x).hidden=x!==v);renderAll();try{history.replaceState(null,'','#'+v)}catch(e){}}
 $('nav').onclick=e=>{const v=e.target.dataset.v;if(v)setView(v)};
 $('dsub').onclick=e=>{const s=e.target.dataset.s;if(s){dsub=s;dfilter='all';renderDocs()}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeD()}});
@@ -486,7 +544,7 @@ const drop=$('drop');
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('hov')}));
 drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)uploadForm(f,{type:dsub==='inv'?'inv':'oth'})});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DATA)reload()});
-const h0=location.hash.slice(1);if(['home','flow','cal','docs','done'].includes(h0))view=h0;
+const h0=location.hash.slice(1);if(['home','flow','cal','docs','done','inc'].includes(h0))view=h0;
 setView(view);reload();
 </script>
 </body>
