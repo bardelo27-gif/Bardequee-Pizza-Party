@@ -832,6 +832,35 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 .hold-box{border:1px solid rgba(var(--gold-rgb),.3);border-radius:0;background:rgba(var(--gold-rgb),.04)}
 .hold-box h4{color:var(--gold);font-weight:500}
 .hold-terms b{color:var(--ivory)}
+/* ===== Ημερολόγιο: ανοιχτόχρωμη κάρτα (πρόταση 3) — κρεμ κάρτα, σκούροι αριθμοί, επιλογή μαύρη με χρυσό ===== */
+#bStepDate .cal{background:#f3ebdd;color:#1b1814;border:0;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden}
+#bStepDate .mode-tabs{border:0;background:#e6dccb;border-radius:999px;padding:3px;gap:3px;margin:12px 12px 8px}
+#bStepDate .mode-hint{padding:0 16px}
+#bStepDate .mode-btn{border:0!important;border-radius:999px;background:transparent;color:#6d6455;font-weight:500}
+#bStepDate .mode-btn:hover:not(.on){color:#1b1814}
+#bStepDate .mode-btn.on{background:#0b0a09;color:#c9a44d;font-weight:600}
+#bStepDate .mode-hint{color:#7a705f}
+#bStepDate .cal-h{border-bottom:0}
+#bStepDate .cal-h span{color:#1b1814;font-family:var(--serif,Georgia,serif);font-weight:400;font-size:1.25em;letter-spacing:0}
+#bStepDate .cal-h button{border:0;border-radius:50%;background:#e6dccb;color:#1b1814}
+#bStepDate .cal-h button:hover:not(:disabled){background:#0b0a09;color:#c9a44d}
+#bStepDate .cal-h button:disabled{opacity:.35}
+#bStepDate .dow{color:#9a8f7e;font-weight:600}
+#bStepDate .day{border-radius:12px!important;border:0;background:transparent;color:#1b1814;font-weight:500;box-shadow:none}
+#bStepDate .day:hover:not(:disabled){background:#e6dccb;color:#1b1814;border:0}
+#bStepDate .day:disabled{color:#c4b9a6;background:transparent}
+#bStepDate .day.today{border:0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+#bStepDate .day.today::before{display:none}
+#bStepDate .day.sel{background:#0b0a09;color:#c9a44d;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.22);text-decoration:none}
+#bStepDate .day.busy{color:#b2a690;border:0;text-decoration:none;background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(27,24,20,.07) 5px 7px)}
+#bStepDate .day.hold{color:#8a6a1f;border:0;background:rgba(201,164,77,.10);box-shadow:inset 0 0 0 1.5px #c9a44d}
+#bStepDate .day.busy::after{color:#a3977f}
+#bStepDate .day.hold::after{color:#8a6a1f;letter-spacing:.02em;font-size:6.5px}
+#bStepDate .legend{border-top:1px solid #e0d5c2;color:#6d6455}
+#bStepDate .legend i{border-radius:4px;background:#fbf6ec;border:1px solid #d8ccb8}
+#bStepDate .legend .l2{background:#0b0a09;border-color:#0b0a09}
+#bStepDate .legend .l3{border-color:#d8ccb8;background:repeating-linear-gradient(135deg,#efe6d6 0 3px,#d8ccb8 3px 5px)}
+#bStepDate .legend .l4{border:0;background:rgba(201,164,77,.12);box-shadow:inset 0 0 0 1.5px #c9a44d}
 /* Στρογγυλό τραπέζι με τις ζωγραφιστές πίτσες: γυρίζει σαν carousel */
 .show-strip.tbl{position:relative;display:block;width:100%;max-width:100%;height:clamp(150px,calc((100vh - 366px)*.5),280px);margin:2px 0 0;padding:0!important;overflow:visible;scroll-snap-type:none;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;outline:0;-webkit-tap-highlight-color:transparent}
 .show-strip.tbl.drag{cursor:grabbing}
