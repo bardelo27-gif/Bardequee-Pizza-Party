@@ -156,7 +156,6 @@ textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-rad
     <button data-v="home" class="on">Σήμερα</button>
     <button data-v="flow">Ροή</button>
     <button data-v="cal">Ημερολόγιο</button>
-    <button data-v="done"><span class="ni">✅ </span>Ολοκληρωμένα</button>
     <button data-v="docs">Αρχείο</button>
     <button data-v="inc"><span class="ni">💶 </span>Εισπράξεις</button>
   </div>
@@ -167,11 +166,6 @@ textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-rad
   <div class="kpis" id="kpis"></div>
   <h3>Συμβάντα</h3>
   <div id="events"></div>
-</div>
-
-<div class="page" id="v-done" hidden>
-  <div class="kpis" id="donesum"></div>
-  <div id="doneAll"></div>
 </div>
 
 <div class="page" id="v-flow" hidden><div class="board" id="board"></div></div>
@@ -194,9 +188,19 @@ textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-rad
 
 <div class="page" id="v-inc" hidden>
   <div class="inch"><p>🔒 Μόνο εσύ βλέπεις αυτή την ενότητα. Τα ποσά δεν εμφανίζονται πουθενά αλλού.</p><button class="btn" onclick="incForm()">+ Νέα είσπραξη</button></div>
-  <div class="kpis" id="isum"></div>
-  <div class="fl" id="ifl"></div>
-  <div id="ilist"></div>
+  <div class="sub" id="isub">
+    <button data-s="inc" class="on">💶 Όλες οι εισπράξεις</button>
+    <button data-s="done">✅ Ολοκληρωμένα πάρτι</button>
+  </div>
+  <div id="inc-main">
+    <div class="kpis" id="isum"></div>
+    <div class="fl" id="ifl"></div>
+    <div id="ilist"></div>
+  </div>
+  <div id="inc-done" hidden>
+    <div class="kpis" id="donesum"></div>
+    <div id="doneAll"></div>
+  </div>
 </div>
 </div>
 
@@ -307,10 +311,10 @@ function renderHome(){
   const live=L.filter(b=>!['declined','hold','new'].includes(stage(b)));
   const fut=live.filter(b=>days(b.date)>=0&&stage(b)!=='done').sort((a,c)=>a.date.localeCompare(c.date));
   const month=today().slice(0,7);
-  const income=ITEMS.filter(b=>b.paid!=null&&(b.date||'').slice(0,7)===month).reduce((a,b)=>a+num(b.paid),0);
+  const income=incAll().filter(x=>String(x.entry_date).slice(0,7)===month).reduce((a,x)=>a+num(x.amount),0);
   const open=ITEMS.filter(b=>stage(b)==='offer_sent').reduce((a,b)=>a+b.gross,0);
   const unpaid=DOCS.filter(x=>x.type==='inv'&&x.status!=='paid').reduce((a,x)=>a+num(x.amount),0);
-  $('kpis').innerHTML=`<div class="kpi"><small>Περιμένουν εσένα</small><b>${todos.length}</b></div><div class="kpi"><small>Επόμενο πάρτι</small><b>${fut[0]?rel(fut[0].date):'—'}</b></div><div class="kpi"><small>Εισπράξεις μήνα</small><b>${eur(income)}</b></div><div class="kpi"><small>Ανοιχτές προσφορές</small><b>${eur(open)}</b></div><div class="kpi" style="cursor:pointer" onclick="setView('done')"><small>Ολοκληρωμένα ›</small><b style="color:var(--ok)">${ITEMS.filter(b=>stage(b)==='done').length}</b></div><div class="kpi"><small>Απλήρωτα τιμολόγια</small><b style="color:var(--warn)">${eur(unpaid)}</b></div>`;
+  $('kpis').innerHTML=`<div class="kpi"><small>Περιμένουν εσένα</small><b>${todos.length}</b></div><div class="kpi"><small>Επόμενο πάρτι</small><b>${fut[0]?rel(fut[0].date):'—'}</b></div><div class="kpi" style="cursor:pointer" onclick="setView('inc')"><small>Εισπράξεις μήνα ›</small><b>${eur(income)}</b></div><div class="kpi"><small>Ανοιχτές προσφορές</small><b>${eur(open)}</b></div><div class="kpi" style="cursor:pointer" onclick="isub='done';setView('inc')"><small>Ολοκληρωμένα ›</small><b style="color:var(--ok)">${ITEMS.filter(b=>stage(b)==='done').length}</b></div><div class="kpi"><small>Απλήρωτα τιμολόγια</small><b style="color:var(--warn)">${eur(unpaid)}</b></div>`;
   const ev=L.filter(b=>stage(b)!=='declined'||need(b));
   const next=ev.filter(b=>stage(b)!=='done').sort((a,c)=>a.date.localeCompare(c.date));
   const past=ev.filter(b=>stage(b)==='done').sort((a,c)=>c.date.localeCompare(a.date));
@@ -455,7 +459,7 @@ async function act(id,a){
       const r=await decide(b,'pay',{amount:num($('pa').value),method:$('pm').value});
       if(r&&r.ok!==false)for(const x of unpaid)await post('panel-api',{action:'doc_status',id:x.id,status:'paid'});
       await reload()},
-      `<label>Ποσό που εισπράχθηκε (€)</label><input id="pa" type="number" step="0.01" value="${(b.gross||0).toFixed(2)}"><label>Τρόπος</label><select id="pm"><option>Τραπεζική κατάθεση</option><option>Μετρητά</option><option>Κάρτα</option><option>Stripe</option></select><div style="height:12px"></div>`);
+      `<label>Ποσό που εισπράχθηκε (€)</label><input id="pa" type="number" step="0.01" value="${(b.paid!=null?num(b.paid):(b.gross||0)).toFixed(2)}"><label>Τρόπος</label><select id="pm">${['Τραπεζική κατάθεση','Μετρητά','IRIS','Κάρτα','Stripe'].map(m=>`<option ${b.method===m?'selected':''}>${m}</option>`).join('')}</select><div style="height:12px"></div>`);
   }
   if(a==='invUp')return pickFile({b:id,type:'inv'});
   if(a==='invSend'){const x=invDocs(id).find(y=>!y.sent_at)||invDocs(id)[0];if(x)sendInvoice(x.id)}
@@ -497,20 +501,27 @@ async function saveNote(id){const r=await post('panel-api',{action:'note_save',b
 
 /* ---------- Εισπράξεις (ιδιωτικές, μόνο για τον ιδιοκτήτη) ---------- */
 const IM=['Μετρητά','Τραπεζική κατάθεση','IRIS','Κάρτα','Άλλο'];
+let isub='inc';
+/* ό,τι βάζεις εσύ + οι πληρωμές που καταχώρισες στα πάρτι */
+const incAll=()=>[...INC.map(x=>({...x,src:'man'})),...ITEMS.filter(b=>b.kind==='bk'&&b.paid!=null).map(b=>({src:'bk',id:b.id,entry_date:b.date,amount:b.paid,description:b.name,method:b.method,booking_id:b.id,created_at:b.created}))];
 function renderInc(){
-  const t=today(),m=t.slice(0,7),y=t.slice(0,4),sum=a=>a.reduce((s,x)=>s+num(x.amount),0);
-  const years=[...new Set(INC.map(x=>String(x.entry_date).slice(0,4)))].sort().reverse();
+  document.querySelectorAll('#isub button').forEach(x=>x.classList.toggle('on',x.dataset.s===isub));
+  $('inc-main').hidden=isub!=='inc';$('inc-done').hidden=isub!=='done';
+  const ALL=incAll(),t=today(),m=t.slice(0,7),y=t.slice(0,4),sum=a=>a.reduce((s,x)=>s+num(x.amount),0);
+  if(isub==='done')return renderDone();
+  const years=[...new Set(ALL.map(x=>String(x.entry_date).slice(0,4)))].sort().reverse();
   if(ifilter!=='all'&&!years.includes(ifilter))ifilter='all';
-  $('isum').innerHTML=`<div class="kpi"><small>Αυτόν τον μήνα</small><b style="color:var(--ok)">${eur(sum(INC.filter(x=>String(x.entry_date).slice(0,7)===m)))}</b></div><div class="kpi"><small>Φέτος (${y})</small><b>${eur(sum(INC.filter(x=>String(x.entry_date).slice(0,4)===y)))}</b></div><div class="kpi"><small>Σύνολο όλων</small><b>${eur(sum(INC))}</b></div><div class="kpi"><small>Καταχωρίσεις</small><b>${INC.length}</b></div>`;
+  $('isum').innerHTML=`<div class="kpi"><small>Αυτόν τον μήνα</small><b style="color:var(--ok)">${eur(sum(ALL.filter(x=>String(x.entry_date).slice(0,7)===m)))}</b></div><div class="kpi"><small>Φέτος (${y})</small><b>${eur(sum(ALL.filter(x=>String(x.entry_date).slice(0,4)===y)))}</b></div><div class="kpi"><small>Σύνολο όλων</small><b>${eur(sum(ALL))}</b></div><div class="kpi"><small>Καταχωρίσεις</small><b>${ALL.length}</b></div>`;
   $('ifl').innerHTML=years.length>1?[['all','Όλα'],...years.map(x=>[x,x])].map(([k,l])=>`<button class="${ifilter===k?'on':''}" onclick="ifilter='${k}';renderInc()">${l}</button>`).join(''):'';
   const q=qv(),bn=id=>{const b=ITEMS.find(x=>x.id===id);return b?b.name:''};
-  const L=INC.filter(x=>(ifilter==='all'||String(x.entry_date).startsWith(ifilter))&&(!q||((x.description||'')+' '+(x.method||'')+' '+bn(x.booking_id)+' '+x.amount).toLowerCase().includes(q)));
+  const L=ALL.filter(x=>(ifilter==='all'||String(x.entry_date).startsWith(ifilter))&&(!q||((x.description||'')+' '+(x.method||'')+' '+bn(x.booking_id)+' '+x.amount).toLowerCase().includes(q)));
   L.sort((a,c)=>String(c.entry_date).localeCompare(String(a.entry_date))||String(c.created_at||'').localeCompare(String(a.created_at||'')));
-  if(!L.length){$('ilist').innerHTML=`<div class="empty">${INC.length?'Καμία είσπραξη με αυτό το φίλτρο.':'Δεν υπάρχουν εισπράξεις ακόμα. Πάτα «+ Νέα είσπραξη».'}</div>`;return}
+  if(!L.length){$('ilist').innerHTML=`<div class="empty">${ALL.length?'Καμία είσπραξη με αυτό το φίλτρο.':'Δεν υπάρχουν εισπράξεις ακόμα. Πάτα «+ Νέα είσπραξη».'}</div>`;return}
   const groups={};L.forEach(x=>{const k=String(x.entry_date).slice(0,7);(groups[k]=groups[k]||[]).push(x)});
   $('ilist').innerHTML='<div class="tbl"><div class="irow th"><div>Ημερομηνία</div><div>Περιγραφή</div><div>Τρόπος</div><div style="text-align:right">Ποσό</div><div></div></div>'+
     Object.keys(groups).sort().reverse().map(k=>{const r=groups[k],lbl=d(k+'-01').toLocaleDateString('el-GR',{month:'long',year:'numeric'});
       return `<div class="sec">${lbl} · ${eur(sum(r))}</div>`+r.map(x=>{const b=x.booking_id?ITEMS.find(y=>y.id===x.booking_id):null;
+        if(x.src==='bk')return `<div class="irow" onclick="openD('${esc(x.id)}')"><div class="c-d">${fd(x.entry_date)}</div><div class="c-t">🍕 ${esc(x.description||'—')}<small>Πληρωμή πάρτι · ${esc(x.id)}</small></div><div class="c-m"><small style="font-size:12px">${esc(x.method||'—')}</small></div><div class="am">${eur(x.amount)}</div><div class="ia" onclick="event.stopPropagation()"><button class="e" title="Αλλαγή πληρωμής" aria-label="Αλλαγή πληρωμής" onclick="act('${esc(x.id)}','pay',this)">✎</button></div></div>`;
         return `<div class="irow" onclick="incForm('${x.id}')"><div class="c-d">${fd(x.entry_date)}</div><div class="c-t">${esc(x.description||'—')}${b?`<small>🍕 ${esc(b.name)} · ${esc(b.id)}</small>`:''}</div><div class="c-m"><small style="font-size:12px">${esc(x.method||'—')}</small></div><div class="am">${eur(x.amount)}</div><div class="ia" onclick="event.stopPropagation()"><button class="e" title="Επεξεργασία" aria-label="Επεξεργασία" onclick="incForm('${x.id}')">✎</button><button class="x" title="Διαγραφή" aria-label="Διαγραφή" onclick="incDelete('${x.id}')">✕</button></div></div>`}).join('')}).join('')+'</div>';
 }
 function incForm(id){
@@ -534,9 +545,10 @@ function incDelete(id){const x=INC.find(y=>y.id===id);if(!x)return;
   ask('Διαγραφή είσπραξης',`${fd(x.entry_date)} · <b>${eur(x.amount)}</b>${x.description?' · '+esc(x.description):''}<br><br>Σβήνεται οριστικά.`,'Διαγραφή',async()=>{const r=await post('panel-api',{action:'income_delete',id});if(r.need_login)return login();toast(r.ok?'Διαγράφηκε':'Δεν διαγράφηκε');await reload()},'',true)}
 
 /* ---------- πλοήγηση ---------- */
-function renderAll(){if(!DATA)return;if(view==='home')renderHome();if(view==='flow')renderFlow();if(view==='cal')renderCal();if(view==='docs')renderDocs();if(view==='done')renderDone();if(view==='inc')renderInc()}
-function setView(v){view=v;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));['home','flow','cal','docs','done','inc'].forEach(x=>$('v-'+x).hidden=x!==v);renderAll();try{history.replaceState(null,'','#'+v)}catch(e){}}
-$('nav').onclick=e=>{const v=e.target.dataset.v;if(v)setView(v)};
+function renderAll(){if(!DATA)return;if(view==='home')renderHome();if(view==='flow')renderFlow();if(view==='cal')renderCal();if(view==='docs')renderDocs();if(view==='inc')renderInc()}
+function setView(v){if(v==='done'){isub='done';v='inc'}view=v;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));['home','flow','cal','docs','inc'].forEach(x=>$('v-'+x).hidden=x!==v);renderAll();try{history.replaceState(null,'','#'+(v==='inc'&&isub==='done'?'done':v))}catch(e){}}
+$('nav').onclick=e=>{const t=e.target.closest('button'),v=t&&t.dataset.v;if(v){if(v==='inc')isub='inc';setView(v)}};
+$('isub').onclick=e=>{const t=e.target.closest('button');if(t){isub=t.dataset.s;renderInc();try{history.replaceState(null,'','#'+(isub==='done'?'done':'inc'))}catch(x){}}};
 $('dsub').onclick=e=>{const s=e.target.dataset.s;if(s){dsub=s;dfilter='all';renderDocs()}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeD()}});
 const drop=$('drop');
