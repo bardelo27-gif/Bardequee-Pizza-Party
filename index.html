@@ -24,7 +24,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/inter-latin-400-normal.woff2" crossorigin/>
 <link rel="stylesheet" href="assets/react-bits.css?v=1796590588"/>
 <link rel="stylesheet" href="assets/bq.css?v=5"/>
-<link rel="stylesheet" href="assets/home.css?v=5"/>
+<link rel="stylesheet" href="assets/home.css?v=6"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -1173,7 +1173,7 @@ function renderPicker(){
   const btns=items.map(([id,nm],i)=>{const b=document.createElement('button');b.type='button';b.className='tbl-pz'+(id.startsWith('pn-')?' pn':'');b.title=nm;b.onclick=()=>{if(!dragged)go(i)};return pzs.appendChild(b)});
   const bdgs=items.map(()=>{const e=document.createElement('em');e.className='bdg';return tags.appendChild(e)});
   /* γεωμετρία: πάχος καπακιού, ορατό πόδι, απόσταση κάμερας (σε ακτίνες τραπεζιού) */
-  const TH=.075, LEGV=.16, PK=4.4, RMAX=265, PUFF_H=14, PUFF_C=3.5;
+  const TH=.075, LEGV=.16, PK=4.4, RMAX=320, PUFF_H=14, PUFF_C=3.5;
   /* οι ζωγραφιστές πίτσες μπαίνουν στο τραπέζι μία-μία (σε ελεύθερο χρόνο ή ανά καρέ), για να μην κολλάει η σελίδα */
   const fillOne=()=>{ if(bi>=n) return false; try{ if(!btns[bi].firstChild){const th=tblThumbFor(items[bi][0]); if(th) btns[bi].appendChild(th.cloneNode(true));} bi++; return bi<n; }catch(e){ return false; } };
   const ric=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:3000}):f=>setTimeout(f,150);
