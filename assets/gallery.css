@@ -39,7 +39,7 @@
 .igsec,.tksec{margin-top:clamp(70px,9vw,120px);padding-top:clamp(50px,6vw,80px);border-top:1px solid var(--line)}
 .ig-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
 .ig-title{font:400 clamp(36px,4.4vw,60px)/1 var(--serif);letter-spacing:-.015em;margin-top:18px;color:var(--ink)}
-.ig-title em{font-style:italic;color:var(--accent)}
+.ig-title em{font-style:italic;color:var(--accent);background-image:var(--gtxt,var(--gm-ink));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.1em .14em .22em .04em;margin:-.1em -.14em -.22em -.04em;animation:goldShine 7s ease-in-out infinite alternate}
 .ig-sub{color:var(--ink-2);font-size:15px;margin-top:12px;max-width:440px}
 .ig-stories{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 18px;margin-bottom:22px;scrollbar-width:none}
 .ig-stories::-webkit-scrollbar{display:none}
