@@ -23,8 +23,8 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/cormorant-garamond-latin-400-normal.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/inter-latin-400-normal.woff2" crossorigin/>
 <link rel="stylesheet" href="assets/react-bits.css?v=1796590588"/>
-<link rel="stylesheet" href="assets/bq.css?v=4"/>
-<link rel="stylesheet" href="assets/gallery.css?v=4"/>
+<link rel="stylesheet" href="assets/bq.css?v=5"/>
+<link rel="stylesheet" href="assets/gallery.css?v=5"/>
 </head>
 <body>
 <a class="skip" href="#gallery">Gallery</a>
@@ -54,20 +54,33 @@
 <section id="gallery">
 <div class="wrap">
 <div class="gal-head rv">
-<div><div class="eyebrow" data-rb="shine" data-rb-color="#8a6719" data-rb-shine="#d6b45f">Gallery</div><h2 class="h2" data-rb="heading">Straight from <em>the fire.</em></h2></div>
+<div><div class="eyebrow" data-rb="shine" data-rb-color="#8a6719" data-rb-shine="#d6b45f">Gallery</div><h1 class="h2" data-rb="heading">Straight from <em>the fire.</em></h1></div>
 <div><p class="lead" data-i18n="gal_p">Στιγμές από events, ζύμες και ψησίματα. Ό,τι βλέπεις εδώ ψήθηκε live.</p></div>
 </div>
 <div class="gal-pane on" id="gp">
-<div class="gbanner" style="--gb:url(/gallery/video/hero-villa-clean.jpg)"><video autoplay muted loop playsinline preload="metadata" poster="gallery/video/hero-villa-clean.jpg" src="gallery/video/hero-villa-clean.mp4" aria-label="Live cooking της Bardeque σε βίλα"></video><span class="gb-cap" data-i18n="gb_cap">Live σε βίλα</span></div><div class="pgrid" id="pgrid">
-<figure data-i="8"><img src="gallery/thumbs/26-acropolis-night.jpg" data-full="gallery/photos/26-acropolis-night.jpg" alt="Πίτσα σε μπαλκόνι με την Ακρόπολη στο βάθος, τη νύχτα" loading="lazy" decoding="async"/></figure>
-<figure data-i="0"><img src="gallery/thumbs/01-garden-table.jpg" data-full="gallery/photos/01-garden-table.jpg" alt="Πίτσες σε τραπέζι στον κήπο, με λουλούδια" loading="lazy" decoding="async"/></figure>
-<figure data-i="1"><img src="gallery/thumbs/24-mortadella-burrata-top.jpg" data-full="gallery/photos/24-mortadella-burrata-top.jpg" alt="Πίτσα με μορταδέλα, stracciatella και φιστίκι, από ψηλά" loading="lazy" decoding="async"/></figure>
-<figure data-i="2"><img src="gallery/thumbs/18-spicy-salami-sliced.jpg" data-full="gallery/photos/18-spicy-salami-sliced.jpg" alt="Κομμένη πίτσα με πικάντικο σαλάμι και βασιλικό" loading="lazy" decoding="async"/></figure>
-<figure data-i="3"><img src="gallery/thumbs/23-margherita-sliced-top.jpg" data-full="gallery/photos/23-margherita-sliced-top.jpg" alt="Κομμένη Margherita με fior di latte και βασιλικό" loading="lazy" decoding="async"/></figure>
-<figure data-i="4"><img src="gallery/thumbs/20-pistachio-burrata-oven.jpg" data-full="gallery/photos/20-pistachio-burrata-oven.jpg" alt="Πίτσα με pesto φιστικιού και burrata δίπλα στον φούρνο" loading="lazy" decoding="async"/></figure>
-<figure data-i="5"><img src="gallery/thumbs/21-mushroom-truffle.jpg" data-full="gallery/photos/21-mushroom-truffle.jpg" alt="Πίτσα με μανιτάρια και τρούφα" loading="lazy" decoding="async"/></figure>
-<figure data-i="6"><img src="gallery/thumbs/22-pesto-fiordilatte.jpg" data-full="gallery/photos/22-pesto-fiordilatte.jpg" alt="Πίτσα με pesto βασιλικού και fior di latte" loading="lazy" decoding="async"/></figure>
-</div></div>
+<div class="fshow" id="fshow">
+<div class="fstage" id="fstage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Φωτογραφίες από τα events μας">
+<span class="fs-hint" data-i18n="fs_hint">Πάτα για την επόμενη</span>
+<button class="fs-zoom" id="fsZoom" type="button" aria-label="Μεγέθυνση / Zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+</div>
+<div class="fs-side">
+<div class="fs-count" aria-hidden="true"><b id="fsNum">01</b><span>/ 08</span></div>
+<p class="fs-cap" id="fsCap" aria-live="polite"></p>
+<div class="fs-ctrl"><button class="fs-arrow" id="fsPrev" type="button" aria-label="Προηγούμενη / Previous"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M18 5H1.5M5.5 1l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><button class="fs-arrow" id="fsNext" type="button" aria-label="Επόμενη / Next"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="fs-bar" aria-hidden="true"><i></i></div></div>
+<div class="pgrid" id="pgrid">
+<figure tabindex="0" role="button" data-cap="Νύχτα με θέα την Ακρόπολη" data-cap-en="A night with an Acropolis view" data-i="8"><img src="gallery/thumbs/26-acropolis-night.jpg" data-full="gallery/photos/26-acropolis-night.jpg" alt="Πίτσα σε μπαλκόνι με την Ακρόπολη στο βάθος, τη νύχτα" loading="lazy" decoding="async"/></figure>
+<figure tabindex="0" role="button" data-cap="Τραπέζι στον κήπο" data-cap-en="A table in the garden" data-i="0"><img src="gallery/thumbs/01-garden-table.jpg" data-full="gallery/photos/01-garden-table.jpg" alt="Πίτσες σε τραπέζι στον κήπο, με λουλούδια" loading="lazy" decoding="async"/></figure>
+<figure tabindex="0" role="button" data-cap="Μορταδέλα, stracciatella & φιστίκι" data-cap-en="Mortadella, stracciatella & pistachio" data-i="1"><img src="gallery/thumbs/24-mortadella-burrata-top.jpg" data-full="gallery/photos/24-mortadella-burrata-top.jpg" alt="Πίτσα με μορταδέλα, stracciatella και φιστίκι, από ψηλά" loading="lazy" decoding="async"/></figure>
+<figure tabindex="0" role="button" data-cap="Πικάντικο σαλάμι & βασιλικός" data-cap-en="Spicy salami & basil" data-i="2"><img src="gallery/thumbs/18-spicy-salami-sliced.jpg" data-full="gallery/photos/18-spicy-salami-sliced.jpg" alt="Κομμένη πίτσα με πικάντικο σαλάμι και βασιλικό" loading="lazy" decoding="async"/></figure>
+<figure tabindex="0" role="button" data-cap="Margherita με fior di latte" data-cap-en="Margherita with fior di latte" data-i="3"><img src="gallery/thumbs/23-margherita-sliced-top.jpg" data-full="gallery/photos/23-margherita-sliced-top.jpg" alt="Κομμένη Margherita με fior di latte και βασιλικό" loading="lazy" decoding="async"/></figure>
+<figure tabindex="0" role="button" data-cap="Pesto φιστικιού & burrata, δίπλα στον φούρνο" data-cap-en="Pistachio pesto & burrata, right by the oven" data-i="4"><img src="gallery/thumbs/20-pistachio-burrata-oven.jpg" data-full="gallery/photos/20-pistachio-burrata-oven.jpg" alt="Πίτσα με pesto φιστικιού και burrata δίπλα στον φούρνο" loading="lazy" decoding="async"/></figure>
+<figure tabindex="0" role="button" data-cap="Μανιτάρια & τρούφα" data-cap-en="Mushrooms & truffle" data-i="5"><img src="gallery/thumbs/21-mushroom-truffle.jpg" data-full="gallery/photos/21-mushroom-truffle.jpg" alt="Πίτσα με μανιτάρια και τρούφα" loading="lazy" decoding="async"/></figure>
+<figure tabindex="0" role="button" data-cap="Pesto βασιλικού & fior di latte" data-cap-en="Basil pesto & fior di latte" data-i="6"><img src="gallery/thumbs/22-pesto-fiordilatte.jpg" data-full="gallery/photos/22-pesto-fiordilatte.jpg" alt="Πίτσα με pesto βασιλικού και fior di latte" loading="lazy" decoding="async"/></figure>
+</div>
+</div>
+</div>
+<div class="gbanner" style="--gb:url(/gallery/video/hero-villa-clean.jpg)"><video autoplay muted loop playsinline preload="metadata" poster="gallery/video/hero-villa-clean.jpg" src="gallery/video/hero-villa-clean.mp4" aria-label="Live cooking της Bardeque σε βίλα"></video><span class="gb-cap" data-i18n="gb_cap">Live σε βίλα</span></div>
+</div>
 <div class="igsec" id="igsec">
 <div class="ig-head"><div><div class="eyebrow" data-rb="shine" data-rb-color="#8a6719" data-rb-shine="#d6b45f">Instagram</div><h3 class="ig-title">@bardequee <em>live.</em></h3><p class="ig-sub" data-i18n="ig_sub">Τα τελευταία μας posts και stories, κατευθείαν από το Instagram.</p></div>
 <a class="btn ghost" href="https://www.instagram.com/bardequee/" target="_blank" rel="noopener"><span data-i18n="ig_follow">Ακολούθησέ μας</span></a></div>
@@ -102,7 +115,7 @@
 </div>
 </footer>
 <script>
-const I18N_EN={"mt_book": "Booking", "nav_menu":"Menu","nav_story":"Story","nav_gallery":"Gallery","nav_reviews":"Reviews","nav_book":"Book an event","gal_p":"Moments from our events, doughs and bakes. Everything you see here was baked live.","gal_photos":"Photos","gal_videos":"Videos","gal_vp":"The oven comes to your venue. You enjoy the night.","g_home":"← Home","g_book":"Book a date","ig_sub":"Our latest posts and stories, straight from Instagram.","ig_follow":"Follow us","tk_sub":"Our latest TikTok videos, updated automatically.","tk_follow":"Watch us on TikTok","nav_how":"How it works","gb_cap":"Live at a villa","foot_p":"Live Pizza &amp; Pinsa Romana cooking for private and corporate events.","vcf":"Save contact","f_home":"Home","f_corp":"Corporate events","f_faq":"FAQ","review_link":"Leave a review"};
+const I18N_EN={"fs_hint":"Tap for the next one","mt_book": "Booking", "nav_menu":"Menu","nav_story":"Story","nav_gallery":"Gallery","nav_reviews":"Reviews","nav_book":"Book an event","gal_p":"Moments from our events, doughs and bakes. Everything you see here was baked live.","gal_photos":"Photos","gal_videos":"Videos","gal_vp":"The oven comes to your venue. You enjoy the night.","g_home":"← Home","g_book":"Book a date","ig_sub":"Our latest posts and stories, straight from Instagram.","ig_follow":"Follow us","tk_sub":"Our latest TikTok videos, updated automatically.","tk_follow":"Watch us on TikTok","nav_how":"How it works","gb_cap":"Live at a villa","foot_p":"Live Pizza &amp; Pinsa Romana cooking for private and corporate events.","vcf":"Save contact","f_home":"Home","f_corp":"Corporate events","f_faq":"FAQ","review_link":"Leave a review"};
 let lang=(()=>{try{return localStorage.getItem('bq-lang')||'el'}catch(e){return 'el'}})();
 function applyLang(){document.documentElement.lang=lang;
   document.querySelectorAll('[data-i18n]').forEach(el=>{if(el.dataset.el===undefined)el.dataset.el=el.innerHTML;const k=el.dataset.i18n;el.innerHTML=lang==='en'&&I18N_EN[k]!==undefined?I18N_EN[k]:el.dataset.el});
@@ -124,8 +137,21 @@ applyLang();
   const figs=[...document.querySelectorAll('#pgrid figure:not(.vid)')];
   const lb=document.getElementById('lbx'),im=lb.querySelector('img'),ct=lb.querySelector('.ct');let i=0;
   const show=n=>{i=(n+figs.length)%figs.length;const s=figs[i].querySelector('img');im.src=s.dataset.full;im.alt=s.alt;ct.textContent=(i+1)+' / '+figs.length};
-  const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
-  figs.forEach((f,n)=>f.onclick=()=>{show(n);lb.classList.add('on');document.body.style.overflow='hidden'});
+  const close=()=>{if(!lb.classList.contains('on'))return;lb.classList.remove('on');document.body.style.overflow='';if(stage){stage.hold(false);stage.go(i)}};
+  let stage=null;const openLb=n=>{show(n);lb.classList.add('on');document.body.style.overflow='hidden';if(stage)stage.hold(true)};
+  /* Fire Stage: η μεγάλη φωτογραφία «καίγεται» προς την επόμενη· οι μικρές είναι το χειριστήριο */
+  const num=document.getElementById('fsNum'),cap=document.getElementById('fsCap'),rail=document.getElementById('pgrid');
+  const swap=(el,txt)=>{if(el.textContent===txt)return;el.textContent=txt;el.classList.remove('fs-swap');void el.offsetWidth;el.classList.add('fs-swap')};
+  const paint=n=>{const f=figs[n],en=document.documentElement.lang==='en';swap(num,String(n+1).padStart(2,'0'));swap(cap,(en&&f.dataset.capEn)||f.dataset.cap||'');
+    figs.forEach((x,k)=>x.classList.toggle('on',k===n));
+    if(rail.scrollWidth>rail.clientWidth+4)rail.scrollTo({left:f.offsetLeft-rail.clientWidth/2+f.offsetWidth/2,behavior:'smooth'})};
+  const initStage=()=>{const el=document.getElementById('fstage');paint(0);if(!el||!window.BQFireStage)return;
+    stage=BQFireStage(el,{items:figs.map(f=>{const s=f.querySelector('img');return{src:s.getAttribute('src'),full:s.dataset.full,alt:s.alt}}),onChange:paint});
+    document.getElementById('fsPrev').onclick=()=>stage.prev([-.02,.5]);document.getElementById('fsNext').onclick=()=>stage.next([1.02,.5]);
+    document.getElementById('fsZoom').onclick=()=>openLb(stage.index);
+    new MutationObserver(()=>paint(stage.index)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initStage);else initStage();
+  figs.forEach((f,n)=>{f.onclick=()=>{if(stage)stage.go(n);else openLb(n)};f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.onclick()}}});
   lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=e=>{e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();show(i+1)};
   lb.onclick=e=>{if(e.target===lb)close()};
   document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
@@ -209,6 +235,8 @@ applyLang();
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/firestage.js?v=1" defer></script>
+<script src="assets/motion.js?v=1" defer></script>
 <script src="assets/fx2.js?v=2" defer></script>
 <script src="assets/react-bits.js?v=2" defer></script>
 <script src="/track.js?v=6"></script>

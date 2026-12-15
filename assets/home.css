@@ -630,3 +630,17 @@ body.mode-hold #bookingWizard .wizard-nav{display:none!important}
 
 /* σκούρα «νησιά» μέσα σε κρεμ ενότητες: λαμπερό χρυσό στα γράμματα */
 #picker>.show,.summary,.pcalc-res,.bento-cta,.mq-band,.how-card.fire,.corp-card{--gtxt:var(--gm-text)}
+
+/* ---------- Mini game: Pizza Rush (το παιχνίδι ζει στο game.html, εδώ μπαίνει σε iframe) ---------- */
+.game-sec{padding-top:0}
+.game-card{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-xl);padding:clamp(36px,6vw,86px);box-shadow:0 40px 90px rgba(22,18,14,.25);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(32px,5vw,80px);align-items:center;--gtxt:var(--gm-text)}
+.game-copy .h2{margin-top:22px}
+.game-copy .lead{margin-top:22px;max-width:44ch}
+.game-full{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding-bottom:6px;color:var(--ivory-2);font:600 14px/1 var(--sans);text-decoration:none;border-bottom:1px solid rgba(201,164,77,.5);transition:color .3s var(--ease),border-color .3s var(--ease)}
+.game-full:hover{color:var(--ivory);border-color:var(--gold)}
+.game-full svg{width:17px;height:10px}
+.game-frame{position:relative;width:100%;aspect-ratio:2/3;border-radius:28px;overflow:hidden;background:#0b0a08;box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 1px rgba(244,239,230,.08)}
+.game-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.fdock.hide-game{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media(max-width:900px){.game-card{grid-template-columns:1fr;border-radius:32px}.game-frame{max-width:440px;justify-self:center}}
+@media(max-width:560px){.game-card{padding:34px 12px 12px;gap:26px}.game-copy{padding:0 12px}.game-frame{border-radius:22px}}

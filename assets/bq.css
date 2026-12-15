@@ -255,3 +255,32 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
 @media(min-width:700px) and (max-width:1060px){.mtabs{flex:0 1 440px;margin-left:auto}.nav-tools{margin-left:4px}}
 
 @keyframes goldShine{from{background-position:0% 50%}to{background-position:100% 50%}}
+
+/* ---------- Fire Stage: οι φωτογραφίες εναλλάσσονται «καίγοντας» (assets/firestage.js) ---------- */
+.fs{position:relative;overflow:hidden;isolation:isolate;background:var(--night);touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.fs .fs-cv,.fs .fs-im{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
+.fs .fs-im{object-fit:cover;opacity:0;transition:none!important;transform:none!important}
+.fs .fs-im.a{opacity:1}
+.fs.fs-gl .fs-im{visibility:hidden}
+.fs:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* ---------- Κίνηση (assets/motion.js) ---------- */
+.mv-prog{position:fixed;left:0;top:0;z-index:200;width:100%;height:2px;transform:scaleX(0);transform-origin:0 50%;background:var(--gm-bg);pointer-events:none;will-change:transform}
+.mv .mv-curtain:not(.mv-in){visibility:hidden}
+.mv .mv-curtain.mv-in{animation:mvCurtain 1.15s var(--ease) var(--mv-d,0s) backwards}
+.mv .mv-curtain.mv-in>img,.mv .mv-curtain.mv-in>video{animation:mvZoom 1.7s var(--ease) var(--mv-d,0s) backwards}
+@keyframes mvCurtain{from{clip-path:inset(0 0 100% 0 round var(--r-md))}to{clip-path:inset(0 0 0 0 round var(--r-md))}}
+@keyframes mvZoom{from{transform:scale(1.22)}}
+.bento .fs{touch-action:auto}
+.mv-glare{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,236,190,.22),transparent 60%)}
+.mv-tilt:hover .mv-glare{opacity:1}
+.mv .mv-rise{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease) var(--mv-d,0s),transform .9s var(--ease) var(--mv-d,0s)}
+.mv .mv-rise.mv-in{opacity:1;transform:none}
+
+/* ---------- Ομαλή μετάβαση από σελίδα σε σελίδα (όπου το υποστηρίζει ο browser) ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.26s ease both bqVtOut}
+::view-transition-new(root){animation:.55s cubic-bezier(.2,.7,.2,1) both bqVtIn}
+@keyframes bqVtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes bqVtIn{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.mv-prog{display:none}}

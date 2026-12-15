@@ -23,8 +23,8 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/cormorant-garamond-latin-400-normal.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/inter-latin-400-normal.woff2" crossorigin/>
 <link rel="stylesheet" href="assets/react-bits.css?v=1796590588"/>
-<link rel="stylesheet" href="assets/bq.css?v=4"/>
-<link rel="stylesheet" href="assets/home.css?v=4"/>
+<link rel="stylesheet" href="assets/bq.css?v=5"/>
+<link rel="stylesheet" href="assets/home.css?v=5"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -111,7 +111,7 @@
 <section class="moments sec-cream" aria-label="Στιγμές από τα events της Bardeque">
 <div class="wrap">
 <div class="bento">
-<figure class="m1 rv"><img src="assets/moments/acropolis.webp" alt="Ο σεφ της Bardeque με πίτσα και την Ακρόπολη στο βάθος" loading="lazy" decoding="async" width="720" height="1040"/><figcaption data-i18n="m_acro">Με θέα την Ακρόπολη</figcaption></figure>
+<figure class="m1 rv" id="mStage"><img src="assets/moments/acropolis.webp" alt="Ο σεφ της Bardeque με πίτσα και την Ακρόπολη στο βάθος" loading="lazy" decoding="async" width="720" height="1040"/><figcaption data-i18n="m_acro">Με θέα την Ακρόπολη</figcaption></figure>
 <figure class="m2 rv m-video"><video muted loop playsinline preload="none" poster="assets/moments/sauce-poster.webp" data-src="gallery/video/sauce-dough.mp4" aria-label="Ζύμη και σάλτσα, live"></video><figcaption data-i18n="m_live">Ζύμη &amp; σάλτσα, live</figcaption></figure>
 <figure class="m3 rv"><img src="assets/moments/salami.webp" alt="Ναπολιτάνικη πίτσα με spianata και μοτσαρέλα στον κήπο" loading="lazy" decoding="async" width="640" height="800"/></figure>
 <figure class="m4 rv"><img src="assets/moments/pistachio-oven.webp" alt="Πίτσα με pesto φιστικιού και burrata δίπλα στον φούρνο" loading="lazy" decoding="async" width="640" height="800"/></figure>
@@ -324,6 +324,22 @@
 </div>
 </section>
 
+<!-- ΠΑΙΧΝΙΔΙ (Pizza Rush) -->
+<section class="pad game-sec sec-cream" id="game">
+<div class="wrap">
+<div class="game-card sec-dark rv">
+<div class="corp-glow" aria-hidden="true"></div>
+<div class="game-copy">
+<div class="eyebrow" data-rb="shine">Mini game</div>
+<h2 class="h2" data-rb="heading">Play with <em>fire.</em></h2>
+<p class="lead" data-i18n="game_p">Πιάσε τα υλικά της παραγγελίας, βγάλε την πίτσα από τον φούρνο τη σωστή στιγμή και δες πόσες προλαβαίνεις σε 60 δευτερόλεπτα.</p>
+<a class="game-full" href="game.html" target="_blank" rel="noopener"><span data-i18n="game_full">Παίξε σε πλήρη οθόνη</span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+</div>
+<div class="game-frame"><iframe src="game.html?embed=1" title="Pizza Rush · Bardeque mini game" loading="lazy" allow="web-share; clipboard-write"></iframe></div>
+</div>
+</div>
+</section>
+
 <!-- FOOTER -->
 <footer class="foot sec-dark">
 <div class="wrap">
@@ -335,7 +351,7 @@
 <div class="foot-brand"><img loading="lazy" decoding="async" alt="Bardeque · The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/><h5>The Moving Pizza Co.</h5><p data-i18n="foot_p">Live cooking με Pizza &amp; Pinsa Romana για ιδιωτικά και εταιρικά events.</p></div>
 <div><h5>Contact</h5><a id="fMail"></a><a id="fWa" rel="noopener" target="_blank"></a><a class="f-vcf" href="/contact.vcf"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg><span data-i18n="vcf">Αποθήκευση επαφής</span></a></div>
 <div><h5>Follow</h5><a href="https://instagram.com/bardequee" rel="noopener" target="_blank">Instagram · @bardequee</a><a href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank">TikTok · @bardeque</a></div>
-<div><h5>Explore</h5><a href="gallery.html">Gallery</a><a href="menu.html" target="_blank" rel="noopener" data-i18n="nav_menu">Μενού</a><a href="#book" data-i18n="nav_book">Κράτηση</a><a href="#corporate" data-i18n="f_corp">Για εταιρείες</a><a href="#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a></div>
+<div><h5>Explore</h5><a href="gallery.html">Gallery</a><a href="menu.html" target="_blank" rel="noopener" data-i18n="nav_menu">Μενού</a><a href="#book" data-i18n="nav_book">Κράτηση</a><a href="#corporate" data-i18n="f_corp">Για εταιρείες</a><a href="#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a><a href="#game">Pizza Rush</a></div>
 </div>
 <div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t" data-i18n="review_link">Άφησε μια κριτική</span><span class="rb-ar" aria-hidden="true">→</span></a></div>
 <div class="copy"><span>© <span id="yr"></span> Bardeque</span><span>GOOD DOUGH · REAL FIRE · GREAT PEOPLE</span></div>
@@ -427,6 +443,7 @@ const cursor = new Date(); cursor.setDate(1);
 
 /* ---------- Language (EL / EN) ---------- */
 const I18N_EN = {"mt_book": "Booking", "how_p": "From booking to the last pizza, everything is simple. You just enjoy your guests.", "how1_h": "Pick your date", "how1_p": "Choose the day, time and number of guests. The calculator tells you how many pizzas you need.", "how2_h": "Build your menu", "how2_p": "Neapolitan pizza and Pinsa Romana, with dough fermented for 96 hours. Then you get your quote by email.", "how3_h": "We bake live", "how3_p": "We bring the oven to your place and bake in front of your guests.", "how_menu": "See the menu", "story_more": "Read the full story", "story_less": "Show less", "nav_how": "How it works", "nav_menu": "Menu", "calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_adults": "Adults", "calc_app": "Group appetite", "calc_app1": "Light", "calc_app2": "Normal", "calc_app3": "Hearty", "calc_kids": "Children", "calc_note": "Estimate only: ½ pizza per adult for a light appetite, ¾ for normal, 1 for hearty, and 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. Fire, dough and people become the heart of your event.", "hero_cta": "Book a date", "hero_watch": "Tap to watch the film", "story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardeque</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardeque on Instagram.", "book_p": "Pick an available date, build your menu and send your request. Once we’ve reviewed your event, you’ll receive your quote by email.", "step1": "Date", "step2": "Menu", "st_guests": "Guests", "st_extra": "Allergies", "st_doc": "Receipt", "st_inv": "Invoice", "h_inv": "Invoice details", "h_guests": "Guests &amp; time", "h_date2": "Date", "h_extra": "Allergies &amp; comments", "h_doc": "Receipt or invoice", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "lg_hold": "On hold", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "Leave a review", "foot_p": "Live Pizza &amp; Pinsa Romana cooking for private and corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›", "vcf": "Save contact", "faq1_q": "How do I book a date?", "faq1_a": "Pick a date, build your menu and send your request in a few simple steps. Once we have reviewed your event, you receive an email with your quote and accept or decline it with one click.", "faq2_q": "How many pizzas do I need?", "faq2_a": "The calculator at the start of the booking gives you an estimate based on your guests and their appetite. Every pizza is 30 cm and cut into 8 slices.", "faq3_q": "Why are there no prices on the site?", "faq3_a": "Every event is different, so we email you a detailed quote for your own menu. Quoted prices exclude 24% VAT.", "faq4_q": "Can I hold a date before I decide?", "faq4_a": "Yes, with a pre-booking. We hold the day for 1 month with no deposit, and you can renew it for one more month, up to 2 months in total.", "faq5_q": "Can I change my order?", "faq5_a": "Yes, up to 3 days before the event. Reply to the quote email or write to info@bardeque.gr with your final order.", "faq6_q": "What about allergies?", "faq6_a": "In the booking form you tell us about any allergies or dietary restrictions among your guests, so we can take them into account before the event.", "faq7_q": "Do you issue invoices?", "faq7_a": "Yes. In the booking form you choose receipt or invoice and give us your company details.", "corp1_h": "Formal quote", "corp1_p": "A detailed quote as a PDF by email, ready for internal approval.", "corp2_h": "Invoice", "corp2_p": "Choose invoice when booking and give us your company details.", "corp3_h": "Date on hold", "corp3_p": "We hold the day for up to 2 months with no deposit while approvals run.", "corp_p": "Live pizza for corporate events, team building and launches, at your offices or any venue you choose. We bring the oven and bake in front of your team.", "corp_cta": "Request a quote", "faq_p": "Everything you need to know before you book.", "mode_book": "Booking", "mode_hold": "Pre-booking", "hold_h": "Pre-book a date", "hold_p": "We hold the date you picked for 1 month, until you confirm. When it’s close to expiring, you can renew it for one more month (up to 2 months in total). You’ll receive an email with instructions.", "hold_terms": "<b>Pre-booking terms:</b> The date is held provisionally for 1 month, with no deposit. In the last 7 days before it expires you can renew it for one more month (up to 2 months in total). If you confirm within this period, the booking becomes final.", "hl_name": "Full name *", "hold_btn": "Pre-book for 1 month", "stat_fire": "Fire &amp; oven", "stat_doughs": "Signature doughs", "f_corp": "Corporate events", "f_faq": "FAQ"};
+Object.assign(I18N_EN, {game_p: "Catch the toppings on the order, pull the pizza out of the oven at just the right moment and see how many you can serve in 60 seconds.", game_full: "Play full screen"});
 Object.assign(I18N_EN, {
   l_doc: "Receipt or invoice *", doc_r: "Receipt", doc_i: "Invoice",
   inv_p: "Fill in your invoice details <b>or</b> upload a photo or a file with them.",
@@ -1451,6 +1468,18 @@ $('submit').onclick = async ()=>{
 /* ---------- WhatsApp float: hide over booking summary ---------- */
 new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide',e.isIntersecting)),{threshold:.05}).observe($('book'));
 {const hc=document.querySelector('.hero-cta'),mq=matchMedia('(max-width:640px)');if(hc)new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide-hero',e.isIntersecting&&mq.matches)),{threshold:0}).observe(hc);}
+/* τα κουμπιά επικοινωνίας κρύβονται όσο φαίνεται το παιχνίδι, για να μην πατηθούν κατά λάθος */
+/* η μεγάλη φωτογραφία των «στιγμών» εναλλάσσεται με το εφέ φωτιάς (assets/firestage.js) */
+document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('mStage');if(!el||!window.BQFireStage)return;
+  const cap=el.querySelector('figcaption'),T='gallery/thumbs/';
+  const items=[{src:'assets/moments/acropolis.webp',el:'Με θέα την Ακρόπολη',en:'With a view of the Acropolis'},
+    {src:T+'23-margherita-sliced-top.jpg',el:'Margherita με fior di latte',en:'Margherita with fior di latte'},
+    {src:T+'24-mortadella-burrata-top.jpg',el:'Μορταδέλα, stracciatella & φιστίκι',en:'Mortadella, stracciatella & pistachio'},
+    {src:T+'01-garden-table.jpg',el:'Τραπέζι στον κήπο',en:'A table in the garden'}];
+  const paint=i=>{if(cap)cap.textContent=document.documentElement.lang==='en'?items[i].en:items[i].el};
+  const st=BQFireStage(el,{items,onChange:paint,swipe:false,hold:5200});
+  if(st)new MutationObserver(()=>paint(st.index)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});});
+{const gf=document.querySelector('.game-frame');if(gf)new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide-game',e.isIntersecting)),{threshold:.05}).observe(gf);}
 
 /* ---------- Mobile total bar ---------- */
 
@@ -1704,6 +1733,8 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/firestage.js?v=1" defer></script>
+<script src="assets/motion.js?v=1" defer></script>
 <script src="assets/fx2.js?v=2" defer></script>
 <script src="assets/react-bits.js?v=2" defer></script>
 <script src="/track.js?v=6"></script>

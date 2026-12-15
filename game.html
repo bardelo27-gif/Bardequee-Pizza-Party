@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Pizza Rush · Bardeque</title>
+<meta name="description" content="Pizza Rush, το mini game της Bardeque: πιάσε τα υλικά της παραγγελίας, ψήσε την πίτσα τη σωστή στιγμή και δες πόσες πίτσες βγάζεις σε 60 δευτερόλεπτα."/>
+<meta name="theme-color" content="#0b0a08"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Bardeque · The Moving Pizza Co."/>
+<meta property="og:title" content="Pizza Rush · Bardeque"/>
+<meta property="og:description" content="Πόσες πίτσες βγάζεις σε 60 δευτερόλεπτα; Το mini game της Bardeque."/>
+<meta property="og:image" content="https://bardeque.gr/assets/hero-oven.webp"/>
+<meta property="og:url" content="https://bardeque.gr/game.html"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://bardeque.gr/game.html"/>
+<link rel="icon" href="favicon.ico?v=4" sizes="any"/>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"/>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/web/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/web/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/web/inter-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/web/inter-greek-600-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'BQ Serif';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/web/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BQ Serif';font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/web/cormorant-garamond-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BQ Serif';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/web/eb-garamond-greek-500-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'BQ Serif';font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/web/eb-garamond-greek-500-italic.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+
+:root{
+  --night:#0b0a08;--night-2:#15120e;--ivory:#f4efe6;--ivory-2:#d8cfbf;--mute:#a1978a;
+  --gold:#C9A44D;--gold-2:#E3C77A;--ember:#ff7a2f;
+  --gm-bg:linear-gradient(115deg,#a87b2c 0%,#e2b955 20%,#fff0b5 36%,#ecc760 48%,#c4963e 66%,#f5d888 82%,#b78a35 100%);
+  --gm-text:linear-gradient(115deg,#b8862f 0%,#e6c063 20%,#fff4c4 36%,#efcd6c 48%,#c99a3c 66%,#f6dc8e 82%,#c0913a 100%);
+  --serif:'BQ Serif','EB Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ivory);font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;background:radial-gradient(70% 50% at 50% 0%,rgba(255,122,47,.10),transparent 70%),var(--night)}
+button{font:inherit;color:inherit}
+
+/* κεφαλίδα (μόνο όταν η σελίδα ανοίγει μόνη της, όχι μέσα στο site) */
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
+.top .brand img{display:block;width:40px;height:40px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.top-r{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(244,239,230,.14);background:rgba(244,239,230,.04);cursor:pointer}
+.lang span{padding:6px 9px;border-radius:999px;font:600 11px/1 var(--sans);letter-spacing:.08em;color:var(--mute)}
+.lang span.on{background:rgba(244,239,230,.1);color:var(--ivory)}
+.back{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(244,239,230,.14);color:var(--ivory-2);font:600 12.5px/1 var(--sans);text-decoration:none;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.back:hover{background:var(--ivory);color:var(--night)}
+.back svg{width:14px;height:8px}
+body.embed{background:var(--night)}
+body.embed .top{display:none}
+
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:0 0 max(0px,env(safe-area-inset-bottom))}
+body:not(.embed) .stage{padding:0 12px max(12px,env(safe-area-inset-bottom))}
+.game{--s:1;--u:calc(var(--s)*1px);position:relative;width:400px;height:600px;overflow:hidden;background:var(--night);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body:not(.embed) .game{border-radius:calc(var(--u)*24);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(244,239,230,.07)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
+.game.live canvas{touch-action:none;cursor:none}
+.game.live.oven canvas{cursor:pointer}
+
+/* κουμπιά-εικονίδια */
+.ib{position:absolute;top:calc(var(--u)*9);right:calc(var(--u)*9);z-index:5;width:calc(var(--u)*32);height:calc(var(--u)*32);min-width:30px;min-height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(244,239,230,.16);background:rgba(11,10,8,.55);color:var(--ivory-2);cursor:pointer;padding:0;transition:opacity .25s,background-color .25s,color .25s}
+.ib:hover{background:rgba(244,239,230,.12);color:var(--ivory)}
+.ib svg{width:46%;height:46%}
+.ib:focus-visible,.btn:focus-visible,.share:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+#pauseBtn{opacity:0;pointer-events:none}
+.game.live #pauseBtn{opacity:1;pointer-events:auto}
+.game.live #sndBtn{opacity:0;pointer-events:none}
+#sndBtn .off{display:none}
+#sndBtn.muted .on{display:none}
+#sndBtn.muted .off{display:block}
+
+/* επικαλύψεις: αρχή, παύση, τέλος */
+.ov{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--u)*30) calc(var(--u)*28);background:radial-gradient(120% 70% at 50% 0%,rgba(255,122,47,.16),transparent 62%),linear-gradient(180deg,rgba(11,10,8,.70),rgba(11,10,8,.90));transition:opacity .4s var(--ease),visibility .4s,transform .4s var(--ease)}
+.ov.off{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.985)}
+.eb{display:inline-flex;align-items:center;gap:calc(var(--u)*9);font:600 max(10px,calc(var(--u)*10.5))/1 var(--sans);letter-spacing:.2em;color:var(--gold)}
+.eb i{width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:var(--gold);box-shadow:0 0 0 calc(var(--u)*3) rgba(201,164,77,.22)}
+.ttl{margin:calc(var(--u)*14) 0 0;font:500 calc(var(--u)*60)/.95 var(--serif);letter-spacing:-.01em;color:var(--ivory)}
+.ttl em,.gold{font-style:italic;background:var(--gm-text);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.sub{margin:calc(var(--u)*14) 0 0;max-width:30ch;font:400 max(12.5px,calc(var(--u)*14.5))/1.45 var(--sans);color:var(--ivory-2)}
+.how{list-style:none;margin:calc(var(--u)*22) 0 0;padding:0;display:grid;gap:calc(var(--u)*10);width:100%;max-width:calc(var(--u)*310);text-align:left}
+.how li{display:grid;grid-template-columns:calc(var(--u)*58) 1fr;align-items:center;gap:calc(var(--u)*12);padding:calc(var(--u)*10) calc(var(--u)*12);border-radius:calc(var(--u)*16);background:rgba(244,239,230,.045);border:1px solid rgba(244,239,230,.08);font:400 max(11.5px,calc(var(--u)*12.5))/1.4 var(--sans);color:var(--ivory-2)}
+.how .ic{display:flex;align-items:center;justify-content:center;gap:0}
+.how .ic img{width:calc(var(--u)*30);height:calc(var(--u)*30);display:block}
+.how .ic img+img{margin-left:calc(var(--u)*-6)}
+.how .ic svg{width:calc(var(--u)*24);height:calc(var(--u)*24);color:var(--gold-2)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--u)*10);min-height:max(46px,calc(var(--u)*52));padding:0 calc(var(--u)*28);border-radius:999px;border:1px solid rgba(244,239,230,.18);background:transparent;color:var(--ivory);font:600 max(14px,calc(var(--u)*15))/1.1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease)}
+.btn:hover{background:var(--ivory);color:var(--night)}
+.btn.solid{background:var(--gm-bg);background-size:240% 100%;border-color:transparent;color:#120f0b;box-shadow:0 12px 30px rgba(214,170,70,.32),inset 0 1px 0 rgba(255,255,255,.35);animation:goldShine 6s ease-in-out infinite alternate}
+.btn.solid:hover{background:var(--gm-bg);background-size:240% 100%;color:#120f0b;box-shadow:0 16px 40px rgba(214,170,70,.42),inset 0 1px 0 rgba(255,255,255,.35);animation-duration:1.6s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:calc(var(--u)*17);height:calc(var(--u)*10)}
+@keyframes goldShine{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+#ovStart .btn{margin-top:calc(var(--u)*24)}
+.best{margin:calc(var(--u)*14) 0 0;min-height:1em;font:600 max(10px,calc(var(--u)*11))/1 var(--sans);letter-spacing:.14em;color:var(--mute)}
+.best b{color:var(--gold-2);font-weight:600}
+.ptitle{margin:calc(var(--u)*16) 0 calc(var(--u)*20);font:500 calc(var(--u)*46)/1 var(--serif);color:var(--ivory)}
+/* τέλος */
+.big{margin-top:calc(var(--u)*14);display:flex;align-items:baseline;justify-content:center;gap:calc(var(--u)*12)}
+.big b{font:500 calc(var(--u)*92)/.85 var(--serif);font-variant-numeric:lining-nums;background:var(--gm-text);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.big span{font:italic 500 calc(var(--u)*30)/1 var(--serif);color:var(--ivory)}
+.rank{margin:calc(var(--u)*14) 0 0;font:italic 500 calc(var(--u)*27)/1.1 var(--serif);color:var(--gold-2)}
+.rankline{margin:calc(var(--u)*6) 0 0;font:400 max(12px,calc(var(--u)*13.5))/1.4 var(--sans);color:var(--ivory-2)}
+.stats{margin:calc(var(--u)*20) 0 0;display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:calc(var(--u)*320);border-top:1px solid rgba(244,239,230,.1);border-bottom:1px solid rgba(244,239,230,.1)}
+.stats div{padding:calc(var(--u)*12) calc(var(--u)*4);display:grid;gap:calc(var(--u)*5)}
+.stats div+div{border-left:1px solid rgba(244,239,230,.1)}
+.stats b{font:500 calc(var(--u)*24)/1 var(--serif);color:var(--ivory);font-variant-numeric:lining-nums}
+.stats small{font:600 max(8.5px,calc(var(--u)*9))/1.25 var(--sans);letter-spacing:.12em;color:var(--mute)}
+.newbest{margin-top:calc(var(--u)*12);display:inline-flex;align-items:center;gap:calc(var(--u)*6);padding:calc(var(--u)*6) calc(var(--u)*12);border-radius:999px;background:rgba(201,164,77,.14);border:1px solid rgba(201,164,77,.4);font:600 max(10px,calc(var(--u)*10.5))/1 var(--sans);letter-spacing:.16em;color:var(--gold-2)}
+.newbest[hidden]{display:none}
+.acts{margin-top:calc(var(--u)*20);display:flex;flex-direction:column;gap:calc(var(--u)*10);width:100%;max-width:calc(var(--u)*290)}
+.acts .btn{width:100%}
+.share{margin-top:calc(var(--u)*12);padding:calc(var(--u)*6) calc(var(--u)*10);border:0;background:none;color:var(--ivory-2);font:600 max(11.5px,calc(var(--u)*12))/1 var(--sans);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(201,164,77,.55);text-underline-offset:4px}
+.share:hover{color:var(--ivory)}
+.note{margin:calc(var(--u)*12) 0 0;font:italic 500 max(13px,calc(var(--u)*15))/1.3 var(--serif);color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.btn.solid{animation:none}.ov{transition:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="brand" href="/" aria-label="Bardeque"><img src="assets/logo.webp" alt="Bardeque · The Moving Pizza Co." width="40" height="40"/></a>
+  <div class="top-r">
+    <button class="lang" id="langBtn" type="button" aria-label="Γλώσσα / Language"><span data-l="el">EL</span><span data-l="en">EN</span></button>
+    <a class="back" href="/"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M18 5H1.5M5.5 1l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>bardeque.gr</span></a>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="game" id="game">
+    <canvas id="cv" role="img" aria-label="Pizza Rush"></canvas>
+
+    <button class="ib" id="pauseBtn" type="button" aria-label="Παύση"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <button class="ib" id="sndBtn" type="button" aria-label="Ήχος" aria-pressed="true">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
+
+    <section class="ov" id="ovStart" aria-labelledby="ttl">
+      <div class="eb"><i></i>BARDEQUE · MINI GAME</div>
+      <h1 class="ttl" id="ttl">Pizza <em>Rush</em></h1>
+      <p class="sub" data-t="sub"></p>
+      <ol class="how">
+        <li><span class="ic" id="ic1"></span><span data-t="how1"></span></li>
+        <li><span class="ic" id="ic2"></span><span data-t="how2"></span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2c-3.9 0-7-2.9-7-6.7 0-2.9 1.7-4.9 3.4-6.7.3 1.7 1.1 2.8 2.2 3.3-.3-3.6 1.4-6.5 4.4-8.2-.4 2.7.7 4.5 2.2 6.1 1.2 1.3 1.8 2.9 1.8 5C19 18.2 15.9 21.2 12 21.2z"/><path d="M12 21.2c-1.7 0-3-1.2-3-2.9 0-1.6 1.2-2.7 2.3-3.6.1 1 .6 1.6 1.3 1.9.2-1 .7-1.9 1.4-2.5.3 1.5 1.9 2.4 1.9 4.2 0 1.7-1.3 2.9-3.9 2.9z"/></svg></span><span data-t="how3"></span></li>
+      </ol>
+      <button class="btn solid" id="btnStart" type="button"><span data-t="start"></span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <p class="best" id="bestLine"></p>
+    </section>
+
+    <section class="ov off" id="ovPause" aria-hidden="true">
+      <div class="eb"><i></i>PIZZA RUSH</div>
+      <h2 class="ptitle" data-t="paused"></h2>
+      <button class="btn solid" id="btnResume" type="button"><span data-t="resume"></span></button>
+    </section>
+
+    <section class="ov off" id="ovEnd" aria-hidden="true">
+      <div class="eb"><i></i><span data-t="over" data-up></span></div>
+      <div class="big"><b id="endPizzas">0</b><span id="endPizzasLbl"></span></div>
+      <p class="rank" id="endRank"></p>
+      <p class="rankline" id="endRankLine"></p>
+      <div class="newbest" id="newBest" hidden><span data-t="newBest" data-up></span></div>
+      <div class="stats">
+        <div><b id="endScore">0</b><small data-t="points" data-up></small></div>
+        <div><b id="endPerfect">0</b><small data-t="perfects" data-up></small></div>
+        <div><b id="endBest">0</b><small data-t="best" data-up></small></div>
+      </div>
+      <div class="acts">
+        <button class="btn solid" id="btnAgain" type="button"><span data-t="again"></span></button>
+        <a class="btn" id="btnBook" href="/#book" target="_top"><span data-t="book"></span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </div>
+      <button class="share" id="btnShare" type="button" data-t="share"></button>
+      <p class="note" data-t="note"></p>
+    </section>
+
+    <p class="sr" id="live" aria-live="polite"></p>
+  </div>
+</main>
+
+<script>
+/* Pizza Rush · Bardeque — mini game.
+   Πιάνεις τα υλικά της παραγγελίας (από το πραγματικό μενού), μετά βγάζεις την πίτσα από τον φούρνο τη σωστή στιγμή.
+   60" βάρδια: τα λάθη τρώνε χρόνο, το τέλειο ψήσιμο δίνει χρόνο. Ζωγραφίζεται όλο σε canvas, χωρίς εξωτερικά αρχεία. */
+(function () {
+'use strict';
+
+/* ===================== Ρυθμίσεις ===================== */
+const W = 400, TAU = Math.PI * 2, START_TIME = 60;
+const SHARE_URL = 'https://bardeque.gr/game.html';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const EMBED = /[?&]embed=1\b/.test(location.search) || (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+const DEBUG = /[?&]debug=1\b/.test(location.search);
+const $ = id => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+
+/* ===================== Μενού & υλικά (από το μενού της Bardeque) ===================== */
+const ING = {
+  mozz:   { el: 'Mozzarella', en: 'Mozzarella' },
+  basil:  { el: 'Βασιλικός', en: 'Basil' },
+  parm:   { el: 'Παρμεζάνα', en: 'Parmesan' },
+  mush:   { el: 'Μανιτάρια', en: 'Mushrooms' },
+  pine:   { el: 'Κουκουνάρι', en: 'Pine nuts' },
+  spia:   { el: 'Spianata', en: 'Spianata' },
+  chilli: { el: 'Chilli jam', en: 'Chilli jam' },
+  mort:   { el: 'Μορταδέλα', en: 'Mortadella' },
+  pist:   { el: 'Φιστίκι Αιγίνης', en: 'Aegina pistachio' },
+  angus:  { el: 'Black Angus', en: 'Black Angus' },
+  panc:   { el: 'Παντσέτα', en: 'Pancetta' },
+  anan:   { el: 'Ανανάς', en: 'Pineapple' },
+  honey:  { el: 'Hot honey', en: 'Hot honey' },
+  masc:   { el: 'Mascarpone', en: 'Mascarpone' },
+  nut:    { el: 'Nutella', en: 'Nutella' },
+  ketchup:{ el: 'Κέτσαπ', en: 'Ketchup', haz: 1 },
+  ember:  { el: 'Κάρβουνο', en: 'Ember', haz: 1 }
+};
+const FOODS = Object.keys(ING).filter(k => !ING[k].haz);
+const HAZ = ['ketchup', 'ember'];
+const MENU = [
+  { name: 'Margherita',    base: 'tomato', items: ['mozz', 'basil', 'parm'],         pri: ['mozz', 'basil'] },
+  { name: 'Mushrooms',     base: 'white',  items: ['mush', 'mozz', 'parm'],          pri: ['mush', 'mozz'] },
+  { name: 'Pesto Basil',   base: 'pesto',  items: ['mozz', 'parm', 'pine'],          pri: ['mozz', 'pine'] },
+  { name: 'Chilli Jam',    base: 'tomato', items: ['spia', 'mozz', 'chilli'],        pri: ['spia', 'mozz'] },
+  { name: 'Pistachio',     base: 'pesto',  items: ['mort', 'pist', 'mozz'],          pri: ['mort', 'pist'] },
+  { name: 'Black Angus',   base: 'tomato', items: ['angus', 'mozz', 'parm'],         pri: ['angus', 'mozz'] },
+  { name: 'Pineapple',     base: 'cream',  items: ['anan', 'panc', 'mozz', 'honey'], pri: ['anan', 'panc'] },
+  { name: 'Pizza Nutella', base: 'none',   items: ['nut', 'masc'],                   pri: ['nut', 'masc'] }
+];
+const SAUCE = {
+  tomato: ['#d9492d', '#bd3520', '#922111'],
+  white:  ['#fffaf0', '#f6e6c4', '#e3c58e'],
+  pesto:  ['#7fb24a', '#5a9136', '#3b6b22'],
+  cream:  ['#fdf2d4', '#f2dba4', '#dfba76']
+};
+
+/* ===================== Κείμενα ===================== */
+const STR = {
+  el: {
+    sub: 'Έχεις 60 δευτερόλεπτα. Πόσες πίτσες θα βγάλεις;',
+    how1: 'Μετακίνησε την πίτσα δεξιά–αριστερά και πιάσε τα υλικά της παραγγελίας.',
+    how2: 'Απόφυγε το κέτσαπ και τα κάρβουνα, σου κοστίζουν χρόνο.',
+    how3: 'Μετά βγάλε την από τον φούρνο τη στιγμή που γίνεται χρυσαφένια.',
+    start: 'Ξεκίνα', best: 'Ρεκόρ', bestLine: 'Το ρεκόρ σου', order: 'Παραγγελία', toOven: 'Στον φούρνο!',
+    tapOut: FINE ? 'Κλικ ή Space για να τη βγάλεις' : 'Πάτα για να τη βγάλεις', perfect: 'τέλειο',
+    rPerfect: 'Τέλεια!', rGood: 'Ωραία!', rRaw: 'Άψητη!', rBurnt: 'Κάηκε!',
+    wrong: 'Δεν είναι στη συνταγή', extra: 'Φτάνει, έχει αρκετό', ketchup: 'Κέτσαπ; Ποτέ!', ember: 'Αυτό καίει!',
+    last: 'Τελευταία πίτσα!', timeUp: 'Τέλος χρόνου!', paused: 'Παύση', resume: 'Συνέχεια',
+    over: 'Τέλος βάρδιας', pizza: 'πίτσα', pizzas: 'πίτσες', points: 'Πόντοι', perfects: 'Τέλεια ψησίματα',
+    newBest: 'Νέο ρεκόρ!', again: 'Παίξε ξανά', book: 'Κλείσε ημερομηνία', share: 'Μοιράσου το σκορ', copied: 'Αντιγράφηκε!',
+    note: 'Οι αληθινές μας πίτσες ψήνονται live, στον χώρο σου.',
+    hint: FINE ? 'ποντίκι ή βελάκια' : 'σύρε',
+    sound: 'Ήχος', pause: 'Παύση', lang: 'Γλώσσα / Language',
+    canvas: 'Pizza Rush: παιχνίδι με πίτσες της Bardeque',
+    shareText: (p, s) => `Έβγαλα ${p} ${p === 1 ? 'πίτσα' : 'πίτσες'} και ${s} πόντους στο Pizza Rush της Bardeque. Με περνάς;`,
+    liveOrder: (n, name, list) => `Παραγγελία ${n}: ${name}. Χρειάζεται ${list}.`,
+    liveEnd: (p, s) => `Τέλος βάρδιας. ${p} ${p === 1 ? 'πίτσα' : 'πίτσες'}, ${s} πόντοι.`,
+    ranks: [['Apprendista', 'Κάθε pizzaiolo κάπου ξεκίνησε.'], ['Pizzaiolo', 'Τα χέρια σου ξέρουν από ζύμη.'], ['Maestro', 'Ο φούρνος σε σέβεται.'], ['Gran Maestro', 'Θα σε θέλαμε στην ομάδα μας.'], ['Made by fire.', 'Η φωτιά είναι φίλη σου.']]
+  },
+  en: {
+    sub: 'You have 60 seconds. How many pizzas can you serve?',
+    how1: 'Move the pizza left and right to catch the toppings on the order.',
+    how2: 'Dodge the ketchup and the embers: they cost you time.',
+    how3: 'Then pull it out of the oven the moment it turns golden.',
+    start: 'Start', best: 'Best', bestLine: 'Your best', order: 'Order', toOven: 'To the oven!',
+    tapOut: FINE ? 'Click or press Space to take it out' : 'Tap to take it out', perfect: 'perfect',
+    rPerfect: 'Perfect!', rGood: 'Nice!', rRaw: 'Undercooked!', rBurnt: 'Burnt!',
+    wrong: 'Not in this recipe', extra: 'That’s enough of that', ketchup: 'Ketchup? Never!', ember: 'That’s hot!',
+    last: 'Last pizza!', timeUp: 'Time’s up!', paused: 'Paused', resume: 'Resume',
+    over: 'Shift over', pizza: 'pizza', pizzas: 'pizzas', points: 'Points', perfects: 'Perfect bakes',
+    newBest: 'New best!', again: 'Play again', book: 'Book a date', share: 'Share your score', copied: 'Copied!',
+    note: 'Our real pizzas are baked live, at your place.',
+    hint: FINE ? 'mouse or arrow keys' : 'slide',
+    sound: 'Sound', pause: 'Pause', lang: 'Language / Γλώσσα',
+    canvas: 'Pizza Rush: a pizza game by Bardeque',
+    shareText: (p, s) => `I served ${p} ${p === 1 ? 'pizza' : 'pizzas'} and scored ${s} in Pizza Rush by Bardeque. Can you beat me?`,
+    liveOrder: (n, name, list) => `Order ${n}: ${name}. Needs ${list}.`,
+    liveEnd: (p, s) => `Shift over. ${p} ${p === 1 ? 'pizza' : 'pizzas'}, ${s} points.`,
+    ranks: [['Apprendista', 'Every pizzaiolo starts somewhere.'], ['Pizzaiolo', 'Your hands know dough.'], ['Maestro', 'The oven respects you.'], ['Gran Maestro', 'We’d want you on our team.'], ['Made by fire.', 'Fire is your friend.']]
+  }
+};
+let lang = (function () {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'el') return q;
+  return store.get('bq-lang') === 'en' ? 'en' : 'el';
+})();
+const T = k => STR[lang][k];
+/* κεφαλαία χωρίς τόνους (σωστά ελληνικά) */
+const UP = s => String(s).normalize('NFD').replace(/[\u0301\u0342]/g, '').normalize('NFC').toUpperCase();
+const fmtN = n => new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'el-GR').format(n);
+
+/* ===================== Βοηθητικά ===================== */
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const eOut = t => 1 - Math.pow(1 - t, 3);
+const eIn = t => t * t;
+const eIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const eBack = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[(Math.random() * a.length) | 0];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function srng(seed) { let s = (seed >>> 0) || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+const HEX = {};
+function hx(h) { return HEX[h] || (HEX[h] = [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]); }
+function mix(a, b, t) { const A = hx(a), B = hx(b); return `rgb(${(A[0] + (B[0] - A[0]) * t) | 0},${(A[1] + (B[1] - A[1]) * t) | 0},${(A[2] + (B[2] - A[2]) * t) | 0})`; }
+function ramp(st, t) {
+  if (t <= st[0][0]) return mix(st[0][1], st[0][1], 0);
+  for (let i = 1; i < st.length; i++) if (t <= st[i][0]) { const a = st[i - 1], b = st[i]; return mix(a[1], b[1], (t - a[0]) / (b[0] - a[0])); }
+  const l = st[st.length - 1][1]; return mix(l, l, 0);
+}
+function RG(c, x0, y0, r0, x1, y1, r1, st) { const g = c.createRadialGradient(x0, y0, Math.max(0, r0), x1, y1, Math.max(.01, r1)); for (const s of st) g.addColorStop(s[0], s[1]); return g; }
+function LG(c, x0, y0, x1, y1, st) { const g = c.createLinearGradient(x0, y0, x1, y1); for (const s of st) g.addColorStop(s[0], s[1]); return g; }
+function rrect(c, x, y, w, h, r) { c.beginPath(); if (!(w > 0 && h > 0)) return; r = Math.max(0, Math.min(r, w / 2, h / 2)); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function ell(c, x, y, rx, ry, rot) { c.beginPath(); if (rx > 0 && ry > 0) c.ellipse(x, y, rx, ry, rot || 0, 0, TAU); }
+function smooth(c, p) { const n = p.length; c.beginPath(); c.moveTo((p[0][0] + p[n - 1][0]) / 2, (p[0][1] + p[n - 1][1]) / 2); for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n]; c.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } c.closePath(); }
+function blob(c, cx, cy, rx, ry, irr, n, r, rot) {
+  const p = [], cs = Math.cos(rot || 0), sn = Math.sin(rot || 0);
+  for (let i = 0; i < n; i++) { const a = (i + (r() - .5) * .45) / n * TAU, k = 1 + (r() * 2 - 1) * irr, x = Math.cos(a) * rx * k, y = Math.sin(a) * ry * k; p.push([cx + x * cs - y * sn, cy + x * sn + y * cs]); }
+  smooth(c, p);
+}
+/* κείμενο με απόσταση γραμμάτων (το letterSpacing του canvas δεν υπάρχει παντού) */
+function spaced(c, s, x, y, sp, align) {
+  let w = 0; const ws = []; for (const ch of s) { const m = c.measureText(ch).width; ws.push(m); w += m + sp; } w -= sp;
+  let cx = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; const old = c.textAlign; c.textAlign = 'left'; let i = 0;
+  for (const ch of s) { c.fillText(ch, cx, y); cx += ws[i++] + sp; } c.textAlign = old; return w;
+}
+const F = {
+  sans: (w, s) => `${w} ${s}px Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`,
+  serif: (s, it) => `${it ? 'italic ' : ''}500 ${s}px "BQ Serif", "EB Garamond", Georgia, serif`
+};
+
+/* ===================== Canvas & διάταξη ===================== */
+const cv = $('cv'), ctx = cv.getContext('2d'), game = $('game'), stage = $('stage');
+let H = 600, SC = 1, DPR = 1, PX = 1; /* PX: pixels συσκευής ανά μονάδα */
+const L = {};
+function computeLayout() {
+  L.hudY = 27; L.barY = 45; L.tkY = 56; L.tkH = 74; L.spawnY = L.tkY + L.tkH - 14;
+  L.R = 46; L.pzY = H - 86; L.catchY = L.pzY - L.R * .5;
+  L.ovB = Math.round(352 + (H - 600) * .5);
+  L.ov = { cx: 200, by: L.ovB, dw: 150, dh: 188, mw: 86, mh: 94 };
+  L.bar = { x: 74, y: L.ovB + 82, w: 252, h: 12 };
+  L.msgY = L.tkY + L.tkH + 32;
+}
+function layout() {
+  if (!EMBED) document.body.classList.remove('embed'); else document.body.classList.add('embed');
+  const r = stage.getBoundingClientRect();
+  const aw = Math.max(200, r.width - (EMBED ? 0 : 24)), ah = Math.max(300, r.height - (EMBED ? 0 : 12));
+  const vh = Math.round(clamp(ah / aw * W, 560, 780));
+  const s = Math.min(aw / W, ah / vh);
+  const cw = Math.floor(W * s), ch = Math.floor(vh * s);
+  game.style.width = cw + 'px'; game.style.height = ch + 'px'; game.style.setProperty('--s', s.toFixed(4));
+  H = vh; SC = cw / W; DPR = Math.min(2, window.devicePixelRatio || 1); PX = SC * DPR;
+  cv.width = Math.round(cw * DPR); cv.height = Math.round(ch * DPR);
+  computeLayout(); buildSprites(); buildBG();
+  if (G.idle) resetIdle();
+}
+
+/* ===================== Ζωγραφιές υλικών (μονάδες: κουτί 110×110, κέντρο 0,0, φως πάνω-αριστερά) ===================== */
+function SH(c, k, f) { c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 7 * k; c.shadowOffsetX = 2.5 * k; c.shadowOffsetY = 4 * k; f(); c.restore(); }
+function dollop(c, k, P) {
+  const tiers = [[0, 24, 40, 15], [-1, 8, 30, 13], [2, -7, 20, 11]];
+  SH(c, k, () => { ell(c, 0, 22, 41, 17); c.fillStyle = P[1]; c.fill(); ell(c, -1, 8, 30, 13); c.fill(); });
+  for (const [x, y, rx, ry] of tiers) {
+    ell(c, x, y, rx, ry); c.fillStyle = RG(c, x - rx * .4, y - ry * .7, 1, x, y, rx * 1.08, [[0, P[0]], [.55, P[1]], [1, P[2]]]); c.fill();
+    c.strokeStyle = P[3]; c.lineWidth = 1.6; c.beginPath(); c.ellipse(x, y + 1.5, rx * .92, ry * .8, 0, .25, Math.PI - .25); c.stroke();
+  }
+  c.beginPath(); c.moveTo(-7, -12); c.quadraticCurveTo(2, -34, 15, -27); c.quadraticCurveTo(9, -22, 8, -12); c.closePath();
+  c.fillStyle = RG(c, 2, -26, 1, 4, -18, 16, [[0, P[0]], [1, P[1]]]); c.fill();
+  c.fillStyle = P[4]; ell(c, -12, 17, 9, 3.5, -.25); c.fill(); ell(c, -9, 3, 7, 3, -.25); c.fill(); ell(c, -3, -10, 4.5, 2.4, -.4); c.fill();
+}
+const DRAW = {
+  mozz(c, k) {
+    /* δύο μπαλίτσες fior di latte */
+    const ball = (x, y, r) => {
+      ell(c, x, y, r, r * .93);
+      c.fillStyle = RG(c, x - r * .38, y - r * .42, r * .04, x, y, r * 1.04, [[0, '#ffffff'], [.42, '#fefbf4'], [.78, '#f0e6cf'], [1, '#d3bf95']]); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.95)'; ell(c, x - r * .38, y - r * .38, r * .3, r * .17, -.6); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.4)'; ell(c, x + r * .42, y + r * .52, r * .22, r * .08, -.5); c.fill();
+    };
+    SH(c, k, () => { ell(c, -8, 8, 32, 30); c.fillStyle = '#efe4cc'; c.fill(); ell(c, 23, -18, 18, 17); c.fill(); });
+    ball(23, -18, 18); ball(-8, 8, 32);
+    c.strokeStyle = 'rgba(176,150,104,.3)'; c.lineWidth = 1.4; c.lineCap = 'round'; c.beginPath(); c.arc(-8, 8, 22, -2.5, -1.3); c.stroke();
+  },
+  basil(c, k) {
+    const leaf = (rot, s, dx, dy) => { c.save(); c.translate(dx, dy); c.rotate(rot); c.scale(s, s); c.beginPath(); c.moveTo(0, 42); c.bezierCurveTo(31, 24, 29, -20, 0, -44); c.bezierCurveTo(-29, -20, -31, 24, 0, 42); c.closePath(); };
+    SH(c, k, () => { leaf(.8, .7, 17, 6); c.fillStyle = '#2f7a2b'; c.fill(); c.restore(); leaf(-.42, 1, -6, 0); c.fill(); c.restore(); });
+    for (const [r, s, dx, dy, dk] of [[.8, .7, 17, 6, 1], [-.42, 1, -6, 0, 0]]) {
+      leaf(r, s, dx, dy);
+      c.fillStyle = LG(c, -22, -40, 22, 42, dk ? [[0, '#6cbd4b'], [.55, '#3a8a31'], [1, '#1b5219']] : [[0, '#8fdc63'], [.5, '#47a23b'], [1, '#1f5e1d']]); c.fill();
+      c.lineCap = 'round'; c.strokeStyle = 'rgba(210,255,180,.55)'; c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(0, 40); c.quadraticCurveTo(2.5, 0, 0, -40); c.stroke();
+      c.lineWidth = 1.4; c.strokeStyle = 'rgba(210,255,180,.32)';
+      for (const y of [-22, -6, 10, 24]) for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(1, y + 7); c.quadraticCurveTo(sd * 11, y + 2, sd * 17, y - 7); c.stroke(); }
+      c.fillStyle = 'rgba(255,255,255,.17)'; ell(c, -9, -10, 6, 17, .2); c.fill();
+      c.restore();
+    }
+    c.strokeStyle = '#3b7a2a'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(-14, 36); c.quadraticCurveTo(-18, 44, -24, 46); c.stroke();
+  },
+  parm(c, k) {
+    const P = () => { c.beginPath(); c.moveTo(-44, 24); c.quadraticCurveTo(-46, 30, -38, 31); c.lineTo(38, 33); c.quadraticCurveTo(46, 33, 44, 25); c.lineTo(10, -34); c.quadraticCurveTo(4, -42, -2, -34); c.closePath(); };
+    SH(c, k, () => { P(); c.fillStyle = '#e8cd8c'; c.fill(); });
+    P(); c.fillStyle = LG(c, -30, -34, 30, 34, [[0, '#fff6dc'], [.5, '#f5dfa8'], [1, '#e2bd76']]); c.fill();
+    c.save(); P(); c.clip();
+    c.fillStyle = LG(c, 0, 22, 0, 36, [[0, '#d9a54c'], [1, '#9c6a1e']]); c.beginPath(); c.moveTo(-48, 23); c.lineTo(48, 25); c.lineTo(48, 40); c.lineTo(-48, 40); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.moveTo(-2, -34); c.lineTo(10, -34); c.lineTo(-30, 22); c.lineTo(-40, 22); c.closePath(); c.fill();
+    const r = srng(11); for (let i = 0; i < 26; i++) { const x = rand2(r, -30, 34), y = rand2(r, -20, 18); if (Math.abs(x - 4) > (y + 36) * .62) continue; c.fillStyle = i % 3 ? 'rgba(255,252,240,.85)' : 'rgba(196,150,70,.45)'; ell(c, x, y, 1.1 + r() * 1.3, .9 + r(), r() * 3); c.fill(); }
+    c.restore();
+    c.strokeStyle = 'rgba(150,105,40,.35)'; c.lineWidth = 1.2; P(); c.stroke();
+  },
+  mush(c, k) {
+    const P = () => { c.beginPath(); c.moveTo(-43, 3); c.bezierCurveTo(-43, -30, -21, -41, 0, -41); c.bezierCurveTo(21, -41, 43, -30, 43, 3); c.bezierCurveTo(32, 8, 20, 4, 14, 7); c.bezierCurveTo(12, 19, 16, 31, 20, 39); c.bezierCurveTo(6, 43, -6, 43, -20, 39); c.bezierCurveTo(-16, 31, -12, 19, -14, 7); c.bezierCurveTo(-20, 4, -32, 8, -43, 3); c.closePath(); };
+    SH(c, k, () => { P(); c.fillStyle = '#e6d3ae'; c.fill(); });
+    P(); c.fillStyle = RG(c, -12, -14, 4, 0, 0, 52, [[0, '#fdf7e9'], [.6, '#efe0c3'], [1, '#d5b98d']]); c.fill();
+    c.save(); P(); c.clip();
+    c.fillStyle = 'rgba(150,108,62,.32)'; c.beginPath(); c.moveTo(-44, 0); c.bezierCurveTo(-30, 10, -18, 6, -13, 9); c.lineTo(13, 9); c.bezierCurveTo(18, 6, 30, 10, 44, 0); c.lineTo(44, -4); c.bezierCurveTo(30, 3, 16, 1, 0, 2); c.bezierCurveTo(-16, 1, -30, 3, -44, -4); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(120,80,40,.16)'; c.fillRect(-20, 8, 9, 34);
+    c.restore();
+    c.beginPath(); c.moveTo(-41, 1); c.bezierCurveTo(-41, -28, -20, -39, 0, -39); c.bezierCurveTo(20, -39, 41, -28, 41, 1);
+    c.strokeStyle = LG(c, -40, -40, 40, 0, [[0, '#b77b4a'], [1, '#6f4223']]); c.lineWidth = 6.5; c.lineCap = 'round'; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.5)'; ell(c, -16, -22, 9, 4.5, -.5); c.fill();
+  },
+  pine(c, k) {
+    const nut = (x, y, rot, s) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.beginPath(); c.moveTo(0, -23); c.bezierCurveTo(13, -18, 12, 15, 0, 23); c.bezierCurveTo(-12, 15, -13, -18, 0, -23); c.closePath(); };
+    const arr = [[-17, 7, -.55, 1], [15, 5, .6, 1], [-1, -9, .05, 1.06]];
+    SH(c, k, () => { for (const a of arr) { nut(...a); c.fillStyle = '#e6cf9c'; c.fill(); c.restore(); } });
+    for (const a of arr) {
+      nut(...a);
+      c.fillStyle = RG(c, -4, -8, 1, 0, 0, 25, [[0, '#fffaea'], [.55, '#f1ddb0'], [1, '#d3b17a']]); c.fill();
+      c.fillStyle = 'rgba(190,140,70,.55)'; ell(c, 0, -18, 3.5, 4); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.55)'; ell(c, -4, -4, 2.6, 9, .1); c.fill();
+      c.restore();
+    }
+  },
+  spia(c, k) {
+    SH(c, k, () => { ell(c, 0, 0, 39, 39); c.fillStyle = '#a62a17'; c.fill(); });
+    ell(c, 0, 0, 39, 39); c.fillStyle = RG(c, -12, -12, 3, 0, 0, 41, [[0, '#ea6244'], [.5, '#c63d24'], [.85, '#a12815'], [1, '#7c1b0d']]); c.fill();
+    c.lineWidth = 3; c.strokeStyle = 'rgba(92,18,8,.8)'; ell(c, 0, 0, 37.5, 37.5); c.stroke();
+    const r = srng(5);
+    for (let i = 0; i < 15; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 29; c.fillStyle = 'rgba(250,216,204,.92)'; blob(c, Math.cos(a) * d, Math.sin(a) * d, 2.6 + r() * 2.6, 2.2 + r() * 2, .3, 6, r, r() * 3); c.fill(); }
+    for (let i = 0; i < 12; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 30; c.fillStyle = 'rgba(60,10,4,.55)'; ell(c, Math.cos(a) * d, Math.sin(a) * d, 1.2, 1.2); c.fill(); }
+    c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, 30, Math.PI * 1.08, Math.PI * 1.45); c.stroke();
+  },
+  chilli(c, k) {
+    const P = () => { c.beginPath(); c.moveTo(-27, -25); c.bezierCurveTo(6, -35, 42, -10, 36, 36); c.bezierCurveTo(26, 10, 4, -5, -31, -8); c.bezierCurveTo(-36, -12, -33, -23, -27, -25); c.closePath(); };
+    SH(c, k, () => { P(); c.fillStyle = '#b8260f'; c.fill(); });
+    P(); c.fillStyle = LG(c, -22, -30, 32, 32, [[0, '#ff7d4c'], [.45, '#e2361a'], [1, '#8c160a']]); c.fill();
+    c.strokeStyle = 'rgba(255,225,205,.6)'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(-20, -25); c.bezierCurveTo(4, -30, 28, -14, 31, 14); c.stroke();
+    c.fillStyle = LG(c, -40, -28, -22, -10, [[0, '#7cc04a'], [1, '#2f6e24']]); ell(c, -29, -16, 10, 7.5, -.7); c.fill();
+    c.strokeStyle = '#4b8a2a'; c.lineWidth = 5; c.beginPath(); c.moveTo(-33, -21); c.quadraticCurveTo(-42, -32, -34, -42); c.stroke();
+  },
+  mort(c, k) {
+    SH(c, k, () => { ell(c, 0, 0, 41, 41); c.fillStyle = '#e8a9a2'; c.fill(); });
+    ell(c, 0, 0, 41, 41); c.fillStyle = RG(c, -14, -14, 4, 0, 0, 43, [[0, '#ffe8e3'], [.6, '#f6c3bc'], [1, '#df9890']]); c.fill();
+    c.lineWidth = 2.5; c.strokeStyle = 'rgba(196,112,102,.7)'; ell(c, 0, 0, 40, 40); c.stroke();
+    const r = srng(9);
+    for (let i = 0; i < 10; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 30, s = 2.6 + r() * 2.8; c.save(); c.translate(Math.cos(a) * d, Math.sin(a) * d); c.rotate(r() * 3); rrect(c, -s, -s, s * 2, s * 2, 1.6); c.fillStyle = 'rgba(255,249,246,.95)'; c.fill(); c.restore(); }
+    for (let i = 0; i < 7; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 30; c.fillStyle = '#93b047'; blob(c, Math.cos(a) * d, Math.sin(a) * d, 2.4, 2, .3, 6, r, 0); c.fill(); }
+    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, 32, Math.PI * 1.1, Math.PI * 1.45); c.stroke();
+  },
+  pist(c, k) {
+    c.save(); c.rotate(-.5);
+    SH(c, k, () => { ell(c, 0, 0, 26, 37); c.fillStyle = '#d4bd8f'; c.fill(); });
+    ell(c, 3, 0, 16, 30); c.fillStyle = RG(c, -2, -10, 1, 3, 0, 32, [[0, '#cfe07a'], [.6, '#93b442'], [1, '#5f7d24']]); c.fill();
+    c.fillStyle = 'rgba(138,58,88,.55)'; ell(c, 9, -9, 7, 13, .2); c.fill(); ell(c, 6, 14, 5, 8, -.2); c.fill();
+    c.beginPath(); c.moveTo(0, -37); c.bezierCurveTo(-36, -34, -36, 34, 0, 37); c.bezierCurveTo(-11, 20, -11, -20, 0, -37); c.closePath();
+    c.fillStyle = RG(c, -16, -10, 2, -10, 0, 34, [[0, '#fbf1db'], [.6, '#e7d3a8'], [1, '#bfa16b']]); c.fill();
+    c.beginPath(); c.moveTo(12, -34); c.bezierCurveTo(34, -24, 34, 24, 12, 34); c.bezierCurveTo(20, 18, 21, -18, 12, -34); c.closePath();
+    c.fillStyle = RG(c, 22, -8, 1, 20, 0, 24, [[0, '#f4e6c6'], [1, '#c2a46e']]); c.fill();
+    c.strokeStyle = 'rgba(130,100,60,.45)'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(0, -37); c.bezierCurveTo(-11, -20, -11, 20, 0, 37); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.5)'; ell(c, -20, -8, 3.5, 11, .1); c.fill();
+    c.restore();
+  },
+  angus(c, k) {
+    /* κομμάτι Black Angus (σαν rib eye): κόκκινο κρέας, λευκό λίπος γύρω-γύρω, μαρμάρωμα */
+    const P = () => { c.beginPath(); c.moveTo(-39, -4); c.bezierCurveTo(-41, -30, -8, -41, 15, -33); c.bezierCurveTo(39, -25, 45, 3, 35, 21); c.bezierCurveTo(25, 39, -6, 41, -23, 31); c.bezierCurveTo(-35, 23, -38, 11, -39, -4); c.closePath(); };
+    SH(c, k, () => { P(); c.fillStyle = '#efe1cf'; c.fill(); });
+    P(); c.fillStyle = RG(c, -14, -18, 2, 0, 0, 46, [[0, '#fffaf2'], [.7, '#f3e4cf'], [1, '#dcc3a3']]); c.fill();
+    c.save(); c.translate(1, 3); c.scale(.82, .8);
+    P(); c.fillStyle = RG(c, -10, -12, 2, 0, 0, 46, [[0, '#e6604f'], [.55, '#c23b30'], [1, '#86211a']]); c.fill();
+    c.strokeStyle = 'rgba(255,232,222,.6)'; c.lineWidth = 2.2; c.lineCap = 'round';
+    for (const s of [[-24, -8, -8, -16, 8, -6], [-16, 12, 0, 4, 18, 14], [2, -26, 10, -14, 24, -18], [-30, 6, -22, 0, -12, 6], [6, 0, 16, -4, 26, 4]]) { c.beginPath(); c.moveTo(s[0], s[1]); c.quadraticCurveTo(s[2], s[3], s[4], s[5]); c.stroke(); }
+    ell(c, -2, -2, 9, 7, .3); c.fillStyle = 'rgba(255,236,226,.55)'; c.fill();
+    c.restore();
+    c.strokeStyle = 'rgba(170,130,95,.45)'; c.lineWidth = 1.2; P(); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.28)'; ell(c, -15, -17, 11, 5, -.45); c.fill();
+  },
+  panc(c, k) {
+    c.save(); c.rotate(-.32);
+    const edge = (y0, amp, rev) => { const pts = []; for (let x = -44; x <= 44; x += 4) pts.push([x, y0 + Math.sin(x * .12 + .6) * amp]); return rev ? pts.reverse() : pts; };
+    const P = () => { const a = edge(-15, 6), b = edge(15, 6, 1); c.beginPath(); c.moveTo(a[0][0], a[0][1]); for (const p of a) c.lineTo(p[0], p[1]); for (const p of b) c.lineTo(p[0], p[1]); c.closePath(); };
+    SH(c, k, () => { P(); c.fillStyle = '#c4524e'; c.fill(); });
+    P(); c.fillStyle = LG(c, 0, -18, 0, 18, [[0, '#f29a92'], [.5, '#d35d59'], [1, '#a23a38']]); c.fill();
+    c.save(); P(); c.clip(); c.lineCap = 'round';
+    for (const [y, w, a] of [[-5, 5, .92], [7, 4, .85], [-12, 2, .55]]) { const e = edge(y, 6); c.beginPath(); c.moveTo(e[0][0], e[0][1]); for (const p of e) c.lineTo(p[0], p[1]); c.strokeStyle = `rgba(255,242,234,${a})`; c.lineWidth = w; c.stroke(); }
+    c.restore();
+    c.strokeStyle = 'rgba(120,30,30,.35)'; c.lineWidth = 1.2; P(); c.stroke();
+    c.restore();
+  },
+  anan(c, k) {
+    for (let i = 0; i < 5; i++) {
+      const a = -1.05 + i * .52, len = i === 2 ? 30 : i % 2 ? 26 : 21;
+      c.save(); c.translate(0, -16); c.rotate(a);
+      c.beginPath(); c.moveTo(-4.5, 0); c.quadraticCurveTo(-3, -len * .6, 0, -len); c.quadraticCurveTo(3, -len * .6, 4.5, 0); c.closePath();
+      c.fillStyle = LG(c, 0, 0, 0, -len, [[0, '#2f6e24'], [1, '#86c94f']]); c.fill(); c.restore();
+    }
+    SH(c, k, () => { ell(c, 0, 12, 25, 31); c.fillStyle = '#e3a51e'; c.fill(); });
+    ell(c, 0, 12, 25, 31); c.fillStyle = RG(c, -9, 0, 2, 0, 12, 34, [[0, '#fff5a8'], [.4, '#ffd842'], [.8, '#f4b11a'], [1, '#d88a0b']]); c.fill();
+    c.save(); ell(c, 0, 12, 25, 31); c.clip();
+    c.strokeStyle = 'rgba(165,92,8,.55)'; c.lineWidth = 1.6;
+    for (let i = -60; i <= 60; i += 11) { c.beginPath(); c.moveTo(i - 30, -20); c.lineTo(i + 30, 46); c.stroke(); c.beginPath(); c.moveTo(i + 30, -20); c.lineTo(i - 30, 46); c.stroke(); }
+    c.fillStyle = 'rgba(120,62,2,.55)';
+    for (let x = -22; x <= 22; x += 11) for (let y = -12; y <= 40; y += 11) { ell(c, x + ((y / 11) % 2 ? 5.5 : 0), y, 1.3, 1.3); c.fill(); }
+    c.restore();
+    c.fillStyle = 'rgba(255,255,255,.35)'; ell(c, -11, 2, 5, 12, .25); c.fill();
+  },
+  honey(c, k) {
+    c.save(); c.rotate(.62);
+    SH(c, k, () => { rrect(c, -4.5, -48, 9, 48, 4.5); c.fillStyle = '#9a6430'; c.fill(); ell(c, 0, 16, 17, 21); c.fill(); });
+    rrect(c, -4.5, -48, 9, 48, 4.5); c.fillStyle = LG(c, -4.5, 0, 4.5, 0, [[0, '#8a5526'], [.45, '#e0ad72'], [1, '#8a5526']]); c.fill();
+    ell(c, 0, -48, 6, 6); c.fillStyle = RG(c, -2, -50, 1, 0, -48, 7, [[0, '#f0c48a'], [1, '#93602c']]); c.fill();
+    ell(c, 0, 16, 17, 21); c.fillStyle = RG(c, -6, 6, 2, 0, 16, 23, [[0, '#ffe79a'], [.5, '#f0ac34'], [1, '#b8640e']]); c.fill();
+    c.strokeStyle = 'rgba(150,80,10,.6)'; c.lineWidth = 2; for (const y of [4, 12, 20, 28]) { c.beginPath(); c.ellipse(0, y, 15.5 * Math.sqrt(Math.max(.1, 1 - Math.pow((y - 16) / 21, 2))), 3, 0, 0, Math.PI); c.stroke(); }
+    c.beginPath(); c.moveTo(-5, 34); c.quadraticCurveTo(-1, 44, 0, 50); c.quadraticCurveTo(6, 44, 5, 34); c.closePath(); c.fillStyle = '#e9a12b'; c.fill();
+    ell(c, 0, 50, 4.6, 5.2); c.fillStyle = RG(c, -1.5, 48.5, .5, 0, 50, 6, [[0, '#ffe7a0'], [1, '#d07f12']]); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.6)'; ell(c, -7, 8, 3, 7, .1); c.fill();
+    c.restore();
+  },
+  masc(c, k) { dollop(c, k, ['#ffffff', '#f8efdd', '#e4d2ad', 'rgba(190,165,120,.38)', 'rgba(255,255,255,.85)']); },
+  nut(c, k) {
+    /* βάζο κρέμας φουντουκιού (γενικό, χωρίς λογότυπο) */
+    const J = () => rrect(c, -27, -22, 54, 64, 14);
+    SH(c, k, () => { J(); c.fillStyle = '#3a1a0a'; c.fill(); rrect(c, -29, -36, 58, 17, 6); c.fill(); });
+    J(); c.fillStyle = LG(c, -27, 0, 27, 0, [[0, '#2b1206'], [.25, '#6a3518'], [.45, '#8f4f27'], [.7, '#5a2c12'], [1, '#26100a']]); c.fill();
+    c.save(); J(); c.clip();
+    c.fillStyle = 'rgba(255,251,243,.96)'; c.fillRect(-28, 1, 56, 25);
+    c.fillStyle = '#c9a44d'; c.fillRect(-28, 1, 56, 2.2); c.fillRect(-28, 23.8, 56, 2.2);
+    ell(c, 0, 15.5, 7, 6.5); c.fillStyle = RG(c, -2, 12.5, 1, 0, 15.5, 8, [[0, '#c98a50'], [1, '#7a431c']]); c.fill();
+    c.fillStyle = '#6a8a34'; c.beginPath(); c.moveTo(-7.5, 10.5); c.quadraticCurveTo(0, 4.5, 7.5, 10.5); c.quadraticCurveTo(0, 8.5, -7.5, 10.5); c.fill();
+    c.restore();
+    rrect(c, -29, -36, 58, 17, 6); c.fillStyle = LG(c, -29, 0, 29, 0, [[0, '#cdc7bd'], [.35, '#ffffff'], [.7, '#f2eee7'], [1, '#b9b3a9']]); c.fill();
+    c.strokeStyle = 'rgba(0,0,0,.1)'; c.lineWidth = 1; for (let x = -24; x <= 24; x += 4) { c.beginPath(); c.moveTo(x, -34); c.lineTo(x, -21); c.stroke(); }
+    c.fillStyle = 'rgba(255,255,255,.26)'; rrect(c, -21, -17, 5, 52, 2.5); c.fill();
+  },
+  ketchup(c, k) {
+    const P = () => { c.beginPath(); c.moveTo(-21, 30); c.lineTo(-21, -10); c.quadraticCurveTo(-21, -26, -11, -27); c.lineTo(11, -27); c.quadraticCurveTo(21, -26, 21, -10); c.lineTo(21, 30); c.quadraticCurveTo(21, 42, 9, 42); c.lineTo(-9, 42); c.quadraticCurveTo(-21, 42, -21, 30); c.closePath(); };
+    SH(c, k, () => { P(); c.fillStyle = '#c0221a'; c.fill(); });
+    P(); c.fillStyle = LG(c, -21, 0, 21, 0, [[0, '#8e130c'], [.2, '#e8382a'], [.42, '#ff5d48'], [.7, '#d0241a'], [1, '#7e100a']]); c.fill();
+    c.save(); P(); c.clip(); c.fillStyle = 'rgba(255,250,244,.94)'; c.fillRect(-22, 2, 44, 21);
+    ell(c, 0, 12.5, 6, 5.5); c.fillStyle = '#e0372a'; c.fill(); c.fillStyle = '#3f8a2c'; c.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * TAU / 5; c.lineTo(Math.cos(a) * 4, 8 + Math.sin(a) * 2.2); c.lineTo(Math.cos(a + .6) * 1.5, 8 + Math.sin(a + .6) * 1); } c.closePath(); c.fill();
+    c.restore();
+    rrect(c, -14, -38, 28, 13, 4); c.fillStyle = LG(c, -14, 0, 14, 0, [[0, '#cfcfcf'], [.4, '#ffffff'], [1, '#bdbdbd']]); c.fill();
+    c.beginPath(); c.moveTo(-6, -38); c.lineTo(6, -38); c.lineTo(3, -51); c.lineTo(-3, -51); c.closePath(); c.fillStyle = '#f1f1f1'; c.fill();
+    ell(c, 0, -51.5, 2.6, 1.6); c.fillStyle = '#c0221a'; c.fill();
+    c.fillStyle = 'rgba(255,255,255,.38)'; rrect(c, -15, -20, 5, 46, 2.5); c.fill();
+  },
+  ember(c, k) {
+    const r = srng(3), pts = []; for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + (r() - .5) * .4, d = 27 + r() * 11; pts.push([Math.cos(a) * d, Math.sin(a) * d * .88]); }
+    const P = () => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
+    c.lineJoin = 'round';
+    SH(c, k, () => { P(); c.fillStyle = '#1a1411'; c.fill(); });
+    P(); c.fillStyle = RG(c, -9, -11, 2, 0, 0, 42, [[0, '#4a3a30'], [.55, '#2a201a'], [1, '#110c09']]); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.08)'; c.lineWidth = 2; P(); c.stroke();
+    c.save(); P(); c.clip(); c.globalCompositeOperation = 'lighter';
+    c.fillStyle = RG(c, 4, 6, 1, 4, 6, 30, [[0, 'rgba(255,140,40,.55)'], [1, 'rgba(255,90,10,0)']]); c.fillRect(-50, -50, 100, 100);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    for (const [w, col] of [[6, 'rgba(255,80,10,.35)'], [2.4, '#ff9a3a'], [1, '#ffe2a0']]) {
+      c.strokeStyle = col; c.lineWidth = w; c.beginPath();
+      c.moveTo(-22, -8); c.lineTo(-6, 0); c.lineTo(2, 15); c.lineTo(16, 20);
+      c.moveTo(-6, 0); c.lineTo(10, -12); c.lineTo(22, -8);
+      c.moveTo(2, 15); c.lineTo(-7, 26); c.stroke();
+    }
+    c.restore();
+  }
+};
+function rand2(r, a, b) { return a + r() * (b - a); }
+const SPR = {}, SPR_BOX = 58; /* virtual px που καλύπτει ο καμβάς κάθε ζωγραφιάς */
+function spriteCanvas(t, P) { const cvs = document.createElement('canvas'); cvs.width = cvs.height = P; const c = cvs.getContext('2d'); const k = P / 110; c.translate(P / 2, P / 2); c.scale(k, k); DRAW[t](c, k); return cvs; }
+function buildSprites() { const P = Math.max(48, Math.round(SPR_BOX * PX)); for (const t in DRAW) SPR[t] = spriteCanvas(t, P); }
+/* sz = πόσο φαίνεται το υλικό (virtual px). Ο καμβάς είναι 110 μονάδες, το σχήμα ~92 */
+function sprite(c, t, x, y, sz, rot, a) {
+  const cvs = SPR[t]; if (!cvs) return; const d = sz * 1.2;
+  c.save(); c.translate(x, y); if (rot) c.rotate(rot); if (a != null && a < 1) c.globalAlpha *= a; c.drawImage(cvs, -d / 2, -d / 2, d, d); c.restore();
+}
+
+/* ===================== Πίτσα (ζύμη, σάλτσα, κόρα, ψήσιμο) ===================== */
+const DOUGH_C = [[0, '#f8ecd4'], [.5, '#f6e0b6'], [.76, '#f2d29b'], [.9, '#c99a5c'], [1, '#5e3a1d']];
+const DOUGH_E = [[0, '#e8d0a4'], [.5, '#e9c48a'], [.76, '#dfa760'], [.9, '#a8703a'], [1, '#2e1a0c']];
+const RIM_HI  = [[0, '#f9ebcc'], [.45, '#f6daa2'], [.76, '#efc07a'], [.9, '#a6652e'], [1, '#3a1e0c']];
+const RIM_MID = [[0, '#ecd3a5'], [.45, '#e6bd7e'], [.76, '#d58f48'], [.9, '#7c4318'], [1, '#26120a']];
+const RIM_LO  = [[0, '#d8b680'], [.45, '#c9965a'], [.76, '#9a5623'], [.9, '#4e260d'], [1, '#150904']];
+function makePizza(rec) {
+  const r = srng((Math.random() * 1e9) | 0), ph = [r() * TAU, r() * TAU, r() * TAU];
+  const spots = []; for (let i = 0; i < 18; i++) spots.push({ a: (i + r() * .7) / 18 * TAU, d: .86 + r() * .1, s: .02 + r() * .03, n: 1 + ((r() * 3) | 0), o: r() * 9 });
+  const bub = []; for (let i = 0; i < 10; i++) bub.push({ a: (i + r() * .5) / 10 * TAU, w: .1 + r() * .07, h: .05 + r() * .025 });
+  const flour = []; for (let i = 0; i < 26; i++) flour.push({ a: r() * TAU, d: .8 + r() * .2, s: .006 + r() * .008 });
+  const specks = []; for (let i = 0; i < 34; i++) { const a = r() * TAU, d = Math.sqrt(r()) * .72; specks.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, s: .012 + r() * .022, dark: r() < .6 }); }
+  const sph = [r() * TAU, r() * TAU];
+  return { rec, base: rec.base, tops: [], bake: 0, spread: 0, ph, spots, bub, flour, specks, sph };
+}
+function saucePath(c, p, r) { c.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * TAU, w = r * (pzW(p, a) + .018 * Math.sin(7 * a + p.sph[0]) + .012 * Math.sin(12 * a + p.sph[1])); i ? c.lineTo(Math.cos(a) * w, Math.sin(a) * w) : c.moveTo(Math.cos(a) * w, Math.sin(a) * w); } c.closePath(); }
+const pzW = (p, a) => 1 + .013 * Math.sin(3 * a + p.ph[0]) + .008 * Math.sin(5 * a + p.ph[1]) + .005 * Math.sin(9 * a + p.ph[2]);
+function pzPath(c, p, r) { c.beginPath(); for (let i = 0; i <= 56; i++) { const a = i / 56 * TAU, w = r * pzW(p, a); i ? c.lineTo(Math.cos(a) * w, Math.sin(a) * w) : c.moveTo(Math.cos(a) * w, Math.sin(a) * w); } c.closePath(); }
+function drawPizza(c, p, x, y, R, sy, shadow) {
+  const b = clamp(p.bake, 0, 1);
+  c.save(); c.translate(x, y); c.scale(1, sy || 1);
+  if (shadow) { c.fillStyle = RG(c, 3, 6, R * .2, 3, 6, R * 1.16, [[0, 'rgba(0,0,0,.5)'], [.75, 'rgba(0,0,0,.32)'], [1, 'rgba(0,0,0,0)']]); ell(c, 3, 6, R * 1.16, R * 1.16); c.fill(); }
+  /* ζύμη */
+  pzPath(c, p, R * 1.01);
+  c.fillStyle = RG(c, -R * .25, -R * .3, R * .05, 0, 0, R, [[0, ramp(DOUGH_C, b)], [1, ramp(DOUGH_E, b)]]); c.fill();
+  /* σάλτσα: απλώνει όταν έρχεται νέα πίτσα */
+  if (p.base !== 'none' && p.spread > 0) {
+    const S = SAUCE[p.base], sp = eOut(p.spread), sr = R * .8 * sp, dk = sstep(.6, 1, b) * .5;
+    /* απαλό «χείλος» εκεί που η σάλτσα σβήνει στη ζύμη */
+    saucePath(c, p, sr * 1.03); c.fillStyle = mix(S[2], ramp(DOUGH_E, b), .55); c.globalAlpha = .55; c.fill(); c.globalAlpha = 1;
+    saucePath(c, p, sr);
+    c.fillStyle = RG(c, -sr * .25, -sr * .3, sr * .05, 0, 0, sr, [[0, mix(S[0], '#5a2a10', dk)], [.7, mix(S[1], '#4a200b', dk)], [1, mix(S[2], '#3a1808', dk)]]); c.fill();
+    /* υφή: κομματάκια ντομάτας/βασιλικού και λίγο λάδι */
+    if (p.base !== 'white' && p.base !== 'cream') for (const s of p.specks) {
+      if (Math.hypot(s.x, s.y) * R > sr * .95) continue;
+      c.fillStyle = s.dark ? (p.base === 'pesto' ? 'rgba(30,70,14,.4)' : 'rgba(120,22,8,.35)') : (p.base === 'pesto' ? 'rgba(220,240,150,.28)' : 'rgba(255,170,130,.28)');
+      ell(c, s.x * R, s.y * R, R * s.s, R * s.s * .8); c.fill();
+    } else for (const s of p.specks) {
+      if (Math.hypot(s.x, s.y) * R > sr * .95 || !s.dark) continue;
+      c.fillStyle = 'rgba(200,160,90,.22)'; ell(c, s.x * R, s.y * R, R * s.s * .8, R * s.s * .6); c.fill();
+    }
+  }
+  /* υλικά */
+  for (const t of p.tops) drawTop(c, t, R, b);
+  /* κόρα (cornicione) */
+  pzPath(c, p, R * .885);
+  c.lineWidth = R * .23; c.lineJoin = 'round';
+  c.strokeStyle = RG(c, 0, 0, R * .77, 0, 0, R, [[0, ramp(RIM_LO, b)], [.28, ramp(RIM_MID, b)], [.52, ramp(RIM_HI, b)], [.8, ramp(RIM_MID, b)], [1, ramp(RIM_LO, b)]]); c.stroke();
+  c.strokeStyle = LG(c, -R, -R, R, R, [[0, 'rgba(255,246,222,.32)'], [.48, 'rgba(255,246,222,0)'], [.52, 'rgba(60,24,6,0)'], [1, 'rgba(60,24,6,.34)']]); c.stroke();
+  /* φουσκάλες κόρας */
+  const ba = .25 + sstep(.2, .7, b) * .55;
+  for (const u of p.bub) { const w = R * .885 * pzW(p, u.a); c.fillStyle = `rgba(255,236,196,${ba * .55})`; ell(c, Math.cos(u.a) * w, Math.sin(u.a) * w, R * u.w, R * u.h, u.a + Math.PI / 2); c.fill(); }
+  /* αλεύρι πάνω στην ωμή κόρα */
+  if (b < .5) { c.fillStyle = `rgba(255,252,242,${(1 - b * 2) * .7})`; for (const f of p.flour) { const w = R * f.d * pzW(p, f.a); ell(c, Math.cos(f.a) * w, Math.sin(f.a) * w, R * f.s, R * f.s); c.fill(); } }
+  /* «λεοπάρδαλη»: καψαλίσματα στο ψήσιμο */
+  const la = sstep(.42, .8, b);
+  if (la > 0) for (const s of p.spots) {
+    const w = R * s.d * pzW(p, s.a), sx = Math.cos(s.a) * w, sy2 = Math.sin(s.a) * w;
+    c.fillStyle = `rgba(90,42,13,${la * .35})`; ell(c, sx, sy2, R * s.s * 2.6, R * s.s * 1.7, s.a + Math.PI / 2); c.fill();
+    c.fillStyle = `rgba(24,9,2,${la * .85})`;
+    for (let j = 0; j < s.n; j++) { const o = (j - (s.n - 1) / 2) * .045; const w2 = R * (s.d + ((j * 7 + s.o) % 3 - 1) * .025) * pzW(p, s.a + o); ell(c, Math.cos(s.a + o) * w2, Math.sin(s.a + o) * w2, R * s.s, R * s.s * .75, s.a); c.fill(); }
+  }
+  /* κάηκε */
+  if (b > .86) { c.globalAlpha = sstep(.86, 1, b) * .55; pzPath(c, p, R * 1.015); c.fillStyle = '#160903'; c.fill(); c.globalAlpha = 1; }
+  c.restore();
+}
+/* βάζο, κουτάλα μελιού και ολόκληρος ανανάς δεν «κάθονται» έτσι στην πίτσα: εκεί γίνονται κρέμα, μέλι και κομματάκια */
+function drawSpecialTop(c, t, x, y, sz) {
+  const r = srng(t.seed);
+  c.save(); c.translate(x, y); c.rotate(t.rot);
+  if (t.type === 'nut') {
+    blob(c, 0, 0, sz * .5, sz * .42, .25, 9, r, 0);
+    c.fillStyle = RG(c, -sz * .15, -sz * .15, 1, 0, 0, sz * .55, [[0, '#8f532f'], [.6, '#5a2c14'], [1, '#3a1a08']]); c.fill();
+    c.fillStyle = 'rgba(255,230,200,.4)'; ell(c, -sz * .14, -sz * .12, sz * .15, sz * .06, -.5); c.fill();
+  } else if (t.type === 'honey') {
+    c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
+    for (let i = 0; i <= 6; i++) { const px = -sz * .58 + i * sz * .19, py = (i % 2 ? -1 : 1) * sz * .2 + (r() - .5) * sz * .1; i ? c.lineTo(px, py) : c.moveTo(px, py); }
+    c.strokeStyle = 'rgba(120,60,6,.35)'; c.lineWidth = sz * .14; c.stroke();
+    c.strokeStyle = '#eaa22c'; c.lineWidth = sz * .1; c.stroke();
+    c.strokeStyle = 'rgba(255,240,180,.7)'; c.lineWidth = sz * .035; c.stroke();
+  } else if (t.type === 'anan') {
+    for (let i = 0; i < 3; i++) {
+      const a = i / 3 * TAU + r(), d = sz * .22; c.save(); c.translate(Math.cos(a) * d, Math.sin(a) * d); c.rotate(r() * 3);
+      rrect(c, -sz * .17, -sz * .13, sz * .34, sz * .26, sz * .07); c.fillStyle = LG(c, -sz * .17, -sz * .13, sz * .17, sz * .13, [[0, '#fff2a6'], [.5, '#ffd23f'], [1, '#e29a0c']]); c.fill();
+      c.restore();
+    }
+  }
+  c.restore();
+}
+function drawTop(c, t, R, b) {
+  const x = t.x * R, y = t.y * R, sz = R * .47 * t.s;
+  if (t.type === 'nut' || t.type === 'honey' || t.type === 'anan') { drawSpecialTop(c, t, x, y, sz); return; }
+  if (t.type === 'mozz') {
+    const m = sstep(.1, .45, b);
+    if (m < 1) sprite(c, 'mozz', x, y, sz * .9, t.rot, 1 - m);
+    if (m > 0) {
+      c.save(); c.translate(x, y); c.globalAlpha *= m; const r = srng(t.seed), rad = sz * .5 * (.85 + .45 * m);
+      blob(c, 0, 0, rad, rad * .9, .22, 8, r, t.rot);
+      c.fillStyle = RG(c, -rad * .25, -rad * .3, 1, 0, 0, rad * 1.05, [[0, '#fffdf6'], [.55, '#fbf1da'], [.85, '#f1dcae'], [1, 'rgba(230,190,120,.65)']]); c.fill();
+      const sp = sstep(.45, .85, b); if (sp > 0) { c.globalAlpha *= sp * .8; c.fillStyle = '#c98a44'; for (let i = 0; i < 3; i++) { const a = r() * TAU, d = r() * rad * .5; ell(c, Math.cos(a) * d, Math.sin(a) * d, rad * (.12 + r() * .12), rad * (.08 + r() * .08), r() * 3); c.fill(); } }
+      c.restore();
+    }
+    return;
+  }
+  sprite(c, t.type, x, y, sz, t.rot, 1);
+  if (b > .5) { c.save(); c.globalAlpha = sstep(.82, 1, b) * .5; c.fillStyle = '#1a0a03'; ell(c, x, y, sz * .42, sz * .42); c.fill(); c.restore(); }
+}
+/* θέση νέου υλικού πάνω στην πίτσα: όσο πιο μακριά από τα υπόλοιπα */
+function placeTop(p) {
+  let best = null, bd = -1;
+  for (let i = 0; i < 14; i++) {
+    const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * .6, x = Math.cos(a) * d, y = Math.sin(a) * d;
+    let md = 9; for (const t of p.tops) md = Math.min(md, Math.hypot(t.x - x, t.y - y));
+    if (md > bd) { bd = md; best = [x, y]; }
+  }
+  return best;
+}
+
+/* ===================== Φτυάρι (pizza peel) ===================== */
+function drawPeel(c, x, y, R, tilt, alpha) {
+  c.save(); c.globalAlpha = alpha == null ? 1 : alpha;
+  const piv = H + 40; c.translate(x, piv); c.rotate(tilt); c.translate(-x, -piv);
+  const top = y + R * .7, hl = H + 30 - top;
+  if (hl > 0) { c.fillStyle = 'rgba(0,0,0,.4)'; rrect(c, x - 2, top + 4, 11, hl, 5); c.fill();
+  c.fillStyle = LG(c, x - 4.5, 0, x + 4.5, 0, [[0, '#5d646b'], [.35, '#eef1f4'], [.6, '#a9b1b9'], [1, '#4f565d']]); rrect(c, x - 4.5, top, 9, hl, 4.5); c.fill(); }
+  c.fillStyle = LG(c, x - 7, 0, x + 7, 0, [[0, '#1a1512'], [.4, '#4b3f36'], [1, '#140f0c']]); rrect(c, x - 7, H - 34, 14, 80, 7); c.fill();
+  c.fillStyle = RG(c, x + 4, y + 8, R * .3, x + 4, y + 8, R * 1.3, [[0, 'rgba(0,0,0,.55)'], [1, 'rgba(0,0,0,0)']]); ell(c, x + 4, y + 8, R * 1.3, R * 1.3); c.fill();
+  ell(c, x, y, R + 10, R + 10);
+  c.fillStyle = RG(c, x - R * .4, y - R * .45, R * .1, x, y, R + 10, [[0, '#f6f8fa'], [.5, '#cfd5db'], [.85, '#9aa2aa'], [1, '#6c747c']]); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1; ell(c, x, y, R + 9.5, R + 9.5); c.stroke();
+  c.fillStyle = 'rgba(40,46,52,.22)';
+  for (let ring = 0; ring < 2; ring++) { const rr = R + 4 - ring * 0; const n = 26; for (let i = 0; i < n; i++) { const a = (i + ring * .5) / n * TAU; ell(c, x + Math.cos(a) * (rr + ring * 3 - 1), y + Math.sin(a) * (rr + ring * 3 - 1), 1, 1); c.fill(); } }
+  c.restore();
+}
+
+/* ===================== Φούρνος (χάλκινος θόλος σαν τον φούρνο της Bardeque) ===================== */
+function domePath(c) { const o = L.ov; c.beginPath(); c.moveTo(o.cx - o.dw, o.by + 6); c.bezierCurveTo(o.cx - o.dw, o.by - o.dh * .62, o.cx - o.dw * .6, o.by - o.dh, o.cx, o.by - o.dh); c.bezierCurveTo(o.cx + o.dw * .6, o.by - o.dh, o.cx + o.dw, o.by - o.dh * .62, o.cx + o.dw, o.by + 6); c.closePath(); }
+function mouthPath(c, g) { const o = L.ov, w = o.mw + g, h = o.mh + g; c.beginPath(); c.moveTo(o.cx - w, o.by + g * .2); c.lineTo(o.cx - w, o.by - h * .4); c.bezierCurveTo(o.cx - w, o.by - h * 1.04, o.cx + w, o.by - h * 1.04, o.cx + w, o.by - h * .4); c.lineTo(o.cx + w, o.by + g * .2); c.closePath(); }
+function drawOven(c, a, t) {
+  if (a <= 0) return;
+  const o = L.ov; c.save(); c.globalAlpha = a;
+  const fl = .82 + .1 * Math.sin(t * 13) + .08 * Math.sin(t * 23 + 1);
+  /* λάμψη γύρω από τον φούρνο */
+  c.fillStyle = RG(c, o.cx, o.by - 40, 10, o.cx, o.by - 40, 260, [[0, `rgba(255,122,47,${.22 * fl})`], [1, 'rgba(255,122,47,0)']]); c.fillRect(0, 0, W, H);
+  /* σκιά & βάση από ανοξείδωτο */
+  c.fillStyle = RG(c, o.cx, o.by + 54, 10, o.cx, o.by + 54, o.dw * 1.1, [[0, 'rgba(0,0,0,.6)'], [1, 'rgba(0,0,0,0)']]); ell(c, o.cx, o.by + 54, o.dw * 1.1, 14); c.fill();
+  rrect(c, o.cx - o.dw * .94, o.by + 2, o.dw * 1.88, 46, 7);
+  c.fillStyle = LG(c, 0, o.by + 2, 0, o.by + 48, [[0, '#e9edf1'], [.18, '#aeb6be'], [.55, '#7d858d'], [1, '#3d4349']]); c.fill();
+  c.fillStyle = LG(c, o.cx - o.dw, 0, o.cx + o.dw, 0, [[0, 'rgba(0,0,0,.35)'], [.3, 'rgba(255,255,255,.12)'], [.7, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.35)']]); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(o.cx - o.dw * .92, o.by + 3, o.dw * 1.84, 1.2);
+  /* χάλκινος θόλος */
+  domePath(c);
+  c.fillStyle = LG(c, o.cx - o.dw, 0, o.cx + o.dw, 0, [[0, '#4e2617'], [.1, '#8e4b30'], [.27, '#d99a76'], [.38, '#f7cbaa'], [.5, '#cf8c66'], [.72, '#8f4c33'], [.9, '#5f2f1e'], [1, '#3a1a0f']]); c.fill();
+  c.save(); domePath(c); c.clip();
+  c.fillStyle = RG(c, o.cx - o.dw * .35, o.by - o.dh * .8, 4, o.cx - o.dw * .35, o.by - o.dh * .8, o.dw, [[0, 'rgba(255,236,220,.42)'], [1, 'rgba(255,236,220,0)']]); c.fillRect(o.cx - o.dw, o.by - o.dh, o.dw * 2, o.dh + 10);
+  c.fillStyle = LG(c, 0, o.by - o.dh, 0, o.by + 6, [[0, 'rgba(0,0,0,0)'], [.65, 'rgba(0,0,0,.05)'], [1, 'rgba(0,0,0,.38)']]); c.fillRect(o.cx - o.dw, o.by - o.dh, o.dw * 2, o.dh + 10);
+  c.restore();
+  /* ταμπελάκι */
+  const bx = o.cx + o.dw * .6, by = o.by - o.dh * .34;
+  ell(c, bx, by, 13, 13); c.fillStyle = 'rgba(20,10,5,.28)'; c.fill(); c.strokeStyle = 'rgba(255,226,180,.55)'; c.lineWidth = 1.2; c.stroke();
+  ell(c, bx, by, 8.5, 8.5); c.strokeStyle = 'rgba(255,226,180,.3)'; c.lineWidth = 1; c.stroke(); c.fillStyle = 'rgba(255,240,220,.35)'; ell(c, bx - 4, by - 5, 3.5, 2, -.6); c.fill();
+  /* στεφάνι στομίου από ανοξείδωτο */
+  mouthPath(c, 11);
+  c.fillStyle = LG(c, o.cx - o.mw - 11, 0, o.cx + o.mw + 11, 0, [[0, '#6f777f'], [.25, '#e8ecf0'], [.5, '#aab2ba'], [.75, '#dfe4e8'], [1, '#5e666d']]); c.fill();
+  /* εσωτερικό με φωτιά */
+  mouthPath(c, 0);
+  c.fillStyle = RG(c, o.cx - o.mw * .55, o.by - o.mh * .32, 2, o.cx - o.mw * .3, o.by - o.mh * .4, o.mw * 1.7 * fl, [[0, '#ffd46e'], [.16, '#ff8b2a'], [.4, '#b8420f'], [.7, '#4a1606'], [1, '#160602']]); c.fill();
+  c.save(); mouthPath(c, 0); c.clip();
+  c.fillStyle = LG(c, 0, o.by - 22, 0, o.by, [[0, 'rgba(255,160,90,0)'], [1, 'rgba(255,170,100,.22)']]); c.fillRect(o.cx - o.mw, o.by - 22, o.mw * 2, 22);
+  /* ξύλα στο πίσω αριστερά */
+  c.fillStyle = '#2a140a'; rrect(c, o.cx - o.mw * .92, o.by - 12, 40, 7, 3.5); c.fill(); rrect(c, o.cx - o.mw * .86, o.by - 18, 34, 7, 3.5); c.fill();
+  c.fillStyle = 'rgba(255,150,60,.7)'; rrect(c, o.cx - o.mw * .9, o.by - 12, 38, 2, 1); c.fill();
+  c.globalCompositeOperation = 'lighter';
+  for (const f of G.flames) {
+    const u = f.life / f.max, col = u < .3 ? mix('#fff2b0', '#ffb347', u / .3) : u < .7 ? mix('#ffb347', '#ff5a1f', (u - .3) / .4) : mix('#ff5a1f', '#5a1505', (u - .7) / .3);
+    const rr = f.r * (1 - u * .45); c.globalAlpha = a * (1 - u) * .6;
+    c.fillStyle = RG(c, f.x, f.y, 0, f.x, f.y, rr, [[0, col], [1, 'rgba(0,0,0,0)']]); c.fillRect(f.x - rr, f.y - rr, rr * 2, rr * 2);
+  }
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = a;
+  c.restore();
+  /* γυάλισμα στο στεφάνι από τη φωτιά */
+  c.strokeStyle = `rgba(255,150,70,${.35 * fl})`; c.lineWidth = 2; mouthPath(c, 1); c.stroke();
+  c.restore();
+}
+
+/* ===================== Ήχος (WebAudio, χωρίς αρχεία) ===================== */
+const Snd = (function () {
+  let ac = null, mg = null, nb = null, muted = store.get('bq-game-mute') === '1';
+  function init() {
+    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      ac = new A(); mg = ac.createGain(); mg.gain.value = .2; mg.connect(ac.destination);
+      const len = (ac.sampleRate * .6) | 0; nb = ac.createBuffer(1, len, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    } catch (e) { ac = null; }
+  }
+  function tone(f, dur, type, vol, f2, dl) {
+    if (!ac || muted) return; const t = ac.currentTime + (dl || 0), o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol || .5, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(mg); o.start(t); o.stop(t + dur + .03);
+  }
+  function noise(dur, vol, freq, q) {
+    if (!ac || muted || !nb) return; const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = nb; f.type = 'bandpass'; f.frequency.value = freq || 800; f.Q.value = q || .8;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol || .4, t + .05); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(mg); s.start(t); s.stop(t + dur + .05);
+  }
+  return {
+    init, get muted() { return muted; }, set muted(v) { muted = !!v; store.set('bq-game-mute', muted ? '1' : '0'); },
+    pop(n) { const f = 620 * Math.pow(2, Math.min(n, 12) / 24); tone(f, .09, 'sine', .5, f * 1.5); },
+    wrong() { tone(240, .16, 'triangle', .45, 150); },
+    hazard() { tone(150, .28, 'sawtooth', .2, 70); noise(.25, .35, 700, .7); },
+    whoosh() { noise(.55, .32, 420, .6); },
+    perfect() { tone(1318, .55, 'sine', .38); tone(1976, .45, 'sine', .18, null, .05); tone(2637, .35, 'sine', .08, null, .09); },
+    good() { tone(988, .32, 'sine', .34); },
+    fail() { tone(330, .34, 'triangle', .4, 140); },
+    tick() { tone(1250, .045, 'square', .07); },
+    serve() { tone(1046, .08, 'sine', .3); tone(1568, .14, 'sine', .25, null, .07); },
+    end() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .28, 'sine', .3, null, i * .12)); }
+  };
+})();
+
+/* ===================== Κατάσταση παιχνιδιού ===================== */
+const G = { flames: [], parts: [], floats: [], items: [], embers: [], idle: null };
+let ST = 'title';   /* title | play | oven | over */
+let paused = false, now = 0;
+function diff() {
+  const n = G.n;
+  return {
+    speed: Math.min(375, 150 + n * 21),
+    every: Math.max(.4, .8 - n * .042),
+    pNeed: Math.max(.42, .62 - n * .02),
+    pHaz: Math.min(.24, .07 + n * .018),
+    bake: Math.max(1.05, 2.3 - n * .12),
+    win: Math.max(.075, .15 - n * .008),
+    dbl: n >= 6 ? Math.min(.3, (n - 5) * .06) : 0
+  };
+}
+function makeCounts(rec, n) {
+  const total = Math.max(rec.items.length, Math.min(8, 4 + Math.floor(n / 2)));
+  const c = {}; rec.items.forEach(k => c[k] = 1); let rem = total - rec.items.length, i = 0;
+  while (rem-- > 0) { c[rec.pri[i % rec.pri.length]]++; i++; }
+  return c;
+}
+function newGame() {
+  Object.assign(G, {
+    time: START_TIME, score: 0, pizzas: 0, perfects: 0, combo: 0, maxCombo: 0, n: 0,
+    items: [], parts: [], floats: [], flames: [], msg: null, res: null, flash: 0, shake: 0, bump: 0, hint: 1, hintT: 0,
+    px: W / 2, tx: W / 2, vx: 0, tilt: 0, spawnT: .9, sinceNeed: 0, lastX: -999, lastTick: 6,
+    ovA: 0, oven: null, served: null, deck: [], deckI: 0, timeFx: [], peelOff: 0
+  });
+  G.deck = [MENU[0], ...shuffle(MENU.slice(1))];
+  nextOrder();
+  ST = 'play'; paused = false;
+}
+function nextOrder() {
+  if (G.deckI >= G.deck.length) { const last = G.deck[G.deck.length - 1]; let d; do { d = shuffle(MENU.slice()); } while (d[0] === last); G.deck = d; G.deckI = 0; }
+  const rec = G.deck[G.deckI++];
+  G.order = { rec, counts: makeCounts(rec, G.n), got: {}, num: G.n + 1 };
+  G.pz = makePizza(rec);
+  G.ticket = { oy: -L.tkH - 30, t: 0, stamp: 0, out: 0, bumps: {} };
+  G.spawnT = Math.max(G.spawnT, .55);
+  const list = Object.keys(G.order.counts).map(k => `${G.order.counts[k]} ${ING[k][lang]}`).join(', ');
+  announce(T('liveOrder')(G.order.num, rec.name, list));
+}
+function remaining(k) { return (G.order.counts[k] || 0) - (G.order.got[k] || 0); }
+function orderDone() { return Object.keys(G.order.counts).every(k => remaining(k) <= 0); }
+const mult = () => G.combo >= 10 ? 3 : G.combo >= 5 ? 2 : 1;
+
+/* ---------- ρίψη υλικών ---------- */
+function spawn() {
+  const d = diff(), o = G.order;
+  const need = Object.keys(o.counts).filter(k => remaining(k) > 0);
+  let type, r = Math.random();
+  if (need.length && (G.sinceNeed >= 2 || (r >= d.pHaz && r < d.pHaz + d.pNeed))) {
+    let tot = 0; need.forEach(k => tot += remaining(k)); let q = Math.random() * tot; type = need[0];
+    for (const k of need) { q -= remaining(k); if (q <= 0) { type = k; break; } }
+    G.sinceNeed = 0;
+  } else if (r < d.pHaz) { type = pick(HAZ); G.sinceNeed++; }
+  else {
+    const pool = FOODS.filter(k => !(k in o.counts) || remaining(k) <= 0);
+    type = pick(pool); G.sinceNeed++;
+  }
+  addItem(type, d);
+  if (Math.random() < d.dbl) addItem(Math.random() < .5 ? pick(HAZ) : pick(FOODS.filter(k => !(k in o.counts))), d, true);
+}
+function addItem(type, d, far) {
+  let x = rand(34, W - 34);
+  const minGap = far ? 130 : 70;
+  for (let i = 0; i < 6 && Math.abs(x - G.lastX) < minGap; i++) x = rand(34, W - 34);
+  G.lastX = x;
+  G.items.push({ type, x, y: L.spawnY, vy: d.speed * rand(.9, 1.12), size: 46, pop: 0, alpha: 0, ph: rand(0, TAU), r0: rand(-.25, .25), rot: 0, st: 'fall', checked: false });
+}
+function updateItems(dt, active) {
+  const pzX = G.px, R = L.R;
+  for (let i = G.items.length - 1; i >= 0; i--) {
+    const it = G.items[i];
+    if (it.st === 'fall') {
+      it.pop = Math.min(1, it.pop + dt / .18);
+      it.alpha = active ? Math.min(1, it.alpha + dt / .15) : Math.max(0, it.alpha - dt / .25);
+      it.rot = it.r0 + Math.sin(now * 1.7 + it.ph) * .28;
+      const py = it.y; it.y += it.vy * dt;
+      if (active && !it.checked && py < L.catchY && it.y >= L.catchY) {
+        it.checked = true;
+        if (Math.abs(it.x - pzX) < R * .95 + 7) { onCatch(it); continue; }
+      }
+      if (it.y > H + 50 || it.alpha <= 0 && !active) G.items.splice(i, 1);
+    } else if (it.st === 'land') {
+      it.lt += dt / .14; const e = eOut(Math.min(1, it.lt));
+      it.x = lerp(it.sx, G.px + it.tx * R, e); it.y = lerp(it.sy, L.pzY + it.ty * R, e); it.size = lerp(46, R * .47 * it.ts * (it.type === 'mozz' ? .9 : 1), e);
+      if (it.lt >= 1) { G.pz.tops.push({ type: it.type, x: it.tx, y: it.ty, rot: it.rot, s: it.ts, seed: (Math.random() * 1e9) | 0 }); G.items.splice(i, 1); }
+    } else if (it.st === 'bounce') {
+      it.vy += 1100 * dt; it.x += it.vx * dt; it.y += it.vy * dt; it.rot += it.spin * dt; it.alpha -= dt / .7;
+      if (it.alpha <= 0 || it.y > H + 60) G.items.splice(i, 1);
+    }
+  }
+}
+function onCatch(it) {
+  const t = it.type, o = G.order;
+  if (ING[t].haz) {
+    G.combo = 0; addTime(-5, it.x, it.y); G.shake = .38; G.flash = 1; Snd.hazard(); say(T(t), '#ff8a5a');
+    burst(it.x, it.y, t === 'ember' ? 'spark' : 'red', 18); bounce(it); return;
+  }
+  if (remaining(t) > 0) {
+    o.got[t] = (o.got[t] || 0) + 1; G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo);
+    const pts = 10 * mult(); G.score += pts; float('+' + pts, it.x, L.catchY - 20, '#f0d48a', 16);
+    Snd.pop(G.combo); G.ticket.bumps[t] = 1; G.hint = Math.min(G.hint, .999);
+    const [tx, ty] = placeTop(G.pz); Object.assign(it, { st: 'land', lt: 0, sx: it.x, sy: it.y, tx, ty, ts: rand(.92, 1.08) });
+    burst(it.x, L.catchY, 'flour', 7);
+    if (orderDone()) { G.score += 20; float('+20', W / 2, L.tkY + L.tkH + 10, '#f0d48a', 15); startOven(); }
+  } else {
+    G.combo = 0; addTime(-2, it.x, it.y); Snd.wrong(); say(o.counts[t] ? T('extra') : T('wrong'), '#f4efe6'); bounce(it);
+  }
+}
+function bounce(it) { it.st = 'bounce'; it.vx = (it.x - G.px) * 5 + rand(-60, 60); it.vy = -300; it.spin = rand(-7, 7); it.alpha = 1; }
+function addTime(dv, x, y) {
+  G.time = Math.max(0, G.time + dv);
+  const txt = (dv > 0 ? '+' : '−') + Math.abs(dv) + '″';
+  G.timeFx.push({ txt, t: 0, col: dv > 0 ? '#f0d48a' : '#ff7a2f' });
+  if (x != null) float(txt, x, y - 6, dv > 0 ? '#f0d48a' : '#ff7a2f', 17);
+}
+
+/* ---------- φούρνος ---------- */
+function startOven() {
+  ST = 'oven'; G.oven = { ph: 'stamp', t: 0, p: 0, res: null, sx: G.px, tap: 0 };
+  G.ticket.stamp = .0001;
+}
+function takeOut(auto) {
+  const ov = G.oven; if (!ov || ov.ph !== 'bake') return;
+  if (!auto && ov.t < .12) return;
+  const d = diff(), p = ov.p, c = .76, hw = d.win / 2; let res;
+  if (p >= 1) res = 'burnt';
+  else if (Math.abs(p - c) <= hw) res = 'perfect';
+  else if (Math.abs(p - c) <= hw + .09) res = 'good';
+  else res = p < c ? 'raw' : 'burnt';
+  ov.res = res; ov.ph = 'res'; ov.t = 0;
+  const o = L.ov;
+  if (res === 'perfect') { G.score += 50; G.perfects++; addTime(3); Snd.perfect(); burst(o.cx, o.by - 30, 'gold', 26); G.res = { txt: T('rPerfect'), sub: '+50 · +3″', col: 'gold', t: 0 }; }
+  else if (res === 'good') { G.score += 20; addTime(1); Snd.good(); G.res = { txt: T('rGood'), sub: '+20 · +1″', col: 'ivory', t: 0 }; }
+  else { addTime(-4); Snd.fail(); G.res = { txt: T(res === 'raw' ? 'rRaw' : 'rBurnt'), sub: '−4″', col: 'ember', t: 0 }; if (res === 'burnt') for (let i = 0; i < 10; i++) smoke(o.cx + rand(-30, 30), o.by - 30); }
+  if (G.time <= 0 && res !== 'perfect' && res !== 'good') G.res.sub2 = T('timeUp');
+}
+function updateOven(dt) {
+  const ov = G.oven, o = L.ov; ov.t += dt;
+  if (ov.ph === 'stamp') {
+    G.ticket.stamp = Math.min(1, G.ticket.stamp + dt / .45);
+    if (ov.t >= .42) { ov.ph = 'in'; ov.t = 0; ov.sx = G.px; Snd.whoosh(); }
+  } else if (ov.ph === 'in') {
+    G.ovA = Math.min(1, G.ovA + dt / .3);
+    G.ticket.out = Math.min(1, G.ticket.out + dt / .4);
+    if (ov.t >= .6) { ov.ph = 'bake'; ov.t = 0; }
+  } else if (ov.ph === 'bake') {
+    ov.p += dt / diff().bake; G.pz.bake = ov.p;
+    if (ov.p > .9 && Math.random() < dt * 14) smoke(o.cx + rand(-28, 28), o.by - 26);
+    if (ov.p >= 1) { ov.p = 1; G.pz.bake = 1; takeOut(true); }
+  } else if (ov.ph === 'res') {
+    if (ov.t >= .75) { ov.ph = 'out'; ov.t = 0; if (ov.res === 'perfect' || ov.res === 'good') Snd.serve(); }
+  } else if (ov.ph === 'out') {
+    G.ovA = Math.max(0, 1 - ov.t / .45);
+    if (ov.t >= .5) {
+      if (ov.res === 'perfect' || ov.res === 'good') { G.pizzas++; G.bump = 1; }
+      G.oven = null; G.ovA = 0;
+      if (G.time <= 0) { endGame(); return; }
+      G.n++; nextOrder(); ST = 'play';
+    }
+  }
+  /* φλόγες */
+  if (G.ovA > 0) {
+    const nSp = dt * 70; for (let i = 0; i < nSp || Math.random() < nSp - i; i++) {
+      if (i >= nSp && Math.random() >= nSp - Math.floor(nSp)) break;
+      G.flames.push({ x: o.cx - o.mw * .62 + rand(-16, 16), y: o.by - 8, vx: rand(-4, 14), vy: rand(-80, -45), r: rand(9, 18), life: 0, max: rand(.45, .85) });
+    }
+  }
+}
+function pizzaInOven() {
+  /* θέση/κλίμακα της πίτσας ανάμεσα σε φτυάρι, φούρνο και σερβίρισμα */
+  const ov = G.oven, o = L.ov, inX = o.cx, inY = o.by - 22;
+  if (!ov) return null;
+  if (ov.ph === 'stamp') return { x: G.px, y: L.pzY, s: 1, sy: 1, peel: 1 };
+  if (ov.ph === 'in') { const e = eIO(clamp((ov.t - .05) / .55, 0, 1)); return { x: lerp(ov.sx, inX, e), y: lerp(L.pzY, inY, e) - Math.sin(e * Math.PI) * 40, s: lerp(1, .86, e), sy: lerp(1, .4, e), peel: 1 - e }; }
+  if (ov.ph === 'bake' || ov.ph === 'res') return { x: inX, y: inY, s: .86, sy: .4, peel: 0, inside: 1 };
+  if (ov.ph === 'out') {
+    const e = eIO(clamp(ov.t / .5, 0, 1));
+    if (ov.res === 'perfect' || ov.res === 'good') return { x: lerp(inX, W / 2 - 16, e), y: lerp(inY, L.hudY, e) - Math.sin(e * Math.PI) * 30, s: lerp(.86, .18, e), sy: lerp(.4, 1, e), peel: 0, a: 1 - sstep(.85, 1, e) };
+    return { x: inX + e * 40, y: lerp(inY, H + 80, eIn(e)), s: .86, sy: lerp(.4, .9, e), peel: 0, rot: e * 1.2 };
+  }
+  return null;
+}
+
+/* ---------- σωματίδια & κείμενα ---------- */
+function burst(x, y, kind, n) {
+  if (RM) n = Math.ceil(n / 3);
+  for (let i = 0; i < n; i++) {
+    const a = rand(0, TAU), v = rand(60, 220);
+    const col = kind === 'gold' ? pick(['#fff0b5', '#e2b955', '#f5d888']) : kind === 'spark' ? pick(['#ffd27a', '#ff8a2a', '#ff5a1f']) : kind === 'red' ? pick(['#e8382a', '#c0221a', '#ff5d48']) : pick(['#fffaf0', '#f3e6c8', '#f0d48a']);
+    G.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (kind === 'flour' ? 80 : 40), g: kind === 'gold' ? 160 : 520, life: 0, max: rand(.35, .8), r: kind === 'flour' ? rand(1, 2.2) : rand(1.4, 3), col, add: kind === 'gold' || kind === 'spark' });
+  }
+}
+function smoke(x, y) { G.parts.push({ x, y, vx: rand(-10, 10), vy: rand(-50, -30), g: -10, life: 0, max: rand(.9, 1.4), r: rand(6, 11), col: '#6b625a', smoke: 1 }); }
+function float(txt, x, y, col, size) { G.floats.push({ txt, x: clamp(x, 30, W - 30), y, col, size: size || 16, t: 0 }); }
+function say(txt, col) { G.msg = { txt, col, t: 0 }; }
+
+/* ===================== Ενημέρωση ===================== */
+function update(dt) {
+  now += dt;
+  for (const e of G.embers) { e.y += e.vy * dt; e.x += Math.sin(now * .8 + e.ph) * 9 * dt; if (e.y < -10) Object.assign(e, newEmber(false)); }
+  for (let i = G.parts.length - 1; i >= 0; i--) { const p = G.parts[i]; p.life += dt; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.smoke) p.r += dt * 14; if (p.life >= p.max) G.parts.splice(i, 1); }
+  for (let i = G.flames.length - 1; i >= 0; i--) { const f = G.flames[i]; f.life += dt; f.x += f.vx * dt; f.y += f.vy * dt; if (f.y < L.ov.by - L.ov.mh * .7) f.vx += 90 * dt; if (f.life >= f.max) G.flames.splice(i, 1); }
+  for (let i = G.floats.length - 1; i >= 0; i--) { const f = G.floats[i]; f.t += dt; f.y -= 34 * dt; if (f.t > .9) G.floats.splice(i, 1); }
+  if (ST === 'title' || ST === 'over') { updateIdle(dt); return; }
+  if (G.msg) { G.msg.t += dt; if (G.msg.t > 1.2) G.msg = null; }
+  if (G.res) G.res.t += dt;
+  for (let i = G.timeFx.length - 1; i >= 0; i--) { G.timeFx[i].t += dt; if (G.timeFx[i].t > 1) G.timeFx.splice(i, 1); }
+  G.flash = Math.max(0, G.flash - dt * 2.6); G.shake = Math.max(0, G.shake - dt); G.bump = Math.max(0, G.bump - dt * 2.5);
+  for (const k in G.ticket.bumps) G.ticket.bumps[k] = Math.max(0, G.ticket.bumps[k] - dt * 4);
+  G.ticket.t += dt; G.ticket.oy = lerp(-L.tkH - 30, 0, eBack(Math.min(1, G.ticket.t / .45))) - (G.ticket.out ? eIn(G.ticket.out) * (L.tkY + L.tkH + 30) : 0);
+  if (G.pz.spread < 1) G.pz.spread = Math.min(1, G.pz.spread + dt / .45);
+  if (G.hint < 1) G.hint = Math.max(0, G.hint - dt * 2); else { G.hintT += dt; if (G.hintT > 4.5) G.hint = .999; }
+
+  /* χρόνος: μετράει όταν μαζεύεις υλικά και όσο ψήνεται η πίτσα */
+  const ticking = ST === 'play' || (ST === 'oven' && G.oven && G.oven.ph === 'bake');
+  if (ticking && G.time > 0) {
+    G.time -= dt;
+    if (G.time <= 5 && G.time > 0 && Math.ceil(G.time) < G.lastTick) { G.lastTick = Math.ceil(G.time); Snd.tick(); }
+    if (G.time <= 0) { G.time = 0; if (ST === 'play') { endGame(); return; } say(T('last'), '#ff8a5a'); }
+  }
+
+  /* κίνηση φτυαριού */
+  const down = ST === 'oven' && G.oven && G.oven.ph !== 'stamp' ? 1 : 0;
+  G.peelOff = lerp(G.peelOff || 0, down, 1 - Math.exp(-dt * (down ? 5 : 7)));
+  if (ST === 'oven') G.tx = W / 2;
+  else if (keys.l || keys.r) G.tx = clamp(G.tx + ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * 470 * dt, L.R + 6, W - L.R - 6);
+  const prev = G.px; G.px = lerp(G.px, G.tx, 1 - Math.exp(-dt * 20)); G.vx = (G.px - prev) / Math.max(dt, .001);
+  G.tilt = lerp(G.tilt, clamp(-G.vx * .00011, -.07, .07), 1 - Math.exp(-dt * 12));
+
+  if (ST === 'play') {
+    G.spawnT -= dt; if (G.spawnT <= 0) { spawn(); G.spawnT += diff().every * rand(.85, 1.15); }
+    updateItems(dt, true);
+  } else {
+    updateItems(dt, false);
+    if (ST === 'oven' && G.oven) updateOven(dt);
+  }
+}
+function newEmber(any) { return { x: rand(0, W), y: any ? rand(0, H) : H + rand(0, 30), vy: rand(-28, -10), ph: rand(0, TAU), r: rand(.6, 1.7), a: rand(.15, .5) }; }
+
+/* ---------- σκηνή αρχής/τέλους ---------- */
+function resetIdle() {
+  const rec = MENU[0], p = makePizza(rec); p.spread = 1;
+  [['mozz', -.32, -.2], ['basil', .3, -.25], ['mozz', .22, .3], ['parm', -.18, .34], ['basil', -.05, .02], ['mozz', .4, .08]].forEach(([type, x, y]) => p.tops.push({ type, x, y, rot: rand(-.4, .4), s: 1, seed: (Math.random() * 1e9) | 0 }));
+  const fall = []; for (let i = 0; i < 7; i++) fall.push({ type: pick(FOODS), x: rand(30, W - 30), y: rand(-40, H), vy: rand(24, 44), ph: rand(0, TAU), size: rand(30, 44) });
+  G.idle = { pz: p, fall };
+}
+function updateIdle(dt) {
+  if (!G.idle) return;
+  for (const f of G.idle.fall) { f.y += f.vy * dt; if (f.y > H + 40) { f.y = -40; f.x = rand(30, W - 30); f.type = pick(FOODS); } }
+}
+
+/* ===================== Σχεδίαση ===================== */
+let BG = null;
+function buildBG() {
+  BG = document.createElement('canvas'); BG.width = cv.width; BG.height = cv.height; const c = BG.getContext('2d'); c.setTransform(PX, 0, 0, PX, 0, 0);
+  c.fillStyle = LG(c, 0, 0, 0, H, [[0, '#110e0b'], [.5, '#0b0a08'], [1, '#130f0b']]); c.fillRect(0, 0, W, H);
+  c.fillStyle = RG(c, W * .88, H * .02, 0, W * .88, H * .02, W * .95, [[0, 'rgba(255,122,47,.17)'], [.5, 'rgba(201,164,77,.05)'], [1, 'rgba(0,0,0,0)']]); c.fillRect(0, 0, W, H);
+  c.fillStyle = RG(c, W * .5, H * 1.06, 0, W * .5, H * 1.06, W * .85, [[0, 'rgba(255,122,47,.16)'], [1, 'rgba(0,0,0,0)']]); c.fillRect(0, 0, W, H);
+  c.fillStyle = RG(c, W / 2, H / 2, H * .3, W / 2, H / 2, H * .85, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.45)']]); c.fillRect(0, 0, W, H);
+}
+function render() {
+  const c = ctx; c.setTransform(PX, 0, 0, PX, 0, 0);
+  if (BG) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(BG, 0, 0); c.restore(); }
+  let sx = 0, sy = 0; if (G.shake > 0 && !RM) { const m = 7 * (G.shake / .38); sx = rand(-m, m); sy = rand(-m, m); }
+  c.save(); c.translate(sx, sy);
+  /* σπίθες στο φόντο */
+  c.globalCompositeOperation = 'lighter';
+  for (const e of G.embers) { c.fillStyle = `rgba(255,150,70,${e.a * (.6 + .4 * Math.sin(now * 3 + e.ph))})`; ell(c, e.x, e.y, e.r, e.r); c.fill(); }
+  c.globalCompositeOperation = 'source-over';
+
+  if (ST === 'title' || ST === 'over') { drawIdle(c); c.restore(); return; }
+
+  drawOven(c, G.ovA, now);
+  const pio = pizzaInOven();
+  /* η πίτσα μέσα στον φούρνο (κομμένη στο στόμιο) */
+  if (pio && pio.inside) {
+    c.save(); mouthPath(c, 0); c.clip(); drawPizza(c, G.pz, pio.x, pio.y, L.R * pio.s, pio.sy, false);
+    c.globalCompositeOperation = 'lighter'; c.fillStyle = RG(c, L.ov.cx - L.ov.mw * .6, L.ov.by - 30, 2, L.ov.cx - L.ov.mw * .6, L.ov.by - 30, 120, [[0, 'rgba(255,120,40,.35)'], [1, 'rgba(255,120,40,0)']]); c.fillRect(0, 0, W, H);
+    c.restore();
+  }
+  /* υλικά που πέφτουν (πίσω από το φτυάρι) */
+  for (const it of G.items) if (it.st === 'fall') drawItem(c, it);
+  /* φτυάρι + πίτσα */
+  const off = eIO(clamp(G.peelOff || 0, 0, 1)) * 110;
+  const onPeel = ST === 'play' || (pio && pio.peel === 1);
+  c.save(); const piv = H + 40; c.translate(G.px, piv); c.rotate(G.tilt); c.translate(-G.px, -piv);
+  drawPeel(c, G.px, L.pzY + off, L.R, 0, 1 - .35 * (G.peelOff || 0));
+  if (onPeel) drawPizza(c, G.pz, G.px, L.pzY + off, L.R, 1, true);
+  for (const it of G.items) if (it.st === 'land') drawItem(c, it);
+  c.restore();
+  /* πίτσα σε κίνηση (προς/από φούρνο) */
+  if (pio && !pio.inside && !onPeel) {
+    c.save(); c.globalAlpha = pio.a == null ? 1 : pio.a;
+    if (pio.rot) { c.translate(pio.x, pio.y); c.rotate(pio.rot); c.translate(-pio.x, -pio.y); }
+    drawPizza(c, G.pz, pio.x, pio.y, L.R * pio.s, pio.sy, true); c.restore();
+  }
+  for (const it of G.items) if (it.st === 'bounce') drawItem(c, it);
+  /* σωματίδια */
+  for (const p of G.parts) {
+    const u = p.life / p.max;
+    if (p.smoke) { c.fillStyle = `rgba(110,100,92,${(1 - u) * .35})`; ell(c, p.x, p.y, p.r, p.r); c.fill(); continue; }
+    c.globalCompositeOperation = p.add ? 'lighter' : 'source-over'; c.globalAlpha = 1 - u; c.fillStyle = p.col; ell(c, p.x, p.y, p.r, p.r); c.fill();
+  }
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  /* μπάρα ψησίματος */
+  if (ST === 'oven' && G.oven && (G.oven.ph === 'bake' || G.oven.ph === 'res' || (G.oven.ph === 'in' && G.oven.t > .3))) drawBakeBar(c);
+  drawTicket(c);
+  drawHint(c);
+  c.restore();
+  /* HUD χωρίς κούνημα */
+  drawHUD(c);
+  drawTexts(c);
+  if (G.flash > 0) { c.fillStyle = RG(c, W / 2, H / 2, H * .25, W / 2, H / 2, H * .8, [[0, 'rgba(255,60,20,0)'], [1, `rgba(255,60,20,${.32 * G.flash})`]]); c.fillRect(0, 0, W, H); }
+}
+function drawItem(c, it) {
+  const sz = it.size * (it.st === 'fall' ? .72 + .28 * eOut(it.pop) : 1), a = it.alpha == null ? 1 : it.alpha;
+  if (it.type === 'ember' && it.st === 'fall') {
+    const fl = .6 + .4 * Math.sin(now * 9 + it.ph);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = a * .5 * fl;
+    c.fillStyle = RG(c, it.x, it.y, 0, it.x, it.y, sz, [[0, 'rgba(255,120,40,.9)'], [.5, 'rgba(255,80,20,.22)'], [1, 'rgba(255,60,10,0)']]); c.fillRect(it.x - sz, it.y - sz, sz * 2, sz * 2); c.restore();
+  }
+  sprite(c, it.type, it.x, it.y, sz, it.rot, a);
+}
+function drawIdle(c) {
+  const I = G.idle; if (!I) return;
+  for (const f of I.fall) sprite(c, f.type, f.x, f.y, f.size, Math.sin(now * 1.2 + f.ph) * .4, .55);
+  drawPeel(c, W / 2, L.pzY, L.R, 0, 1);
+  drawPizza(c, I.pz, W / 2, L.pzY, L.R, 1, true);
+}
+function drawTicket(c) {
+  const tk = G.ticket, o = G.order; if (!tk || !o) return;
+  const y0 = L.tkY + tk.oy; if (y0 < -L.tkH - 20) return;
+  const x0 = 14, w = W - 28, h = L.tkH;
+  c.save();
+  c.fillStyle = 'rgba(0,0,0,.4)'; rrect(c, x0 + 2, y0 + 6, w, h, 14); c.fill();
+  rrect(c, x0, y0, w, h, 14); c.fillStyle = LG(c, 0, y0, 0, y0 + h, [[0, '#fffdf9'], [1, '#f1e9dc']]); c.fill();
+  c.strokeStyle = 'rgba(201,164,77,.55)'; c.lineWidth = 1; rrect(c, x0 + .5, y0 + .5, w - 1, h - 1, 13.5); c.stroke();
+  const keys = Object.keys(o.counts), cw = 50, chipsW = keys.length * cw, cx0 = x0 + w - 12 - chipsW, split = cx0 - 6;
+  c.strokeStyle = 'rgba(22,18,14,.16)'; c.setLineDash([2, 4]); c.beginPath(); c.moveTo(split, y0 + 12); c.lineTo(split, y0 + h - 12); c.stroke(); c.setLineDash([]);
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.fillStyle = '#8a6719'; c.font = F.sans(600, 9.5); spaced(c, UP(T('order') + ' #' + String(o.num).padStart(2, '0')), x0 + 16, y0 + 25, 1.5);
+  c.fillStyle = '#16120e'; let fs = 27; c.font = F.serif(fs, true); const maxW = split - x0 - 26;
+  while (c.measureText(o.rec.name).width > maxW && fs > 16) { fs--; c.font = F.serif(fs, true); }
+  c.fillText(o.rec.name, x0 + 16, y0 + 55);
+  keys.forEach((k, i) => {
+    const cx = cx0 + i * cw + cw / 2, need = o.counts[k], got = Math.min(need, o.got[k] || 0), done = got >= need, bmp = tk.bumps[k] || 0;
+    c.fillStyle = done ? 'rgba(201,164,77,.16)' : 'rgba(22,18,14,.045)'; rrect(c, cx - cw / 2 + 3, y0 + 9, cw - 6, h - 18, 10); c.fill();
+    sprite(c, k, cx, y0 + 31, 30 * (1 + bmp * .3), 0, done ? .55 : 1);
+    c.font = F.sans(600, 11); c.textAlign = 'center'; c.fillStyle = done ? '#8a6719' : '#5a5045'; c.fillText(got + '/' + need, cx, y0 + 60);
+    if (done) {
+      ell(c, cx + 13, y0 + 17, 7.5, 7.5); c.fillStyle = LG(c, cx + 6, y0 + 10, cx + 20, y0 + 24, [[0, '#f5d888'], [.5, '#e2b955'], [1, '#b78a35']]); c.fill();
+      c.strokeStyle = '#fffdf9'; c.lineWidth = 1.8; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(cx + 9.6, y0 + 17.2); c.lineTo(cx + 12.2, y0 + 19.8); c.lineTo(cx + 16.6, y0 + 14.4); c.stroke();
+    }
+  });
+  if (tk.stamp > 0) {
+    const e = Math.min(1, tk.stamp * 2.2), s = 1 + (1 - eOut(e)) * .9;
+    c.save(); c.translate(x0 + (split - x0) / 2 + 4, y0 + h / 2 + 2); c.rotate(-.1); c.scale(s, s); c.globalAlpha = e;
+    c.font = F.sans(600, 13); const tw = spacedW(c, UP(T('toOven')), 1.6);
+    c.fillStyle = 'rgba(255,248,240,.94)'; rrect(c, -tw / 2 - 10, -15, tw + 20, 28, 6); c.fill();
+    c.strokeStyle = '#e8622a'; c.lineWidth = 2; rrect(c, -tw / 2 - 10, -15, tw + 20, 28, 6); c.stroke();
+    c.fillStyle = '#e0541c'; c.textBaseline = 'middle'; spaced(c, UP(T('toOven')), 0, 0, 1.6, 'center');
+    c.restore();
+  }
+  c.restore();
+}
+function spacedW(c, s, sp) { let w = 0; for (const ch of s) w += c.measureText(ch).width + sp; return w - sp; }
+function drawHint(c) {
+  if (ST !== 'play' || G.n > 0 || G.hint <= 0) return;
+  const a = (G.hint >= 1 ? 1 : G.hint) * (.55 + .2 * Math.sin(now * 4)), y = L.pzY - L.R - 30;
+  c.save(); c.globalAlpha = a; c.fillStyle = '#f4efe6'; c.strokeStyle = '#f4efe6'; c.lineWidth = 2; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.font = F.sans(600, 12); c.textAlign = 'center'; c.textBaseline = 'middle'; const tw = c.measureText(T('hint')).width, off = tw / 2 + 16 + Math.sin(now * 4) * 3;
+  c.fillText(T('hint'), G.px, y);
+  c.beginPath(); c.moveTo(G.px - off + 5, y - 5); c.lineTo(G.px - off, y); c.lineTo(G.px - off + 5, y + 5); c.moveTo(G.px + off - 5, y - 5); c.lineTo(G.px + off, y); c.lineTo(G.px + off - 5, y + 5); c.stroke();
+  c.restore();
+}
+function miniPizza(c, x, y, r) {
+  ell(c, x, y, r, r); c.fillStyle = '#d79850'; c.fill();
+  ell(c, x, y, r * .74, r * .74); c.fillStyle = '#c93c22'; c.fill();
+  c.fillStyle = '#fbf1da'; [[-.3, -.25], [.32, -.1], [-.05, .35]].forEach(([a, b]) => { ell(c, x + a * r, y + b * r, r * .2, r * .2); c.fill(); });
+  c.fillStyle = '#47a23b'; ell(c, x + .12 * r, y - .38 * r, r * .14, r * .08, .6); c.fill();
+}
+function drawHUD(c) {
+  const y = L.hudY, tl = Math.max(0, G.time), low = tl <= 10 && ST !== 'over';
+  const pulse = low ? .5 + .5 * Math.sin(now * 10) : 0;
+  c.save(); c.textBaseline = 'middle';
+  /* χρόνος */
+  const tc = low ? mix('#f4efe6', '#ff7a2f', .55 + .45 * pulse) : '#f4efe6';
+  c.strokeStyle = tc; c.lineWidth = 1.6; ell(c, 24, y, 8, 8); c.stroke(); c.lineCap = 'round';
+  c.beginPath(); c.moveTo(24, y); c.lineTo(24, y - 4.5); c.moveTo(24, y); c.lineTo(27.5, y + 1.5); c.stroke();
+  c.fillStyle = tc; c.font = F.sans(600, 17); c.textAlign = 'left'; c.fillText(String(Math.ceil(tl)), 38, y + 1);
+  G.timeFx.forEach(f => { c.globalAlpha = 1 - f.t; c.fillStyle = f.col; c.font = F.sans(600, 12); c.fillText(f.txt, 66, y - 2 - f.t * 14); c.globalAlpha = 1; });
+  /* πίτσες */
+  const bs = 1 + G.bump * .45; c.save(); c.translate(W / 2 - 16, y); c.scale(bs, bs); miniPizza(c, 0, 0, 10); c.restore();
+  c.fillStyle = '#f4efe6'; c.font = F.sans(600, 19); c.textAlign = 'left'; c.fillText(String(G.pizzas), W / 2 - 1, y + 1);
+  /* πόντοι */
+  c.font = F.sans(600, 19); c.textAlign = 'right'; const st = fmtN(G.score), sw = c.measureText(st).width, rx = W - 52;
+  c.fillStyle = LG(c, rx - sw, y - 12, rx, y + 12, [[0, '#b8862f'], [.3, '#f6dc8e'], [.5, '#fff4c4'], [.7, '#efcd6c'], [1, '#c0913a']]); c.fillText(st, rx, y + 1);
+  const m = mult(); if (m > 1 && ST !== 'over') { const px = rx - sw - 34; c.fillStyle = 'rgba(255,122,47,.18)'; rrect(c, px, y - 9, 26, 18, 9); c.fill(); c.strokeStyle = 'rgba(255,122,47,.6)'; c.lineWidth = 1; rrect(c, px, y - 9, 26, 18, 9); c.stroke(); c.fillStyle = '#ffb27a'; c.font = F.sans(600, 11); c.textAlign = 'center'; c.fillText('×' + m, px + 13, y + .5); }
+  /* μπάρα χρόνου */
+  const bw = W - 28; c.fillStyle = 'rgba(244,239,230,.1)'; rrect(c, 14, L.barY, bw, 3, 1.5); c.fill();
+  const fw = bw * clamp(tl / START_TIME, 0, 1); if (fw > 0) { c.fillStyle = low ? mix('#ff7a2f', '#ffb27a', pulse) : LG(c, 14, 0, 14 + bw, 0, [[0, '#a87b2c'], [.4, '#f5d888'], [.6, '#e2b955'], [1, '#c4963e']]); rrect(c, 14, L.barY, fw, 3, 1.5); c.fill(); }
+  c.restore();
+}
+function drawBakeBar(c) {
+  const b = L.bar, d = diff(), ov = G.oven, p = clamp(ov.p, 0, 1), cc = .76, hw = d.win / 2, gw = .09;
+  const aIn = ov.ph === 'in' ? clamp((ov.t - .3) / .3, 0, 1) : 1;
+  c.save(); c.globalAlpha = aIn;
+  const z0 = cc - hw - gw, z1 = cc - hw, z2 = cc + hw, z3 = cc + hw + gw;
+  c.fillStyle = 'rgba(0,0,0,.45)'; rrect(c, b.x - 3, b.y - 3, b.w + 6, b.h + 6, 9); c.fill();
+  c.save(); rrect(c, b.x, b.y, b.w, b.h, 6); c.clip();
+  const seg = (u0, u1, fill) => { c.fillStyle = fill; c.fillRect(b.x + b.w * u0, b.y, b.w * (u1 - u0) + .5, b.h); };
+  seg(0, z0, LG(c, b.x, 0, b.x + b.w * z0, 0, [[0, '#5b5246'], [1, '#a88a58']]));
+  seg(z0, z1, '#c4963e'); seg(z1, z2, LG(c, b.x + b.w * z1, 0, b.x + b.w * z2, 0, [[0, '#e2b955'], [.5, '#fff0b5'], [1, '#e2b955']])); seg(z2, z3, '#c4963e');
+  seg(z3, 1, LG(c, b.x + b.w * z3, 0, b.x + b.w, 0, [[0, '#5a2e12'], [1, '#1a0b04']]));
+  c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(b.x, b.y, b.w, b.h * .45);
+  c.restore();
+  /* σημάδι «τέλειο» */
+  const pxp = b.x + b.w * cc; c.fillStyle = '#e2b955'; c.font = F.sans(600, 9.5); c.textBaseline = 'alphabetic'; spaced(c, UP(T('perfect')), pxp, b.y - 8, 1.6, 'center');
+  /* δείκτης */
+  const nx = b.x + b.w * p; c.fillStyle = '#fffdf9'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 6 * PX;
+  rrect(c, nx - 2, b.y - 6, 4, b.h + 12, 2); c.fill();
+  c.beginPath(); c.moveTo(nx - 6, b.y + b.h + 11); c.lineTo(nx + 6, b.y + b.h + 11); c.lineTo(nx, b.y + b.h + 4); c.closePath(); c.fill();
+  c.shadowBlur = 0;
+  if (ov.ph === 'bake') { c.globalAlpha = aIn * (.6 + .4 * Math.sin(now * 6)); c.fillStyle = '#f4efe6'; c.font = F.sans(600, 13); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(T('tapOut'), W / 2, b.y + 42); }
+  c.restore();
+}
+function drawTexts(c) {
+  c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (const f of G.floats) { c.globalAlpha = 1 - sstep(.5, .9, f.t); c.font = F.sans(600, f.size); c.fillStyle = 'rgba(0,0,0,.55)'; c.fillText(f.txt, f.x + 1, f.y + 1.5); c.fillStyle = f.col; c.fillText(f.txt, f.x, f.y); }
+  c.globalAlpha = 1;
+  if (G.msg && ST !== 'over') {
+    const m = G.msg, a = sstep(0, .12, m.t) * (1 - sstep(.85, 1.2, m.t)), y = (ST === 'oven' ? L.ov.by - L.ov.dh - 120 : L.msgY) - eOut(Math.min(1, m.t / .3)) * 6;
+    c.globalAlpha = a; c.font = F.serif(23, true); const tw = c.measureText(m.txt).width;
+    c.fillStyle = 'rgba(11,10,8,.62)'; rrect(c, W / 2 - tw / 2 - 16, y - 18, tw + 32, 36, 18); c.fill();
+    c.fillStyle = m.col; c.fillText(m.txt, W / 2, y + 1);
+  }
+  if (G.res && ST === 'oven') {
+    const r = G.res, e = eBack(Math.min(1, r.t / .35)), a = 1 - sstep(.95, 1.25, r.t), y = L.ov.by - L.ov.dh - 58;
+    c.globalAlpha = a; c.save(); c.translate(W / 2, y); c.scale(.6 + .4 * e, .6 + .4 * e);
+    c.font = F.serif(50, true); const tw = c.measureText(r.txt).width;
+    c.fillStyle = 'rgba(0,0,0,.5)'; c.fillText(r.txt, 2, 3);
+    c.fillStyle = r.col === 'gold' ? LG(c, -tw / 2, -20, tw / 2, 20, [[0, '#b8862f'], [.3, '#f6dc8e'], [.5, '#fff4c4'], [.7, '#efcd6c'], [1, '#c0913a']]) : r.col === 'ember' ? '#ff8a5a' : '#f4efe6';
+    c.fillText(r.txt, 0, 0);
+    c.font = F.sans(600, 14); c.fillStyle = r.col === 'ember' ? '#ffb08a' : '#e9d9b0'; c.fillText(r.sub, 0, 36);
+    if (r.sub2) { c.fillStyle = '#d8cfbf'; c.font = F.sans(600, 12); c.fillText(r.sub2, 0, 56); }
+    c.restore();
+  }
+  c.restore();
+}
+
+/* ===================== Τέλος ===================== */
+let endTimer = 0;
+function endGame() {
+  ST = 'over'; G.oven = null; G.ovA = 0;
+  const best = JSON.parse(store.get('bq-game-best') || 'null') || { s: 0, p: 0 };
+  const isNew = G.score > best.s;
+  if (isNew) store.set('bq-game-best', JSON.stringify({ s: G.score, p: G.pizzas }));
+  G.final = { score: G.score, pizzas: G.pizzas, perfects: G.perfects, best: Math.max(best.s, G.score), isNew };
+  Snd.end(); setLive(false); resetIdle();
+  clearTimeout(endTimer); endTimer = setTimeout(showEnd, RM ? 50 : 350);
+  announce(T('liveEnd')(G.pizzas, G.score));
+}
+function rankOf(p) { return p >= 11 ? 4 : p >= 8 ? 3 : p >= 5 ? 2 : p >= 3 ? 1 : 0; }
+function fillEnd() {
+  const f = G.final; if (!f) return;
+  $('endPizzas').textContent = f.pizzas; $('endPizzasLbl').textContent = f.pizzas === 1 ? T('pizza') : T('pizzas');
+  const rk = T('ranks')[rankOf(f.pizzas)]; $('endRank').textContent = rk[0]; $('endRankLine').textContent = rk[1];
+  $('endScore').textContent = fmtN(f.score); $('endPerfect').textContent = f.perfects; $('endBest').textContent = fmtN(f.best);
+  $('newBest').hidden = !f.isNew;
+}
+function showEnd() { fillEnd(); show('ovEnd'); }
+
+/* ===================== Επικαλύψεις & UI ===================== */
+function show(id) {
+  ['ovStart', 'ovPause', 'ovEnd'].forEach(k => { const el = $(k), on = k === id; el.classList.toggle('off', !on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); if ('inert' in el) el.inert = !on; });
+  if (id && userActed) { const b = $(id).querySelector('.btn'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
+}
+function setLive(on) { game.classList.toggle('live', on); }
+let userActed = false;
+function startGame() {
+  userActed = true; Snd.init(); newGame(); show(null); setLive(true); refreshOvenClass();
+  try { cv.focus({ preventScroll: true }); } catch (e) {}
+  startLoop();
+}
+function pause() { if (ST !== 'play' && ST !== 'oven') return; if (paused) return; paused = true; keys.l = keys.r = false; show('ovPause'); setLive(false); }
+function resume() { if (!paused) return; paused = false; show(null); setLive(true); last = performance.now(); startLoop(); try { cv.focus({ preventScroll: true }); } catch (e) {} }
+function refreshOvenClass() { game.classList.toggle('oven', ST === 'oven'); }
+function announce(t) { const el = $('live'); el.textContent = ''; setTimeout(() => { el.textContent = t; }, 30); }
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = el.hasAttribute('data-up') ? UP(T(el.dataset.t)) : T(el.dataset.t); });
+  $('pauseBtn').setAttribute('aria-label', T('pause')); $('sndBtn').setAttribute('aria-label', T('sound'));
+  $('langBtn').setAttribute('aria-label', T('lang')); cv.setAttribute('aria-label', T('canvas'));
+  document.querySelectorAll('#langBtn span').forEach(s => s.classList.toggle('on', s.dataset.l === lang));
+  const b = JSON.parse(store.get('bq-game-best') || 'null');
+  $('bestLine').innerHTML = b && b.s ? `${UP(T('bestLine'))} · <b>${fmtN(b.s)}</b>` : '';
+  if (G.final) fillEnd();
+}
+function setSndUI() { const b = $('sndBtn'); b.classList.toggle('muted', Snd.muted); b.setAttribute('aria-pressed', Snd.muted ? 'false' : 'true'); }
+function icons() {
+  const mk = (t) => { const img = new Image(); img.alt = ''; img.width = 30; img.height = 30; img.src = spriteCanvas(t, 96).toDataURL(); return img; };
+  $('ic1').replaceChildren(mk('mozz'), mk('basil')); $('ic2').replaceChildren(mk('ketchup'), mk('ember'));
+}
+
+/* ---------- κράτηση από το παιχνίδι: μέσα στο site κυλάει ομαλά στην «Κράτηση» ---------- */
+$('btnBook').addEventListener('click', e => {
+  if (!EMBED) return;
+  try {
+    const P = window.parent, el = P.document.getElementById('book');
+    if (!el) return; e.preventDefault();
+    const nav = P.document.querySelector('.nav-in'), off = nav ? Math.round(nav.getBoundingClientRect().bottom) + 10 : 90;
+    if (P.__lenis) P.__lenis.scrollTo(el, { offset: -off }); else P.scrollTo({ top: el.getBoundingClientRect().top + P.scrollY - off, behavior: 'smooth' });
+  } catch (err) { /* διαφορετικό origin: ανοίγει κανονικά το link */ }
+});
+$('btnShare').addEventListener('click', async () => {
+  const f = G.final || { pizzas: 0, score: 0 }, text = T('shareText')(f.pizzas, fmtN(f.score));
+  if (navigator.share) { try { await navigator.share({ title: 'Pizza Rush · Bardeque', text, url: SHARE_URL }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text + ' ' + SHARE_URL); const b = $('btnShare'); b.textContent = T('copied'); setTimeout(() => { b.textContent = T('share'); }, 1800); } catch (e) {}
+});
+$('btnStart').addEventListener('click', startGame);
+$('btnAgain').addEventListener('click', startGame);
+$('btnResume').addEventListener('click', resume);
+$('pauseBtn').addEventListener('click', pause);
+$('sndBtn').addEventListener('click', () => { Snd.muted = !Snd.muted; setSndUI(); if (!Snd.muted) { Snd.init(); Snd.pop(3); } });
+$('langBtn').addEventListener('click', () => { lang = lang === 'en' ? 'el' : 'en'; store.set('bq-lang', lang); applyLang(); });
+/* αν αλλάξει γλώσσα στο site, αλλάζει κι εδώ */
+window.addEventListener('storage', e => { if (e.key === 'bq-lang') { lang = e.newValue === 'en' ? 'en' : 'el'; applyLang(); } });
+
+/* ===================== Χειρισμός ===================== */
+const keys = { l: false, r: false };
+function toVX(e) { const r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W; }
+cv.addEventListener('pointerdown', e => {
+  if (paused) return;
+  if (ST === 'play') { G.tx = clamp(toVX(e), L.R + 6, W - L.R - 6); try { cv.setPointerCapture(e.pointerId); } catch (err) {} }
+  else if (ST === 'oven' && G.oven && G.oven.ph === 'bake') { e.preventDefault(); takeOut(false); }
+});
+cv.addEventListener('pointermove', e => {
+  if (paused || ST !== 'play') return;
+  if (e.pointerType === 'mouse' || e.buttons || e.pressure > 0) G.tx = clamp(toVX(e), L.R + 6, W - L.R - 6);
+});
+window.addEventListener('keydown', e => {
+  const k = e.key;
+  if ((k === 'ArrowLeft' || k === 'a' || k === 'A') && (ST === 'play' || ST === 'oven')) { keys.l = true; e.preventDefault(); }
+  else if ((k === 'ArrowRight' || k === 'd' || k === 'D') && (ST === 'play' || ST === 'oven')) { keys.r = true; e.preventDefault(); }
+  else if (k === ' ' || k === 'Enter' || k === 'ArrowUp') {
+    if (paused) { if (k !== 'Enter' || document.activeElement === document.body || document.activeElement === cv) { e.preventDefault(); resume(); } return; }
+    if (ST === 'oven' && G.oven && G.oven.ph === 'bake') { e.preventDefault(); takeOut(false); }
+    else if (ST === 'play' || ST === 'oven') e.preventDefault();
+    else if (ST === 'title' && (document.activeElement === document.body || document.activeElement === cv) && k !== 'ArrowUp') { e.preventDefault(); startGame(); }
+  }
+  else if (k === 'Escape' || k === 'p' || k === 'P') { if (paused) resume(); else pause(); }
+  else if (k === 'm' || k === 'M') { Snd.muted = !Snd.muted; setSndUI(); }
+});
+window.addEventListener('keyup', e => { const k = e.key; if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.l = false; if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.r = false; });
+window.addEventListener('blur', () => { keys.l = keys.r = false; });
+
+/* μέσα στο site: η ρόδα του ποντικιού κυλάει τη σελίδα (με το ομαλό scroll του site) */
+if (EMBED) window.addEventListener('wheel', e => {
+  try { const P = window.parent; if (P && P !== window && P.__lenis) { e.preventDefault(); const L2 = P.__lenis; L2.scrollTo((L2.targetScroll != null ? L2.targetScroll : P.scrollY) + e.deltaY * (e.deltaMode === 1 ? 16 : 1)); } } catch (err) {}
+}, { passive: false });
+
+/* ===================== Βρόχος ===================== */
+let raf = 0, running = false, last = 0, visible = true, inView = true;
+function frame(ts) {
+  raf = 0; if (!running) return;
+  const dt = Math.min(.034, Math.max(0, (ts - last) / 1000)); last = ts;
+  try { if (!paused) update(dt); refreshOvenClass(); render(); }
+  catch (e) { if (!frame.err) { frame.err = 1; console.error(e); } } /* ένα κακό καρέ δεν σταματά το παιχνίδι */
+  if (paused) { running = false; return; }
+  raf = requestAnimationFrame(frame);
+}
+function startLoop() { if (running || !visible || !inView) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+function stopLoop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (!visible) { pause(); stopLoop(); } else startLoop(); });
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (!inView) { pause(); stopLoop(); } else startLoop(); }, { threshold: .15 }).observe(game);
+}
+let rzT = 0; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { layout(); if (!running) render(); }, 80); });
+
+/* ===================== Εκκίνηση ===================== */
+if (EMBED) document.body.classList.add('embed');
+for (let i = 0; i < 16; i++) G.embers.push(newEmber(true));
+layout(); resetIdle(); applyLang(); setSndUI(); icons();
+render(); startLoop();
+const fontsReady = document.fonts && document.fonts.load ? Promise.all([
+  document.fonts.load(F.serif(20), 'Aa'), document.fonts.load(F.serif(20), 'Αα'), document.fonts.load(F.serif(20, true), 'Aa'), document.fonts.load(F.serif(20, true), 'Αα'),
+  document.fonts.load(F.sans(600, 14), 'Aa'), document.fonts.load(F.sans(600, 14), 'Αα')
+]).catch(() => {}) : Promise.resolve();
+fontsReady.then(() => { if (!running) render(); });
+/* επισκέψεις: μόνο όταν η σελίδα ανοίγει μόνη της (όχι μέσα στο site, για να μη διπλομετράει) */
+if (!EMBED && /bardeque\.gr$/.test(location.hostname)) { const s = document.createElement('script'); s.src = '/track.js?v=6'; s.defer = true; document.body.appendChild(s); }
+
+if (DEBUG) window.__bqg = { spriteCanvas, makePizza, drawPizza, MENU, placeTop, DRAW, G, get ST() { return ST; }, set ST(v) { ST = v; }, newGame, startGame, startOven, takeOut, endGame, update, render, diff, remaining, L, setPaused(v) { paused = v; }, layout, get H() { return H; } };
+})();
+</script>
+</body>
+</html>
