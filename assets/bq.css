@@ -243,3 +243,5 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
   .rv{opacity:1;transform:none}
 }
 @media(max-width:380px){.mtabs.adm a{font-size:11.5px}}
+/* tablet: οι καρτέλες δεξιά, όχι απλωμένες σε όλο το πλάτος */
+@media(min-width:700px) and (max-width:1060px){.mtabs{flex:0 1 440px;margin-left:auto}.nav-tools{margin-left:4px}}
