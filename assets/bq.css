@@ -162,6 +162,8 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
   .lang-btn{height:48px;padding:0 11px;gap:7px}
 }
 @media(max-width:380px){.mtabs a{font-size:13px;padding:0 3px}.lang-btn{padding:0 8px;gap:5px}.lang-btn span{width:20px;height:14px}.logo img,.nav.solid .logo img{width:44px;height:44px}}
+/* πολύ στενά κινητά (≤350px): φαίνεται μόνο η τρέχουσα σημαία (το πάτημα αλλάζει γλώσσα), ώστε το «Κράτηση» να χωράει ολόκληρο */
+@media(max-width:350px){.lang-btn span:not(.on),.lang-btn i{display:none}.lang-btn{padding:0 10px}.mtabs a{font-size:12.5px;padding:0 2px}}
 :root{--hdr:calc(max(12px,env(safe-area-inset-top)) + 66px)}
 @media(max-width:1060px){:root{--hdr:calc(max(12px,env(safe-area-inset-top)) + 60px)}}
 
@@ -195,6 +197,9 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .rev-badge a:hover{border-color:var(--gold);color:var(--gold-2)}
 .rb-ar{transition:transform .35s}.rev-badge a:hover .rb-ar{transform:translateX(4px)}
 .copy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--fg-3);letter-spacing:.12em}
+/* το τηλέφωνο και το «Αποθήκευση επαφής» δεν σπάνε ποτέ σε δύο γραμμές */
+.foot-grid a[href^="https://wa.me"],.foot-grid a.f-vcf{white-space:nowrap}
+@media(min-width:961px) and (max-width:1200px){.foot-grid{grid-template-columns:1.25fr 1.15fr 1fr .8fr;gap:32px}}
 @media(max-width:960px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 @media(max-width:560px){.foot{padding-top:84px}.foot-grid{grid-template-columns:1fr;gap:30px}.foot-cta{padding-bottom:52px}.foot-cta .btn{width:100%}}
 
@@ -206,7 +211,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .fdock .ic-wa{fill:currentColor;width:18px;height:18px}
 .fdock a:after{content:attr(data-tip);position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:8px 13px;border-radius:999px;background:rgba(16,13,10,.86);color:var(--ivory);font:500 12.5px/1 var(--sans);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 @media(hover:hover){.fdock a:hover:after{opacity:1;transform:translate(0,-50%)}}
-.fdock.hide,.fdock.hide-hero,.nav.menu-open~.fdock{opacity:0;pointer-events:none;transform:translateY(12px)}
+.fdock.hide,.fdock.hide-hero,.fdock.hide-foot,.nav.menu-open~.fdock{opacity:0;pointer-events:none;transform:translateY(12px)}
 @media(max-width:640px){.fdock{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.fdock a{width:42px;height:42px}}
 
 /* ---------- Εμφάνιση στο scroll (χωρίς GSAP) ---------- */

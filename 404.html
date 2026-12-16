@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Η σελίδα δεν βρέθηκε | Bardeque</title>
+<meta name="robots" content="noindex"/>
+<meta name="theme-color" content="#0b0a08"/>
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/web/cormorant-garamond-latin-400-normal.woff2" crossorigin/>
+<link rel="stylesheet" href="/assets/bq.css?v=7"/>
+<style>
+html,body{min-height:100%;background:#0b0a08}
+body{display:flex;flex-direction:column;min-height:100svh}
+.nf{position:relative;flex:1;display:grid;place-items:center;padding:max(28px,env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));overflow:hidden;isolation:isolate;text-align:center}
+.nf:before{content:"";position:absolute;left:50%;top:58%;width:min(900px,140vw);height:min(900px,140vw);transform:translate(-50%,-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,122,47,.22),rgba(201,164,77,.08) 45%,transparent 72%);animation:nfGlow 3.2s ease-in-out infinite alternate}
+@keyframes nfGlow{from{opacity:.75;transform:translate(-50%,-50%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1.03)}}
+.nf-in{max-width:620px}
+.nf-logo{display:inline-block;margin-bottom:26px}
+.nf-logo img{width:72px;height:72px;border-radius:50%;background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.nf-num{font:400 clamp(110px,24vw,220px)/.85 var(--serif);letter-spacing:-.04em;color:var(--ivory)}
+.nf-num em{font-style:italic;background-image:var(--gm-text);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.1em .14em .22em .04em;margin:-.1em -.14em -.22em -.04em;animation:goldShine 7s ease-in-out infinite alternate}
+.nf h1{font:400 clamp(30px,4.6vw,44px)/1.1 var(--serif);color:var(--ivory);margin:22px 0 12px}
+.nf p{color:var(--ivory-2);font-size:16px;line-height:1.6;margin:0 auto;max-width:44ch}
+.nf-acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+.nf-links{display:flex;justify-content:center;gap:20px;margin-top:22px;font:500 14px/1 var(--sans)}
+.nf-links a{color:var(--ivory-2);border-bottom:1px solid rgba(201,164,77,.45);padding-bottom:4px}
+.nf-links a:hover{color:var(--gold-2)}
+@media(prefers-reduced-motion:reduce){.nf:before{animation:none}}
+</style>
+</head>
+<body class="sec-dark">
+<main class="nf">
+<div class="nf-in">
+<a class="nf-logo" href="/" aria-label="Bardeque"><img src="/assets/logo.webp" alt="Bardeque · The Moving Pizza Co." width="96" height="96"/></a>
+<div class="nf-num" aria-hidden="true">4<em>0</em>4</div>
+<h1 id="t">Αυτή η σελίδα δεν βρέθηκε.</h1>
+<p id="p">Μάλλον έμεινε λίγο παραπάνω στον φούρνο. Η φωτιά όμως συνεχίζει να καίει στην αρχική μας σελίδα.</p>
+<div class="nf-acts">
+<a class="btn solid" href="/#book" id="b1">Κλείσε ημερομηνία</a>
+<a class="btn" href="/" id="b2">Αρχική</a>
+</div>
+<div class="nf-links"><a href="/gallery.html">Gallery</a><a href="/menu.html" id="l2">Μενού</a></div>
+</div>
+</main>
+<script>
+(function(){
+  var l='el';try{l=localStorage.getItem('bq-lang')||((navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en')}catch(e){}
+  if(l!=='en')return;
+  document.documentElement.lang='en';document.title='Page not found | Bardeque';
+  var t={t:'This page could not be found.',p:'It probably stayed in the oven a little too long. The fire is still burning on our home page.',b1:'Book a date',b2:'Home',l2:'Menu'};
+  for(var k in t){var e=document.getElementById(k);if(e)e.textContent=t[k]}
+})();
+</script>
+</body>
+</html>

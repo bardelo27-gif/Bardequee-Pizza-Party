@@ -1,88 +1,128 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Απόρρητο & Cookies | Bardeque</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Απόρρητο &amp; Cookies | Bardeque</title>
+<meta name="robots" content="noindex"/>
+<meta name="theme-color" content="#f3ece1"/>
+<link rel="canonical" href="https://bardeque.gr/privacy.html"/>
+<link rel="icon" href="favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/cormorant-garamond-latin-400-normal.woff2" crossorigin/>
+<link rel="stylesheet" href="assets/bq.css?v=7"/>
 <style>
-:root{--bg:#070707;--gold:#D4AF37;--ivory:#F3EBDD;--muted:#9C9384;--line:rgba(212,175,55,.2)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:#d8cfbf;font:300 15.5px/1.7 Inter,system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:720px;margin:0 auto;padding:56px 24px 80px}
-a{color:var(--gold)}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
-.top a{font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
-.top button{background:none;border:1px solid rgba(255,255,255,.12);color:var(--muted);font:500 10px Inter,sans-serif;letter-spacing:.24em;padding:7px 10px;cursor:pointer}
-h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:46px;line-height:1.05;color:var(--ivory);margin-bottom:8px}
-h1 em{color:var(--gold)}
-.upd{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:36px}
-h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:26px;color:var(--ivory);margin:34px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
-p,li{margin-bottom:10px}ul{padding-left:20px}
-.btn{display:inline-block;margin-top:8px;border:1px solid var(--gold);background:none;color:var(--gold);padding:12px 18px;font:500 10.5px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+html,body{background:var(--cream)}
+.mtop{position:sticky;top:0;z-index:20;padding:max(12px,env(safe-area-inset-top)) 0 10px;background:linear-gradient(var(--cream) 70%,rgba(243,236,225,0))}
+.mtop .in{display:flex;align-items:center;gap:10px;width:min(1000px,calc(100% - 24px));margin:0 auto;height:62px;padding:0 8px;border-radius:999px;background:rgba(16,13,10,.86);box-shadow:0 14px 40px rgba(22,18,14,.18);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.mtop .logo img{width:46px;height:46px}
+.mtop .back{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:999px;color:var(--ivory);font:500 14.5px/1 var(--sans);transition:background-color .3s}
+.mtop .back:hover{background:rgba(255,255,255,.08)}
+.mtop .lng{margin-left:auto;height:42px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--ivory);font:600 13px/1 var(--sans);letter-spacing:.08em;cursor:pointer;transition:background-color .3s,border-color .3s}
+.mtop .lng:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+.mtop .book{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;background:var(--gm-bg) 0 0/240% 100%;animation:goldShine 6s ease-in-out infinite alternate;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);color:#120f0b;font:600 14.5px/1 var(--sans);white-space:nowrap}
+main{width:min(760px,calc(100% - 32px));margin:0 auto;padding:clamp(26px,5vw,56px) 0 90px;color:var(--ink-2)}
+h1{font:400 clamp(46px,7.5vw,84px)/.98 var(--serif);letter-spacing:-.02em;margin:18px 0 10px;color:var(--ink)}
+h1 em{font-style:italic;color:var(--gold-ink);background-image:var(--gm-ink);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.1em .14em .22em .04em;margin:-.1em -.14em -.22em -.04em;animation:goldShine 7s ease-in-out infinite alternate}
+.upd{font-size:13px;color:var(--ink-3);letter-spacing:.04em;margin-bottom:28px}
+.card{padding:clamp(22px,4vw,40px);border-radius:28px;background:var(--paper);border:1px solid var(--line-c);box-shadow:0 30px 80px rgba(22,18,14,.1)}
+h2{font:500 clamp(25px,3.2vw,31px)/1.15 var(--serif);color:var(--ink);margin:30px 0 10px;padding-top:26px;border-top:1px solid var(--line-c)}
+.card>section>h2:first-of-type{margin-top:0;padding-top:0;border-top:0}
+p,li{font-size:15.5px;line-height:1.7;margin-bottom:10px}
+ul{padding-left:20px}
+b{color:var(--ink);font-weight:600}
+main a{color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
+.reset{display:inline-flex;align-items:center;height:46px;margin-top:6px;padding:0 20px;border-radius:999px;border:1px solid var(--line-c2);background:rgba(255,255,255,.6);color:var(--ink);font:600 14px/1 var(--sans);cursor:pointer;transition:background-color .3s,color .3s}
+.reset:hover{background:var(--ink);color:var(--paper)}
 [data-l="en"]{display:none}
 html[lang="en"] [data-l="el"]{display:none}
 html[lang="en"] [data-l="en"]{display:block}
+@media(max-width:560px){.mtop .back span{display:none}.mtop .book{padding:0 16px}}
+@media(max-width:380px){.mtop .book{display:none}}
 </style>
-<style>html{cursor:url("assets/pizza-cursor-32.png") 1 1,auto;cursor:image-set(url("assets/pizza-cursor-32.png") 1x,url("assets/pizza-cursor-64.png") 2x) 1 1,auto}</style>
 </head>
-<body>
-<div class="wrap">
-  <div class="top"><a href="/">← Bardeque</a><button id="lb" type="button">EN</button></div>
-
-  <section data-l="el">
-    <h1>Απόρρητο & <em>Cookies</em></h1>
-    <p class="upd">Τελευταία ενημέρωση: Νοέμβριος 2026</p>
-    <h2>Ποιοι είμαστε</h2>
-    <p>Bardeque – The Moving Pizza Co., υπεύθυνος: Παναγιώτης Μπάρδης. Επικοινωνία: <a href="mailto:info@bardeque.gr">info@bardeque.gr</a>, +30 697 229 5910.</p>
-    <h2>Στοιχεία κράτησης</h2>
-    <p>Όταν στέλνεις αίτημα κράτησης, συλλέγουμε όνομα, τηλέφωνο, email, ημερομηνία, χώρο, αριθμό ατόμων, παραγγελία και σχόλια. Τα χρησιμοποιούμε μόνο για να επικοινωνήσουμε μαζί σου, να οργανώσουμε το event και να σου στείλουμε επιβεβαιώσεις και υπενθυμίσεις. Αποθηκεύονται με ασφάλεια σε παρόχους που μας εξυπηρετούν (βάση δεδομένων Supabase στην ΕΕ, αυτοματισμοί Make, ημερολόγιο/email Microsoft Outlook) και δεν πωλούνται ούτε δίνονται σε τρίτους για διαφήμιση.</p>
-    <h2>Ανώνυμα στατιστικά επισκέψεων</h2>
-    <p>Για να βελτιώνουμε το site, βλέπουμε ανώνυμα στοιχεία επίσκεψης: τύπο και μοντέλο συσκευής, λειτουργικό και browser, μέγεθος οθόνης, γλώσσα και ζώνη ώρας, τύπο σύνδεσης και πάροχο internet, κατά προσέγγιση περιοχή και ταχυδρομικό κώδικα (από την IP, χωρίς να αποθηκεύεται η ίδια), από πού ήρθες (π.χ. Google, Instagram), ποιες ενότητες είδες και πόσο χρόνο έμεινες. Η διεύθυνση IP σου δεν αποθηκεύεται και δεν σε αναγνωρίζουμε προσωπικά.</p>
-    <h2>Cookies & αποθήκευση στη συσκευή</h2>
-    <ul>
-      <li><b>Απαραίτητα:</b> η γλώσσα που διάλεξες και η επιλογή σου για τα cookies.</li>
-      <li><b>Στατιστικά (μόνο αν πατήσεις «Αποδοχή»):</b> ένας ανώνυμος μετρητής επισκέψεων, η ημερομηνία της προηγούμενης επίσκεψης και η σύνδεση των σελίδων της ίδιας επίσκεψης.</li>
-      <li><b>Μικρό όνομα (μόνο αν πατήσεις «Αποδοχή»):</b> αν κάνεις κράτηση ή ανοίξεις έναν προσωπικό σύνδεσμο που σου στείλαμε, κρατάμε στη συσκευή σου μόνο το μικρό σου όνομα, ώστε να βλέπουμε ότι μπήκες ξανά. Δεν κρατάμε επώνυμο. Μπορείς να το σβήσεις με το κουμπί παρακάτω.</li>
-    </ul>
-    <p>Δεν χρησιμοποιούμε διαφημιστικά cookies ή cookies τρίτων για παρακολούθηση.</p>
-    <button class="btn" type="button" data-reset>Αλλαγή επιλογής cookies</button>
-    <h2>Τα δικαιώματά σου</h2>
-    <p>Μπορείς να ζητήσεις πρόσβαση, διόρθωση ή διαγραφή των στοιχείων σου στέλνοντας email στο <a href="mailto:info@bardeque.gr">info@bardeque.gr</a>. Έχεις επίσης δικαίωμα καταγγελίας στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (<a href="https://www.dpa.gr" target="_blank" rel="noopener">dpa.gr</a>).</p>
-  </section>
-
-  <section data-l="en">
-    <h1>Privacy & <em>Cookies</em></h1>
-    <p class="upd">Last updated: November 2026</p>
-    <h2>Who we are</h2>
-    <p>Bardeque – The Moving Pizza Co., run by Panagiotis Bardis. Contact: <a href="mailto:info@bardeque.gr">info@bardeque.gr</a>, +30 697 229 5910.</p>
-    <h2>Booking details</h2>
-    <p>When you send a booking request we collect your name, phone, email, date, venue, number of guests, order and notes. We use them only to contact you, organise your event and send confirmations/reminders. They are stored securely with service providers we use (Supabase database in the EU, Make automations, Microsoft Outlook calendar/email) and are never sold or shared for advertising.</p>
-    <h2>Anonymous visit statistics</h2>
-    <p>To improve the site we see anonymous visit data: device type and model, operating system and browser, screen size, language and time zone, connection type and internet provider, approximate area and postal code (derived from the IP, which is not stored), where you came from (e.g. Google, Instagram), which sections you viewed and how long you stayed. Your IP address is not stored and you are not personally identified.</p>
-    <h2>Cookies & device storage</h2>
-    <ul>
-      <li><b>Essential:</b> your chosen language and your cookie choice.</li>
-      <li><b>Statistics (only if you tap “Accept”):</b> an anonymous visit counter, the date of your previous visit and linking the pages of the same visit.</li>
-      <li><b>First name (only if you tap “Accept”):</b> if you book with us, or open a personal link we sent you, we keep only your first name on your device, so we can see that you visited again. We never keep your surname. You can clear it with the button below.</li>
-    </ul>
-    <p>We use no advertising or third-party tracking cookies.</p>
-    <button class="btn" type="button" data-reset>Change cookie choice</button>
-    <h2>Your rights</h2>
-    <p>You can request access to, correction or deletion of your data by emailing <a href="mailto:info@bardeque.gr">info@bardeque.gr</a>. You may also complain to the Hellenic Data Protection Authority (<a href="https://www.dpa.gr" target="_blank" rel="noopener">dpa.gr</a>).</p>
-  </section>
+<body class="sec-cream">
+<div class="mtop"><div class="in">
+<a class="logo" href="index.html" aria-label="Bardeque"><img src="assets/logo.webp" alt="Bardeque · The Moving Pizza Co." width="96" height="96"/></a>
+<a class="back" href="index.html">← <span id="backT">Αρχική</span></a>
+<button class="lng" id="lb" type="button" aria-label="English / Ελληνικά">EN</button>
+<a class="book" href="index.html#book" id="bookBtn">Κλείσε ημερομηνία</a>
+</div></div>
+<main>
+<div class="eyebrow">Privacy</div>
+<section data-l="el">
+<h1>Απόρρητο &amp; <em>Cookies.</em></h1>
+<p class="upd">Τελευταία ενημέρωση: Δεκέμβριος 2026</p>
+</section>
+<section data-l="en">
+<h1>Privacy &amp; <em>Cookies.</em></h1>
+<p class="upd">Last updated: December 2026</p>
+</section>
+<div class="card">
+<section data-l="el">
+<h2>Ποιοι είμαστε</h2>
+<p>Bardeque – The Moving Pizza Co., υπεύθυνος: Παναγιώτης Μπάρδης. Επικοινωνία: <a href="mailto:info@bardeque.gr">info@bardeque.gr</a>, +30 697 229 5910.</p>
+<h2>Στοιχεία κράτησης</h2>
+<p>Όταν στέλνεις αίτημα κράτησης ή προκράτησης, συλλέγουμε όνομα, τηλέφωνο, email, ημερομηνία και ώρα, χώρο, αριθμό ατόμων, παραγγελία και σχόλια. Τα χρησιμοποιούμε μόνο για να επικοινωνήσουμε μαζί σου, να σου στείλουμε την προσφορά και να οργανώσουμε το event.</p>
+<ul>
+<li><b>Αλλεργίες &amp; διατροφικοί περιορισμοί:</b> ό,τι μας γράφεις εκεί το χρησιμοποιούμε μόνο για να είναι ασφαλές το φαγητό για τους καλεσμένους σου.</li>
+<li><b>Τιμολόγιο:</b> αν διαλέξεις τιμολόγιο, κρατάμε τα στοιχεία της εταιρείας (επωνυμία, ΑΦΜ, ΔΟΥ, διεύθυνση, δραστηριότητα, email) ή τη φωτογραφία/το αρχείο που ανεβάζεις, για να εκδώσουμε το παραστατικό.</li>
+</ul>
+<p>Τα στοιχεία αποθηκεύονται με ασφάλεια σε παρόχους που μας εξυπηρετούν: βάση δεδομένων Supabase στην ΕΕ, αυτοματισμοί Make, ημερολόγιο/email Microsoft Outlook και ειδοποιήσεις προς εμάς μέσω Telegram. Δεν πωλούνται και δεν δίνονται σε τρίτους για διαφήμιση.</p>
+<h2>Ανώνυμα στατιστικά επισκέψεων</h2>
+<p>Για να βελτιώνουμε το site, βλέπουμε ανώνυμα στοιχεία επίσκεψης: τύπο και μοντέλο συσκευής, λειτουργικό και browser, μέγεθος οθόνης, γλώσσα και ζώνη ώρας, τύπο σύνδεσης και πάροχο internet, κατά προσέγγιση περιοχή και ταχυδρομικό κώδικα (από την IP, χωρίς να αποθηκεύεται η ίδια), από πού ήρθες (π.χ. Google, Instagram), ποιες ενότητες είδες και πόσο χρόνο έμεινες. Η διεύθυνση IP σου δεν αποθηκεύεται και δεν σε αναγνωρίζουμε προσωπικά.</p>
+<h2>Cookies &amp; αποθήκευση στη συσκευή</h2>
+<ul>
+<li><b>Απαραίτητα:</b> η γλώσσα που διάλεξες και η επιλογή σου για τα cookies.</li>
+<li><b>Στατιστικά (μόνο αν πατήσεις «Αποδοχή»):</b> ένας ανώνυμος μετρητής επισκέψεων, η ημερομηνία της προηγούμενης επίσκεψης και η σύνδεση των σελίδων της ίδιας επίσκεψης.</li>
+<li><b>Μικρό όνομα (μόνο αν πατήσεις «Αποδοχή»):</b> αν κάνεις κράτηση ή ανοίξεις έναν προσωπικό σύνδεσμο που σου στείλαμε, κρατάμε στη συσκευή σου μόνο το μικρό σου όνομα, ώστε να βλέπουμε ότι μπήκες ξανά. Δεν κρατάμε επώνυμο. Μπορείς να το σβήσεις με το κουμπί παρακάτω.</li>
+<li><b>Βίντεο TikTok (μόνο αν πατήσεις «Δες τα βίντεο εδώ» στη Gallery):</b> τα βίντεο φορτώνουν από το TikTok, που μπορεί να χρησιμοποιήσει δικά του cookies. Το site θυμάται αυτή την επιλογή για την επόμενη φορά.</li>
+</ul>
+<p>Δεν χρησιμοποιούμε διαφημιστικά cookies ή cookies τρίτων για παρακολούθηση.</p>
+<button class="reset" type="button" data-reset>Αλλαγή επιλογής cookies</button>
+<h2>Τα δικαιώματά σου</h2>
+<p>Μπορείς να ζητήσεις πρόσβαση, διόρθωση ή διαγραφή των στοιχείων σου στέλνοντας email στο <a href="mailto:info@bardeque.gr">info@bardeque.gr</a>. Έχεις επίσης δικαίωμα καταγγελίας στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (<a href="https://www.dpa.gr" target="_blank" rel="noopener">dpa.gr</a>).</p>
+</section>
+<section data-l="en">
+<h2>Who we are</h2>
+<p>Bardeque – The Moving Pizza Co., run by Panagiotis Bardis. Contact: <a href="mailto:info@bardeque.gr">info@bardeque.gr</a>, +30 697 229 5910.</p>
+<h2>Booking details</h2>
+<p>When you send a booking or pre-booking request we collect your name, phone, email, date and time, venue, number of guests, order and notes. We use them only to contact you, send you your quote and organise your event.</p>
+<ul>
+<li><b>Allergies &amp; dietary needs:</b> whatever you tell us there is used only to keep the food safe for your guests.</li>
+<li><b>Invoice:</b> if you choose an invoice, we keep your company details (name, VAT number, tax office, address, activity, email) or the photo/file you upload, so we can issue it.</li>
+</ul>
+<p>Your details are stored securely with service providers we use: Supabase database in the EU, Make automations, Microsoft Outlook calendar/email and notifications to us via Telegram. They are never sold or shared for advertising.</p>
+<h2>Anonymous visit statistics</h2>
+<p>To improve the site we see anonymous visit data: device type and model, operating system and browser, screen size, language and time zone, connection type and internet provider, approximate area and postal code (derived from the IP, which is not stored), where you came from (e.g. Google, Instagram), which sections you viewed and how long you stayed. Your IP address is not stored and you are not personally identified.</p>
+<h2>Cookies &amp; device storage</h2>
+<ul>
+<li><b>Essential:</b> your chosen language and your cookie choice.</li>
+<li><b>Statistics (only if you tap “Accept”):</b> an anonymous visit counter, the date of your previous visit and linking the pages of the same visit.</li>
+<li><b>First name (only if you tap “Accept”):</b> if you book with us, or open a personal link we sent you, we keep only your first name on your device, so we can see that you visited again. We never keep your surname. You can clear it with the button below.</li>
+<li><b>TikTok videos (only if you tap “Show the videos here” in the Gallery):</b> the videos load from TikTok, which may use its own cookies. The site remembers this choice for next time.</li>
+</ul>
+<p>We use no advertising or third-party tracking cookies.</p>
+<button class="reset" type="button" data-reset>Change cookie choice</button>
+<h2>Your rights</h2>
+<p>You can request access to, correction or deletion of your data by emailing <a href="mailto:info@bardeque.gr">info@bardeque.gr</a>. You may also complain to the Hellenic Data Protection Authority (<a href="https://www.dpa.gr" target="_blank" rel="noopener">dpa.gr</a>).</p>
+</section>
 </div>
+</main>
 <script>
 (function(){
   var l;try{l=localStorage.getItem('bq-lang')}catch(e){}
   l=l||((navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en');
   var b=document.getElementById('lb');
-  function set(x){l=x;document.documentElement.lang=x;b.textContent=x==='el'?'EN':'ΕΛ';try{localStorage.setItem('bq-lang',x)}catch(e){}}
+  function set(x){l=x;document.documentElement.lang=x;b.textContent=x==='el'?'EN':'ΕΛ';
+    document.getElementById('backT').textContent=x==='el'?'Αρχική':'Home';
+    document.getElementById('bookBtn').textContent=x==='el'?'Κλείσε ημερομηνία':'Book a date';
+    document.title=x==='el'?'Απόρρητο & Cookies | Bardeque':'Privacy & Cookies | Bardeque';
+    try{localStorage.setItem('bq-lang',x)}catch(e){}}
   b.onclick=function(){set(l==='el'?'en':'el')};set(l);
   document.querySelectorAll('[data-reset]').forEach(function(x){x.onclick=function(){
-    try{localStorage.removeItem('bq_consent');localStorage.removeItem('bq_n');localStorage.removeItem('bq_fn');sessionStorage.removeItem('bq_v');sessionStorage.removeItem('bq_t')}catch(e){}
+    try{['bq_consent','bq_n','bq_fn','bq_tk'].forEach(function(k){localStorage.removeItem(k)});sessionStorage.removeItem('bq_v');sessionStorage.removeItem('bq_t')}catch(e){}
     location.reload();}});
 })();
 </script>

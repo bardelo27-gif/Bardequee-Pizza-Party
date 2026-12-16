@@ -67,7 +67,17 @@
 .stv .x{position:absolute;top:22px;right:22px;z-index:4;appearance:none;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(16,13,10,.6);color:var(--ivory);font-size:22px;cursor:pointer}
 .stv .who{position:absolute;top:22px;left:14px;z-index:3;font-size:12px;letter-spacing:.08em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 @media(max-width:700px){.stv .box{height:100%;width:100%;aspect-ratio:auto;border-radius:0}.stv .x{top:auto;bottom:22px;right:50%;transform:translateX(50%)}}
-.tk-wrap{display:flex;justify-content:center;min-height:420px}
+.tk-wrap{display:flex;justify-content:center;min-height:0}
+/* κάρτα TikTok: φαίνεται πάντα (και όταν το embed του TikTok μπλοκάρεται ή αργεί) */
+.tk-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;max-width:780px;min-height:300px;margin:0 auto;padding:40px 22px;border-radius:var(--r-lg);border:1px dashed var(--line-2);background:rgba(255,255,255,.35);text-align:center;color:var(--ink-2)}
+.tk-ico{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--ink);color:var(--gold-2);box-shadow:0 14px 30px rgba(22,18,14,.18)}
+.tk-ico svg{width:28px;height:28px}
+.tk-at{font:500 clamp(26px,3vw,34px)/1.1 var(--serif);color:var(--ink);margin-top:4px}
+.tk-t{font-size:15px;color:var(--ink-2)}
+.tk-acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tk-note{max-width:44ch;font-size:12px;line-height:1.5;color:var(--ink-3)}
+.tk-wrap blockquote.tiktok-embed{border:0;padding:0}
+.tk-wrap blockquote.tiktok-embed>section{display:block}
 .tk-wrap blockquote{margin:0 auto!important;width:100%;max-width:780px;min-width:288px}
 .tk-ph{display:flex;align-items:center;justify-content:center;width:100%;max-width:780px;min-height:420px;border-radius:var(--r-lg);border:1px dashed var(--line-2);color:var(--ink-3);font:500 13px/1 var(--sans);letter-spacing:.1em}
 .gback{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:clamp(60px,8vw,100px)}

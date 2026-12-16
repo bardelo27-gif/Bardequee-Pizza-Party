@@ -23,8 +23,8 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/cormorant-garamond-latin-400-normal.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/inter-latin-400-normal.woff2" crossorigin/>
 <link rel="stylesheet" href="assets/react-bits.css?v=1796590588"/>
-<link rel="stylesheet" href="assets/bq.css?v=6"/>
-<link rel="stylesheet" href="assets/gallery.css?v=5"/>
+<link rel="stylesheet" href="assets/bq.css?v=7"/>
+<link rel="stylesheet" href="assets/gallery.css?v=6"/>
 </head>
 <body>
 <a class="skip" href="#gallery">Gallery</a>
@@ -90,7 +90,7 @@
 <div class="tksec" id="tksec">
 <div class="ig-head"><div><div class="eyebrow" data-rb="shine" data-rb-color="#8a6719" data-rb-shine="#d6b45f">TikTok</div><h3 class="ig-title">@bardeque <em>on TikTok.</em></h3><p class="ig-sub" data-i18n="tk_sub">Τα τελευταία μας βίντεο στο TikTok, που ενημερώνονται αυτόματα.</p></div>
 <a class="btn ghost" href="https://www.tiktok.com/@bardeque" target="_blank" rel="noopener"><span data-i18n="tk_follow">Δες μας στο TikTok</span></a></div>
-<div class="tk-wrap" id="tkWrap"><div class="tk-ph">TikTok · @bardeque</div></div>
+<div class="tk-wrap" id="tkWrap"></div>
 </div>
 </div>
 <div class="wrap gback"><a class="btn ghost" href="index.html"><span data-i18n="g_home">← Αρχική</span></a><a class="btn solid" href="index.html#book"><span data-i18n="g_book">Κλείσε ημερομηνία</span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
@@ -221,15 +221,26 @@ applyLang();
 })();
 </script>
 <script>
-/* ---------- TikTok: επίσημο embed προφίλ, φορτώνει όταν φτάσει ο επισκέπτης στην ενότητα ---------- */
+/* ---------- TikTok: κάρτα που φαίνεται πάντα σωστά· το επίσημο embed φορτώνει όταν το ζητήσει ο επισκέπτης ----------
+   Το embed του TikTok φέρνει δικά του cookies και συχνά μπλοκάρεται (ad blockers, Safari/Firefox), οπότε δεν φορτώνει μόνο του:
+   ο επισκέπτης πατά «Δες τα βίντεο εδώ» και το site το θυμάται για τις επόμενες επισκέψεις. Αν το TikTok δεν απαντήσει, μένει η κάρτα. */
 (function(){
-  const w=document.getElementById('tkWrap');if(!w)return;const TK_EMBED=true;/* true όταν το προφίλ επιτρέπει embed */
-  if(!TK_EMBED){w.innerHTML='<a class="tk-ph" href="https://www.tiktok.com/@bardeque" target="_blank" rel="noopener" style="min-height:220px;flex-direction:column;gap:14px;color:var(--gold)"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.6-2.7 6-6 6-3.4 0-6-2.6-5.8-6 .2-3.2 3-5.6 6.4-5.2v3.2c-1.6-.4-3.2.6-3.3 2.1-.1 1.5 1.1 2.7 2.6 2.7 1.6 0 2.7-1.1 2.7-2.9V3z"/></svg>@bardeque · TikTok</a>';return}
-  let done=false;
-  const load=()=>{if(done)return;done=true;
-    w.innerHTML='<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@bardeque" data-unique-id="bardeque" data-embed-type="creator"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@bardeque?refer=creator_embed">@bardeque</a></section></blockquote>';
+  const w=document.getElementById('tkWrap');if(!w)return;
+  const ICO='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.6-2.7 6-6 6-3.4 0-6-2.6-5.8-6 .2-3.2 3-5.6 6.4-5.2v3.2c-1.6-.4-3.2.6-3.3 2.1-.1 1.5 1.1 2.7 2.6 2.7 1.6 0 2.7-1.1 2.7-2.9V3z"/></svg>';
+  const T={el:{t:'Τα τελευταία μας βίντεο στο TikTok',load:'Δες τα βίντεο εδώ',open:'Άνοιγμα στο TikTok',note:'Τα βίντεο φορτώνουν από το TikTok, που μπορεί να χρησιμοποιήσει δικά του cookies.'},
+           en:{t:'Our latest TikTok videos',load:'Show the videos here',open:'Open TikTok',note:'The videos load from TikTok, which may use its own cookies.'}};
+  const t=()=>T[document.documentElement.lang==='en'?'en':'el'];
+  const card=withLoad=>'<div class="tk-card"><span class="tk-ico">'+ICO+'</span><b class="tk-at">@bardeque</b><span class="tk-t">'+t().t+'</span><div class="tk-acts">'+(withLoad?'<button type="button" class="btn solid tk-load">'+t().load+'</button>':'<a class="btn ghost" href="https://www.tiktok.com/@bardeque" target="_blank" rel="noopener">'+t().open+'</a>')+'</div>'+(withLoad?'<small class="tk-note">'+t().note+'</small>':'')+'</div>';
+  let on=false;
+  const remember=()=>{try{localStorage.setItem('bq_tk','1')}catch(e){}};
+  const wanted=()=>{try{return localStorage.getItem('bq_tk')==='1'}catch(e){return false}};
+  const load=()=>{if(on)return;on=true;
+    w.innerHTML='<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@bardeque" data-unique-id="bardeque" data-embed-type="creator"><section>'+card(false)+'</section></blockquote>';
     const sc=document.createElement('script');sc.async=true;sc.src='https://www.tiktok.com/embed.js';document.body.appendChild(sc)};
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load()}},{rootMargin:'600px'});io.observe(w)}else load();
+  const paint=()=>{if(on)return;w.innerHTML=card(true);w.querySelector('.tk-load').onclick=()=>{remember();load()}};
+  paint();
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  if(wanted()){ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load()}},{rootMargin:'600px'});io.observe(w)}else load(); }
 })();
 </script>
 <script src="assets/vendor/gsap.min.js" defer></script>
@@ -238,7 +249,7 @@ applyLang();
 <script src="assets/firestage.js?v=1" defer></script>
 <script src="assets/motion.js?v=1" defer></script>
 <script src="assets/fx2.js?v=2" defer></script>
-<script src="assets/react-bits.js?v=2" defer></script>
+<script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=6"></script>
 </body>
 </html>

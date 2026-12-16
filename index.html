@@ -10,21 +10,24 @@
 <meta property="og:title" content="Bardeque | The Moving Pizza Co."/>
 <meta property="og:description" content="Live cooking με Pizza &amp; Pinsa Romana στον χώρο σου. Ζύμη 96 ωρών ωρίμανσης, πραγματική φωτιά."/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://bardeque.gr/assets/hero-oven.webp"/>
+<meta name="twitter:image" content="https://bardeque.gr/assets/og-bardeque.jpg"/>
 <link rel="canonical" href="https://bardeque.gr/"/>
 <meta property="og:url" content="https://bardeque.gr/"/>
 <meta property="og:site_name" content="Bardeque · The Moving Pizza Co."/>
 <meta property="og:locale" content="el_GR"/>
 <meta property="og:locale:alternate" content="en_US"/>
-<meta property="og:image" content="https://bardeque.gr/assets/hero-oven.webp"/>
+<meta property="og:image" content="https://bardeque.gr/assets/og-bardeque.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="Live pizza oven με φωτιά και Neapolitan pizzas σε event"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
 <link rel="preload" as="image" href="assets/hero-oven.webp?v=5" fetchpriority="high"/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/cormorant-garamond-latin-400-normal.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/inter-latin-400-normal.woff2" crossorigin/>
 <link rel="stylesheet" href="assets/react-bits.css?v=1796590588"/>
-<link rel="stylesheet" href="assets/bq.css?v=6"/>
-<link rel="stylesheet" href="assets/home.css?v=6"/>
+<link rel="stylesheet" href="assets/bq.css?v=7"/>
+<link rel="stylesheet" href="assets/home.css?v=7"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -420,6 +423,8 @@ const pizzaIds = ALL.filter(([,,,,t])=>t==='Pizza').map(([id])=>id);
 const priceOf = id => BASE[id];
 /* Τιμή με ΦΠΑ για εμφάνιση στο μενού */
 const gross = n => new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.floor(Math.round(n*(1+CONFIG.vat)*100)/100));
+/* οι πραγματικές φωτογραφίες είναι κρυφές (μένει η ζωγραφιστή πίτσα), οπότε δεν κατεβαίνουν· βάλε true όταν μπουν νέες φωτογραφίες */
+const SHOW_PHOTOS = false;
 const PIZZA_IMGS = {
   'pz-margherita':'assets/pz-margherita.webp',
   'pz-mushrooms':'assets/pz-mushrooms.webp',
@@ -752,7 +757,7 @@ let buildTok=0;
 let thumbSeq=0;
 function buildPizza(stage,img,id,desc,dir,force,opt){
   const tok=force?1e6+(++thumbSeq):++buildTok, svgs=stage.querySelectorAll('.show-build'), svg=svgs[0], svgT=svgs[1]||svg, lbl=stage.querySelector('.show-step');
-  img.src=PIZZA_IMGS[id]||'';
+  if(SHOW_PHOTOS) img.src=PIZZA_IMGS[id]||'';
   const still=!!force||matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* opt.puff: πίτσες του τραπεζιού — πιο φαρδιά και φουσκωτή κόρα (η μεγάλη πίτσα και η σύνοψη μένουν ίδιες) */
   const PUFF=!!(opt&&opt.puff), PB=PUFF?1.28:1;
@@ -1182,11 +1187,15 @@ function tblHull(pts){pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr
   for(const q of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
   for(let i=pts.length-1;i>=0;i--){const q=pts[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
   lo.pop();up.pop();return lo.concat(up)}
+/* οι ζωγραφιστές πίτσες του τραπεζιού φτιάχνονται όταν ο επισκέπτης πλησιάζει την κράτηση, όχι μόλις ανοίγει η σελίδα (πιο ομαλό intro στο κινητό) */
+let bookNear=!('IntersectionObserver' in window); const nearQ=[];
+const onBookNear=f=>{ if(bookNear) f(); else nearQ.push(f); };
+if(!bookNear){ const nio=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ nio.disconnect(); bookNear=true; nearQ.splice(0).forEach(f=>f()); } },{rootMargin:'120% 0px 120% 0px'}); nio.observe($('book')); }
 function renderPicker(){
   const p=$('picker'), items=MENUS[tab].items, n=items.length, STEP=360/n, en=lang==='en';
   if(actIdx[tab]>=n) actIdx[tab]=0;
   const hint=en?'Spin the table or tap a pizza':'Γύρισε το τραπέζι ή πάτα μια πίτσα';
-  p.innerHTML=`<div class="show"><div class="show-stage building"><div class="show-disc"></div><img class="show-img" alt=""><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="show-step"></div><button type="button" class="show-nav prv" aria-label="‹">‹</button><button type="button" class="show-nav nxt" aria-label="›">›</button></div><div class="show-info"></div><div class="show-strip tbl" tabindex="0" role="group" aria-label="${hint}" title="${hint}"><div class="tbl-glow"></div><div class="tbl-leg"></div><svg class="tbl-edge" aria-hidden="true"></svg><div class="tbl-3d"><div class="tbl-plane"><div class="tbl-wood"></div><div class="tbl-sheen"></div><div class="tbl-pzs"></div><div class="tbl-shade"></div></div></div><div class="tbl-tags" aria-hidden="true"></div></div></div>`;
+  p.innerHTML=`<div class="show"><div class="show-stage building"><div class="show-disc"></div><img class="show-img" alt=""><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><svg class="show-build" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="show-step"></div><button type="button" class="show-nav prv" aria-label="${en?'Previous pizza':'Προηγούμενη πίτσα'}">‹</button><button type="button" class="show-nav nxt" aria-label="${en?'Next pizza':'Επόμενη πίτσα'}">›</button></div><div class="show-info"></div><div class="show-strip tbl" tabindex="0" role="group" aria-label="${hint}" title="${hint}"><div class="tbl-glow"></div><div class="tbl-leg"></div><svg class="tbl-edge" aria-hidden="true"></svg><div class="tbl-3d"><div class="tbl-plane"><div class="tbl-wood"></div><div class="tbl-sheen"></div><div class="tbl-pzs"></div><div class="tbl-shade"></div></div></div><div class="tbl-tags" aria-hidden="true"></div></div></div>`;
   const stage=p.querySelector('.show-stage'),img=p.querySelector('.show-img'),info=p.querySelector('.show-info'),strip=p.querySelector('.show-strip');
   const Q=x=>strip.querySelector(x), d3=Q('.tbl-3d'), plane=Q('.tbl-plane'), wood=Q('.tbl-wood'), pzs=Q('.tbl-pzs'), tags=Q('.tbl-tags'), edge=Q('.tbl-edge'), leg=Q('.tbl-leg'), glow=Q('.tbl-glow');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, RAD=Math.PI/180;
@@ -1273,7 +1282,7 @@ function renderPicker(){
     if(dir){actIdx[tab]=ni; setImg(dir);} infoR(); badges(); turnTo(a);
   }
   function go(i){ const ni=((i%n)+n)%n; let dir=ni-actIdx[tab]; if(Math.abs(dir)>n/2) dir-=Math.sign(dir)*n; select(ni,tgt+dir*STEP); }
-  img.src=PIZZA_IMGS[items[actIdx[tab]][0]]||''; infoR(); badges();
+  if(SHOW_PHOTOS) img.src=PIZZA_IMGS[items[actIdx[tab]][0]]||''; infoR(); badges();
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setImg()}},{threshold:.6});io.observe(stage)}
   /* σύρσιμο: το τραπέζι ακολουθεί το δάχτυλο και σταματά σε πίτσα */
   strip.addEventListener('pointerdown',e=>{ if(e.button>0||!G) return; dragged=false; drag={x:e.clientX,y:e.clientY,a:ang,id:e.pointerId,moved:false,h:[[performance.now(),ang]]}; });
@@ -1297,7 +1306,7 @@ function renderPicker(){
   p.querySelector('.nxt').onclick=()=>go(actIdx[tab]+1);
   if('ResizeObserver' in window){const ro=new ResizeObserver(()=>{if(!strip.isConnected){ro.disconnect();return}layout()});ro.observe(strip)}else addEventListener('resize',layout);
   if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io2.disconnect();intro=1;doIntro()}},{threshold:.35});io2.observe(strip)}
-  layout(); ric(idleFill);
+  layout(); onBookNear(()=>ric(idleFill));
   /* πάτημα πάνω στην πίτσα: ξαναφτιάχνεται από την αρχή */
   stage.title=lang==='en'?'Tap to watch it again':'Πάτα για να τη δεις ξανά';
   stage.addEventListener('click',e=>{ if(!e.target.closest('.show-nav')) setImg(0); });
@@ -1500,6 +1509,7 @@ document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementBy
   const paint=i=>{if(cap)cap.textContent=document.documentElement.lang==='en'?items[i].en:items[i].el};
   const st=BQFireStage(el,{items,onChange:paint,swipe:false,hold:5200});
   if(st)new MutationObserver(()=>paint(st.index)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});});
+{const fg=document.querySelector('.foot-grid');if(fg)new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide-foot',e.isIntersecting||e.boundingClientRect.top<0)),{threshold:0}).observe(fg);}
 {const gf=document.querySelector('.game-frame');if(gf)new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide-game',e.isIntersecting)),{threshold:.05}).observe(gf);}
 
 /* ---------- Mobile total bar ---------- */
@@ -1757,7 +1767,7 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/firestage.js?v=1" defer></script>
 <script src="assets/motion.js?v=1" defer></script>
 <script src="assets/fx2.js?v=2" defer></script>
-<script src="assets/react-bits.js?v=2" defer></script>
+<script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=6"></script>
 <script>
 /* Owner-only "Πίνακας ελέγχου" tab: shown only on the trusted admin device (same token as panel.html); opens panel.html in a new browser tab. Customers never see it. */
