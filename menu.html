@@ -43,6 +43,24 @@ h1 em{font-style:italic;color:var(--gold-ink);background-image:var(--gm-ink);bac
 .pdf{display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line-c2);background:rgba(255,255,255,.6);color:var(--ink);font:600 14.5px/1 var(--sans);transition:background-color .3s,color .3s}
 .pdf:hover{background:var(--ink);color:var(--paper)}
 .note{margin-top:18px;font-size:13.5px;color:var(--ink-3)}
+.tabs{max-width:560px}
+.nsw{display:flex;gap:4px;width:max-content;margin:0 auto 22px;padding:4px;border-radius:999px;background:var(--cream-2)}
+.nsw button{height:40px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:var(--ink-3);font:500 14px/1 var(--sans);cursor:pointer;transition:background-color .3s,color .3s}
+.nsw button.on{background:var(--ink);color:var(--paper);font-weight:600}
+.ngrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;text-align:left}
+.ncard{padding:24px 24px 20px;border-radius:24px;background:var(--paper);border:1px solid var(--line-c);box-shadow:0 18px 50px rgba(22,18,14,.08)}
+.ncard h3{font:400 clamp(26px,3.4vw,32px)/1 var(--serif);margin:0 0 4px;color:var(--ink)}
+.ncard .per{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.ncard .kc{display:flex;align-items:baseline;gap:8px;padding:12px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line-c2)}
+.ncard .kc b{font:400 46px/1 var(--serif);color:var(--ink)}
+.ncard .kc span{font-size:14px;color:var(--ink-3)}
+.ncard dl{margin:0}
+.ncard .r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-c);font-size:14.5px;color:var(--ink)}
+.ncard .r.sub{padding-left:16px;color:var(--ink-3);font-size:13.5px}
+.ncard .r:last-child{border-bottom:0}
+.ncard .r b{font-weight:600}
+.nnote{margin:22px auto 0;max-width:640px;font-size:13px;line-height:1.6;color:var(--ink-3)}
+@media(max-width:700px){.ngrid{grid-template-columns:1fr}}
 @media(max-width:560px){.mtop .back span{display:none}.mtop .book{padding:0 16px}}
 </style>
 </head>
@@ -58,6 +76,7 @@ h1 em{font-style:italic;color:var(--gold-ink);background-image:var(--gm-ink);bac
 <div class="tabs" role="tablist">
 <button type="button" class="on" data-t="pizza" id="tPizza" role="tab" aria-selected="true">Pizza</button>
 <button type="button" data-t="pinsa" id="tPinsa" role="tab" aria-selected="false">Pinsa Romana</button>
+<button type="button" data-t="nutri" id="tNutri" role="tab" aria-selected="false">Διατροφικά</button>
 </div>
 <section class="sheet on" id="s-pizza">
 <div class="paper"><img src="menu/pizza-menu.webp?v=2" alt="Μενού Pizza" width="1067" height="1722"/></div>
@@ -66,6 +85,11 @@ h1 em{font-style:italic;color:var(--gold-ink);background-image:var(--gm-ink);bac
 <section class="sheet" id="s-pinsa">
 <div class="paper"><img src="menu/pinsa-menu.webp" alt="Μενού Pinsa Romana" width="1653" height="2339" loading="lazy"/></div>
 <a class="pdf" href="menu/pinsa-menu.pdf" target="_blank" rel="noopener" data-pdf>Άνοιγμα PDF</a>
+</section>
+<section class="sheet" id="s-nutri">
+<div class="nsw" id="nsw" role="group"><button type="button" class="on" data-m="s" id="mS">Ανά κομμάτι</button><button type="button" data-m="w" id="mW">Ανά πίτσα</button></div>
+<div class="ngrid" id="ngrid"></div>
+<p class="nnote" id="nnote"></p>
 </section>
 <p class="note" id="note">Φτιάχνεις το δικό σου μενού στην κράτηση και λαμβάνεις την προσφορά με email.</p>
 </main>
@@ -80,6 +104,39 @@ h1 em{font-style:italic;color:var(--gold-ink);background-image:var(--gm-ink);bac
   $('note').textContent=en?'You build your own menu when you book, and receive your quote by email.':'Φτιάχνεις το δικό σου μενού στην κράτηση και λαμβάνεις την προσφορά με email.';
   document.querySelectorAll('[data-pdf]').forEach(function(a){a.textContent=en?'Open PDF':'Άνοιγμα PDF'});
   document.title=en?'Menu | Bardeque · The Moving Pizza Co.':'Μενού | Bardeque · The Moving Pizza Co.';
+  var NU=[
+   ['Margherita',[962,44.5,28.3,14.0,128.3,7.3,6.1,6.1],[120,5.6,3.5,1.8,16.0,0.9,0.8,0.8]],
+   ['Mushrooms',[1032,44.9,37.2,17.3,126.4,5.7,5.4,5.8],[129,5.6,4.7,2.2,15.8,0.7,0.7,0.7]],
+   ['Pesto Basil',[1058,45.1,39.3,15.8,126.0,5.2,5.2,6.4],[132,5.6,4.9,2.0,15.7,0.6,0.6,0.8]],
+   ['Pistachio',[1324,57.6,62.0,22.6,129.5,6.3,6.2,7.9],[166,7.2,7.7,2.8,16.2,0.8,0.8,1.0]],
+   ['Black Angus',[1104,56.3,38.1,18.3,128.9,7.3,6.3,6.2],[138,7.0,4.8,2.3,16.1,0.9,0.8,0.8]],
+   ['Nutella',[2844,47.5,158.1,72.8,302.2,178.3,5.1,5.5],[356,5.9,19.8,9.1,37.8,22.3,0.6,0.7]]
+  ];
+  var L=en?{s:'Per slice',w:'Per whole pizza',ps:'1 slice · 1/8 of a 30 cm pizza',pw:'Whole pizza · 8 slices',k:'kcal',f:'Fat',fs:'of which saturates',c:'Carbohydrate',cs:'of which sugars',p:'Protein',fi:'Fibre',sa:'Salt',tab:'Nutrition',
+   note:'Indicative values calculated from the ingredient weights of each recipe, using standard nutritional tables. They may vary slightly with the brands used and the way the pizza is baked.'}
+  :{s:'Ανά κομμάτι',w:'Ανά πίτσα',ps:'1 κομμάτι · 1/8 πίτσας 30 cm',pw:'Ολόκληρη πίτσα · 8 κομμάτια',k:'kcal',f:'Λιπαρά',fs:'εκ των οποίων κορεσμένα',c:'Υδατάνθρακες',cs:'εκ των οποίων σάκχαρα',p:'Πρωτεΐνη',fi:'Ίνες',sa:'Αλάτι',tab:'Διατροφικά',
+   note:'Ενδεικτικές τιμές, υπολογισμένες από τα γραμμάρια των υλικών κάθε συνταγής με βάση τυπικούς διατροφικούς πίνακες. Μπορεί να διαφέρουν ελαφρώς ανάλογα με τα προϊόντα και το ψήσιμο. Για αλλεργιογόνα ρώτησέ μας πριν την κράτηση.'};
+  $('tNutri').textContent=L.tab; $('mS').textContent=L.s; $('mW').textContent=L.w; $('nnote').textContent=L.note;
+  var mode='s';
+  function g(v){return v.toFixed(1).replace('.',',')}
+  function renderN(){
+    var i=mode==='s'?2:1;
+    $('ngrid').innerHTML=NU.map(function(x){var d=x[i];
+      return '<article class="ncard"><h3>'+x[0]+'</h3><div class="per">'+(mode==='s'?L.ps:L.pw)+'</div>'
+      +'<div class="kc"><b>'+d[0]+'</b><span>'+L.k+'</span></div><dl>'
+      +'<div class="r"><span>'+L.f+'</span><b>'+g(d[2])+' g</b></div>'
+      +'<div class="r sub"><span>'+L.fs+'</span><span>'+g(d[3])+' g</span></div>'
+      +'<div class="r"><span>'+L.c+'</span><b>'+g(d[4])+' g</b></div>'
+      +'<div class="r sub"><span>'+L.cs+'</span><span>'+g(d[5])+' g</span></div>'
+      +'<div class="r"><span>'+L.p+'</span><b>'+g(d[1])+' g</b></div>'
+      +'<div class="r"><span>'+L.fi+'</span><b>'+g(d[6])+' g</b></div>'
+      +'<div class="r"><span>'+L.sa+'</span><b>'+g(d[7])+' g</b></div></dl></article>';
+    }).join('');
+  }
+  document.querySelectorAll('#nsw button').forEach(function(b){b.addEventListener('click',function(){
+    mode=b.dataset.m; document.querySelectorAll('#nsw button').forEach(function(x){x.classList.toggle('on',x===b)}); renderN();
+  })});
+  renderN();
   var tabs=document.querySelectorAll('.tabs button');
   tabs.forEach(function(b){
     b.addEventListener('click',function(){
@@ -88,6 +145,7 @@ h1 em{font-style:italic;color:var(--gold-ink);background-image:var(--gm-ink);bac
     });
   });
   if(location.hash==='#pinsa') $('tPinsa').click();
+  if(location.hash==='#nutrition') $('tNutri').click();
 })();
 </script>
 <script src="/track.js?v=6"></script>
