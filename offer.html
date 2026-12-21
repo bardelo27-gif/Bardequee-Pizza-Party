@@ -2,27 +2,22 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0a08">
 <title>Bardeque · Προσφορά / Offer</title>
-<link rel="icon" href="/favicon.ico">
-<style>
-  body{font:16px/1.5 system-ui,-apple-system,Arial,sans-serif;background:#070707;color:#F4EFE6;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
-  main{max-width:440px;width:100%;margin:16px;padding:28px;background:#111110;border:1px solid #2a2a27;border-radius:14px;text-align:center}
-  h1{font-size:24px;color:#E9CF83;margin:0 0 12px}
-  p{color:#9C9384;margin:8px 0}
-  .who{color:#F4EFE6}
-  button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:10px;font-weight:600;font-size:16px;cursor:pointer;color:#fff}
-  button.yes{background:#2e7d32}
-  button.no{background:#b5341e}
-  button:disabled{opacity:.5}
-  .spin{width:34px;height:34px;border:3px solid #333;border-top-color:#D4AF37;border-radius:50%;margin:10px auto;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-</style>
+<link rel="icon" href="/favicon.ico?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+<link rel="stylesheet" href="/assets/bq.css?v=8">
+<link rel="stylesheet" href="/assets/offer.css?v=1">
 </head>
-<body>
-<main id="box"><div class="spin"></div><p>Φόρτωση… / Loading…</p></main>
+<body class="sec-dark">
+<main class="of">
+<div class="of-card"><a class="of-logo" href="/" aria-label="Bardeque"><img src="/assets/logo.webp" alt="Bardeque · The Moving Pizza Co." width="96" height="96"></a>
+<div id="box" aria-live="polite"><div class="spin"></div><p>Φόρτωση…<span class="of-en">Loading…</span></p></div></div>
+<p class="of-foot">Bardeque · The Moving Pizza Co. · <a href="mailto:info@bardeque.gr">info@bardeque.gr</a></p>
+</main>
 <script>
 (function () {
   var API = 'https://cuagotbmdxmuxnwnoybu.supabase.co/functions/v1/customer-offer';
@@ -30,36 +25,52 @@
   var base = { b: q.get('b') || '', d: q.get('d') || '', t: q.get('t') || '' };
   var box = document.getElementById('box');
   var accept = base.d === 'accept';
+  var OK = '<div class="of-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.3 4.3L19 7.2"/></svg></div>';
+  var NO = '<div class="of-ic no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></div>';
+  var MAIL = '<a href="mailto:info@bardeque.gr">info@bardeque.gr</a>', TEL = '<a href="tel:+306972295910">+30 697 229 5910</a>';
 
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function en(t) { return '<span class="of-en" lang="en">' + t + '</span>'; }
+  function title(el, e) { return '<h1>' + el + en(e) + '</h1>'; }
   function details(r) {
-    return '<p class="who">' + esc(r.name) + (r.when ? ' · ' + esc(r.when) : '') + '<br>' + esc(r.id) + '</p>';
+    return '<div class="of-tk"><div><span>Για / For</span><b>' + esc(r.name) + '</b></div>' +
+      (r.when ? '<div><span>Πότε / When</span><b>' + esc(r.when) + '</b></div>' : '') +
+      '<div><span>Κωδικός / Code</span><b>' + esc(r.id) + '</b></div></div>';
   }
-  function msg(title, text, r) {
-    box.innerHTML = '<h1>' + title + '</h1>' + (r ? details(r) : '') + '<p>' + text + '</p>';
+  function msg(icon, t, text, r) {
+    box.innerHTML = icon + title(t[0], t[1]) + (r ? details(r) : '<div style="height:16px"></div>') + '<p>' + text[0] + en(text[1]) + '</p>';
   }
   function call(action) {
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.assign({}, base, { action: action })) }).then(function (r) { return r.json(); });
   }
   function render(r) {
-    if (!r || r.state === 'invalid') return msg('Μη έγκυρος σύνδεσμος / Invalid link', 'Επικοινώνησε μαζί μας στο info@bardeque.gr<br>Please contact us at info@bardeque.gr');
-    if (r.state === 'closed') return msg('Ευχαριστούμε / Thank you', 'Έχουμε ήδη εξετάσει αυτή την κράτηση. Για αλλαγές γράψε μας στο info@bardeque.gr<br>We have already reviewed this booking. For any changes, please write to info@bardeque.gr', r);
+    if (!r || r.state === 'invalid') return msg(NO, ['Μη έγκυρος σύνδεσμος', 'Invalid link'],
+      ['Επικοινώνησε μαζί μας στο ' + MAIL + '.', 'Please contact us at info@bardeque.gr.']);
+    if (r.state === 'closed') return msg(OK, ['Ευχαριστούμε', 'Thank you'],
+      ['Έχουμε ήδη εξετάσει αυτή την κράτηση. Για αλλαγές γράψε μας στο ' + MAIL + '.', 'We have already reviewed this booking. For any changes, please write to info@bardeque.gr.'], r);
     if (r.state === 'done') {
       return accept
-        ? msg('✅ Η κράτησή σου ολοκληρώθηκε!<br>Your booking is confirmed!', 'Σε ευχαριστούμε θερμά που επέλεξες το Bardeque! 🍕 Η ημερομηνία είναι κλεισμένη για σένα και ανυπομονούμε να ψήσουμε για σένα και τους καλεσμένους σου. Το πρωί του event θα λάβεις μια σύντομη υπενθύμιση. Για αλλαγές στην παραγγελία, έως 3 ημέρες πριν, απάντησε στο email της προσφοράς.<br><br>Thank you so much for choosing Bardeque! 🍕 Your date is reserved and we look forward to baking for you and your guests. You will get a short reminder on the morning of the event. For changes to your order, up to 3 days before, simply reply to the quote email.', r)
-        : msg('Η προσφορά ακυρώθηκε<br>Offer declined', 'Σε ευχαριστούμε που μας ενημέρωσες. Η κράτηση δεν θα προχωρήσει. Αν αλλάξεις γνώμη ή θέλεις μια διαφορετική πρόταση, απάντησε στο email μας ή πάρε μας τηλέφωνο στο +30 697 229 5910.<br><br>Thank you for letting us know. The booking will not go ahead. If you change your mind or would like a different proposal, just reply to our email or call us on +30 697 229 5910.', r);
+        ? msg(OK, ['Η κράτησή σου ολοκληρώθηκε!', 'Your booking is confirmed!'],
+            ['Σε ευχαριστούμε θερμά που επέλεξες το Bardeque! 🍕 Η ημερομηνία είναι κλεισμένη για σένα και ανυπομονούμε να ψήσουμε για σένα και τους καλεσμένους σου. Το πρωί του event θα λάβεις μια σύντομη υπενθύμιση. Για αλλαγές στην παραγγελία, έως 3 ημέρες πριν, απάντησε στο email της προσφοράς.',
+             'Thank you so much for choosing Bardeque! Your date is reserved and we look forward to baking for you and your guests. You will get a short reminder on the morning of the event. For changes to your order, up to 3 days before, simply reply to the quote email.'], r)
+        : msg(NO, ['Η προσφορά ακυρώθηκε', 'Offer declined'],
+            ['Σε ευχαριστούμε που μας ενημέρωσες. Η κράτηση δεν θα προχωρήσει. Αν αλλάξεις γνώμη ή θέλεις μια διαφορετική πρόταση, απάντησε στο email μας ή πάρε μας τηλέφωνο στο ' + TEL + '.',
+             'Thank you for letting us know. The booking will not go ahead. If you change your mind or would like a different proposal, just reply to our email or call us on +30 697 229 5910.'], r);
     }
     // state "ask": show a confirm button so a mail scanner opening the link cannot decide for the customer.
-    box.innerHTML = '<h1>' + (accept ? 'Αποδοχή προσφοράς<br>Accept the offer' : 'Ακύρωση προσφοράς<br>Decline the offer') + '</h1>' + details(r) +
-      '<p>Πάτησε το κουμπί για επιβεβαίωση.<br>Tap the button to confirm.</p>' +
-      '<button id="go" type="button" class="' + (accept ? 'yes' : 'no') + '">' + (accept ? '✅ Αποδοχή προσφοράς / Accept offer' : '❌ Ακύρωση προσφοράς / Decline offer') + '</button>';
+    var change = '/offer-change.html?b=' + encodeURIComponent(base.b) + '&t=' + encodeURIComponent(base.t);
+    box.innerHTML = (accept ? title('Αποδοχή προσφοράς', 'Accept the offer') : title('Ακύρωση προσφοράς', 'Decline the offer')) + details(r) +
+      '<p>Πάτησε το κουμπί για επιβεβαίωση.' + en('Tap the button to confirm.') + '</p>' +
+      '<div class="of-acts"><button id="go" type="button" class="of-btn ' + (accept ? 'yes' : 'no') + '">' +
+      (accept ? 'Δέχομαι την προσφορά<small>Accept offer</small>' : 'Ακυρώνω την προσφορά<small>Decline offer</small>') + '</button></div>' +
+      '<p class="of-alt">' + (accept ? 'Θέλεις κάτι διαφορετικό;' : 'Μήπως θέλεις απλώς κάτι διαφορετικό;') + ' <a href="' + change + '">Ζήτησε αλλαγή</a>' + en('Want something different? <a href="' + change + '">Request a change</a>') + '</p>';
     document.getElementById('go').onclick = function () {
       this.disabled = true;
       call('decide').then(render).catch(fail);
     };
   }
-  function fail() { msg('Σφάλμα σύνδεσης / Connection error', 'Δοκίμασε ξανά σε λίγο.<br>Please try again shortly.'); }
+  function fail() { msg(NO, ['Σφάλμα σύνδεσης', 'Connection error'], ['Δοκίμασε ξανά σε λίγο.', 'Please try again shortly.']); }
 
   if (!base.b || !base.t || (base.d !== 'accept' && base.d !== 'decline')) render({ state: 'invalid' });
   else call('info').then(render).catch(fail);

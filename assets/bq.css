@@ -26,16 +26,18 @@
 @font-face{font-family:'BQ Serif';font-style:italic;font-weight:600 700;font-display:swap;src:url(fonts/web/cormorant-garamond-latin-600-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'BQ Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/web/eb-garamond-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
 @font-face{font-family:'BQ Serif';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/web/eb-garamond-greek-400-italic.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'BQ Serif';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/web/eb-garamond-greek-500-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'BQ Serif';font-style:italic;font-weight:500 700;font-display:swap;src:url(fonts/web/eb-garamond-greek-500-italic.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'BQ Serif';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/web/eb-garamond-greek-500-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'BQ Serif';font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/web/eb-garamond-greek-500-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'BQ Serif';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/web/eb-garamond-greek-500-italic.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'BQ Serif';font-style:italic;font-weight:600 700;font-display:swap;src:url(fonts/web/eb-garamond-greek-500-italic.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
 
 /* ---------- Tokens ---------- */
 :root{
-  --ink:#16120e;--ink-2:#3d352c;--ink-3:#71675a;
+  --ink:#16120e;--ink-2:#3d352c;--ink-3:#645a4e;
   --cream:#f3ece1;--cream-2:#e9dfcf;--paper:#fbf8f2;--white:#fffdf9;
   --night:#0b0a08;--night-2:#15120e;--night-3:#1d1914;
   --ivory:#f4efe6;--ivory-2:#d8cfbf;--mute-d:#a1978a;
-  --gold:#C9A44D;--gold-2:#E3C77A;--gold-ink:#8a6719;--ember:#ff7a2f;
+  --gold:#C9A44D;--gold-2:#E3C77A;--gold-ink:#7d5d14;--ember:#ff7a2f;
   --line-c:rgba(22,18,14,.10);--line-c2:rgba(22,18,14,.18);
   --line-d:rgba(244,239,230,.10);--line-d2:rgba(244,239,230,.18);
   --serif:'BQ Serif','EB Garamond',Georgia,'Times New Roman',serif;
@@ -92,7 +94,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .h2{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.4vw,100px);line-height:.94;letter-spacing:-.022em;color:var(--fg);max-width:16ch;text-wrap:balance}
 .h2 em,.rb-heading .rb-em{font-style:italic;color:var(--accent)}
 /* μεταλλικό χρυσό με γυαλάδα: τα γράμματα «κόβουν» ένα χρυσό φόντο που κινείται αργά */
-.h2 em,.rb-heading .rb-em>span,.foot-h em,.gtxt{background-image:var(--gtxt,var(--gm-text));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.1em .14em .22em .06em;margin:-.1em -.14em -.22em -.06em;animation:goldShine 7s ease-in-out infinite alternate}
+.h2 em,.rb-heading .rb-em>span>span,.foot-h em,.gtxt{background-image:var(--gtxt,var(--gm-text));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.1em .14em .22em .06em;margin:-.1em -.14em -.22em -.06em;animation:goldShine 7s ease-in-out infinite alternate}
 .lead{color:var(--fg-2);font-size:clamp(16px,1.25vw,18px);line-height:1.75;max-width:52ch;text-wrap:pretty}
 .rule{width:56px;height:2px;border-radius:2px;background:var(--gtxt,var(--gm-text));background-size:240% 100%;margin:26px 0;animation:goldShine 7s ease-in-out infinite alternate}
 
@@ -117,7 +119,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .nav-in{pointer-events:auto;position:relative;display:flex;align-items:center;gap:18px;width:min(1280px,calc(100% - 32px));margin:0 auto;height:84px;padding:0 12px 0 10px;border-radius:999px;transition:height .45s var(--ease),padding .45s var(--ease)}
 .nav-in:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:rgba(14,12,9,.0);border:1px solid transparent;-webkit-backdrop-filter:blur(0) saturate(100%);backdrop-filter:blur(0) saturate(100%);transition:background-color .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease),-webkit-backdrop-filter .45s,backdrop-filter .45s}
 .nav.solid .nav-in{height:66px}
-.nav.solid .nav-in:before{background:rgba(16,13,10,.74);border-color:rgba(255,255,255,.08);box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+.nav.solid .nav-in:before{background:rgba(16,13,10,.93);border-color:rgba(255,255,255,.08);box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
 .logo{position:relative;z-index:3;flex:none;display:flex;align-items:center;border-radius:50%;line-height:1}
 .logo img{width:74px;height:74px;object-fit:cover;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:width .45s var(--ease),height .45s var(--ease),transform .35s var(--ease)}
 .nav.solid .logo img{width:50px;height:50px}
@@ -168,8 +170,9 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 @media(max-width:1060px){:root{--hdr:calc(max(12px,env(safe-area-inset-top)) + 60px)}}
 
 /* μικρό μήνυμα επιβεβαίωσης */
-.bq-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:12px 18px;border-radius:999px;background:rgba(16,13,10,.92);color:var(--ivory);font:500 14px/1.35 var(--sans);box-shadow:0 18px 40px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translate(-50%,20px);opacity:0;transition:opacity .35s var(--ease),transform .45s var(--ease-out);pointer-events:none}
-.bq-toast.on{opacity:1;transform:translate(-50%,0)}
+.bq-toast{position:fixed;left:16px;right:16px;top:calc(var(--hdr) + 14px);z-index:9000;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 32px);margin:0 auto;padding:12px 20px 12px 18px;border-radius:24px;background:rgba(16,13,10,.95);color:var(--ivory);font:500 14px/1.35 var(--sans);box-shadow:0 18px 40px rgba(0,0,0,.35);transform:translateY(-14px);opacity:0;transition:opacity .35s var(--ease),transform .45s var(--ease-out);pointer-events:none}
+.bq-toast.on{opacity:1;transform:none}
+.bq-toast b{color:var(--gold-lite);font-weight:600}
 .bq-toast:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#58c27d;box-shadow:0 0 0 4px rgba(88,194,125,.2)}
 
 /* ---------- Chips ---------- */
@@ -186,7 +189,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding:64px 0 56px}
 .foot-brand img{width:96px;height:96px;border-radius:50%;background:#fff;object-fit:cover;margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .foot-brand p{max-width:34ch}
-.foot-grid h5{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.foot-grid h3{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
 .foot-grid a,.foot-grid p{display:block;color:var(--ivory-2);font-size:15px;line-height:1.6;margin-bottom:10px;transition:color .3s}
 .foot-grid a:hover{color:var(--gold-2)}
 .foot-grid a.f-vcf{display:inline-flex;align-items:center;gap:10px;margin-top:12px;height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);color:var(--ivory);font-size:13.5px;font-weight:500}

@@ -2,47 +2,22 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a08">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Bardeque · Αλλαγή προσφοράς / Change request</title>
-<link rel="icon" href="/favicon.ico">
-<style>
-  *{box-sizing:border-box}
-  body{font:16px/1.5 system-ui,-apple-system,Arial,sans-serif;background:#070707;color:#F4EFE6;margin:0;min-height:100vh;padding:24px 16px 60px}
-  main{max-width:620px;margin:0 auto}
-  h1{font-size:24px;color:#E9CF83;margin:0 0 4px}
-  h2{font-size:13px;color:#E9CF83;margin:24px 0 8px;text-transform:uppercase;letter-spacing:.1em}
-  p{color:#9C9384;margin:6px 0}
-  .en{color:#6f685c;font-size:13px}
-  .card{background:#111110;border:1px solid #2a2a27;border-radius:12px;padding:14px 16px;margin:10px 0}
-  .item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #222}
-  .item:last-child{border-bottom:0}
-  .item .n{flex:1}
-  .item .n b{display:block}
-  .item .n span{color:#9C9384;font-size:13px}
-  .qty{display:flex;align-items:center;border:1px solid #333;border-radius:10px;overflow:hidden}
-  .qty button{width:42px;height:42px;border:0;background:#1a1a18;color:#E9CF83;font-size:20px;cursor:pointer}
-  .qty input{width:52px;height:42px;border:0;background:#070707;color:#F4EFE6;text-align:center;font:inherit;font-size:17px}
-  .fixed{color:#9C9384;font-size:14px}
-  label{display:block;color:#9C9384;font-size:14px;margin-top:10px}
-  input.f,textarea,select{display:block;width:100%;margin-top:4px;padding:11px;background:#070707;color:#F4EFE6;border:1px solid #333;border-radius:8px;font:inherit;font-size:16px}
-  textarea{min-height:90px;resize:vertical}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .sum{display:flex;justify-content:space-between;margin-top:8px}
-  .go{width:100%;margin-top:18px;padding:15px;border:0;border-radius:10px;background:#D4AF37;color:#0b0b0a;font-weight:700;font-size:16px;cursor:pointer}
-  .go:disabled{opacity:.5}
-  .msg{padding:12px 14px;border-radius:10px;margin:12px 0}
-  .msg.ok{background:#1d3b20;border:1px solid #2e7d32;color:#c8e6c9}
-  .msg.err{background:#3b1d1d;border:1px solid #7a2a2a;color:#f3c4c4}
-  .box{max-width:440px;margin:60px auto;padding:28px;background:#111110;border:1px solid #2a2a27;border-radius:14px;text-align:center}
-  .spin{width:34px;height:34px;border:3px solid #333;border-top-color:#D4AF37;border-radius:50%;margin:10px auto;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  @media (max-width:520px){.grid{grid-template-columns:1fr}}
-</style>
+<link rel="icon" href="/favicon.ico?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+<link rel="stylesheet" href="/assets/bq.css?v=8">
+<link rel="stylesheet" href="/assets/offer.css?v=1">
 </head>
-<body>
-<main id="app"><div class="box"><div class="spin"></div><p>Φόρτωση… / Loading…</p></div></main>
+<body class="sec-dark">
+<main class="of" id="of">
+<div class="of-card" id="card"><a class="of-logo" href="/" aria-label="Bardeque"><img src="/assets/logo.webp" alt="Bardeque · The Moving Pizza Co." width="96" height="96"></a>
+<div id="app" aria-live="polite"><div class="spin"></div><p>Φόρτωση…<span class="of-en">Loading…</span></p></div></div>
+<p class="of-foot">Bardeque · The Moving Pizza Co. · <a href="mailto:info@bardeque.gr">info@bardeque.gr</a></p>
+</main>
 <script>
 (function () {
   var API = 'https://cuagotbmdxmuxnwnoybu.supabase.co/functions/v1/customer-offer';
@@ -58,7 +33,8 @@
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, base, extra)) })
       .then(function (r) { return r.json(); });
   }
-  function box(title, text) { app.innerHTML = '<div class="box"><h1>' + title + '</h1><p>' + text + '</p></div>'; }
+  function long(on) { document.getElementById('of').classList.toggle('long', on); document.getElementById('card').classList.toggle('wide', on); }
+  function box(title, text) { long(false); app.innerHTML = '<h1>' + title + '</h1><div style="height:14px"></div><p>' + text + '</p>'; }
 
   function total() {
     var t = 0;
@@ -67,18 +43,21 @@
     return Math.round(t * 100) / 100;
   }
   function render(flash) {
-    var head = '<h1>Αλλαγή προσφοράς</h1><p class="en">Change request</p>' +
-      '<div class="card"><b>' + esc(V.name) + '</b><br><span class="fixed">' + esc(V.event_date) + (V.event_time ? ' · ' + esc(V.event_time) : '') +
-      (V.venue ? ' · ' + esc(V.venue) : '') + ' · ' + esc(V.id) + '</span></div>';
+    long(true);
+    var head = '<h1>Αλλαγή προσφοράς<span class="of-en">Change request</span></h1>' +
+      '<div class="of-tk"><div><span>Για / For</span><b>' + esc(V.name) + '</b></div>' +
+      '<div><span>Πότε / When</span><b>' + esc(V.event_date) + (V.event_time ? ' · ' + esc(V.event_time) : '') + '</b></div>' +
+      (V.venue ? '<div><span>Πού / Where</span><b>' + esc(V.venue) + '</b></div>' : '') +
+      '<div><span>Κωδικός / Code</span><b>' + esc(V.id) + '</b></div></div>';
     if (V.state === 'closed') {
       app.innerHTML = head + '<div class="msg err">Δεν γίνονται πλέον αλλαγές από εδώ' + (V.last_day ? ' (έως ' + esc(V.last_day) + ')' : '') +
-        '. Για οτιδήποτε γράψε μας στο <a href="mailto:info@bardeque.gr" style="color:#f3c4c4">info@bardeque.gr</a>.<br><span class="en">Changes are no longer possible here. Please email info@bardeque.gr.</span></div>';
+        '. Για οτιδήποτε γράψε μας στο <a href="mailto:info@bardeque.gr">info@bardeque.gr</a>.<br><span class="en">Changes are no longer possible here. Please email info@bardeque.gr.</span></div>';
       return;
     }
     var rows = V.menu.map(function (m) {
       var n = QTY[m.desc] || 0;
-      return '<div class="item"><div class="n"><b>' + esc(m.desc) + '</b><span>' + eur(m.price) + ' / τεμ.</span></div>' +
-        '<div class="qty"><button type="button" data-d="' + attr(m.desc) + '" data-a="-1" aria-label="λιγότερα">−</button>' +
+      return '<div class="item' + (n ? ' has' : '') + '"><div class="n"><b>' + esc(m.desc) + '</b><span>' + eur(m.price) + ' / τεμ.</span></div>' +
+        '<div class="oc-qty"><button type="button" data-d="' + attr(m.desc) + '" data-a="-1" aria-label="λιγότερα">−</button>' +
         '<input inputmode="numeric" data-i="' + attr(m.desc) + '" value="' + n + '" aria-label="ποσότητα">' +
         '<button type="button" data-d="' + attr(m.desc) + '" data-a="1" aria-label="περισσότερα">+</button></div></div>';
     }).join('');
@@ -88,31 +67,31 @@
     app.innerHTML = head +
       (flash ? '<div class="msg ' + (flash.ok ? 'ok' : 'err') + '">' + flash.text + '</div>' : '') +
       (V.pending && !flash ? '<div class="msg ok">Έχουμε ήδη λάβει ένα αίτημα αλλαγής σου. Αν στείλεις νέο, θα αντικαταστήσει το προηγούμενο.<br><span class="en">We already have a change request from you; a new one replaces it.</span></div>' : '') +
-      '<p>Διόρθωσε ό,τι χρειάζεται και πάτησε «Αποστολή αιτήματος». Θα δούμε τις αλλαγές και θα σου στείλουμε νέα προσφορά.' +
-      (V.last_day ? ' Αλλαγές γίνονται έως <b style="color:#F4EFE6">' + esc(V.last_day) + '</b>.' : '') +
+      '<p>Διόρθωσε ό,τι χρειάζεται και πάτησε «Στείλε το αίτημα αλλαγής». Θα δούμε τις αλλαγές και θα σου στείλουμε νέα προσφορά.' +
+      (V.last_day ? ' Αλλαγές γίνονται έως <b>' + esc(V.last_day) + '</b>.' : '') +
       '<br><span class="en">Adjust your order and send the request. We will review it and send you an updated offer.</span></p>' +
-      '<h2>Μενού <span class="en">/ Menu</span></h2><div class="card">' + rows + '</div>' +
-      (fixed ? '<h2>Υπηρεσίες <span class="en">/ Services</span></h2><div class="card">' + fixed + '<p class="en" style="margin-top:8px">Τις υπηρεσίες τις προσαρμόζουμε εμείς ανάλογα με την παραγγελία. / We adjust the services to your order.</p></div>' : '') +
-      '<div class="sum"><span class="fixed">Εκτίμηση χωρίς ΦΠΑ / Estimate excl. VAT</span><b id="tot">' + eur(total()) + '</b></div>' +
-      '<h2>Εκδήλωση <span class="en">/ Event</span></h2><div class="card"><div class="grid">' +
-      '<label>Αριθμός ατόμων / Guests<input class="f" id="g" inputmode="numeric" value="' + attr(V.guests) + '"></label>' +
-      '<label>Ώρα / Time<input class="f" id="tm" placeholder="ωω:λλ" value="' + attr(V.event_time) + '"></label></div>' +
-      '<label>Χώρος / Venue<input class="f" id="vn" value="' + attr(V.venue) + '"></label>' +
-      '<label>Σχόλια (π.χ. αλλαγή ημερομηνίας, αλλεργίες) / Comments<textarea id="cm"></textarea></label>' +
-      '<label>Το όνομά σου (προαιρετικό) / Your name<input class="f" id="ct"></label></div>' +
-      '<button type="button" class="go" id="send">✏️ Αποστολή αιτήματος / Send request</button>';
+      '<h2>Μενού <span class="en">Menu</span></h2><div class="oc-list">' + rows + '</div>' +
+      (fixed ? '<h2>Υπηρεσίες <span class="en">Services</span></h2><div class="oc-list">' + fixed + '<p class="oc-note">Τις υπηρεσίες τις προσαρμόζουμε εμείς ανάλογα με την παραγγελία. / We adjust the services to your order.</p></div>' : '') +
+      '<div class="oc-sum"><span>Εκτίμηση χωρίς ΦΠΑ<br>Estimate excl. VAT</span><b id="tot">' + eur(total()) + '</b></div>' +
+      '<h2>Εκδήλωση <span class="en">Event</span></h2><div class="oc-grid">' +
+      '<label class="oc-f"><span>Άτομα / Guests</span><input id="g" inputmode="numeric" value="' + attr(V.guests) + '"></label>' +
+      '<label class="oc-f"><span>Ώρα / Time (ωω:λλ)</span><input id="tm" placeholder="18:30" value="' + attr(V.event_time) + '"></label>' +
+      '<label class="oc-f w"><span>Χώρος / Venue</span><input id="vn" autocomplete="street-address" value="' + attr(V.venue) + '"></label>' +
+      '<label class="oc-f w"><span>Σχόλια / Comments</span><textarea id="cm" placeholder="π.χ. αλλαγή ημερομηνίας, αλλεργίες"></textarea></label>' +
+      '<label class="oc-f w"><span>Το όνομά σου (προαιρετικό) / Your name</span><input id="ct" autocomplete="name"></label></div>' +
+      '<button type="button" class="of-btn yes go" id="send">Στείλε το αίτημα αλλαγής<small>Send change request</small></button>';
     bind();
   }
   function bind() {
-    Array.prototype.forEach.call(app.querySelectorAll('.qty button'), function (b) {
+    Array.prototype.forEach.call(app.querySelectorAll('.oc-qty button'), function (b) {
       b.onclick = function () {
         var d = b.getAttribute('data-d');
         QTY[d] = Math.max(0, Math.min(500, (QTY[d] || 0) + +b.getAttribute('data-a')));
-        app.querySelector('input[data-i="' + CSS.escape(d) + '"]').value = QTY[d];
+        var inp = app.querySelector('input[data-i="' + CSS.escape(d) + '"]'); inp.value = QTY[d]; inp.closest('.item').classList.toggle('has', QTY[d] > 0);
         document.getElementById('tot').textContent = eur(total());
       };
     });
-    Array.prototype.forEach.call(app.querySelectorAll('.qty input'), function (i) {
+    Array.prototype.forEach.call(app.querySelectorAll('.oc-qty input'), function (i) {
       i.oninput = function () {
         QTY[i.getAttribute('data-i')] = Math.max(0, Math.min(500, parseInt(i.value, 10) || 0));
         document.getElementById('tot').textContent = eur(total());
@@ -127,7 +106,8 @@
         .then(function (r) {
           sending = false;
           if (r.ok && r.state === 'sent') {
-            app.innerHTML = '<div class="box"><h1>✅ Ευχαριστούμε!</h1><p>Λάβαμε το αίτημα αλλαγής. Θα το δούμε και θα σου στείλουμε νέα προσφορά.<br><span class="en">We received your change request and will send you an updated offer.</span></p></div>';
+            box('Ευχαριστούμε!<span class="of-en">Thank you</span>', 'Λάβαμε το αίτημα αλλαγής. Θα το δούμε και θα σου στείλουμε νέα προσφορά.<span class="of-en">We received your change request and will send you an updated offer.</span>');
+            scrollTo(0, 0);
             return;
           }
           if (r.state === 'closed') { V = Object.assign(V, r); V.state = 'closed'; render(); return; }
@@ -136,13 +116,13 @@
     };
   }
 
-  if (!base.b || !base.t) { box('Μη έγκυρος σύνδεσμος / Invalid link', 'Γράψε μας στο info@bardeque.gr<br>Please write to info@bardeque.gr'); return; }
+  if (!base.b || !base.t) { box('Μη έγκυρος σύνδεσμος<span class="of-en">Invalid link</span>', 'Γράψε μας στο <a href="mailto:info@bardeque.gr">info@bardeque.gr</a>.<span class="of-en">Please write to info@bardeque.gr.</span>'); return; }
   call({ action: 'change_info' }).then(function (r) {
-    if (!r || r.state === 'invalid' || !r.menu) { box('Μη έγκυρος σύνδεσμος / Invalid link', 'Γράψε μας στο info@bardeque.gr<br>Please write to info@bardeque.gr'); return; }
+    if (!r || r.state === 'invalid' || !r.menu) { box('Μη έγκυρος σύνδεσμος<span class="of-en">Invalid link</span>', 'Γράψε μας στο <a href="mailto:info@bardeque.gr">info@bardeque.gr</a>.<span class="of-en">Please write to info@bardeque.gr.</span>'); return; }
     V = r;
     r.lines.forEach(function (l) { if (l.menu) QTY[l.desc] = (QTY[l.desc] || 0) + l.qty; });
     render();
-  }).catch(function () { box('Σφάλμα σύνδεσης / Connection error', 'Δοκίμασε ξανά σε λίγο.<br>Please try again shortly.'); });
+  }).catch(function () { box('Σφάλμα σύνδεσης<span class="of-en">Connection error</span>', 'Δοκίμασε ξανά σε λίγο.<span class="of-en">Please try again shortly.</span>'); });
 })();
 </script>
 </body>

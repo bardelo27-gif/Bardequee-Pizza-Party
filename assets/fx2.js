@@ -111,6 +111,7 @@
     .from('.hero-avail', { opacity: 0, y: 22, duration: 1.1, ease: 'power3.out' }, 2.0)
     .add(function () { $$('.hero h1 .ln').forEach(function (l) { l.classList.add('open'); }); }, 2.4);
   if (quick) tl.timeScale(2.4);
+  else if (window.innerWidth < 760) tl.timeScale(1.8);              /* phones: the words and the button come up sooner */
   if (!intro) { tl.progress(1); if (fireT) fireT.style.backgroundPosition = '50% 0%'; }
   root.classList.remove('hero-intro');      /* timeline start states are already in place: no flash */
 
@@ -167,6 +168,8 @@
       sc = Math.max(W / IMG_W, H / IMG_H);
       var px = small ? 0.78 : 0.72, py = small ? 0.40 : 0.55;   /* same placement as .hero-stage */
       ox = (W - IMG_W * sc) * px; oy = (H - IMG_H * sc) * py;
+      var stg = $('.hero-stage');                               /* phones frame the photo differently: read the real box */
+      if (small && stg && stg.offsetWidth) { ox = stg.offsetLeft; oy = stg.offsetTop; sc = stg.offsetWidth / IMG_W; }
     }
     layout();
     var rz = 0;
