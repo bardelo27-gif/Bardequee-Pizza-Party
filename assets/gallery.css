@@ -12,8 +12,6 @@
 .gbanner:before{content:"";position:absolute;inset:-60px;z-index:-1;background:var(--gb) center/cover no-repeat;filter:blur(48px) saturate(1.15);opacity:.5;transform:scale(1.1)}
 .gbanner:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 30%,rgba(11,10,8,.85) 90%)}
 .gbanner video{display:block;height:100%;aspect-ratio:9/16;margin:0 auto;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.gbanner .gb-cap{position:absolute;left:20px;bottom:20px;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px;border-radius:999px;background:rgba(16,13,10,.55);border:1px solid rgba(255,255,255,.14);color:var(--ivory);font:500 13px/1 var(--sans);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.gbanner .gb-cap:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px rgba(255,122,47,.9)}
 @media(max-width:700px){.gbanner{height:72vh;min-height:380px;border-radius:30px}.gbanner video{width:100%;aspect-ratio:auto}}
 
 /* φωτογραφίες (masonry) */
@@ -96,9 +94,9 @@
 .fs-side{min-width:0}
 .fs-count{display:flex;align-items:baseline;gap:12px;font:400 20px/1 var(--serif);color:#7a6f61}
 .fs-count b{display:inline-block;min-width:1.25em;font:400 clamp(64px,7.5vw,112px)/.86 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.02em;background:var(--gm-text);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.fs-count b.fs-swap,.fs-cap.fs-swap{animation:fsSwap .8s var(--ease) both}
+.fs-count b.fs-swap{animation:fsSwap .8s var(--ease) both}
 @keyframes fsSwap{0%{opacity:0;transform:translateY(.35em);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
-.fs-cap{margin:18px 0 0;min-height:2.3em;max-width:22ch;font:italic 400 clamp(24px,2.5vw,36px)/1.14 var(--serif);letter-spacing:-.005em;color:var(--ink)}
+.fs-cap{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fs-ctrl{display:flex;align-items:center;gap:10px;margin-top:clamp(22px,3vw,34px)}
 .fs-arrow{display:grid;place-items:center;width:50px;height:50px;padding:0;border-radius:50%;border:1px solid rgba(22,18,14,.16);background:transparent;color:var(--ink);cursor:pointer;transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s,transform .35s var(--ease)}
 .fs-arrow:hover{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
@@ -119,11 +117,10 @@
 @media(max-width:900px){
   .fshow{grid-template-columns:1fr;gap:22px}
   .fstage{border-radius:30px;max-width:560px;justify-self:center}
-  .fs-side{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:18px}
+  .fs-side{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:22px}
   .fs-count b{font-size:64px}
-  .fs-cap{margin:0;min-height:0;max-width:none;font-size:22px;align-self:center}
-  .fs-ctrl,.fs-side .pgrid{grid-column:1/-1}
-  .fs-ctrl{margin-top:18px}
+  .fs-side .pgrid{grid-column:1/-1}
+  .fs-ctrl{margin-top:0}
   .fs-side .pgrid{display:flex;gap:8px;margin:18px -16px 0;padding:6px 16px 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .fs-side .pgrid::-webkit-scrollbar{display:none}
   .fs-side .pgrid figure{flex:0 0 68px;border-radius:12px}

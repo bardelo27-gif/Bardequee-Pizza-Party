@@ -119,8 +119,8 @@
 <section class="moments sec-cream" aria-label="Στιγμές από τα events της Bardeque">
 <div class="wrap">
 <div class="bento">
-<figure class="m1 rv" id="mStage"><img src="assets/moments/acropolis.webp" alt="Ο σεφ της Bardeque με πίτσα και την Ακρόπολη στο βάθος" loading="lazy" decoding="async" width="720" height="1040"/><figcaption data-i18n="m_acro">Με θέα την Ακρόπολη</figcaption></figure>
-<figure class="m2 rv m-video"><video muted loop playsinline preload="none" poster="assets/moments/sauce-poster.webp" data-src="gallery/video/sauce-dough.mp4" aria-label="Ζύμη και σάλτσα, live"></video><figcaption data-i18n="m_live">Ζύμη &amp; σάλτσα, live</figcaption></figure>
+<figure class="m1 rv" id="mStage"><img src="assets/moments/acropolis.webp" alt="Ο σεφ της Bardeque με πίτσα και την Ακρόπολη στο βάθος" loading="lazy" decoding="async" width="720" height="1040"/></figure>
+<figure class="m2 rv m-video"><video muted loop playsinline preload="none" poster="assets/moments/sauce-poster.webp" data-src="gallery/video/sauce-dough.mp4" aria-label="Ζύμη και σάλτσα, live"></video></figure>
 <figure class="m3 rv"><img src="assets/moments/salami.webp" alt="Ναπολιτάνικη πίτσα με spianata και μοτσαρέλα στον κήπο" loading="lazy" decoding="async" width="640" height="800"/></figure>
 <figure class="m4 rv"><img src="assets/moments/pistachio-oven.webp" alt="Πίτσα με pesto φιστικιού και burrata δίπλα στον φούρνο" loading="lazy" decoding="async" width="640" height="800"/></figure>
 <figure class="m5 rv"><img src="assets/moments/truffle.webp" alt="Πίτσα με μανιτάρια και λάδι τρούφας" loading="lazy" decoding="async" width="640" height="800"/></figure>
@@ -427,7 +427,7 @@ Object.assign(I18N_EN, {
   l_invfile: "Or upload a photo / file with the details", inv_pick: "📎 Choose a photo or PDF (up to 10 MB)"
 });
 Object.assign(I18N_EN,{skip:"Skip to booking",av_hero:"Free dates",av_hint:"Tap one to start your booking.",av_l:"Free weekends",
-  m_acro:"Overlooking the Acropolis",m_live:"Dough & sauce, live",m_cta:"See all our moments",
+  m_cta:"See all our moments",
   sum_note:"You pay nothing now. You’ll get your quote at the email you provided within 5 minutes."});
 Object.assign(I18N_EN,{hero_cont:"Continue your booking",corp_hold:"Hold a date",st_event:"Event",av_short:"Free",h_event:"How many of you, and when?",h_you:"Where should we send the quote?",
   nx_menu:"Continue to menu",nx_last:"Last step",bk:"Back",mx_best:"Favourites",mx_all:"Variety",mx_veg:"No meat",safe:"You pay nothing now",
@@ -1537,15 +1537,8 @@ new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide',e.
 {const hc=document.querySelector('.hero-cta'),mq=matchMedia('(max-width:640px)');if(hc)new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide-hero',e.isIntersecting&&mq.matches)),{threshold:0}).observe(hc);}
 /* τα κουμπιά επικοινωνίας κρύβονται όσο φαίνεται το παιχνίδι, για να μην πατηθούν κατά λάθος */
 /* η μεγάλη φωτογραφία των «στιγμών» εναλλάσσεται με το εφέ φωτιάς (assets/firestage.js) */
-document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('mStage');if(!el||!window.BQFireStage)return;const boot=()=>{
-  const cap=el.querySelector('figcaption'),T='gallery/thumbs/';
-  const items=[{src:'assets/moments/acropolis.webp',el:'Με θέα την Ακρόπολη',en:'With a view of the Acropolis'},
-    {src:T+'23-margherita-sliced-top.jpg',el:'Margherita με fior di latte',en:'Margherita with fior di latte'},
-    {src:T+'24-mortadella-burrata-top.jpg',el:'Μορταδέλα, stracciatella & φιστίκι',en:'Mortadella, stracciatella & pistachio'},
-    {src:T+'01-garden-table.jpg',el:'Τραπέζι στον κήπο',en:'A table in the garden'}];
-  const paint=i=>{if(cap)cap.textContent=document.documentElement.lang==='en'?items[i].en:items[i].el};
-  const st=BQFireStage(el,{items,onChange:paint,swipe:false,hold:5200});
-  if(st)new MutationObserver(()=>paint(st.index)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});};
+document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('mStage');if(!el||!window.BQFireStage)return;const T='gallery/thumbs/';
+  const boot=()=>BQFireStage(el,{swipe:false,hold:5200,items:['assets/moments/acropolis.webp',T+'23-margherita-sliced-top.jpg',T+'24-mortadella-burrata-top.jpg',T+'01-garden-table.jpg'].map(src=>({src}))});
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();boot()}},{rootMargin:'500px 0px'});io.observe(el)}else boot();});
 {const fg=document.querySelector('.foot-grid');if(fg)new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide-foot',e.isIntersecting||e.boundingClientRect.top<0)),{threshold:0}).observe(fg);}
 
