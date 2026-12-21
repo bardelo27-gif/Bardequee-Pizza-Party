@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>The Pizza Game | Bardeque · The Moving Pizza Co.</title>
+<meta name="description" content="The Pizza Game by Bardeque: drive, collect the ingredients and bake your pizza."><meta name="theme-color" content="#24150d"><link rel="canonical" href="https://bardeque.gr/pizza-game.html"><link rel="icon" href="favicon.ico?v=4" sizes="any"><meta name="x-note" content="The Pizza Game is a top-down arcade driving game. You steer a motorbike or a car along a road, collect pizza ingredients, dodge obstacles and traffic, then reach the pizza shop and build and bake the pizza. It has Easy, Medium and Hard levels, bright cartoon colors, and works with keyboard or touch.">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#24150d;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{height:100%;display:flex;align-items:center;justify-content:center}
+#box{position:relative;width:min(100vw,62.5vh);aspect-ratio:5/8}
+canvas{width:100%;height:100%;display:block;background:#333}
+#panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;text-align:center;background:rgba(30,15,8,.88);overflow:auto}
+#panel.hidden{display:none}
+h1{margin:0 0 4px;font-size:clamp(28px,8vw,44px);color:#ffd166;letter-spacing:1px}
+h2{margin:6px 0;font-size:clamp(20px,5vw,28px);color:#ffd166}
+p{margin:6px 0;font-size:clamp(13px,3.4vw,16px);line-height:1.35;color:#f6e7d8}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+button{font:inherit;font-weight:700;border:2px solid #ffd166;background:#5a2d17;color:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font-size:clamp(13px,3.6vw,16px)}
+button.sel{background:#e63946;border-color:#fff}
+button.big{background:#2a9d4a;border-color:#fff;font-size:clamp(17px,4.6vw,22px);padding:12px 26px;margin-top:10px}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5}
+.small{font-size:12px;opacity:.8}
+#pizza{position:relative;width:min(56vw,230px);aspect-ratio:1;border-radius:50%;background:#d9a35b;border:6px solid #b87a35;margin:8px auto;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+#pizza span{position:absolute;font-size:clamp(16px,5vw,24px);transform:translate(-50%,-50%)}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#bar{position:relative;width:min(80vw,320px);height:30px;border-radius:15px;background:#8b2e2e;margin:12px auto;overflow:hidden;border:3px solid #fff}
+#zone{position:absolute;top:0;bottom:0;background:#3ddc5a}
+#mark{position:absolute;top:-3px;bottom:-3px;width:6px;background:#fff;border-radius:3px;box-shadow:0 0 6px #000}
+.stars{font-size:38px;letter-spacing:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a href="/" style="position:fixed;top:8px;left:8px;z-index:5;color:#ffd166;font:600 13px system-ui;text-decoration:none;background:rgba(0,0,0,.5);padding:6px 10px;border-radius:10px">← Bardeque</a>
+<div id="stage"><div id="box">
+<canvas id="c" width="400" height="640"></canvas>
+<div id="panel"></div>
+</div></div>
+
+<script>
+(function(){
+"use strict";
+const W=400,H=640,ROAD_L=40,ROAD_R=360,LANES=[93,200,307];
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),panel=document.getElementById('panel');
+
+const ING={
+  flour:{e:'🌾',n:'Flour'},tomato:{e:'🍅',n:'Tomato'},cheese:{e:'🧀',n:'Cheese'},
+  basil:{e:'🌿',n:'Basil'},mushroom:{e:'🍄',n:'Mushrooms'},pepperoni:{e:'🥓',n:'Pepperoni'}
+};
+const ORDER=['flour','tomato','cheese','basil','mushroom','pepperoni'];
+const DIFF={
+  easy:{name:'Easy',speed:170,obs:0.8,types:4,each:1,cars:false,zone:0.30,bake:0.9},
+  medium:{name:'Medium',speed:230,obs:1.3,types:5,each:2,cars:true,zone:0.20,bake:1.3},
+  hard:{name:'Hard',speed:300,obs:1.9,types:6,each:2,cars:true,zone:0.12,bake:1.9}
+};
+const VEH={
+  bike:{name:'Motorbike',steer:430,w:26,h:54,lives:3},
+  car:{name:'Car',steer:270,w:42,h:70,lives:5}
+};
+let choice={veh:'bike',diff:'easy'};
+let g=null, keys={left:false,right:false}, raf=0, last=0;
+
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- sound ---------- */
+let actx=null;
+function beep(f,d,type){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),gn=actx.createGain();
+    o.type=type||'sine';o.frequency.value=f;gn.gain.value=0.06;
+    o.connect(gn);gn.connect(actx.destination);o.start();
+    gn.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+d);
+    o.stop(actx.currentTime+d);
+  }catch(e){}
+}
+
+/* ---------- screens ---------- */
+function show(html){panel.innerHTML=html;panel.classList.remove('hidden');}
+function hide(){panel.classList.add('hidden');}
+
+function menu(){
+  cancelAnimationFrame(raf);g=null;
+  const v=choice.veh,d=choice.diff;
+  show(`
+    <h1>🍕 The Pizza Game</h1>
+    <p>Drive down the road, collect every ingredient, then deliver them to the pizza shop and bake your pizza!</p>
+    <h2>Vehicle</h2>
+    <div class="row">
+      <button data-v="bike" class="${v==='bike'?'sel':''}">🏍️ Motorbike<br><span class="small">fast steering · 3 lives</span></button>
+      <button data-v="car" class="${v==='car'?'sel':''}">🚗 Car<br><span class="small">slower steering · 5 lives</span></button>
+    </div>
+    <h2>Difficulty</h2>
+    <div class="row">
+      <button data-d="easy" class="${d==='easy'?'sel':''}">Easy</button>
+      <button data-d="medium" class="${d==='medium'?'sel':''}">Medium</button>
+      <button data-d="hard" class="${d==='hard'?'sel':''}">Hard</button>
+    </div>
+    <p class="small">${descDiff(d)}</p>
+    <button class="big" id="go">▶ Start</button>
+    <p class="small">Controls: ← → or A / D to steer · on a phone, touch and drag</p>
+  `);
+  panel.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{choice.veh=b.dataset.v;menu();});
+  panel.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{choice.diff=b.dataset.d;menu();});
+  document.getElementById('go').onclick=start;
+}
+function descDiff(d){
+  const x=DIFF[d];
+  return `Collect ${x.types} ingredients × ${x.each}. `+(x.cars?'Traffic on the road. ':'')+'Speed: '+(d==='easy'?'slow':d==='medium'?'medium':'fast')+'.';
+}
+
+/* ---------- game ---------- */
+function start(){
+  const D=DIFF[choice.diff],V=VEH[choice.veh];
+  const types=ORDER.slice(0,D.types);
+  const need={};types.forEach(t=>need[t]=D.each);
+  g={D,V,types,need,total:D.types*D.each,got:0,
+     px:LANES[1],py:H-110,tx:null,lives:V.lives,inv:0,shake:0,
+     items:[],roadOff:0,t:0,obsT:1.2,ingT:0.6,phase:'collect',shopT:0,shop:null,
+     msg:'',msgT:0,score:0,over:false,hits:0};
+  hide();
+  last=performance.now();
+  cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(loop);
+}
+
+function laneFree(x,y){
+  return !g.items.some(it=>Math.abs(it.x-x)<50&&it.y<y+90);
+}
+function pickLane(){
+  const order=[0,1,2].sort(()=>Math.random()-.5);
+  for(const i of order){if(laneFree(LANES[i],-40))return LANES[i]+rnd(-12,12);}
+  return null;
+}
+function spawnIngredient(){
+  const left=g.types.filter(t=>{
+    const inflight=g.items.filter(i=>i.kind==='ing'&&i.type===t).length;
+    return g.need[t]-inflight>0;
+  });
+  if(!left.length)return;
+  const x=pickLane();if(x==null)return;
+  const t=left[Math.floor(Math.random()*left.length)];
+  g.items.push({kind:'ing',type:t,x,y:-40,w:38,h:38});
+}
+function spawnObstacle(){
+  const x=pickLane();if(x==null)return;
+  const r=Math.random();
+  if(g.D.cars&&r<0.45){
+    const cols=['#3a86ff','#8338ec','#ffbe0b','#06d6a0','#ef476f'];
+    g.items.push({kind:'obs',type:'car',x,y:-60,w:40,h:66,color:cols[Math.floor(Math.random()*cols.length)],slow:0.5});
+  }else if(r<0.75){
+    g.items.push({kind:'obs',type:'cone',e:'🚧',x,y:-40,w:42,h:34,slow:0});
+  }else{
+    g.items.push({kind:'obs',type:'barrel',e:'🛢️',x,y:-40,w:34,h:38,slow:0});
+  }
+}
+
+function hit(a,b){
+  return Math.abs(a.x-b.x)<(a.w+b.w)/2 && Math.abs(a.y-b.y)<(a.h+b.h)/2;
+}
+
+function update(dt){
+  const {D,V}=g;
+  g.t+=dt;
+  const sp=D.speed*(g.phase==='shop'?0.8:1);
+
+  let dir=0;if(keys.left)dir--;if(keys.right)dir++;
+  if(dir){g.tx=null;g.px+=dir*V.steer*dt;}
+  else if(g.tx!=null){
+    const dx=g.tx-g.px,st=V.steer*dt;
+    g.px+=Math.abs(dx)<st?dx:Math.sign(dx)*st;
+  }
+  g.px=clamp(g.px,ROAD_L+V.w/2+4,ROAD_R-V.w/2-4);
+  g.roadOff=(g.roadOff+sp*dt)%80;
+  if(g.inv>0)g.inv-=dt;
+  if(g.shake>0)g.shake-=dt;
+  if(g.msgT>0)g.msgT-=dt;
+
+  if(g.phase==='collect'||g.phase==='toShop'){
+    g.obsT-=dt;
+    if(g.obsT<=0){spawnObstacle();g.obsT=rnd(0.7,1.3)/D.obs;}
+  }
+  if(g.phase==='collect'){
+    g.ingT-=dt;
+    if(g.ingT<=0){spawnIngredient();g.ingT=rnd(0.7,1.2);}
+  }
+  if(g.phase==='toShop'){
+    g.shopT-=dt;
+    if(g.shopT<=0){g.phase='shop';g.shop={y:-180,h:180};}
+  }
+  if(g.phase==='shop'){
+    g.shop.y+=sp*dt;
+    if(g.shop.y+g.shop.h>g.py-V.h/2){enterShop();return;}
+  }
+
+  const pl={x:g.px,y:g.py,w:V.w,h:V.h};
+  for(let i=g.items.length-1;i>=0;i--){
+    const it=g.items[i];
+    it.y+=sp*(1-(it.slow||0))*dt;
+    if(it.y>H+80){g.items.splice(i,1);continue;}
+    if(hit(pl,it)){
+      if(it.kind==='ing'){
+        g.items.splice(i,1);
+        g.need[it.type]--;g.got++;g.score+=100;
+        beep(660+g.got*40,0.12,'triangle');
+        if(g.got>=g.total){
+          g.phase='toShop';g.shopT=3;
+          g.msg='All ingredients collected!\nHead for the pizza shop!';g.msgT=3;
+          beep(880,0.3,'square');
+        }
+      }else if(g.inv<=0){
+        g.items.splice(i,1);
+        g.lives--;g.hits++;g.inv=1.3;g.shake=0.3;
+        beep(120,0.3,'sawtooth');
+        if(g.lives<=0){gameOver();return;}
+      }
+    }
+  }
+}
+
+function gameOver(){
+  g.over=true;cancelAnimationFrame(raf);draw();
+  show(`
+    <h1>💥 Crashed!</h1>
+    <p>You collected <b>${g.got}</b> of <b>${g.total}</b> ingredients.</p>
+    <p>Score: <b>${g.score}</b></p>
+    <div class="row"><button class="big" id="again">↻ Try again</button></div>
+    <div class="row"><button id="mn">Menu</button></div>
+  `);
+  document.getElementById('again').onclick=start;
+  document.getElementById('mn').onclick=menu;
+}
+
+/* ---------- drawing ---------- */
+function rr(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function emoji(e,x,y,size){
+  ctx.font=size+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='#000';ctx.fillText(e,x,y);
+}
+function drawBike(x,y,blink){
+  if(blink)ctx.globalAlpha=0.4;
+  ctx.fillStyle='#111';rr(x-5,y-27,10,18,4);ctx.fill();rr(x-5,y+9,10,18,4);ctx.fill();
+  ctx.fillStyle='#e63946';rr(x-7,y-18,14,38,6);ctx.fill();
+  ctx.fillStyle='#bbb';ctx.fillRect(x-13,y-16,26,4);
+  ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(x,y+2,8,0,7);ctx.fill();
+  ctx.fillStyle='#2a6fdb';ctx.beginPath();ctx.arc(x,y-1,7,0,7);ctx.fill();
+  ctx.fillStyle='#fff';ctx.fillRect(x-5,y-4,10,3);
+  ctx.globalAlpha=1;
+}
+function drawCar(x,y,w,h,color,blink,player){
+  if(blink)ctx.globalAlpha=0.4;
+  ctx.fillStyle='#111';
+  [[-w/2-2,-h/2+8],[w/2-4,-h/2+8],[-w/2-2,h/2-24],[w/2-4,h/2-24]].forEach(p=>{rr(x+p[0],y+p[1],6,16,2);ctx.fill();});
+  ctx.fillStyle=color;rr(x-w/2,y-h/2,w,h,9);ctx.fill();
+  ctx.fillStyle='#bfe9ff';rr(x-w/2+5,y-h/2+(player?14:h-26),w-10,12,3);ctx.fill();
+  ctx.fillStyle='rgba(0,0,0,.25)';rr(x-w/2+6,y-6,w-12,h/2-4,4);ctx.fill();
+  if(player){ctx.fillStyle='#ffe66d';ctx.fillRect(x-w/2+4,y-h/2,7,4);ctx.fillRect(x+w/2-11,y-h/2,7,4);}
+  ctx.globalAlpha=1;
+}
+function drawShop(s){
+  const y=s.y,h=s.h;
+  ctx.fillStyle='#f4e3c1';ctx.fillRect(0,y,W,h);
+  ctx.fillStyle='#b5442f';ctx.fillRect(0,y+h-70,W,30);
+  for(let i=0;i<W;i+=40){ctx.fillStyle=(i/40)%2?'#fff':'#e63946';ctx.fillRect(i,y+h-70,40,30);}
+  ctx.fillStyle='#6b3a1e';ctx.fillRect(0,y,W,12);
+  ctx.fillStyle='#3a1e0f';ctx.fillRect(150,y+h-40,100,40);
+  ctx.fillStyle='#ffd166';ctx.font='bold 34px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('🍕 PIZZA SHOP',W/2,y+h/2-34);
+}
+function drawTree(x,y){
+  emoji('🌳',x,y,38);
+}
+function draw(){
+  ctx.save();
+  if(g&&g.shake>0)ctx.translate(rnd(-4,4),rnd(-4,4));
+  ctx.fillStyle='#3d9a45';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#454545';ctx.fillRect(ROAD_L,0,ROAD_R-ROAD_L,H);
+  ctx.fillStyle='#fff';ctx.fillRect(ROAD_L-4,0,4,H);ctx.fillRect(ROAD_R,0,4,H);
+  const off=g?g.roadOff:0;
+  ctx.fillStyle='#ddd';
+  for(let y=-80;y<H+80;y+=80){
+    ctx.fillRect(147-2,y+off,4,40);ctx.fillRect(253-2,y+off,4,40);
+  }
+  for(let y=-80;y<H+80;y+=160){
+    drawTree(18,y+off*1+40);drawTree(382,y+off+100);
+  }
+  if(!g){ctx.restore();return;}
+
+  if(g.shop)drawShop(g.shop);
+
+  g.items.forEach(it=>{
+    if(it.kind==='ing'){
+      ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.arc(it.x,it.y,24,0,7);ctx.fill();
+      ctx.strokeStyle='#ffd166';ctx.lineWidth=3;ctx.stroke();
+      emoji(ING[it.type].e,it.x,it.y+1,28);
+    }else if(it.type==='car'){
+      drawCar(it.x,it.y,it.w,it.h,it.color,false,false);
+    }else{
+      emoji(it.e,it.x,it.y,34);
+    }
+  });
+
+  const blink=g.inv>0&&Math.floor(g.t*12)%2===0;
+  if(choice.veh==='bike')drawBike(g.px,g.py,blink);
+  else drawCar(g.px,g.py,g.V.w,g.V.h,'#e63946',blink,true);
+  ctx.restore();
+
+  // HUD
+  ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,0,W,64);
+  const n=g.types.length,gap=Math.min(62,(W-10)/n);
+  g.types.forEach((t,i)=>{
+    const x=8+gap*i+gap/2,done=g.need[t]<=0;
+    emoji(ING[t].e,x,20,24);
+    ctx.font='bold 14px system-ui';ctx.textAlign='center';
+    ctx.fillStyle=done?'#7CFC8A':'#fff';
+    ctx.fillText(done?'✔':'×'+g.need[t],x,46);
+  });
+  ctx.textAlign='left';ctx.font='bold 14px system-ui';ctx.fillStyle='#fff';
+  ctx.fillText('❤️'.repeat(Math.max(0,g.lives)),8,H-12);
+  ctx.textAlign='right';ctx.fillText('Score '+g.score+'  ·  '+g.D.name,W-8,H-12);
+
+  if(g.msgT>0){
+    ctx.fillStyle='rgba(0,0,0,.65)';rr(30,H/2-60,W-60,100,16);ctx.fill();
+    ctx.fillStyle='#ffd166';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+    g.msg.split('\n').forEach((l,i)=>ctx.fillText(l,W/2,H/2-30+i*32));
+  }
+}
+
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(g&&!g.over&&g.phase!=='make'){update(dt);}
+  draw();
+  if(g&&!g.over&&g.phase!=='make')raf=requestAnimationFrame(loop);
+}
+
+/* ---------- making the pizza ---------- */
+function enterShop(){
+  g.phase='make';cancelAnimationFrame(raf);draw();
+  beep(523,0.15,'triangle');setTimeout(()=>beep(784,0.25,'triangle'),150);
+  let step=0,mistakes=0;
+  const recipe=g.types.slice();
+  const shuffled=recipe.slice().sort(()=>Math.random()-.5);
+  function render(){
+    const btns=shuffled.map(t=>`<button data-t="${t}" ${recipe.indexOf(t)<step?'disabled':''}>${ING[t].e} ${ING[t].n}</button>`).join('');
+    show(`
+      <h2>You made it to the shop! 🍕</h2>
+      <p>Build the pizza — tap the ingredients in the recipe order:</p>
+      <p><b>${recipe.map((t,i)=>(i<step?'✅ ':'')+ING[t].e+' '+ING[t].n).join(' → ')}</b></p>
+      <div id="pizza"></div>
+      <div class="row">${btns}</div>
+      <p class="small">Mistakes: ${mistakes}</p>
+    `);
+    const pz=document.getElementById('pizza');
+    recipe.slice(0,step).forEach(t=>{
+      for(let k=0;k<7;k++){
+        const s=document.createElement('span');s.textContent=ING[t].e;
+        const a=Math.random()*6.28,r=Math.sqrt(Math.random())*38;
+        s.style.left=(50+Math.cos(a)*r)+'%';s.style.top=(50+Math.sin(a)*r)+'%';
+        pz.appendChild(s);
+      }
+    });
+    panel.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+      if(b.dataset.t===recipe[step]){
+        step++;beep(700+step*50,0.1,'triangle');
+        if(step>=recipe.length)bake(mistakes);else render();
+      }else{
+        mistakes++;beep(150,0.2,'sawtooth');
+        panel.classList.add('shake');setTimeout(()=>panel.classList.remove('shake'),300);
+        render();
+      }
+    });
+  }
+  render();
+}
+
+function bake(mistakes){
+  const D=g.D;
+  const zc=rnd(0.3,0.7),zw=D.zone;
+  let pos=0,dir=1,stop=false,tick=0;
+  show(`
+    <h2>🔥 Bake it!</h2>
+    <p>Stop the marker inside the green zone to get the pizza out at the perfect moment.</p>
+    <div id="bar"><div id="zone" style="left:${(zc-zw/2)*100}%;width:${zw*100}%"></div><div id="mark"></div></div>
+    <button class="big" id="out">Take it out!</button>
+    <p class="small">Space bar works too</p>
+  `);
+  const mark=document.getElementById('mark');
+  const t0=performance.now();let lt=t0;
+  function anim(now){
+    if(stop)return;
+    const dt=(now-lt)/1000;lt=now;
+    pos+=dir*D.bake*dt;
+    if(pos>=1){pos=1;dir=-1;}else if(pos<=0){pos=0;dir=1;}
+    mark.style.left=`calc(${pos*100}% - 3px)`;
+    tick=requestAnimationFrame(anim);
+  }
+  tick=requestAnimationFrame(anim);
+  function done(){
+    if(stop)return;stop=true;cancelAnimationFrame(tick);
+    window.removeEventListener('keydown',onKey);
+    const ok=Math.abs(pos-zc)<=zw/2;
+    result(mistakes,ok,pos<zc);
+  }
+  function onKey(e){if(e.code==='Space'){e.preventDefault();done();}}
+  window.addEventListener('keydown',onKey);
+  document.getElementById('out').onclick=done;
+}
+
+function result(mistakes,ok,tooEarly){
+  let stars=1;
+  if(mistakes<=1)stars++;
+  if(ok)stars++;
+  const score=g.score+stars*500-mistakes*50;
+  const bakeMsg=ok?'Perfectly baked! 🔥':(tooEarly?'A bit raw… you took it out too early.':'Burnt edges… you left it in too long.');
+  beep(ok?880:300,0.4,ok?'triangle':'sawtooth');
+  const next=choice.diff==='easy'?'medium':choice.diff==='medium'?'hard':null;
+  show(`
+    <h1>🍕 Pizza ready!</h1>
+    <div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+    <p>${bakeMsg}</p>
+    <p>Recipe mistakes: ${mistakes} · Crashes: ${g.hits}</p>
+    <p>Final score: <b>${score}</b></p>
+    <div class="row">
+      <button class="big" id="again">↻ Play again</button>
+      ${next?`<button class="big" id="nx">Next: ${DIFF[next].name} ›</button>`:''}
+    </div>
+    <div class="row"><button id="mn">Menu</button></div>
+  `);
+  document.getElementById('again').onclick=start;
+  if(next)document.getElementById('nx').onclick=()=>{choice.diff=next;start();};
+  document.getElementById('mn').onclick=menu;
+}
+
+/* ---------- input ---------- */
+window.addEventListener('keydown',e=>{
+  if(e.code==='ArrowLeft'||e.code==='KeyA'){keys.left=true;e.preventDefault();}
+  if(e.code==='ArrowRight'||e.code==='KeyD'){keys.right=true;e.preventDefault();}
+});
+window.addEventListener('keyup',e=>{
+  if(e.code==='ArrowLeft'||e.code==='KeyA')keys.left=false;
+  if(e.code==='ArrowRight'||e.code==='KeyD')keys.right=false;
+});
+let dragging=false;
+function setTarget(e){
+  const r=cv.getBoundingClientRect();
+  if(g)g.tx=(e.clientX-r.left)*(W/r.width);
+}
+cv.addEventListener('pointerdown',e=>{dragging=true;setTarget(e);try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(dragging)setTarget(e);});
+cv.addEventListener('pointerup',()=>{dragging=false;if(g)g.tx=null;});
+cv.addEventListener('pointercancel',()=>{dragging=false;if(g)g.tx=null;});
+
+draw();
+menu();
+})();
+</script>
+</body>
+</html>
