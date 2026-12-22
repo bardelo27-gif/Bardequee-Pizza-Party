@@ -6,13 +6,13 @@
 @keyframes hfGlow{0%,100%{transform:translate3d(-12%,0,0) scale(1);opacity:.75}50%{transform:translate3d(14%,-3%,0) scale(1.12);opacity:1}}
 #fall{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #fall.over{cursor:grab}#fall.hold{cursor:grabbing}
-.hero-fall .hero-in{padding:calc(var(--hdr) + clamp(16px,3.4vh,36px)) 0 0;pointer-events:none}
+.hero-fall .hero-in{padding:calc(var(--hdr) + clamp(20px,5vh,54px)) 0 0;pointer-events:none}
 .hero-fall .hero-in a,.hero-fall .hero-in button{pointer-events:auto}
 /* η σκιά πίσω από το μενού σταματά πριν από το όνομα, για να μη γκριζάρουν οι κορυφές του */
 .nav:before{height:100%;background:linear-gradient(rgba(11,10,8,.88),rgba(11,10,8,.6) 62%,rgba(11,10,8,0))}
 /* το όνομα, με τα γράμματα του λογότυπου */
 .hero-fall h1.hf-name{line-height:0;margin:0 0 clamp(18px,3.4vh,34px)}
-.hf-logo{display:block;fill:currentColor;height:calc(clamp(96px,min(9.6vw,16.6vh),168px) * 1.28);margin:-4px 0 calc(clamp(96px,min(9.6vw,16.6vh),168px) * -.13)}
+.hf-logo{display:block;fill:currentColor;height:calc(clamp(62px,min(6.1vw,10.6vh),106px) * 1.28);margin:-4px 0 calc(clamp(62px,min(6.1vw,10.6vh),106px) * -.13)}
 .hero-fall p{max-width:25em}
 .hero-fall .hero-avail{margin-top:auto;border-top:0;background:none}
 .hero-fall .hero-avail:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:#0b0a08;border-top:1px solid rgba(227,176,92,.55);box-shadow:0 -10px 34px rgba(255,150,70,.18)}
@@ -20,14 +20,14 @@
   .hero-fall .hero-in{display:contents}
   .hero-fall h1.hf-name,.hero-fall .hero-in>p{position:relative;z-index:2;margin-left:16px;margin-right:16px;pointer-events:none}
   .hero-fall h1.hf-name{padding-top:calc(var(--hdr) + 12px);margin-bottom:12px}
-  .hf-logo{width:100%;height:auto;margin:-2px 0 -10px}
+  .hf-logo{width:62%;max-width:300px;height:auto;margin:2px 0 -5px}
   .hero-fall .hero-in>p{font-size:16px}
   .hero-fall .hero-cta{position:relative;z-index:2;margin:auto 0 0;padding:16px 16px 14px;background:#0b0a08;border-top:1px solid rgba(227,176,92,.55);box-shadow:0 -10px 34px rgba(255,150,70,.18)}
   .hero-fall .hero-avail{margin-top:0}
   .hero-fall .hero-avail:before{border-top:0;box-shadow:none}
 }
 /* πολύ χαμηλές οθόνες (κινητό στο πλάι): μικρότερο όνομα, χωρίς το κείμενο, για να μένει χώρος να πέσουν τα γράμματα */
-@media(max-height:480px){.hero-fall{min-height:330px}.hero-fall .hero-cta{padding-top:10px;padding-bottom:8px}.hero-fall .hero-book,.hero-fall .hp-ring{min-height:44px;height:44px}.hero-fall .hp-ring{width:44px}.hero-fall .hero-avail{height:48px}.hero-fall h1.hf-name{margin-bottom:8px}.hf-logo{width:auto;height:clamp(66px,21vh,92px);margin:-2px 0 -6px}.hero-fall .hero-in>p{display:none}}
+@media(max-height:480px){.hero-fall{min-height:330px}.hero-fall .hero-cta{padding-top:10px;padding-bottom:8px}.hero-fall .hero-book,.hero-fall .hp-ring{min-height:44px;height:44px}.hero-fall .hp-ring{width:44px}.hero-fall .hero-avail{height:48px}.hero-fall h1.hf-name{margin-bottom:8px}.hf-logo{width:auto;max-width:none;height:clamp(50px,15.5vh,68px);margin:0 0 -4px}.hero-fall .hero-in>p{display:none}}
 @media(prefers-reduced-motion:reduce){.hf-glow{animation:none}}
 /* η ταινία πιο κάτω: μόνο η μικρή φράση κάθε σκηνής, χωρίς τίτλους */
 .film-ch p{font-size:clamp(18px,1.4vw,21px);color:var(--ivory)}
