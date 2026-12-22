@@ -32,7 +32,7 @@
 (function(){try{var q=/[?&]lang=(en|el)\b/.exec(location.search);if(q){localStorage.setItem('bq-lang',q[1]);history.replaceState(null,'',location.pathname+location.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'')+location.hash)}
 if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
-<link rel="stylesheet" href="assets/bq.css?v=11"/>
+<link rel="stylesheet" href="assets/bq.css?v=12"/>
 <link rel="stylesheet" href="assets/home.css?v=17"/>
 <link rel="stylesheet" href="assets/fall.css?v=7"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
@@ -1811,7 +1811,7 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/photos.js?v=1" defer></script>
 <script src="assets/firestage.js?v=2" defer></script>
 <script src="assets/motion.js?v=2" defer></script>
-<script src="assets/fx2.js?v=6" defer></script>
+<script src="assets/fx2.js?v=7" defer></script>
 <script src="assets/bq-video.js?v=1" defer></script>
 <script src="assets/bq-home.js?v=4" defer></script>
 <script src="assets/vendor/matter.min.js" defer></script>

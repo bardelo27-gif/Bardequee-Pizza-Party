@@ -294,5 +294,3 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
 @keyframes bqVtIn{from{opacity:0;transform:translateY(18px)}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 
-/* Pizza-slice cursor (desktop). Clickable elements keep the hand pointer. */
-html{cursor:url("pizza-cursor-32.png") 1 1,auto;cursor:image-set(url("pizza-cursor-32.png") 1x,url("pizza-cursor-64.png") 2x) 1 1,auto}
