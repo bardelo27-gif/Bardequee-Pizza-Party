@@ -9,8 +9,8 @@
 <title>Bardeque · Προσφορά / Offer</title>
 <link rel="icon" href="/favicon.ico?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/bq.css?v=8">
-<link rel="stylesheet" href="/assets/offer.css?v=1">
+<link rel="stylesheet" href="/assets/bq.css?v=10">
+<link rel="stylesheet" href="/assets/offer.css?v=2">
 </head>
 <body class="sec-dark">
 <main class="of">
@@ -37,6 +37,36 @@
       (r.when ? '<div><span>Πότε / When</span><b>' + esc(r.when) + '</b></div>' : '') +
       '<div><span>Κωδικός / Code</span><b>' + esc(r.id) + '</b></div></div>';
   }
+  /* όλη η παραγγελία, όπως είναι στην προσφορά (ίδια στοιχεία με τη σελίδα αλλαγών· αν δεν έρθουν, μένει η απλή κάρτα) */
+  var ORD = null, DAYS = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'], MON = ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου', 'Μαΐου', 'Ιουνίου', 'Ιουλίου', 'Αυγούστου', 'Σεπτεμβρίου', 'Οκτωβρίου', 'Νοεμβρίου', 'Δεκεμβρίου'];
+  function eur(n) { return Number(n || 0).toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
+  function when(r) {                                 /* 27/12/2026 17:30 */
+    var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/.exec(ORD ? ORD.event_date + ' ' + ORD.event_time : r.when || '');
+    return m ? { y: +m[3], m: +m[2], d: +m[1], h: m[4] ? +m[4] : null, n: m[5] ? +m[5] : 0 } : null;
+  }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function day(r) {
+    var w = when(r); if (!w) return details(r);
+    var t = DAYS[new Date(w.y, w.m - 1, w.d).getDay()] + ' ' + w.d + ' ' + MON[w.m - 1] + (w.h === null ? '' : ', ' + two(w.h) + ':' + two(w.n)), x = [];
+    if (ORD && ORD.venue) x.push(esc(ORD.venue));
+    if (ORD && ORD.guests) x.push(esc(ORD.guests) + ' άτομα');
+    return '<p class="of-day">' + t + '<small>' + [esc(r.name)].concat(x).join(', ') + '</small></p>';
+  }
+  function order(r) {
+    if (!ORD || !ORD.lines || !ORD.lines.length) return details(r);
+    var sum = 0, rows = ORD.lines.map(function (l) { sum += l.qty * l.price; return '<div><i>' + esc(l.qty) + ' ×</i><span>' + esc(l.desc) + (l.sub ? '<small>' + esc(l.sub) + '</small>' : '') + '</span><b>' + eur(l.qty * l.price) + '</b></div>'; }).join('');
+    return day(r) + '<div class="of-ord">' + rows + '</div><div class="oc-sum"><span>Σύνολο, χωρίς ΦΠΑ 24%<br>Total, excl. 24% VAT</span><b>' + eur(Math.round(sum * 100) / 100) + '</b></div>';
+  }
+  /* «βάλ' το στο ημερολόγιό σου»: αρχείο για iPhone/Outlook και σύνδεσμος για Google */
+  function calendar(r) {
+    var w = when(r); if (!w || w.h === null) return '';
+    var s = w.y + two(w.m) + two(w.d) + 'T' + two(w.h) + two(w.n) + '00', e = new Date(Date.UTC(w.y, w.m - 1, w.d, w.h + 4, w.n));
+    e = e.toISOString().replace(/[-:]/g, '').slice(0, 15); var at = (ORD && ORD.venue) || '';
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bardeque//GR', 'BEGIN:VEVENT', 'UID:' + r.id + '@bardeque.gr', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;TZID=Europe/Athens:' + s, 'DTEND;TZID=Europe/Athens:' + e,
+      'SUMMARY:Bardeque\\, live pizza', at ? 'LOCATION:' + at.replace(/([,;\\])/g, '\\$1').replace(/\n/g, ' ') : '', 'DESCRIPTION:' + r.id + '\\ninfo@bardeque.gr\\n+30 697 229 5910', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+    var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Bardeque, live pizza') + '&dates=' + s + '/' + e + '&ctz=Europe/Athens&location=' + encodeURIComponent(at) + '&details=' + encodeURIComponent(r.id + ', info@bardeque.gr');
+    return '<div class="of-cal"><span>Βάλ’ το στο ημερολόγιό σου / Add to your calendar</span><a class="lnk" download="bardeque.ics" href="data:text/calendar;charset=utf-8,' + encodeURIComponent(ics) + '">iPhone, Outlook</a><a class="lnk" target="_blank" rel="noopener noreferrer" href="' + esc(g) + '">Google</a></div>';
+  }
   function msg(icon, t, text, r) {
     box.innerHTML = icon + title(t[0], t[1]) + (r ? details(r) : '<div style="height:16px"></div>') + '<p>' + text[0] + en(text[1]) + '</p>';
   }
@@ -50,6 +80,7 @@
     if (r.state === 'closed') return msg(OK, ['Ευχαριστούμε', 'Thank you'],
       ['Έχουμε ήδη εξετάσει αυτή την κράτηση. Για αλλαγές γράψε μας στο ' + MAIL + '.', 'We have already reviewed this booking. For any changes, please write to info@bardeque.gr.'], r);
     if (r.state === 'done') {
+      if (accept) setTimeout(function () { box.insertAdjacentHTML('beforeend', calendar(r)); }, 0);
       return accept
         ? msg(OK, ['Η κράτησή σου ολοκληρώθηκε!', 'Your booking is confirmed!'],
             ['Σε ευχαριστούμε θερμά που επέλεξες το Bardeque! 🍕 Η ημερομηνία είναι κλεισμένη για σένα και ανυπομονούμε να ψήσουμε για σένα και τους καλεσμένους σου. Το πρωί του event θα λάβεις μια σύντομη υπενθύμιση. Για αλλαγές στην παραγγελία, έως 3 ημέρες πριν, απάντησε στο email της προσφοράς.',
@@ -60,20 +91,24 @@
     }
     // state "ask": show a confirm button so a mail scanner opening the link cannot decide for the customer.
     var change = '/offer-change.html?b=' + encodeURIComponent(base.b) + '&t=' + encodeURIComponent(base.t);
-    box.innerHTML = (accept ? title('Αποδοχή προσφοράς', 'Accept the offer') : title('Ακύρωση προσφοράς', 'Decline the offer')) + details(r) +
+    box.innerHTML = (accept ? title('Η προσφορά σου', 'Your offer') + order(r) : title('Ακύρωση προσφοράς', 'Decline the offer') + details(r)) +
       '<p>Πάτησε το κουμπί για επιβεβαίωση.' + en('Tap the button to confirm.') + '</p>' +
       '<div class="of-acts"><button id="go" type="button" class="of-btn ' + (accept ? 'yes' : 'no') + '">' +
       (accept ? 'Δέχομαι την προσφορά<small>Accept offer</small>' : 'Ακυρώνω την προσφορά<small>Decline offer</small>') + '</button></div>' +
       '<p class="of-alt">' + (accept ? 'Θέλεις κάτι διαφορετικό;' : 'Μήπως θέλεις απλώς κάτι διαφορετικό;') + ' <a href="' + change + '">Ζήτησε αλλαγή</a>' + en('Want something different? <a href="' + change + '">Request a change</a>') + '</p>';
     document.getElementById('go').onclick = function () {
       this.disabled = true;
-      call('decide').then(render).catch(fail);
+      call('decide').then(function (r) { render(r); scrollTo(0, 0); }).catch(fail);
     };
   }
   function fail() { msg(NO, ['Σφάλμα σύνδεσης', 'Connection error'], ['Δοκίμασε ξανά σε λίγο.', 'Please try again shortly.']); }
 
   if (!base.b || !base.t || (base.d !== 'accept' && base.d !== 'decline')) render({ state: 'invalid' });
-  else call('info').then(render).catch(fail);
+  else {
+    /* η παραγγελία έρχεται μαζί με τα στοιχεία· αν αργήσει πάνω από 2,5 δευτερόλεπτα, η σελίδα δεν την περιμένει */
+    var extra = accept ? Promise.race([call('change_info').then(function (o) { if (o && o.ok && o.lines) ORD = o; }).catch(function () {}), new Promise(function (f) { setTimeout(f, 2500); })]) : null;
+    Promise.all([call('info'), extra]).then(function (a) { render(a[0]); }).catch(fail);
+  }
 })();
 </script>
 </body>

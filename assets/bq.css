@@ -1,35 +1,20 @@
 /* =====================================================================
-   Bardeque · design system v2
-   Σκούρο (φωτιά) για hero/footer, κρεμ (χαρτί) για περιεχόμενο & κράτηση.
+   Bardeque · design system v3
+   Σκούρο (φωτιά) για hero, ταινία και footer · κρεμ (χαρτί) για περιεχόμενο και κράτηση.
+   Κουμπιά κράτησης (--act): ιβουάρ πάνω στο σκούρο, μαύρα πάνω στο κρεμ. Χρυσό: μόνο λεπτομέρειες.
+   Στρογγυλό = πατιέται. Ίσια γωνία = φωτογραφία.
    Κοινό για όλες τις σελίδες: γραμματοσειρές, χρώματα, μενού, κουμπιά,
    chips, footer, floating dock, μπάνερ cookies, μήνυμα επιτυχίας.
    ===================================================================== */
 
 /* ---------- Γραμματοσειρές (self-hosted, χωρίς Google) ----------
-   'BQ Serif' = Cormorant Garamond για λατινικά + EB Garamond για ελληνικά,
-   ώστε οι ελληνικοί τίτλοι να έχουν πραγματικό serif (όχι Times). */
-@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/web/inter-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/web/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/web/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/web/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/web/inter-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/web/inter-greek-300-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/web/inter-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/web/inter-greek-500-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/web/inter-greek-600-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/web/inter-greek-700-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'BQ Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/web/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'BQ Serif';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/web/cormorant-garamond-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'BQ Serif';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/web/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'BQ Serif';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/web/cormorant-garamond-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'BQ Serif';font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/web/cormorant-garamond-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'BQ Serif';font-style:italic;font-weight:600 700;font-display:swap;src:url(fonts/web/cormorant-garamond-latin-600-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'BQ Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/web/eb-garamond-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'BQ Serif';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/web/eb-garamond-greek-400-italic.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'BQ Serif';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/web/eb-garamond-greek-500-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'BQ Serif';font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/web/eb-garamond-greek-500-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'BQ Serif';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/web/eb-garamond-greek-500-italic.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'BQ Serif';font-style:italic;font-weight:600 700;font-display:swap;src:url(fonts/web/eb-garamond-greek-500-italic.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+   Τίτλοι: Noto Serif Display (στενό), κείμενο: Commissioner. Και τα δύο έχουν πραγματικά ελληνικά,
+   οπότε ελληνικά και αγγλικά δείχνουν ίδια. Ένα αρχείο το καθένα (άδειες OFL στο fonts/bq). */
+@font-face{font-family:'Bardeque Display';font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/bq/bardeque-display.woff2) format('woff2')}
+@font-face{font-family:'Bardeque Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/bq/bardeque-text.woff2) format('woff2')}
+/* μέχρι να έρθουν τα δικά μας γράμματα, τα γράμματα του υπολογιστή πιάνουν τον ίδιο χώρο (δεν «πηδάει» η σελίδα) */
+@font-face{font-family:'BD Wait';src:local('Georgia'),local('Times New Roman');size-adjust:78%;ascent-override:121%;descent-override:33%;line-gap-override:0%}
+@font-face{font-family:'BT Wait';src:local('Arial'),local('Helvetica');size-adjust:101%;ascent-override:97%;descent-override:25%;line-gap-override:0%}
 
 /* ---------- Tokens ---------- */
 :root{
@@ -37,15 +22,16 @@
   --cream:#f3ece1;--cream-2:#e9dfcf;--paper:#fbf8f2;--white:#fffdf9;
   --night:#0b0a08;--night-2:#15120e;--night-3:#1d1914;
   --ivory:#f4efe6;--ivory-2:#d8cfbf;--mute-d:#a1978a;
+  --act:#16120e;--act-h:#000;--act-fg:#fffdf9;
   --gold:#C9A44D;--gold-2:#E3C77A;--gold-ink:#7d5d14;--ember:#ff7a2f;
   --line-c:rgba(22,18,14,.10);--line-c2:rgba(22,18,14,.18);
   --line-d:rgba(244,239,230,.10);--line-d2:rgba(244,239,230,.18);
-  --serif:'BQ Serif','EB Garamond',Georgia,'Times New Roman',serif;
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-  --r-xl:40px;--r-lg:30px;--r-md:22px;--r-sm:14px;
+  --serif:'Bardeque Display','BD Wait',Georgia,'Times New Roman',serif;
+  --sans:'Bardeque Text','BT Wait',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --r-xl:22px;--r-lg:20px;--r-md:16px;--r-sm:12px;--r-ph:3px;
   --ease:cubic-bezier(.2,.7,.2,1);--ease-out:cubic-bezier(.16,1,.3,1);
   --sh-1:0 1px 2px rgba(22,18,14,.05),0 6px 20px rgba(22,18,14,.06);
-  --sh-2:0 2px 6px rgba(22,18,14,.05),0 22px 60px rgba(22,18,14,.12);
+  --sh-2:0 1px 2px rgba(22,18,14,.04),0 18px 50px rgba(22,18,14,.08);
   --sh-d:0 30px 80px rgba(0,0,0,.45);
   --hdr:96px;
   /* μεταλλικό χρυσό: για φόντα (κουμπιά, σήματα), για γράμματα σε σκούρο, για γράμματα σε κρεμ */
@@ -58,20 +44,22 @@
   /* παλιά ονόματα που χρησιμοποιεί ακόμα κώδικας JS/inline */
   --ivory-rgb:244,239,230;--gold-rgb:201,164,77;--muted:var(--fg-3);--dim:var(--fg-3);--gold2:var(--gold-2);--goldDark:#8C7124;
 }
-.sec-dark{--bg:var(--night);--fg:var(--ivory);--fg-2:var(--ivory-2);--fg-3:var(--mute-d);--line:var(--line-d);--line-2:var(--line-d2);--accent:var(--gold);--card:var(--night-2);--gtxt:var(--gm-text);--btn-bg:var(--gm-bg);--btn-bd:transparent;--btn-fg:#120f0b;--btn-bg-h:var(--gm-bg);--btn-bd-h:transparent;--btn-fg-h:#120f0b;--btn-anim:goldShine;--btn-span:none;--btn-span-fill:currentColor;--btn-ar:currentColor;--btn-sh:rgba(214,170,70,.32);--ring:rgba(201,164,77,.16);--ghost:transparent;background:var(--bg);color:var(--fg)}
-.sec-cream{--bg:var(--cream);--fg:var(--ink);--fg-2:var(--ink-2);--fg-3:var(--ink-3);--line:var(--line-c);--line-2:var(--line-c2);--accent:var(--gold-ink);--card:var(--paper);--gtxt:var(--gm-ink);--btn-bg:var(--ink);--btn-bd:var(--ink);--btn-fg:var(--paper);--btn-bg-h:#000;--btn-bd-h:#000;--btn-fg-h:#fff;--btn-anim:none;--btn-span:var(--gm-text);--btn-span-fill:transparent;--btn-ar:var(--gold-lite);--btn-sh:rgba(22,18,14,.18);--ring:rgba(138,103,25,.12);--ghost:rgba(255,255,255,.55);background:var(--bg);color:var(--fg)}
+.sec-dark{--bg:var(--night);--fg:var(--ivory);--fg-2:var(--ivory-2);--fg-3:var(--mute-d);--line:var(--line-d);--line-2:var(--line-d2);--accent:var(--gold);--card:var(--night-2);--gtxt:var(--gm-text);--ghost:transparent;background:var(--bg);color:var(--fg)}
+.sec-cream{--bg:var(--cream);--fg:var(--ink);--fg-2:var(--ink-2);--fg-3:var(--ink-3);--line:var(--line-c);--line-2:var(--line-c2);--accent:var(--gold-ink);--card:var(--paper);--gtxt:var(--gm-ink);--ghost:transparent;background:var(--bg);color:var(--fg)}
+.sec-paper{--bg:var(--paper)}
 
 /* ---------- Base ---------- */
 *,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--night);scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--night);color:var(--ivory);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;text-rendering:optimizeLegibility}
 img,video,svg{display:block;max-width:100%}
+picture{display:block;width:100%;height:100%}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
-.wrap{width:min(1240px,calc(100% - 48px));margin:0 auto}
-@media(max-width:640px){.wrap{width:calc(100% - 32px)}}
+:root{--side:clamp(32px,8vw,128px)}      /* αέρας δεξιά και αριστερά, μαζί */
+.wrap{width:min(1240px,calc(100% - var(--side)));margin:0 auto}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .skip{position:fixed;left:16px;top:-80px;z-index:9999;padding:12px 18px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;font-size:14px;transition:top .25s}
 .skip:focus{top:16px}
@@ -83,96 +71,79 @@ button{cursor:pointer}
 .serif{font-family:var(--serif)}
 .bn{text-transform:none;letter-spacing:.06em}
 
-/* λεπτός κόκκος σαν χαρτί / φιλμ */
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.045;mix-blend-mode:overlay;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
 /* ---------- Τυπογραφία ---------- */
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.eyebrow:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px var(--ring,rgba(201,164,77,.16))}
-.eyebrow .shiny-text{letter-spacing:inherit}
-.h2{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.4vw,100px);line-height:.94;letter-spacing:-.022em;color:var(--fg);max-width:16ch;text-wrap:balance}
-.h2 em,.rb-heading .rb-em{font-style:italic;color:var(--accent)}
-/* μεταλλικό χρυσό με γυαλάδα: τα γράμματα «κόβουν» ένα χρυσό φόντο που κινείται αργά */
-.h2 em,.rb-heading .rb-em>span>span,.foot-h em,.gtxt{background-image:var(--gtxt,var(--gm-text));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.1em .14em .22em .06em;margin:-.1em -.14em -.22em -.06em;animation:goldShine 7s ease-in-out infinite alternate}
-.lead{color:var(--fg-2);font-size:clamp(16px,1.25vw,18px);line-height:1.75;max-width:52ch;text-wrap:pretty}
-.rule{width:56px;height:2px;border-radius:2px;background:var(--gtxt,var(--gm-text));background-size:240% 100%;margin:26px 0;animation:goldShine 7s ease-in-out infinite alternate}
+.eyebrow{display:inline-block;font:500 15px/1.3 var(--sans);color:var(--fg-3)}
+.h2{font-family:var(--serif);font-weight:340;font-size:clamp(46px,6vw,104px);line-height:.96;letter-spacing:-.018em;color:var(--fg);max-width:15ch;text-wrap:balance}
+.h2 em,.rb-heading .rb-em,.foot-h em{font-style:normal;color:inherit}
+/* μεταλλικό χρυσό με γυαλάδα (λίγα σημεία: όνομα πίτσας, σύνολο) */
+.gtxt{background-image:var(--gtxt,var(--gm-text));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.1em .14em .22em .06em;margin:-.1em -.14em -.22em -.06em}
+.lead{color:var(--fg-2);font-size:clamp(17px,1.25vw,19px);line-height:1.65;max-width:50ch;text-wrap:pretty}
+.lnk{display:inline-block;padding:6px 0 5px;border:0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;color:var(--fg);font:500 16px/1.35 var(--sans);text-align:left;cursor:pointer;transition:background-size .45s var(--ease),color .3s}
+.lnk:hover{background-size:0 1px;background-position:100% 100%}
 
 /* ---------- Κουμπιά ---------- */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--fg);font:600 15px/1.1 var(--sans);letter-spacing:.005em;text-transform:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease)}
+.sec-cream{--act:#16120e;--act-h:#000;--act-fg:#fffdf9}
+.nav,.sec-dark,.mtop{--act:#f4efe6;--act-h:#fff;--act-fg:#16120e}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 30px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--fg);font:600 16px/1.1 var(--sans);text-transform:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
 .btn:hover{border-color:var(--fg);background:var(--fg);color:var(--bg)}
-.btn svg{width:18px;height:10px;flex:none;transition:transform .45s var(--ease)}
-.btn:hover svg{transform:translateX(4px)}
-.btn.solid{background:var(--btn-bg,var(--gm-bg));background-size:240% 100%;border-color:var(--btn-bd,transparent);color:var(--btn-fg,#120f0b);box-shadow:0 12px 30px var(--btn-sh,rgba(214,170,70,.32)),inset 0 1px 0 rgba(255,255,255,.35);animation:var(--btn-anim,goldShine) 6s ease-in-out infinite alternate}
-.btn.solid>span{background-image:var(--btn-span,none);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:var(--btn-span-fill,currentColor);animation:goldShine 6s ease-in-out infinite alternate}
-.btn.solid svg{color:var(--btn-ar,currentColor)}
-.btn.solid:hover{background:var(--btn-bg-h,var(--gm-bg));background-size:240% 100%;border-color:var(--btn-bd-h,transparent);color:var(--btn-fg-h,#120f0b);box-shadow:0 16px 40px var(--btn-sh,rgba(214,170,70,.4)),inset 0 1px 0 rgba(255,255,255,.35);animation-duration:1.6s}
-.btn.ghost{background:var(--ghost,transparent)}
+.btn svg{width:18px;height:10px;flex:none}
+.btn.solid{background:var(--act);border-color:transparent;color:var(--act-fg)}
+.btn.solid:hover{background:var(--act-h);border-color:transparent;color:var(--act-fg)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent}
 .btn.ghost:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-@media(max-width:640px){.btn{min-height:52px;padding:0 24px;font-size:15px}}
+@media(max-width:640px){.btn{padding:0 24px}}
 
-/* ---------- Μενού (γυάλινη μπάρα) ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:max(12px,env(safe-area-inset-top)) 0 0;pointer-events:none}
-/* όταν το μενού "πλέει" πάνω από το περιεχόμενο, ό,τι περνά από πάνω του θολώνει απαλά */
-.nav:before{content:"";position:absolute;left:0;right:0;top:-48px;height:calc(100% + 64px);z-index:-2;pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent);opacity:0;transition:opacity .45s var(--ease)}
-.nav.solid:before{opacity:1}
-.nav-in{pointer-events:auto;position:relative;display:flex;align-items:center;gap:18px;width:min(1280px,calc(100% - 32px));margin:0 auto;height:84px;padding:0 12px 0 10px;border-radius:999px;transition:height .45s var(--ease),padding .45s var(--ease)}
-.nav-in:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:rgba(14,12,9,.0);border:1px solid transparent;-webkit-backdrop-filter:blur(0) saturate(100%);backdrop-filter:blur(0) saturate(100%);transition:background-color .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease),-webkit-backdrop-filter .45s,backdrop-filter .45s}
-.nav.solid .nav-in{height:66px}
-.nav.solid .nav-in:before{background:rgba(16,13,10,.93);border-color:rgba(255,255,255,.08);box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+/* ---------- Μενού: μία ήσυχη γραμμή ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top);color:var(--ivory);transition:background-color .35s linear}
+/* πάνω στη φωτογραφία: μια απαλή σκιά για να διαβάζεται */
+.nav:before{content:"";position:absolute;left:0;right:0;top:0;height:170%;z-index:-1;pointer-events:none;background:linear-gradient(rgba(8,7,6,.66),rgba(8,7,6,.36) 45%,rgba(8,7,6,0));transition:opacity .35s linear}
+.nav.solid{background:var(--night)}
+.nav.solid:before{opacity:0}
+.nav-in{position:relative;display:flex;align-items:center;gap:30px;width:min(1240px,calc(100% - var(--side)));margin:0 auto;height:92px;transition:height .4s var(--ease)}
+.nav.solid .nav-in{height:70px}
 .logo{position:relative;z-index:3;flex:none;display:flex;align-items:center;border-radius:50%;line-height:1}
-.logo img{width:74px;height:74px;object-fit:cover;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:width .45s var(--ease),height .45s var(--ease),transform .35s var(--ease)}
+.logo img{width:72px;height:72px;object-fit:cover;border-radius:50%;background:#fff;transition:width .4s var(--ease),height .4s var(--ease)}
 .nav.solid .logo img{width:50px;height:50px}
-.logo:hover img{transform:rotate(-8deg) scale(1.04)}
-.links{display:flex;align-items:center;gap:6px;margin-left:auto}
-.links a{position:relative;display:inline-flex;align-items:center;height:42px;padding:0 15px;border-radius:999px;color:var(--ivory);font:500 14.5px/1 var(--sans);letter-spacing:.005em;text-shadow:0 1px 12px rgba(0,0,0,.55);transition:background-color .3s,color .3s}
-.links a:hover{background:rgba(255,255,255,.08);color:#fff}
-.links a.btn{height:46px;min-height:0;margin-left:8px;padding:0 22px;background:var(--gm-bg);background-size:240% 100%;border-color:transparent;color:#120f0b;text-shadow:none;font-weight:600;box-shadow:0 8px 24px rgba(214,170,70,.32),inset 0 1px 0 rgba(255,255,255,.35);animation:goldShine 6s ease-in-out infinite alternate}
-.links a.btn:hover{background:var(--gm-bg);background-size:240% 100%;border-color:transparent;color:#120f0b;animation-duration:1.6s}
+.links{display:flex;align-items:center;gap:32px;margin-left:auto}
+.links a{position:relative;display:inline-flex;align-items:center;height:44px;color:var(--ivory);font:500 15.5px/1 var(--sans)}
+.links a:not(.btn):after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease)}
+.links a:not(.btn):hover:after,.links a[aria-current=page]:after{transform:none;transform-origin:0 50%}
+.links a.btn{min-height:0;height:46px;margin-left:4px;padding:0 26px;border-color:transparent;background:var(--act);color:var(--act-fg);font-weight:600}
+.links a.btn:hover{background:var(--act-h);color:var(--act-fg)}
 .links a.nav-admin,.mtabs a.nav-admin{color:var(--gold-2)!important}
-.links a[aria-current=page]{color:var(--gold-2)}
-.mtabs a[aria-current=page]{color:var(--gold-2)}
 .nav-tools{display:flex;align-items:center;gap:8px;position:relative;z-index:3}
-.lang-btn{appearance:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(14,12,9,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;transition:border-color .3s}
-.lang-btn:hover{border-color:rgba(255,255,255,.35)}
-.lang-btn span{display:inline-flex;width:24px;height:16px;overflow:hidden;border-radius:3px;opacity:.4;filter:grayscale(.75);transition:opacity .25s,filter .25s,box-shadow .25s;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
-.lang-btn span svg{width:100%;height:100%}
-.lang-btn span.on{opacity:1;filter:none;box-shadow:0 0 0 1.5px var(--gold)}
-.lang-btn i{width:1px;height:14px;background:rgba(255,255,255,.18)}
-.burger{display:none;position:relative;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(14,12,9,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.burger i{position:absolute;left:14px;right:14px;height:1.5px;border-radius:2px;background:var(--ivory);transition:transform .35s var(--ease),opacity .25s}
-.burger i:nth-child(1){top:18px}.burger i:nth-child(2){top:26px}.burger i:nth-child(3){display:none}
-.nav.menu-open .burger i:nth-child(1){transform:translateY(4px) rotate(45deg)}
-.nav.menu-open .burger i:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+.lang-btn{appearance:none;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 2px;border:0;background:none;color:var(--ivory);font:500 15px/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lang-btn span{opacity:.55;transition:opacity .25s}
+.lang-btn span.on,.lang-btn:hover span{opacity:1}
+.lang-btn i{width:1px;height:13px;background:rgba(255,255,255,.32)}
+.burger{display:none}
 .mtabs{display:none}
-/* κινητό/tablet: μία λεπτή γραμμή → λογότυπο · Gallery · Μενού · Κράτηση · γλώσσα (πάντα ορατά) */
+/* κινητό/tablet: λογότυπο · Gallery · Μενού · Κράτηση · γλώσσα (πάντα ορατά) */
 @media(max-width:1060px){
-  :root{--hdr:calc(max(12px,env(safe-area-inset-top)) + 60px)}
-  .nav-in,.nav.solid .nav-in{height:60px;gap:6px;padding:0 6px;width:calc(100% - 20px)}
-  .logo img,.nav.solid .logo img{width:48px;height:48px}
-  .links,.burger{display:none}
-  .mtabs{display:grid;order:1;flex:1;min-width:0;grid-template-columns:1fr 1fr 1.18fr;gap:3px;height:48px;padding:4px;border-radius:999px;background:rgba(14,12,9,.5);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
-  .mtabs a{display:flex;align-items:center;justify-content:center;min-width:0;padding:0 6px;border-radius:999px;color:var(--ivory);font:500 14px/1 var(--sans);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color .3s,color .3s}
-  .mtabs a:hover{background:rgba(255,255,255,.08)}
-  .mtabs a.on{background:var(--gm-bg);background-size:240% 100%;color:#120f0b;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);animation:goldShine 6s ease-in-out infinite alternate}
-  .mtabs.adm{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .mtabs.adm a{font-size:12.5px;padding:0 2px}
-  .nav-in:has(.mtabs.adm) .lang-btn span:not(.on),.nav-in:has(.mtabs.adm) .lang-btn i{display:none}
-  .nav-in:has(.mtabs.adm) .lang-btn{padding:0 11px}
-  .nav.solid .mtabs{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.07)}
-  .nav-tools{order:2}
-  .lang-btn{height:48px;padding:0 11px;gap:7px}
+  .nav-in,.nav.solid .nav-in{height:64px;gap:0;width:calc(100% - 30px)}
+  .logo img,.nav.solid .logo img{width:46px;height:46px}
+  .links{display:none}
+  .mtabs{display:flex;order:1;flex:1;min-width:0;align-items:center;justify-content:flex-end}
+  .mtabs a{display:flex;align-items:center;justify-content:center;height:46px;padding:0 11px;color:var(--ivory);font:500 15.5px/1 var(--sans);white-space:nowrap}
+  .mtabs a[aria-current=page]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+  .mtabs a.on{height:40px;margin:0 4px 0 5px;padding:0 18px;border-radius:999px;background:var(--act);color:var(--act-fg);font-weight:600}
+  .mtabs a.on:hover{background:var(--act-h)}
+  .mtabs.adm a{font-size:13.5px;padding:0 6px}
+  .mtabs.adm a.on{padding:0 13px;margin:0 2px 0 3px}
+  .nav-tools{order:2;gap:0}
+  .lang-btn{min-width:38px;justify-content:center;padding:0 4px}
+  .lang-btn span.on,.lang-btn i{display:none}      /* φαίνεται η γλώσσα στην οποία θα γυρίσει */
+  .lang-btn span{opacity:1}
 }
-@media(max-width:380px){.mtabs a{font-size:13px;padding:0 3px}.lang-btn{padding:0 8px;gap:5px}.lang-btn span{width:20px;height:14px}.logo img,.nav.solid .logo img{width:44px;height:44px}}
-/* πολύ στενά κινητά (≤350px): φαίνεται μόνο η τρέχουσα σημαία (το πάτημα αλλάζει γλώσσα), ώστε το «Κράτηση» να χωράει ολόκληρο */
-@media(max-width:350px){.lang-btn span:not(.on),.lang-btn i{display:none}.lang-btn{padding:0 10px}.mtabs a{font-size:12.5px;padding:0 2px}}
-:root{--hdr:calc(max(12px,env(safe-area-inset-top)) + 66px)}
-@media(max-width:1060px){:root{--hdr:calc(max(12px,env(safe-area-inset-top)) + 60px)}}
+@media(max-width:374px){.mtabs a{font-size:14.5px;padding:0 8px}.mtabs a.on{padding:0 14px}.mtabs.adm a{font-size:12.5px;padding:0 4px}.mtabs.adm a.on{padding:0 10px}}
+:root{--hdr:calc(env(safe-area-inset-top,0px) + 70px)}
+@media(max-width:1060px){:root{--hdr:calc(env(safe-area-inset-top,0px) + 64px)}}
 
 /* μικρό μήνυμα επιβεβαίωσης */
 .bq-toast{position:fixed;left:16px;right:16px;top:calc(var(--hdr) + 14px);z-index:9000;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 32px);margin:0 auto;padding:12px 20px 12px 18px;border-radius:24px;background:rgba(16,13,10,.95);color:var(--ivory);font:500 14px/1.35 var(--sans);box-shadow:0 18px 40px rgba(0,0,0,.35);transform:translateY(-14px);opacity:0;transition:opacity .35s var(--ease),transform .45s var(--ease-out);pointer-events:none}
 .bq-toast.on{opacity:1;transform:none}
-.bq-toast b{color:var(--gold-lite);font-weight:600}
+.bq-toast b{font-weight:600}
 .bq-toast:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#58c27d;box-shadow:0 0 0 4px rgba(88,194,125,.2)}
 
 /* ---------- Chips ---------- */
@@ -180,45 +151,73 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .chip:hover{border-color:var(--fg)}
 .chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 
+/* ---------- Λίστα του μενού με φωτογραφία (αρχική και σελίδα Μενού) ---------- */
+.ml-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px 60px;align-items:end;margin-bottom:clamp(40px,5vw,76px)}
+.ml-head .lead{max-width:34ch;justify-self:end}
+.ml-list{list-style:none;position:relative;display:flex;flex-direction:column;padding-left:calc(min(38%,470px) + clamp(40px,6vw,96px));min-height:calc(min(38vw,470px) * 1.25)}
+.ml-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:0 28px;align-items:center;flex:1;padding:12px 0;border-top:1px solid var(--line-2);cursor:default;transition:color .3s}
+.ml-list li:last-child{border-bottom:1px solid var(--line-2)}
+.ml-list h3{font:360 clamp(34px,3.7vw,60px)/1 var(--serif);letter-spacing:-.014em;color:var(--ink);transition:transform .55s var(--ease),color .3s}
+.ml-list p{color:var(--ink-3);font-size:15.5px;line-height:1.45;text-align:right;text-wrap:balance}
+.ml-pic{position:absolute;left:0;top:0;bottom:0;width:min(38%,470px);overflow:hidden;border-radius:var(--r-ph);background:var(--cream-2);opacity:0;transition:opacity .5s linear;pointer-events:none}
+.ml-pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease-out)}
+.ml-list li.on .ml-pic{opacity:1;z-index:1}
+.ml-list li.on .ml-pic img{transform:none}
+.ml-list li.on h3{color:var(--accent);transform:translateX(10px)}
+@media(hover:hover) and (min-width:901px){.ml-list li[data-nopic]:hover h3{color:var(--accent)}}
+.ml-cta{display:flex;align-items:center;gap:20px 34px;flex-wrap:wrap;margin-top:clamp(34px,4vw,54px);padding-left:calc(min(38%,470px) + clamp(40px,6vw,96px))}
+@media(max-width:900px){
+  .ml-head{grid-template-columns:1fr}.ml-head .lead{justify-self:start}
+  /* κινητό: κάθε πίτσα ένα κάδρο, σύρεις με το δάχτυλο */
+  .ml-list{flex-direction:row;gap:12px;min-height:0;margin:0 calc(var(--side) / -2);padding:0 calc(var(--side) / 2) 4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:calc(var(--side) / 2);scrollbar-width:none}
+  .ml-list::-webkit-scrollbar{display:none}
+  .ml-list li,.ml-list li:last-child{flex:0 0 min(78vw,400px);display:block;padding:0;border:0;scroll-snap-align:start}
+  .ml-pic,.ml-list li.on .ml-pic{position:relative;display:block;width:auto;aspect-ratio:4/5;opacity:1;margin-bottom:16px}
+  .ml-pic img{transform:none}
+  .ml-list h3,.ml-list li.on h3{font-size:38px;color:var(--ink);transform:none;margin-bottom:6px}
+  .ml-list p{text-align:left;font-size:16px;max-width:30ch}
+  .ml-cta{padding-left:0}
+  .ml-cta .btn{width:100%}
+}
+
 /* ---------- Footer ---------- */
-.foot{position:relative;margin-top:-40px;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:110px 0 calc(36px + env(safe-area-inset-bottom));overflow:hidden;isolation:isolate}
-.foot:before{content:"";position:absolute;left:50%;top:-30%;width:1100px;height:700px;transform:translateX(-50%);z-index:-1;background:radial-gradient(closest-side,rgba(255,122,47,.14),rgba(201,164,77,.06) 45%,transparent 75%);pointer-events:none}
-.foot-cta{display:flex;align-items:flex-end;justify-content:space-between;gap:36px;flex-wrap:wrap;padding-bottom:72px;border-bottom:1px solid var(--line)}
-.foot-h{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,150px);line-height:.9;letter-spacing:-.03em}
-.foot-h em{font-style:italic;color:var(--gold);--gtxt:var(--gm-text)}
-.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding:64px 0 56px}
-.foot-brand img{width:96px;height:96px;border-radius:50%;background:#fff;object-fit:cover;margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.foot-brand p{max-width:34ch}
-.foot-grid h3{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
-.foot-grid a,.foot-grid p{display:block;color:var(--ivory-2);font-size:15px;line-height:1.6;margin-bottom:10px;transition:color .3s}
-.foot-grid a:hover{color:var(--gold-2)}
-.foot-grid a.f-vcf{display:inline-flex;align-items:center;gap:10px;margin-top:12px;height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);color:var(--ivory);font-size:13.5px;font-weight:500}
-.foot-grid a.f-vcf:hover{border-color:var(--gold);color:var(--gold-2)}
-.rev-badge{display:flex;align-items:center;gap:20px;margin:0 0 32px}
-.rev-badge:before,.rev-badge:after{content:"";flex:1;height:1px;background:var(--line)}
-.rev-badge a{display:inline-flex;align-items:center;gap:12px;height:42px;padding:0 20px;border-radius:999px;border:1px solid var(--line);color:var(--ivory-2);font:500 13.5px/1 var(--sans);transition:border-color .3s,color .3s}
-.rev-badge a:hover{border-color:var(--gold);color:var(--gold-2)}
-.rb-ar{transition:transform .35s}.rev-badge a:hover .rb-ar{transform:translateX(4px)}
-.copy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--fg-3);letter-spacing:.12em}
+.foot{position:relative;padding:clamp(100px,12vw,190px) 0 calc(30px + env(safe-area-inset-bottom));overflow:hidden}
+.foot-cta{display:flex;align-items:flex-end;justify-content:space-between;gap:36px 48px;flex-wrap:wrap;padding-bottom:clamp(64px,8vw,120px)}
+.foot-h{font-family:var(--serif);font-weight:330;font-size:clamp(68px,12vw,208px);line-height:.88;letter-spacing:-.024em;margin-left:-.03em}
+.foot-cta .btn{margin-bottom:clamp(0px,1.3vw,22px)}
+.foot-grid{display:grid;grid-template-columns:1.7fr 1.1fr 1fr .8fr;gap:40px;padding:46px 0 64px;border-top:1px solid var(--line-2)}
+.foot-brand{display:flex;gap:22px;align-items:flex-start}
+.foot-brand img{flex:none;width:84px;height:84px;border-radius:50%;background:#fff;object-fit:cover}
+.foot-brand h3{color:var(--ivory)}
+.foot-brand p{max-width:30ch}
+.foot-grid h3{font:500 15px/1.3 var(--sans);color:var(--fg-3);margin-bottom:14px}
+.foot-grid a,.foot-grid p{display:block;color:var(--ivory-2);font-size:16px;line-height:1.5;margin-bottom:9px;transition:color .3s}
+.foot-grid a{width:fit-content}
+.foot-grid a:hover{color:#fff}
+.foot-grid a.f-vcf svg{display:none}
+.rev-badge{display:contents}
+.rev-badge a{color:var(--ivory-2);transition:color .3s}
+.rev-badge a:hover{color:#fff}
+.rb-ar{display:none}
+.copy{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--fg-3)}
 /* το τηλέφωνο και το «Αποθήκευση επαφής» δεν σπάνε ποτέ σε δύο γραμμές */
 .foot-grid a[href^="https://wa.me"],.foot-grid a.f-vcf{white-space:nowrap}
-@media(min-width:961px) and (max-width:1200px){.foot-grid{grid-template-columns:1.25fr 1.15fr 1fr .8fr;gap:32px}}
 @media(max-width:960px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
-@media(max-width:560px){.foot{padding-top:84px}.foot-grid{grid-template-columns:1fr;gap:30px}.foot-cta{padding-bottom:52px}.foot-cta .btn{width:100%}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1.3fr .7fr;gap:34px 24px}.foot-grid .h{display:none}.foot-grid a,.foot-grid p{font-size:15.5px}.foot-cta .btn{width:100%}}
 
 /* ---------- Floating dock (επαφή / WhatsApp) ---------- */
-.fdock{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;gap:2px;padding:5px;border-radius:999px;background:rgba(16,13,10,.72);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.fdock a{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--gold-2);transition:background-color .3s,color .3s}
-.fdock a:hover,.fdock a:focus-visible{background:var(--gm-bg);background-size:240% 100%;color:#120f0b;outline:none}
+.fdock{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:999px;background:var(--night);box-shadow:0 8px 24px rgba(0,0,0,.22);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.fdock a{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ivory);transition:background-color .3s}
+.fdock a:hover,.fdock a:focus-visible{background:rgba(255,255,255,.14);outline:none}
 .fdock svg{width:19px;height:19px}
 .fdock .ic-wa{fill:currentColor;width:18px;height:18px}
-.fdock a:after{content:attr(data-tip);position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:8px 13px;border-radius:999px;background:rgba(16,13,10,.86);color:var(--ivory);font:500 12.5px/1 var(--sans);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.fdock a:after{content:attr(data-tip);position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:8px 13px;border-radius:999px;background:var(--night);color:var(--ivory);font:500 13px/1 var(--sans);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 @media(hover:hover){.fdock a:hover:after{opacity:1;transform:translate(0,-50%)}}
-.fdock.hide,.fdock.hide-hero,.fdock.hide-foot,.nav.menu-open~.fdock{opacity:0;pointer-events:none;transform:translateY(12px)}
+.fdock.hide,.fdock.hide-hero,.fdock.hide-read,.fdock.hide-foot,.nav.menu-open~.fdock{opacity:0;pointer-events:none;transform:translateY(12px)}
 @media(max-width:640px){.fdock{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.fdock a{width:42px;height:42px}}
 
 /* ---------- Εμφάνιση στο scroll (χωρίς GSAP) ---------- */
-.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 .fx .rv{opacity:1;transform:none;transition:none}
 
@@ -230,25 +229,25 @@ html.lenis,html.lenis body{height:auto}
 
 /* ---------- Μπάνερ cookies (track.js) ----------
    υπολογιστής: λεπτή μπάρα κάτω στη μέση · κινητό: κάτω από το μενού, ώστε να μη σκεπάζει το «Κλείσε ημερομηνία» */
-html body #bqc{left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));width:min(880px,calc(100% - 40px));max-width:none;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 12px 12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(16,13,10,.9);color:var(--ivory);font:400 13px/1.5 var(--sans);box-shadow:0 24px 60px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+html body #bqc{left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));width:min(880px,calc(100% - 40px));max-width:none;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 12px 12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:var(--night);color:var(--ivory);font:400 14px/1.5 var(--sans);box-shadow:0 18px 40px rgba(0,0,0,.32)}
 html body #bqc p{flex:1;margin:0;color:var(--ivory-2)}
-html body #bqc a{color:var(--gold-2)}
+html body #bqc a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 html body #bqc .r{flex:none;flex-wrap:nowrap;gap:6px}
 html body #bqc button{flex:none;min-width:0;height:42px;padding:0 18px;border-radius:999px;font:600 13.5px/1 var(--sans);letter-spacing:0;text-transform:none;border:1px solid rgba(255,255,255,.18)}
-html body #bqc .y{background:var(--gm-bg);background-size:240% 100%;border-color:transparent;color:#120f0b;animation:goldShine 6s ease-in-out infinite alternate}
+html body #bqc .y{background:var(--ivory);border-color:transparent;color:var(--ink)}
 html body #bqc .n{background:transparent;color:var(--ivory)}
 @media(max-width:900px){html body #bqc{flex-direction:column;align-items:stretch;gap:10px;border-radius:22px;padding:14px}html body #bqc .r button{flex:1}}
-@media(max-width:640px){html body #bqc{top:calc(var(--hdr) + 8px);bottom:auto;width:calc(100% - 20px);padding:12px 12px 12px;font-size:12px;line-height:1.45;border-radius:20px}html body #bqc button{height:38px;font-size:13px}}
+@media(max-width:640px){html body #bqc{top:calc(var(--hdr) + 8px);bottom:auto;width:calc(100% - 20px);padding:12px 12px 12px;font-size:13px;line-height:1.45;border-radius:18px}html body #bqc button{height:40px;font-size:14px}}
 
 /* ---------- Μήνυμα επιτυχίας μετά την κράτηση ---------- */
-.ok-ov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(11,10,8,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:okIn .4s var(--ease) both}
-.ok-box{position:relative;width:100%;max-width:520px;max-height:90vh;overflow:auto;padding:34px 30px 28px;border-radius:30px;background:var(--paper);color:var(--ink);box-shadow:0 40px 100px rgba(0,0,0,.35);font-size:16px;line-height:1.6;animation:okUp .55s var(--ease-out) both}
-.ok-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold-lite);margin-bottom:18px}
+.ok-ov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(11,10,8,.72);animation:okIn .4s var(--ease) both}
+.ok-box{position:relative;width:100%;max-width:520px;max-height:90vh;overflow:auto;padding:34px 30px 28px;border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35);font-size:16px;line-height:1.6;animation:okUp .55s var(--ease-out) both}
+.ok-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);margin-bottom:18px}
 .ok-ic svg{width:26px;height:26px}
-.ok-h{font:400 clamp(28px,5vw,36px)/1.08 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.ok-h{font:400 clamp(30px,5vw,40px)/1.05 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
 .ok-p{margin:0 0 14px;color:var(--ink-2)}
 .ok-code{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:8px 14px;border-radius:999px;background:var(--cream);font-weight:600;font-size:14px}
-.ok-note{margin:0 0 22px;padding:12px 14px;border-radius:14px;background:#fbf0dc;border:1px solid rgba(201,164,77,.35);font-size:14.5px;color:var(--ink-2)}
+.ok-note{margin:0 0 22px;padding:14px 16px;border-radius:12px;background:var(--cream);font-size:14.5px;color:var(--ink-2)}
 .ok-btn{display:block;width:100%;height:54px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:600 16px/1 var(--sans);cursor:pointer;transition:background-color .3s}
 .ok-btn:hover{background:#000}
 @keyframes okIn{from{opacity:0}to{opacity:1}}
@@ -260,7 +259,7 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
 }
 @media(max-width:380px){.mtabs.adm a{font-size:11.5px}}
 /* tablet: οι καρτέλες δεξιά, όχι απλωμένες σε όλο το πλάτος */
-@media(min-width:700px) and (max-width:1060px){.mtabs{flex:0 1 440px;margin-left:auto}.nav-tools{margin-left:4px}}
+@media(min-width:700px) and (max-width:1060px){.mtabs a{padding:0 18px}}
 
 @keyframes goldShine{from{background-position:0% 50%}to{background-position:100% 50%}}
 
@@ -273,16 +272,15 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
 .fs:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 
 /* ---------- Κίνηση (assets/motion.js) ---------- */
-.mv-prog{position:fixed;left:0;top:0;z-index:200;width:100%;height:2px;transform:scaleX(0);transform-origin:0 50%;background:var(--gm-bg);pointer-events:none;will-change:transform}
 .mv .mv-curtain:not(.mv-in){visibility:hidden}
 .mv .mv-curtain.mv-in{animation:mvCurtain 1.15s var(--ease) var(--mv-d,0s) backwards}
 .mv .mv-curtain.mv-in>img,.mv .mv-curtain.mv-in>video{animation:mvZoom 1.7s var(--ease) var(--mv-d,0s) backwards}
-@keyframes mvCurtain{from{clip-path:inset(0 0 100% 0 round var(--r-md))}to{clip-path:inset(0 0 0 0 round var(--r-md))}}
+@keyframes mvCurtain{from{clip-path:inset(0 0 100% 0 round var(--r-ph))}to{clip-path:inset(0 0 0 0 round var(--r-ph))}}
 @keyframes mvZoom{from{transform:scale(1.22)}}
 .bento .fs{touch-action:auto}
 .mv-glare{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,236,190,.22),transparent 60%)}
 .mv-tilt:hover .mv-glare{opacity:1}
-.mv .mv-rise{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease) var(--mv-d,0s),transform .9s var(--ease) var(--mv-d,0s)}
+.mv .mv-rise{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) var(--mv-d,0s),transform .8s var(--ease) var(--mv-d,0s)}
 .mv .mv-rise.mv-in{opacity:1;transform:none}
 
 /* ---------- Ομαλή μετάβαση από σελίδα σε σελίδα (όπου το υποστηρίζει ο browser) ---------- */
@@ -291,7 +289,7 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
 ::view-transition-new(root){animation:.55s cubic-bezier(.2,.7,.2,1) both bqVtIn}
 @keyframes bqVtOut{to{opacity:0;transform:translateY(-10px)}}
 @keyframes bqVtIn{from{opacity:0;transform:translateY(18px)}}
-@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.mv-prog{display:none}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 
 /* Pizza-slice cursor (desktop). Clickable elements keep the hand pointer. */
 html{cursor:url("pizza-cursor-32.png") 1 1,auto;cursor:image-set(url("pizza-cursor-32.png") 1x,url("pizza-cursor-64.png") 2x) 1 1,auto}

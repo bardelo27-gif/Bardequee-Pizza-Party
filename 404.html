@@ -9,40 +9,34 @@
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/web/cormorant-garamond-latin-400-normal.woff2" crossorigin/>
-<link rel="stylesheet" href="/assets/bq.css?v=8"/>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bq/bardeque-display.woff2" crossorigin/>
+<link rel="stylesheet" href="/assets/bq.css?v=10"/>
 <style>
 html,body{min-height:100%;background:#0b0a08}
 body{display:flex;flex-direction:column;min-height:100svh}
-.nf{position:relative;flex:1;display:grid;place-items:center;padding:max(28px,env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));overflow:hidden;isolation:isolate;text-align:center}
-.nf:before{content:"";position:absolute;left:50%;top:58%;width:min(900px,140vw);height:min(900px,140vw);transform:translate(-50%,-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,122,47,.22),rgba(201,164,77,.08) 45%,transparent 72%);animation:nfGlow 3.2s ease-in-out infinite alternate}
-@keyframes nfGlow{from{opacity:.75;transform:translate(-50%,-50%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1.03)}}
-.nf-in{max-width:620px}
-.nf-logo{display:inline-block;margin-bottom:26px}
-.nf-logo img{width:72px;height:72px;border-radius:50%;background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.45)}
-.nf-num{font:400 clamp(110px,24vw,220px)/.85 var(--serif);letter-spacing:-.04em;color:var(--ivory)}
-.nf-num em{font-style:italic;background-image:var(--gm-text);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.1em .14em .22em .04em;margin:-.1em -.14em -.22em -.04em;animation:goldShine 7s ease-in-out infinite alternate}
-.nf h1{font:400 clamp(30px,4.6vw,44px)/1.1 var(--serif);color:var(--ivory);margin:22px 0 12px}
-.nf p{color:var(--ivory-2);font-size:16px;line-height:1.6;margin:0 auto;max-width:44ch}
-.nf-acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
-.nf-links{display:flex;justify-content:center;gap:20px;margin-top:22px;font:500 14px/1 var(--sans)}
-.nf-links a{color:var(--ivory-2);border-bottom:1px solid rgba(201,164,77,.45);padding-bottom:4px}
-.nf-links a:hover{color:var(--gold-2)}
-@media(prefers-reduced-motion:reduce){.nf:before{animation:none}}
+.nf{position:relative;flex:1;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.nf-bg{position:absolute;inset:0;z-index:-1}
+.nf-bg img{width:100%;height:100%;object-fit:cover;object-position:84% 40%}
+.nf-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0a08 4%,rgba(11,10,8,.72) 46%,rgba(11,10,8,.42))}
+.nf-in{width:min(1240px,calc(100% - 40px));margin:0 auto;padding:110px 0 calc(56px + env(safe-area-inset-bottom))}
+.nf-logo{position:absolute;left:max(20px,calc((100% - 1240px)/2));top:max(20px,env(safe-area-inset-top))}
+.nf-logo img{width:72px;height:72px;border-radius:50%;background:#fff}
+.nf h1{font:340 clamp(46px,7vw,112px)/.96 var(--serif);letter-spacing:-.018em;color:var(--ivory);max-width:11em;text-wrap:balance}
+.nf p{color:var(--ivory-2);font-size:clamp(17px,1.3vw,20px);line-height:1.6;margin-top:22px;max-width:44ch}
+.nf-acts{display:flex;align-items:center;gap:16px 30px;flex-wrap:wrap;margin-top:32px}
 </style>
 </head>
 <body class="sec-dark">
 <main class="nf">
+<div class="nf-bg" aria-hidden="true"><picture><source type="image/avif" srcset="/assets/hero-oven.avif?v=6"/><img src="/assets/hero-oven.webp?v=6" alt=""/></picture></div>
 <div class="nf-in">
 <a class="nf-logo" href="/" aria-label="Bardeque"><img src="/assets/logo.webp" alt="Bardeque · The Moving Pizza Co." width="96" height="96"/></a>
-<div class="nf-num" aria-hidden="true">4<em>0</em>4</div>
 <h1 id="t">Αυτή η σελίδα δεν βρέθηκε.</h1>
 <p id="p">Μάλλον έμεινε λίγο παραπάνω στον φούρνο. Η φωτιά όμως συνεχίζει να καίει στην αρχική μας σελίδα.</p>
 <div class="nf-acts">
 <a class="btn solid" href="/#book" id="b1">Κλείσε ημερομηνία</a>
-<a class="btn" href="/" id="b2">Αρχική</a>
+<a class="lnk" href="/" id="b2">Αρχική</a><a class="lnk" href="/gallery.html">Gallery</a><a class="lnk" href="/menu.html" id="l2">Μενού</a>
 </div>
-<div class="nf-links"><a href="/gallery.html">Gallery</a><a href="/menu.html" id="l2">Μενού</a></div>
 </div>
 </main>
 <script>

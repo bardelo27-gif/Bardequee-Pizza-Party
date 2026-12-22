@@ -10,28 +10,32 @@
 <meta property="og:title" content="Bardeque · Pizza catering &amp; live cooking"/>
 <meta property="og:description" content="Live cooking με Pizza &amp; Pinsa Romana στον χώρο σου. Ζύμη 96 ωρών ωρίμανσης, πραγματική φωτιά."/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://bardeque.gr/assets/og-bardeque.jpg"/>
+<meta name="twitter:image" content="https://bardeque.gr/assets/og-bardeque-2.jpg"/>
 <link rel="canonical" href="https://bardeque.gr/"/>
+<link rel="alternate" hreflang="el" href="https://bardeque.gr/"/>
+<link rel="alternate" hreflang="en" href="https://bardeque.gr/en/"/>
+<link rel="alternate" hreflang="x-default" href="https://bardeque.gr/"/>
 <meta property="og:url" content="https://bardeque.gr/"/>
 <meta property="og:site_name" content="Bardeque · The Moving Pizza Co."/>
 <meta property="og:locale" content="el_GR"/>
 <meta property="og:locale:alternate" content="en_US"/>
-<meta property="og:image" content="https://bardeque.gr/assets/og-bardeque.jpg"/>
+<meta property="og:image" content="https://bardeque.gr/assets/og-bardeque-2.jpg"/>
 <meta property="og:image:type" content="image/jpeg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="Live pizza oven με φωτιά και Neapolitan pizzas σε event"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
-<link rel="preload" as="image" href="assets/hero-oven-m.webp?v=1" media="(max-width:760px)" fetchpriority="high"/>
-<link rel="preload" as="image" href="assets/hero-oven.webp?v=5" media="(min-width:761px)" fetchpriority="high"/>
+<link rel="preload" as="image" type="image/avif" href="assets/hero-oven-m.avif?v=2" media="(max-width:760px)" fetchpriority="high"/>
+<link rel="preload" as="image" type="image/avif" href="assets/hero-oven.avif?v=6" media="(min-width:761px)" fetchpriority="high"/>
 <link rel="preconnect" href="https://cuagotbmdxmuxnwnoybu.supabase.co" crossorigin/>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/cormorant-garamond-latin-400-normal.woff2" crossorigin/>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/inter-latin-400-normal.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-text.woff2" crossorigin/>
 <script>/* πρώτη επίσκεψη από το εξωτερικό: ξεκινά στα αγγλικά· όποιος διαλέξει γλώσσα, την κρατά */
-(function(){try{if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
-<link rel="stylesheet" href="assets/react-bits.css?v=1796590588"/>
-<link rel="stylesheet" href="assets/bq.css?v=8"/>
-<link rel="stylesheet" href="assets/home.css?v=8"/>
+(function(){try{var q=/[?&]lang=(en|el)\b/.exec(location.search);if(q){localStorage.setItem('bq-lang',q[1]);history.replaceState(null,'',location.pathname+location.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'')+location.hash)}
+if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
+<link rel="stylesheet" href="assets/react-bits.css?v=2"/>
+<link rel="stylesheet" href="assets/bq.css?v=10"/>
+<link rel="stylesheet" href="assets/home.css?v=12"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -41,7 +45,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Πώς κλείνω ημερομηνία;", "acceptedAnswer": {"@type": "Answer", "text": "Διαλέγεις ημερομηνία, φτιάχνεις το μενού σου και στέλνεις το αίτημα σε 3 βήματα. Λαμβάνεις email με την προσφορά μέσα σε 5 λεπτά και την αποδέχεσαι ή την απορρίπτεις με ένα κουμπί."}}, {"@type": "Question", "name": "Πόσες πίτσες χρειάζομαι;", "acceptedAnswer": {"@type": "Answer", "text": "Ο υπολογιστής στην αρχή της κράτησης σού δίνει μια ενδεικτική εκτίμηση με βάση τα άτομα και την όρεξη της παρέας. Κάθε πίτσα είναι 30 εκ. και κόβεται σε 8 κομμάτια."}}, {"@type": "Question", "name": "Γιατί δεν βλέπω τιμές στο site;", "acceptedAnswer": {"@type": "Answer", "text": "Κάθε event είναι διαφορετικό, γι’ αυτό σου στέλνουμε αναλυτική προσφορά με email για το δικό σου μενού. Οι τιμές της προσφοράς δεν περιλαμβάνουν ΦΠΑ 24%."}}, {"@type": "Question", "name": "Μπορώ να κρατήσω μια ημερομηνία πριν αποφασίσω;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, με την προκράτηση. Κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή και μπορείς να την ανανεώσεις για έναν ακόμη μήνα, έως 2 μήνες συνολικά."}}, {"@type": "Question", "name": "Μπορώ να αλλάξω την παραγγελία μου;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, έως 3 ημέρες πριν από το event. Απάντησε στο email της προσφοράς ή γράψε μας στο info@bardeque.gr με την τελική σου παραγγελία."}}, {"@type": "Question", "name": "Τι γίνεται με τις αλλεργίες;", "acceptedAnswer": {"@type": "Answer", "text": "Στη φόρμα κράτησης δηλώνεις αλλεργίες ή διατροφικούς περιορισμούς των καλεσμένων σου, ώστε να τα λάβουμε υπόψη πριν από το event."}}, {"@type": "Question", "name": "Εκδίδετε τιμολόγιο;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι. Στη φόρμα κράτησης επιλέγεις απόδειξη ή τιμολόγιο και μας δίνεις τα στοιχεία της εταιρείας."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Πώς κλείνω ημερομηνία;", "acceptedAnswer": {"@type": "Answer", "text": "Διαλέγεις ημερομηνία, φτιάχνεις το μενού σου και στέλνεις το αίτημα σε 3 βήματα. Λαμβάνεις email με την προσφορά μέσα σε 5 λεπτά και την αποδέχεσαι ή την απορρίπτεις με ένα κουμπί. Τα Σαββατοκύριακα κλείνουν άμεσα έως 5 μέρες πριν. Για καθημερινή ή πιο κοντινή μέρα στέλνεις αίτημα και σου απαντάμε αν μπορούμε."}}, {"@type": "Question", "name": "Πόσες πίτσες χρειάζομαι;", "acceptedAnswer": {"@type": "Answer", "text": "Ο υπολογιστής στην αρχή της κράτησης σού δίνει μια ενδεικτική εκτίμηση με βάση τα άτομα και την όρεξη της παρέας. Κάθε πίτσα είναι 30 εκ. και κόβεται σε 8 κομμάτια."}}, {"@type": "Question", "name": "Γιατί δεν βλέπω τιμές στο site;", "acceptedAnswer": {"@type": "Answer", "text": "Κάθε event είναι διαφορετικό, γι’ αυτό σου στέλνουμε αναλυτική προσφορά με email για το δικό σου μενού. Οι τιμές της προσφοράς δεν περιλαμβάνουν ΦΠΑ 24%."}}, {"@type": "Question", "name": "Μπορώ να κρατήσω μια ημερομηνία πριν αποφασίσω;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, με την προκράτηση. Κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή και μπορείς να την ανανεώσεις για έναν ακόμη μήνα, έως 2 μήνες συνολικά."}}, {"@type": "Question", "name": "Μπορώ να αλλάξω την παραγγελία μου;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, έως 3 ημέρες πριν από το event. Απάντησε στο email της προσφοράς ή γράψε μας στο info@bardeque.gr με την τελική σου παραγγελία."}}, {"@type": "Question", "name": "Τι γίνεται με τις αλλεργίες;", "acceptedAnswer": {"@type": "Answer", "text": "Στη φόρμα κράτησης δηλώνεις αλλεργίες ή διατροφικούς περιορισμούς των καλεσμένων σου, ώστε να τα λάβουμε υπόψη πριν από το event."}}, {"@type": "Question", "name": "Εκδίδετε τιμολόγιο;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι. Στη φόρμα κράτησης επιλέγεις απόδειξη ή τιμολόγιο και μας δίνεις τα στοιχεία της εταιρείας."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#book" data-i18n="skip">Μετάβαση στην κράτηση</a>
@@ -51,7 +55,7 @@
 <div class="nav-in">
 <a aria-label="Bardeque" class="logo" href="#top"><img alt="Bardeque · The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/></a>
 <nav class="links" id="links">
-<a href="#how" data-i18n="nav_how">Πώς δουλεύει</a>
+<a href="#how" data-i18n="nav_how">Η εμπειρία</a>
 <a href="#story" data-i18n="nav_story">Ιστορία</a>
 <a href="gallery.html" data-i18n="nav_gallery">Gallery</a>
 <a href="menu.html" target="_blank" rel="noopener" data-i18n="nav_menu">Μενού</a>
@@ -59,7 +63,7 @@
 <a class="btn" href="#book" data-i18n="nav_book">Κράτηση</a>
 </nav>
 <div class="nav-tools">
-<button class="lang-btn" id="langBtn" type="button" aria-label="Language / Γλώσσα"><span data-l="el" title="Ελληνικά"><svg viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></svg></span><i></i><span data-l="en" title="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></span></button>
+<button class="lang-btn" id="langBtn" type="button" aria-label="ΕΛ EN, γλώσσα / language"><span data-l="el">ΕΛ</span> <i aria-hidden="true"></i> <span data-l="en">EN</span></button>
 <button aria-label="Menu" class="burger" id="burger" type="button" aria-controls="links" aria-expanded="false"><i></i><i></i><i></i></button>
 </div>
 <nav class="mtabs" aria-label="Γρήγορη πλοήγηση">
@@ -72,24 +76,20 @@
 
 <!-- HERO -->
 <section class="hero sec-dark" id="top">
-<div class="hero-bg"><div class="hero-cam"><div class="hero-stage">
-<picture><source media="(max-width:760px)" srcset="assets/hero-oven-m.webp?v=1"/><img alt="Ο φούρνος της Bardeque με φωτιά και ναπολιτάνικες πίτσες σε event" fetchpriority="high" decoding="async" onerror="this.remove()" src="assets/hero-oven.webp?v=5"/></picture>
-<div class="hero-shade"></div>
-<div class="hero-night"></div>
-<canvas id="oven-fire" width="768" height="512" aria-hidden="true"></canvas>
-<div class="hero-glow"></div>
-</div></div></div>
+<div class="hero-bg"><div class="hero-cam"><div class="hero-stage" id="heroStage">
+<picture><source type="image/avif" media="(max-width:760px)" srcset="assets/hero-oven-m.avif?v=2"/><source type="image/avif" srcset="assets/hero-oven.avif?v=6"/><source media="(max-width:760px)" srcset="assets/hero-oven-m.webp?v=2"/><img alt="Ο φούρνος της Bardeque με αναμμένη φωτιά και δύο ναπολιτάνικες πίτσες, στο τραπέζι ενός event" fetchpriority="high" decoding="async" width="1920" height="1280" onerror="this.remove()" src="assets/hero-oven.webp?v=6"/></picture>
+<!-- η φωτιά είναι έτοιμο βίντεο (όχι υπολογισμός την ώρα που παίζει), γι' αυτό κυλάει ομαλά και στα κινητά· το φορτώνει η assets/bq-home.js μετά τη σελίδα -->
+<video id="heroFire" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+</div></div><div class="hero-dark" aria-hidden="true"></div><div class="hero-black" aria-hidden="true"></div></div>
 <div class="wrap hero-in">
-<div class="hero-kicker"><i class="hk-line" aria-hidden="true"></i><i class="hk-dot" aria-hidden="true"></i><span class="eyebrow" data-rb="shine">Pizza catering &amp; live cooking</span></div>
-<h1>Made<br/>by <em>fire.</em></h1>
-<p data-i18n="hero_p">Pizza και Pinsa Romana, ζυμωμένες με χρόνο και ψημένες live στον χώρο σου. <span class="hp-2">Η φωτιά, η ζύμη και οι άνθρωποι γίνονται το κέντρο του event.</span></p>
+<h1>Made by <em>fire.</em></h1>
+<p data-i18n="hero_p">Pizza catering και live cooking. Φέρνουμε τον φούρνο στον χώρο σου και ψήνουμε μπροστά στους καλεσμένους σου.</p>
 <div class="hero-cta">
-<a class="btn solid hero-book" href="#book"><span data-i18n="hero_cta">Κλείσε ημερομηνία</span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-<button class="hero-play" type="button" id="heroPlay" aria-label="Play video" aria-haspopup="dialog" aria-controls="heroVideo"><span class="hp-ring"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></span></button>
+<a class="btn solid hero-book" href="#book"><span data-i18n="hero_cta">Κλείσε ημερομηνία</span></a>
+<button class="hero-play" type="button" id="heroPlay" aria-label="Δες το βίντεο / Watch the film" aria-haspopup="dialog" aria-controls="heroVideo"><span class="hp-ring"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></span><span class="hp-t" data-i18n="hero_play">Δες το βίντεο</span></button>
 </div>
 </div>
-<div class="hero-avail" id="heroAvail" hidden><p class="ha-h"><span class="ha-l" data-i18n="av_hero">Ελεύθερες ημερομηνίες</span><span class="ha-s" data-i18n="av_short">Ελεύθερα</span></p><div class="chips" id="heroChips"></div><small data-i18n="av_hint">Πάτα μία και συνέχισε στην κράτηση.</small></div>
-<a class="hero-scroll" href="#how" aria-label="Scroll"><i></i></a>
+<div class="hero-avail" id="heroAvail" hidden><p class="ha-h"><span class="ha-l" data-i18n="av_hero">Ελεύθερες ημερομηνίες</span><span class="ha-s" data-i18n="av_short">Ελεύθερα</span></p><div class="chips" id="heroChips"></div></div>
 </section>
 <div class="vmodal" id="heroVideo" role="dialog" aria-modal="true" aria-label="Bardeque live" aria-hidden="true">
 <div class="vm-back"></div>
@@ -98,43 +98,53 @@
 <button class="vm-x" type="button" aria-label="Κλείσιμο / Close">×</button>
 </div>
 
-<!-- ΠΩΣ ΔΟΥΛΕΥΕΙ -->
-<section class="pad how sec-cream sheet" id="how">
-<div class="wrap">
-<div class="sec-head rv">
-<div><div class="eyebrow" data-rb="shine" data-rb-color="#7d5d14" data-rb-shine="#d6b45f">How it works</div>
-<h2 class="h2" data-rb="heading">Three steps <em>to the fire.</em></h2></div>
-<p class="lead" data-i18n="how_p">Από την κράτηση μέχρι την τελευταία πίτσα, όλα είναι απλά. Εσύ απλώς απολαμβάνεις τους καλεσμένους σου.</p>
+<!-- ΑΠΟ ΤΗ ΖΥΜΗ ΣΤΗ ΦΩΤΙΑ · αληθινά πλάνα από events, οι σκηνές αλλάζουν με το scroll (assets/bq-home.js) -->
+<section class="film sec-dark" id="how">
+<div class="film-pin">
+<div class="film-strip" id="filmStrip" aria-hidden="true">
+<div class="film-f on"><picture><source type="image/avif" srcset="assets/film/1-dough.avif"/><img src="assets/film/1-dough.webp" alt="" loading="lazy" decoding="async" width="720" height="1280"/></picture><video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="assets/film/1-dough.mp4"></video></div>
+<div class="film-f"><picture><source type="image/avif" srcset="assets/film/2-table.avif"/><img src="assets/film/2-table.webp" alt="" loading="lazy" decoding="async" width="720" height="1280"/></picture><video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="assets/film/2-table.mp4"></video></div>
+<div class="film-f"><picture><source type="image/avif" srcset="assets/film/3-fire.avif"/><img src="assets/film/3-fire.webp" alt="" loading="lazy" decoding="async" width="720" height="1280"/></picture><video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="assets/film/3-fire.mp4"></video></div>
+<div class="film-f"><picture><source type="image/avif" srcset="assets/film/4-anywhere.avif"/><img src="assets/film/4-anywhere.webp" alt="" loading="lazy" decoding="async" width="720" height="1280"/></picture><video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-src="assets/film/4-anywhere.mp4"></video></div>
+<div class="film-f still"><picture><source type="image/avif" srcset="assets/film/5-garden.avif"/><img src="assets/film/5-garden.webp" alt="" loading="lazy" decoding="async" width="720" height="1280"/></picture></div>
+<div class="film-f still"><picture><source type="image/avif" srcset="assets/film/6-pool.avif"/><img src="assets/film/6-pool.webp" alt="" loading="lazy" decoding="async" width="720" height="1280"/></picture></div>
 </div>
-<ol class="how-steps">
-<li class="how-card rv"><div class="how-top"><span class="how-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15.2" r="1.7" fill="currentColor" stroke="none"/></svg></span><span class="how-n">01</span></div><h3 data-i18n="how1_h">Κλείνεις ημερομηνία</h3><p data-i18n="how1_p">Διαλέγεις μέρα, ώρα και αριθμό ατόμων. Ο υπολογιστής σού λέει πόσες πίτσες χρειάζεσαι.</p></li>
-<li class="how-card rv"><div class="how-top"><span class="how-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8c-3.7 0-7 1.4-9.5 3.8L12 21.2l9.5-14.6C19 4.2 15.7 2.8 12 2.8z"/><path d="M4.4 8.9C6.5 7.1 9.1 6.1 12 6.1s5.5 1 7.6 2.8"/><circle cx="9.6" cy="10.6" r="1.25"/><circle cx="14.2" cy="12.4" r="1.25"/><circle cx="11.8" cy="15.6" r="1.05"/></svg></span><span class="how-n">02</span></div><h3 data-i18n="how2_h">Φτιάχνεις το μενού σου</h3><p data-i18n="how2_p">Ναπολιτάνικη πίτσα και Pinsa Romana, με ζύμη 96 ωρών ωρίμανσης. Μετά λαμβάνεις την προσφορά με email.</p></li>
-<li class="how-card fire sec-dark rv"><div class="how-top"><span class="how-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2c-3.9 0-7-2.9-7-6.7 0-2.9 1.7-4.9 3.4-6.7.3 1.7 1.1 2.8 2.2 3.3-.3-3.6 1.4-6.5 4.4-8.2-.4 2.7.7 4.5 2.2 6.1 1.2 1.3 1.8 2.9 1.8 5C19 18.2 15.9 21.2 12 21.2z"/><path d="M12 21.2c-1.7 0-3-1.2-3-2.9 0-1.6 1.2-2.7 2.3-3.6.1 1 .6 1.6 1.3 1.9.2-1 .7-1.9 1.4-2.5.3 1.5 1.9 2.4 1.9 4.2 0 1.7-1.3 2.9-3.9 2.9z"/></svg></span><span class="how-n">03</span></div><h3 data-i18n="how3_h">Ψήνουμε live</h3><p data-i18n="how3_p">Ερχόμαστε με τον φούρνο στον χώρο σου και ψήνουμε μπροστά στους καλεσμένους σου.</p></li>
+<div class="wrap film-in">
+<h2 class="h2" data-rb="heading">From dough<br/>to fire.</h2>
+<div class="film-ch"><ol id="filmCh">
+<li class="on"><h3 data-i18n="f1_h">Ξεκινά με χρόνο</h3><p data-i18n="f1_p">Ζυμώνουμε τέσσερις μέρες πριν. Η ζύμη ωριμάζει αργά, 96 ώρες.</p></li>
+<li><h3 data-i18n="f2_h">Φτιάχνεται μπροστά σου</h3><p data-i18n="f2_p">Στήνουμε τον πάγκο στον χώρο σου και ετοιμάζουμε κάθε πίτσα εκεί, μπροστά στους καλεσμένους σου.</p></li>
+<li><h3 data-i18n="f3_h">Περνά από τη φωτιά</h3><p data-i18n="f3_p">Φουσκωτή στην άκρη, λεπτή στη μέση. Τριάντα εκατοστά, οκτώ κομμάτια, κατευθείαν από τον φούρνο.</p></li>
+<li><h3 data-i18n="f4_h">Όπου κι αν είσαι</h3><p data-i18n="f4_p">Ο φούρνος έρχεται μαζί μας: σε κήπο, ταράτσα, βίλα ή γραφείο, σε όλη την Αττική.</p></li>
 </ol>
-<div class="how-cta rv"><a class="btn solid" href="#book"><span data-i18n="hero_cta">Κλείσε ημερομηνία</span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="btn ghost" href="menu.html" target="_blank" rel="noopener"><span data-i18n="how_menu">Δες το μενού</span></a></div>
+<div class="film-bar" id="filmBar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
 </div>
 </section>
 
-<!-- ΣΤΙΓΜΕΣ -->
-<section class="moments sec-cream" aria-label="Στιγμές από τα events της Bardeque">
+<!-- ΤΟ ΜΕΝΟΥ με μια ματιά · αληθινές φωτογραφίες (τα υλικά γεμίζουν από το MENUS, ώστε να αλλάζουν σε ένα μόνο σημείο) -->
+<section class="pad ml sec-cream sec-paper" id="menuHome">
 <div class="wrap">
-<div class="bento">
-<figure class="m1 rv" id="mStage"><img src="assets/moments/acropolis.webp" alt="Ο σεφ της Bardeque με πίτσα και την Ακρόπολη στο βάθος" loading="lazy" decoding="async" width="720" height="1040"/></figure>
-<figure class="m2 rv m-video"><video muted loop playsinline preload="none" poster="assets/moments/sauce-poster.webp" data-src="gallery/video/sauce-dough.mp4" aria-label="Ζύμη και σάλτσα, live"></video></figure>
-<figure class="m3 rv"><img src="assets/moments/salami.webp" alt="Ναπολιτάνικη πίτσα με spianata και μοτσαρέλα στον κήπο" loading="lazy" decoding="async" width="640" height="800"/></figure>
-<figure class="m4 rv"><img src="assets/moments/pistachio-oven.webp" alt="Πίτσα με pesto φιστικιού και burrata δίπλα στον φούρνο" loading="lazy" decoding="async" width="640" height="800"/></figure>
-<figure class="m5 rv"><img src="assets/moments/truffle.webp" alt="Πίτσα με μανιτάρια και λάδι τρούφας" loading="lazy" decoding="async" width="640" height="800"/></figure>
-<a class="m6 bento-cta rv" href="gallery.html"><span class="eyebrow">Gallery</span><b data-i18n="m_cta">Δες όλες τις στιγμές μας</b><i aria-hidden="true">→</i></a>
-</div>
+<div class="ml-head"><h2 class="h2" data-rb="heading">What we bake.</h2>
+<p class="lead" data-i18n="ml_p">Οκτώ ναπολιτάνικες πίτσες και έξι Pinsa Romana. Διαλέγεις όσες θέλεις από την καθεμία.</p></div>
+<ul class="ml-list" id="mlList">
+<li class="on" data-id="pz-margherita"><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/margherita-640.avif 640w, assets/menu/margherita-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/margherita.webp" alt="Πίτσα Margherita" loading="lazy" decoding="async" width="1000" height="1250"/></picture></div><h3>Margherita</h3><p>Σάλτσα ντομάτας, παρμεζάνα, mozzarella</p></li>
+<li data-id="pz-mushrooms"><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/mushrooms-640.avif 640w, assets/menu/mushrooms-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/mushrooms.webp" alt="Πίτσα Mushrooms" loading="lazy" decoding="async" width="1000" height="1250"/></picture></div><h3>Mushrooms</h3><p>Λευκή σάλτσα, παρμεζάνα, mozzarella, μανιτάρια, λάδι τρούφας</p></li>
+<li data-id="pz-pesto"><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/pesto-basil-640.avif 640w, assets/menu/pesto-basil-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/pesto-basil.webp" alt="Πίτσα Pesto Basil" loading="lazy" decoding="async" width="1000" height="1250"/></picture></div><h3>Pesto Basil</h3><p>Pesto βασιλικού, παρμεζάνα, mozzarella</p></li>
+<li data-id="pz-chilly"><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/chilli-jam-640.avif 640w, assets/menu/chilli-jam-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/chilli-jam.webp" alt="Πίτσα Chilli Jam" loading="lazy" decoding="async" width="1000" height="1250"/></picture></div><h3>Chilli Jam</h3><p>Σάλτσα ντομάτας, παρμεζάνα, mozzarella, spianata, chilli jam</p></li>
+<li data-id="pz-pistachio"><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/pistachio-640.avif 640w, assets/menu/pistachio-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/pistachio.webp" alt="Πίτσα Pistachio" loading="lazy" decoding="async" width="1000" height="1250"/></picture></div><h3>Pistachio</h3><p>Pesto βασιλικού, παρμεζάνα, mozzarella, μορταδέλα, φιστίκι Αιγίνης</p></li>
+<li data-id="pz-angus"><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/black-angus-640.avif 640w, assets/menu/black-angus-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/black-angus.webp" alt="Πίτσα Black Angus" loading="lazy" decoding="async" width="1000" height="1250"/></picture></div><h3>Black Angus</h3><p>Σάλτσα ντομάτας, παρμεζάνα, κιμάς Black Angus, mozzarella, ροζ πιπέρι</p></li>
+</ul>
+<div class="ml-cta"><a class="btn solid" href="#book"><span data-i18n="hero_cta">Κλείσε ημερομηνία</span></a><a class="lnk" href="menu.html" target="_blank" rel="noopener" data-i18n="ml_all">Όλο το μενού, με Pinsa και γλυκές</a></div>
 </div>
 </section>
 
 <!-- ΚΡΑΤΗΣΗ · 3 βήματα: το event → το μενού → τα στοιχεία -->
 <section class="pad booking sec-cream" id="book">
 <div class="wrap">
-<div class="book-head rv">
-<div><div class="eyebrow" data-rb="shine" data-rb-color="#7d5d14" data-rb-shine="#d6b45f">Book an event</div>
-<h2 class="h2" data-rb="heading">Bring the fire<br/><em>to your event.</em></h2></div>
+<div class="book-head">
+<h2 class="h2" data-rb="heading">Bring the fire<br/>to your event.</h2>
 <div class="book-side"><p class="lead" data-i18n="book_p">Τρία βήματα και τελείωσες. Δεν πληρώνεις τίποτα τώρα: θα λάβεις την προσφορά στο email που δήλωσες μέσα σε 5 λεπτά.</p>
 <div class="avail" id="avail" hidden><span class="avail-l" data-i18n="av_l">Ελεύθερα Σαββατοκύριακα</span><div class="avail-chips" id="availChips"></div></div>
 </div>
@@ -233,7 +243,6 @@
 </div>
 <aside class="summary" id="sumAnchor">
 <div class="sum-h">
-<div class="eyebrow">Your experience</div>
 <h3 data-i18n="sum_h">Σύνοψη κράτησης</h3>
 <div class="sum-date" id="sumDate">Δεν έχει επιλεγεί ημερομηνία</div>
 <div class="sum-meta" id="sumMeta"></div>
@@ -248,61 +257,58 @@
 </div>
 </section>
 
-<!-- ΤΑΙΝΙΑ -->
-<div class="mq-wrap" aria-hidden="true"><div class="mq-band"><div class="marquee"><div class="marquee-track" id="mq"></div></div></div></div>
+<!-- ΣΤΙΓΜΕΣ -->
+<section class="moments sec-cream" aria-label="Στιγμές από τα events της Bardeque">
+<div class="wrap">
+<div class="bento">
+<figure class="m1" id="mStage"><img src="assets/moments/villa.webp" alt="Ο σεφ της Bardeque ψήνει σε βεράντα βίλας" loading="lazy" decoding="async" width="800" height="1240"/></figure>
+<figure class="m2 m-video"><video muted loop playsinline preload="none" poster="assets/moments/sauce-poster.webp" data-src="gallery/video/sauce-dough.mp4" aria-label="Ζύμη και σάλτσα, live"></video></figure>
+<figure class="m3"><picture><source type="image/avif" srcset="assets/moments/garden-table.avif"/><img src="assets/moments/garden-table.webp" alt="Πίτσες της Bardeque σε τραπέζι κήπου" loading="lazy" decoding="async" width="720" height="900"/></picture></figure>
+<figure class="m4"><picture><source type="image/avif" srcset="assets/moments/pistachio-oven-2.avif"/><img src="assets/moments/pistachio-oven-2.webp" alt="Πίτσα Pistachio μπροστά στον φούρνο" loading="lazy" decoding="async" width="720" height="900"/></picture></figure>
+<figure class="m5"><picture><source type="image/avif" srcset="assets/moments/raw-peel.avif"/><img src="assets/moments/raw-peel.webp" alt="Πίτσα πάνω στο φτυάρι, έτοιμη για τον φούρνο" loading="lazy" decoding="async" width="720" height="900"/></picture></figure>
+<a class="m6 bento-cta" href="gallery.html"><b data-i18n="m_cta">Δες όλες τις στιγμές μας</b></a>
+</div>
+</div>
+</section>
 
 <!-- ΙΣΤΟΡΙΑ -->
 <section class="pad story-sec sec-cream" id="story">
 <div class="wrap story">
-<div class="story-img rv">
-<div class="frame" data-label="first pizza"><img alt="Η πρώτη πίτσα που έβγαλα ποτέ" loading="lazy" decoding="async" width="600" height="750" onerror="this.parentNode.classList.add('fallback');this.remove()" src="assets/story-first-pizza.jpg"/></div>
-<div class="badge"><span>My<br/><em>First</em><br/>Pizza</span></div>
-</div>
-<div class="rv">
-<div class="eyebrow" data-rb="shine" data-rb-color="#7d5d14" data-rb-shine="#d6b45f">Our philosophy</div>
-<h2 class="h2" data-rb="heading" style="margin-top:22px">We cook the way <em>we like to eat.</em></h2>
-<div class="rule"></div>
-<div class="story-clip" id="storyClip"><p class="lead story-copy" data-i18n="story"><strong>Όλα ξεκίνησαν από μια πίτσα που μας απογοήτευσε.</strong><br/><br/>Ήμασταν διακοπές με την παρέα στην Καλαμάτα. Εκείνο το βράδυ η πίτσα δεν ήταν αυτό που περιμέναμε, και κάπου ανάμεσα στα γέλια είπα: <strong>«Θα προσπαθήσω να φτιάξω μια καλύτερη.»</strong><br/><br/>Ξεκίνησα στην κουζίνα του σπιτιού, με πολλές δοκιμές και αρκετές αποτυχίες. Έμαθα για τη ζύμη, την ωρίμανση και τη φωτιά, παρακολούθησα μαθήματα και συνεχίζω να μαθαίνω. Σιγά σιγά η πίτσα πέρασε από τραπέζια φίλων σε μικρές γιορτές και events, και έτσι γεννήθηκε το <strong>Bardeque</strong>.<br/><br/>Σήμερα φέρνουμε τον φούρνο στον χώρο σου και ψήνουμε εκεί, μπροστά στους καλεσμένους σου.<br/><br/><strong>Good dough. Real fire. Great people.</strong></p></div>
-<button class="story-more" id="storyMore" type="button" aria-expanded="false" data-i18n="story_more">Διάβασε όλη την ιστορία</button>
-<div class="stats">
-<div><b>96h</b><small data-i18n="stat_hours">Ώρες ωρίμανσης</small></div>
-<div><b>Live</b><small data-i18n="stat_fire">Φωτιά &amp; φούρνος</small></div>
-<div><b>2</b><small data-i18n="stat_doughs">Είδη ζύμης</small></div>
-</div>
+<div class="story-img"><div class="frame" data-label="first pizza"><picture><source type="image/avif" srcset="assets/story-apron-800.avif 800w, assets/story-apron-1400.avif 1400w" sizes="(max-width:900px) 100vw, 46vw"/><img alt="Η πρώτη πίτσα που έβγαλα ποτέ" loading="lazy" decoding="async" width="960" height="960" onerror="this.closest('.frame').classList.add('fallback');this.remove()" src="assets/story-apron.webp"/></picture><img class="story-logo" src="assets/logo-ivory.webp" alt="" loading="lazy" decoding="async" width="480" height="480"/></div></div>
+<div class="story-txt">
+<h2 class="h2" data-rb="heading">We cook the way we like to eat.</h2>
+<p class="lead" data-i18n="st_1">Ήμασταν διακοπές με την παρέα στην Καλαμάτα. Εκείνο το βράδυ η πίτσα δεν ήταν αυτό που περιμέναμε, και κάπου ανάμεσα στα γέλια είπα:</p>
+<blockquote data-i18n="st_q">«Θα προσπαθήσω να φτιάξω μια καλύτερη.»</blockquote>
+<div class="story-clip" id="storyClip"><p class="lead" data-i18n="st_2">Ξεκίνησα στην κουζίνα του σπιτιού, με πολλές δοκιμές και αρκετές αποτυχίες. Έμαθα για τη ζύμη, την ωρίμανση και τη φωτιά, παρακολούθησα μαθήματα και συνεχίζω να μαθαίνω.<br/><br/>Σιγά σιγά η πίτσα πέρασε από τραπέζια φίλων σε μικρές γιορτές και events, και έτσι γεννήθηκε το Bardeque. Σήμερα φέρνουμε τον φούρνο στον χώρο σου και ψήνουμε εκεί, μπροστά στους καλεσμένους σου.</p></div>
+<button class="lnk story-more" id="storyMore" type="button" aria-expanded="false" aria-controls="storyClip" data-i18n="story_more">Διάβασε όλη την ιστορία</button>
 </div>
 </div>
 </section>
 
 <!-- ΕΤΑΙΡΙΚΑ -->
-<section class="pad corp-sec sec-cream" id="corporate">
-<div class="wrap">
-<div class="corp-card sec-dark rv">
-<div class="corp-glow" aria-hidden="true"></div>
-<div class="sec-head">
-<div><div class="eyebrow" data-rb="shine">For companies</div>
-<h2 class="h2" data-rb="heading">Corporate <em>events.</em></h2></div>
+<section class="corp-sec sec-dark" id="corporate">
+<div class="corp-pic"><picture><source type="image/avif" srcset="assets/corp-night-800.avif 800w, assets/corp-night-1440.avif 1440w" sizes="(max-width:900px) 266px, 46vw"/><img src="assets/corp-night.webp" alt="Ο σεφ της Bardeque με πίτσα σε ταράτσα, με την Ακρόπολη στο βάθος" loading="lazy" decoding="async" width="1440" height="1920"/></picture></div>
+<div class="wrap corp-in">
+<h2 class="h2" data-rb="heading">Corporate events.</h2>
 <p class="lead" data-i18n="corp_p">Live pizza για εταιρικά events, team building και παρουσιάσεις, στα γραφεία σου ή σε όποιον χώρο διαλέξεις. Φέρνουμε τον φούρνο και ψήνουμε μπροστά στην ομάδα σου.</p>
-</div>
-<ol class="corp-list">
-<li><span class="how-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2.8h7.2l5 5v11.4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2z"/><path d="M14 2.8v5h5.2M8.8 13h6.4M8.8 16.8h4.2"/></svg></span><h3 data-i18n="corp1_h">Επίσημη προσφορά</h3><p data-i18n="corp1_p">Αναλυτική οικονομική προσφορά σε PDF με email, έτοιμη για εσωτερική έγκριση.</p></li>
-<li><span class="how-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.8h13v18.4l-3.2-2.1-3.3 2.1-3.3-2.1-3.2 2.1z"/><path d="M8.8 8h6.4M8.8 11.6h6.4M8.8 15.2h3.6"/></svg></span><h3 data-i18n="corp2_h">Τιμολόγιο</h3><p data-i18n="corp2_p">Επιλέγεις τιμολόγιο στην κράτηση και μας δίνεις τα στοιχεία της εταιρείας.</p></li>
-<li><span class="how-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.2v2.6l1.8 1.1"/></svg></span><h3 data-i18n="corp3_h">Προκράτηση ημερομηνίας</h3><p data-i18n="corp3_p">Κρατάμε τη μέρα έως 2 μήνες χωρίς προκαταβολή, όσο τρέχουν οι εγκρίσεις.</p><button type="button" class="corp-hold" id="corpHold"><span data-i18n="corp_hold">Κράτα μια ημερομηνία</span><i aria-hidden="true">→</i></button></li>
-</ol>
-<div class="how-cta"><a class="btn solid" href="#book"><span data-i18n="corp_cta">Ζήτησε προσφορά</span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="btn" href="mailto:info@bardeque.gr">info@bardeque.gr</a></div>
-</div>
+<ul class="corp-list">
+<li><h3 data-i18n="corp1_h">Επίσημη προσφορά</h3><p data-i18n="corp1_p">Αναλυτική οικονομική προσφορά σε PDF με email, έτοιμη για εσωτερική έγκριση.</p></li>
+<li><h3 data-i18n="corp2_h">Τιμολόγιο</h3><p data-i18n="corp2_p">Επιλέγεις τιμολόγιο στην κράτηση και μας δίνεις τα στοιχεία της εταιρείας.</p></li>
+<li><h3 data-i18n="corp3_h">Προκράτηση ημερομηνίας</h3><p data-i18n="corp3_p">Κρατάμε τη μέρα έως 2 μήνες χωρίς προκαταβολή, όσο τρέχουν οι εγκρίσεις.</p></li>
+</ul>
+<div class="corp-cta"><a class="btn solid" href="#book"><span data-i18n="corp_cta">Ζήτησε προσφορά</span></a><button type="button" class="lnk" id="corpHold" data-i18n="corp_hold">Κράτα μια ημερομηνία</button><a class="lnk" href="mailto:info@bardeque.gr">info@bardeque.gr</a></div>
 </div>
 </section>
 
 <!-- FAQ -->
 <section class="pad faq faq-sec sec-cream" id="faq">
 <div class="wrap faq-wrap">
-<div class="rv">
-<div class="eyebrow" data-rb="shine" data-rb-color="#7d5d14" data-rb-shine="#d6b45f">FAQ</div>
-<h2 class="h2" data-rb="heading" style="margin-top:22px">Good <em>to know.</em></h2>
+<div>
+<h2 class="h2" data-rb="heading">Good to know.</h2>
 <p class="lead" data-i18n="faq_p">Ό,τι χρειάζεται να ξέρεις πριν κλείσεις.</p>
 </div>
-<div class="faq-list rv">
-<details class="faq-i"><summary data-i18n="faq1_q">Πώς κλείνω ημερομηνία;</summary><p data-i18n="faq1_a">Διαλέγεις ημερομηνία, φτιάχνεις το μενού σου και στέλνεις το αίτημα σε 3 βήματα. Λαμβάνεις email με την προσφορά μέσα σε 5 λεπτά και την αποδέχεσαι ή την απορρίπτεις με ένα κουμπί.</p></details>
+<div class="faq-list">
+<details class="faq-i"><summary data-i18n="faq1_q">Πώς κλείνω ημερομηνία;</summary><p data-i18n="faq1_a">Διαλέγεις ημερομηνία, φτιάχνεις το μενού σου και στέλνεις το αίτημα σε 3 βήματα. Λαμβάνεις email με την προσφορά μέσα σε 5 λεπτά και την αποδέχεσαι ή την απορρίπτεις με ένα κουμπί. Τα Σαββατοκύριακα κλείνουν άμεσα έως 5 μέρες πριν. Για καθημερινή ή πιο κοντινή μέρα στέλνεις αίτημα και σου απαντάμε αν μπορούμε.</p></details>
 <details class="faq-i"><summary data-i18n="faq2_q">Πόσες πίτσες χρειάζομαι;</summary><p data-i18n="faq2_a">Ο υπολογιστής στην αρχή της κράτησης σού δίνει μια ενδεικτική εκτίμηση με βάση τα άτομα και την όρεξη της παρέας. Κάθε πίτσα είναι 30 εκ. και κόβεται σε 8 κομμάτια.</p></details>
 <details class="faq-i"><summary data-i18n="faq3_q">Γιατί δεν βλέπω τιμές στο site;</summary><p data-i18n="faq3_a">Κάθε event είναι διαφορετικό, γι’ αυτό σου στέλνουμε αναλυτική προσφορά με email για το δικό σου μενού. Οι τιμές της προσφοράς δεν περιλαμβάνουν ΦΠΑ 24%.</p></details>
 <details class="faq-i"><summary data-i18n="faq4_q">Μπορώ να κρατήσω μια ημερομηνία πριν αποφασίσω;</summary><p data-i18n="faq4_a">Ναι, με την προκράτηση. Κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή και μπορείς να την ανανεώσεις για έναν ακόμη μήνα, έως 2 μήνες συνολικά.</p></details>
@@ -316,18 +322,17 @@
 <!-- FOOTER -->
 <footer class="foot sec-dark">
 <div class="wrap">
-<div class="foot-cta rv">
-<h2 class="foot-h">Bring the <em>fire.</em></h2>
-<a class="btn solid" href="#book"><span data-i18n="hero_cta">Κλείσε ημερομηνία</span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+<div class="foot-cta">
+<h2 class="foot-h">Bring the fire.</h2>
+<a class="btn solid" href="#book"><span data-i18n="hero_cta">Κλείσε ημερομηνία</span></a>
 </div>
 <div class="foot-grid">
-<div class="foot-brand"><img loading="lazy" decoding="async" alt="Bardeque · The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/><h3>The Moving Pizza Co.</h3><p data-i18n="foot_p">Live cooking με Pizza &amp; Pinsa Romana για ιδιωτικά και εταιρικά events.</p></div>
-<div><h3>Contact</h3><a id="fMail"></a><a id="fWa" rel="noopener" target="_blank"></a><a class="f-vcf" href="/contact.vcf"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg><span data-i18n="vcf">Αποθήκευση επαφής</span></a></div>
-<div><h3>Follow</h3><a href="https://instagram.com/bardequee" rel="noopener" target="_blank">Instagram · @bardequee</a><a href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank">TikTok · @bardeque</a></div>
-<div><h3>Explore</h3><a href="gallery.html">Gallery</a><a href="menu.html" target="_blank" rel="noopener" data-i18n="nav_menu">Μενού</a><a href="pizza-game.html">The Pizza Game</a><a href="#book" data-i18n="nav_book">Κράτηση</a><a href="#corporate" data-i18n="f_corp">Για εταιρείες</a><a href="#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a></div>
+<div class="foot-brand"><img loading="lazy" decoding="async" alt="Bardeque · The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/><div><h3>The Moving Pizza Co.</h3><p data-i18n="foot_p">Live cooking με Pizza &amp; Pinsa Romana για ιδιωτικά και εταιρικά events.</p></div></div>
+<div><h3 data-i18n="f_contact">Επικοινωνία</h3><a id="fMail"></a><a id="fWa" rel="noopener" target="_blank"></a><a class="f-vcf" href="/contact.vcf"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg><span data-i18n="vcf">Αποθήκευση επαφής</span></a></div>
+<div><h3 data-i18n="f_follow">Δες μας</h3><a href="https://instagram.com/bardequee" rel="noopener" target="_blank">Instagram<span class="h"> · @bardequee</span></a><a href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank">TikTok<span class="h"> · @bardeque</span></a></div>
+<div><h3 data-i18n="f_explore">Στο site</h3><a href="gallery.html">Gallery</a><a href="menu.html" target="_blank" rel="noopener" data-i18n="nav_menu">Μενού</a><a href="pizza-game.html">The Pizza Game</a><a href="#book" data-i18n="nav_book">Κράτηση</a><a href="#corporate" data-i18n="f_corp">Για εταιρείες</a><a href="#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a></div>
 </div>
-<div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t" data-i18n="review_link">Άφησε μια κριτική</span><span class="rb-ar" aria-hidden="true">→</span></a></div>
-<div class="copy"><span>© <span id="yr"></span> Bardeque</span><span>GOOD DOUGH · REAL FIRE · GREAT PEOPLE</span></div>
+<div class="copy"><span>© <span id="yr"></span> Bardeque</span><span>Good dough. Real fire. Great people.</span><div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t" data-i18n="review_link">Άφησε μια κριτική</span><span class="rb-ar" aria-hidden="true">→</span></a></div></div>
 </div>
 </footer>
 
@@ -413,22 +418,31 @@ const PIZZA_IMGS = {
   'pn-pistachio':'assets/pn-pistachio.webp',
   'pn-nutella':'assets/pn-nutella.webp'
 };
-let blocked = new Set(), holds = new Set(), selected = null, tab = 'pizza';
+let blocked = new Set(), holds = new Set(), selected = null, tab = 'pizza', holdAuth = null;
 const cursor = new Date(); cursor.setDate(1);
 
 
 /* ---------- Language (EL / EN) ---------- */
-const I18N_EN = {"mt_book": "Booking", "how_p": "From booking to the last pizza, everything is simple. You just enjoy your guests.", "how1_h": "Pick your date", "how1_p": "Choose the day, time and number of guests. The calculator tells you how many pizzas you need.", "how2_h": "Build your menu", "how2_p": "Neapolitan pizza and Pinsa Romana, with dough fermented for 96 hours. Then you get your quote by email.", "how3_h": "We bake live", "how3_p": "We bring the oven to your place and bake in front of your guests.", "how_menu": "See the menu", "story_more": "Read the full story", "story_less": "Show less", "nav_how": "How it works", "nav_menu": "Menu", "calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_adults": "Adults", "calc_app": "Group appetite", "calc_app1": "Light", "calc_app2": "Normal", "calc_app3": "Hearty", "calc_kids": "Children", "calc_note": "Estimate only: ½ pizza per adult for a light appetite, ¾ for normal, 1 for hearty, and 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. <span class=\"hp-2\">Fire, dough and people become the heart of your event.</span>", "hero_cta": "Book a date", "hero_watch": "Tap to watch the film", "story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardeque</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardeque on Instagram.", "book_p": "Pick an available date, build your menu and send your request. You’ll receive your quote at the email you provided within 5 minutes.", "step1": "Date", "step2": "Menu", "st_guests": "Guests", "st_extra": "Allergies", "st_doc": "Receipt", "st_inv": "Invoice", "h_inv": "Invoice details", "h_guests": "Guests &amp; time", "h_date2": "Date", "h_extra": "Allergies &amp; comments", "h_doc": "Receipt or invoice", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "lg_hold": "On hold", "lg_wk": "By request", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "Leave a review", "foot_p": "Live Pizza &amp; Pinsa Romana cooking for private and corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›", "vcf": "Save contact", "faq1_q": "How do I book a date?", "faq1_a": "Pick a date, build your menu and send your request in 3 steps. You receive an email with your quote within 5 minutes and accept or decline it with one click.", "faq2_q": "How many pizzas do I need?", "faq2_a": "The calculator at the start of the booking gives you an estimate based on your guests and their appetite. Every pizza is 30 cm and cut into 8 slices.", "faq3_q": "Why are there no prices on the site?", "faq3_a": "Every event is different, so we email you a detailed quote for your own menu. Quoted prices exclude 24% VAT.", "faq4_q": "Can I hold a date before I decide?", "faq4_a": "Yes, with a pre-booking. We hold the day for 1 month with no deposit, and you can renew it for one more month, up to 2 months in total.", "faq5_q": "Can I change my order?", "faq5_a": "Yes, up to 3 days before the event. Reply to the quote email or write to info@bardeque.gr with your final order.", "faq6_q": "What about allergies?", "faq6_a": "In the booking form you tell us about any allergies or dietary restrictions among your guests, so we can take them into account before the event.", "faq7_q": "Do you issue invoices?", "faq7_a": "Yes. In the booking form you choose receipt or invoice and give us your company details.", "corp1_h": "Formal quote", "corp1_p": "A detailed quote as a PDF by email, ready for internal approval.", "corp2_h": "Invoice", "corp2_p": "Choose invoice when booking and give us your company details.", "corp3_h": "Date on hold", "corp3_p": "We hold the day for up to 2 months with no deposit while approvals run.", "corp_p": "Live pizza for corporate events, team building and launches, at your offices or any venue you choose. We bring the oven and bake in front of your team.", "corp_cta": "Request a quote", "faq_p": "Everything you need to know before you book.", "mode_book": "Booking", "mode_hold": "Pre-booking", "hold_h": "Pre-book a date", "hold_p": "We hold the date you picked for 1 month, until you confirm. When it’s close to expiring, you can renew it for one more month (up to 2 months in total). You’ll receive an email with instructions.", "hold_terms": "<b>Pre-booking terms:</b> The date is held provisionally for 1 month, with no deposit. In the last 7 days before it expires you can renew it for one more month (up to 2 months in total). If you confirm within this period, the booking becomes final.", "hl_name": "Full name *", "hold_btn": "Pre-book for 1 month", "stat_fire": "Fire &amp; oven", "stat_doughs": "Signature doughs", "f_corp": "Corporate events", "f_faq": "FAQ"};
+const I18N_EN = {"mt_book": "Booking", "how_p": "From booking to the last pizza, everything is simple. You just enjoy your guests.", "how1_h": "Pick your date", "how1_p": "Choose the day, time and number of guests. The calculator tells you how many pizzas you need.", "how2_h": "Build your menu", "how2_p": "Neapolitan pizza and Pinsa Romana, with dough fermented for 96 hours. Then you get your quote by email.", "how3_h": "We bake live", "how3_p": "We bring the oven to your place and bake in front of your guests.", "how_menu": "See the menu", "story_more": "Read the full story", "story_less": "Show less", "nav_how": "How it works", "nav_menu": "Menu", "calc_h": "Pizza calculator", "calc_sub": "How many pizzas do you need? Tell us who is coming.", "calc_adults": "Adults", "calc_app": "Group appetite", "calc_app1": "Light", "calc_app2": "Normal", "calc_app3": "Hearty", "calc_kids": "Children", "calc_note": "Estimate only: ½ pizza per adult for a light appetite, ¾ for normal, 1 for hearty, and 3 slices per child (8 slices per pizza).", "nav_gallery": "Gallery", "nav_reviews": "Reviews", "gal_p": "Moments from our events, doughs and bakes. Everything you see here was baked live.", "gal_photos": "Photos", "gal_videos": "Videos", "gal_vp": "The oven comes to your venue. You enjoy the night.", "nav_story": "Story", "nav_book": "Book an event", "hero_p": "Pizza and Pinsa Romana, made with slow-fermented dough and baked live at your venue. <span class=\"hp-2\">Fire, dough and people become the heart of your event.</span>", "hero_cta": "Book a date", "hero_watch": "Tap to watch the film", "story": "<strong>It all started with a pizza that let us down.</strong><br/><br/>We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said: <strong>“I’ll try to make a better one.”</strong><br/><br/>I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning. Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how <strong>Bardeque</strong> was born.<br/><br/>Today we bring the oven to your place and bake right there, in front of your guests.<br/><br/><strong>Good dough. Real fire. Great people.</strong>", "stat_hours": "Hours of fermentation", "proof_p": "The fire and the baking happen right in front of your guests. All you have to do is enjoy the night.", "follow_p": "Want to see more of my work, our events, the live cooking and everything that happens around the fire? Scan the QR code and visit Bardeque on Instagram.", "book_p": "Pick an available date, build your menu and send your request. You’ll receive your quote at the email you provided within 5 minutes.", "step1": "Date", "step2": "Menu", "st_guests": "Guests", "st_extra": "Allergies", "st_doc": "Receipt", "st_inv": "Invoice", "h_inv": "Invoice details", "h_guests": "Guests &amp; time", "h_date2": "Date", "h_extra": "Allergies &amp; comments", "h_doc": "Receipt or invoice", "step3": "Services", "step4": "Details", "h_date": "Date &amp; time", "lg_avail": "Available", "lg_sel": "Selected", "lg_busy": "Booked", "lg_hold": "On hold", "lg_wk": "By request", "l_time": "Start time", "time_hint": "24-hour format · 00:00 – 23:30", "l_guests": "Number of guests", "ph_guests": "e.g. 30", "h_menu": "Your menu", "h_services": "Services", "live_p": "Chef on site &amp; professional equipment · included in every booking", "help_h": "Extra staff", "help_p1": "Prep &amp; service support", "help_p2": "per person", "help_rules": "<strong>Staff required by total number of Pizzas &amp; Pinsas:</strong><br>Up to 18 pieces: no extra staff · 19–35: 1 person · 36–50: 2 people · 51–80: 3 people · over 80: 4 people.", "h_details": "Your details", "l_name": "Full name / Company *", "l_phone": "Phone *", "l_venue": "Event venue (address)", "l_notes": "Comments", "l_allergy": "Any allergies or dietary restrictions? *", "a_no": "No", "a_yes": "Yes", "ph_allergy": "Please specify, e.g. gluten, lactose, nuts", "ph_notes": "Anything else we should know about your event", "sum_h": "Booking summary", "sum_sub": "Net amount (excl. VAT)", "sum_vat": "+ VAT 24%", "sum_total": "GRAND TOTAL", "submit": "Send request", "done_h": "Your request has been <em class=\"gold\">received.</em>", "wa_btn": "Send via WhatsApp", "mail_btn": "Send via email", "review_link": "Leave a review", "foot_p": "Live Pizza &amp; Pinsa Romana cooking for private and corporate events.", "m_total": "Total incl. VAT", "m_sum": "Summary ›", "vcf": "Save contact", "faq1_q": "How do I book a date?", "faq1_a": "Pick a date, build your menu and send your request in 3 steps. You receive an email with your quote within 5 minutes and accept or decline it with one click. Weekends can be booked instantly up to 5 days before. For a weekday or a closer date, send a request and we will tell you if we can make it.", "faq2_q": "How many pizzas do I need?", "faq2_a": "The calculator at the start of the booking gives you an estimate based on your guests and their appetite. Every pizza is 30 cm and cut into 8 slices.", "faq3_q": "Why are there no prices on the site?", "faq3_a": "Every event is different, so we email you a detailed quote for your own menu. Quoted prices exclude 24% VAT.", "faq4_q": "Can I hold a date before I decide?", "faq4_a": "Yes, with a pre-booking. We hold the day for 1 month with no deposit, and you can renew it for one more month, up to 2 months in total.", "faq5_q": "Can I change my order?", "faq5_a": "Yes, up to 3 days before the event. Reply to the quote email or write to info@bardeque.gr with your final order.", "faq6_q": "What about allergies?", "faq6_a": "In the booking form you tell us about any allergies or dietary restrictions among your guests, so we can take them into account before the event.", "faq7_q": "Do you issue invoices?", "faq7_a": "Yes. In the booking form you choose receipt or invoice and give us your company details.", "corp1_h": "Formal quote", "corp1_p": "A detailed quote as a PDF by email, ready for internal approval.", "corp2_h": "Invoice", "corp2_p": "Choose invoice when booking and give us your company details.", "corp3_h": "Date on hold", "corp3_p": "We hold the day for up to 2 months with no deposit while approvals run.", "corp_p": "Live pizza for corporate events, team building and launches, at your offices or any venue you choose. We bring the oven and bake in front of your team.", "corp_cta": "Request a quote", "faq_p": "Everything you need to know before you book.", "mode_book": "Booking", "mode_hold": "Pre-booking", "hold_h": "Pre-book a date", "hold_p": "We hold the date you picked for 1 month, until you confirm. When it’s close to expiring, you can renew it for one more month (up to 2 months in total). You’ll receive an email with instructions.", "hold_terms": "<b>Pre-booking terms:</b> The date is held provisionally for 1 month, with no deposit. In the last 7 days before it expires you can renew it for one more month (up to 2 months in total). If you confirm within this period, the booking becomes final.", "hl_name": "Full name *", "hold_btn": "Pre-book for 1 month", "stat_fire": "Fire &amp; oven", "stat_doughs": "Signature doughs", "f_corp": "Corporate events", "f_faq": "FAQ"};
 Object.assign(I18N_EN, {
   l_doc: "Receipt or invoice *", doc_r: "Receipt", doc_i: "Invoice",
   inv_p: "Fill in your invoice details <b>or</b> upload a photo or a file with them.",
   l_company: "Company name *", l_afm: "VAT number *", l_doy: "Tax office", l_invaddr: "Registered address",
   l_activity: "Business activity", l_invemail: "Email for the invoice",
-  l_invfile: "Or upload a photo / file with the details", inv_pick: "📎 Choose a photo or PDF (up to 10 MB)"
+  l_invfile: "Or upload a photo / file with the details", inv_pick: "Choose a photo or PDF (up to 10 MB)"
 });
 Object.assign(I18N_EN,{skip:"Skip to booking",av_hero:"Free dates",av_hint:"Tap one to start your booking.",av_l:"Free weekends",
   m_cta:"See all our moments",
   sum_note:"You pay nothing now. You’ll get your quote at the email you provided within 5 minutes."});
+Object.assign(I18N_EN,{nav_how:"The experience",hero_p:"Pizza catering and live cooking. We bring the oven to your place and bake in front of your guests.",hero_play:"Watch the film",
+  f1_h:"It starts with time",f1_p:"We make the dough four days before your event and let it rise slowly, for 96 hours.",
+  f2_h:"Made in front of you",f2_p:"We set up our bench at your place and prepare every pizza there, in front of your guests.",
+  f3_h:"Then the fire",f3_p:"Puffed at the edge, thin in the middle. Thirty centimetres, eight slices, straight from the oven.",
+  f4_h:"Wherever you are",f4_p:"The oven comes with us: to a garden, a rooftop, a villa or an office, anywhere in Attica.",
+  ml_p:"Eight Neapolitan pizzas and six Pinsa Romana. Choose as many as you like of each.",ml_all:"The full menu, with Pinsa and sweet ones",
+  st_1:"We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said:",st_q:"“I’ll try to make a better one.”",
+  st_2:"I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning.<br/><br/>Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how Bardeque was born. Today we bring the oven to your place and bake right there, in front of your guests.",
+  f_contact:"Contact",f_follow:"Follow",f_explore:"Explore"});
 Object.assign(I18N_EN,{hero_cont:"Continue your booking",corp_hold:"Hold a date",st_event:"Event",av_short:"Free",h_event:"How many of you, and when?",h_you:"Where should we send the quote?",
   nx_menu:"Continue to menu",nx_last:"Last step",bk:"Back",mx_best:"Favourites",mx_all:"Variety",mx_veg:"No meat",safe:"You pay nothing now",
   l_name:"Name / Company *",l_venue:"Event venue (area or address)",l_notes:"Comments (optional)",l_allergy:"Allergies or dietary needs? *",l_doc:"Receipt or invoice",
@@ -441,16 +455,16 @@ const T = {
       eTaken:'Η ημερομηνία μόλις έκλεισε. Διάλεξε άλλη.',eFail:'Δεν ολοκληρώθηκε η κράτηση. Δοκίμασε ξανά.',eAvail:'Δεν ήταν δυνατός ο έλεγχος διαθεσιμότητας. Δοκίμασε ξανά σε λίγο.',
       cPeople:'Γράψε πόσοι θα είστε για να συνεχίσεις.',
       holdLink:'Θέλεις χρόνο; <b>Κράτα τη μέρα για 1 μήνα</b>',holdBack:'‹ Πίσω στην κανονική κράτηση',
-      calHint:'<b>Σαββατοκύριακα</b> άμεσα · <b>καθημερινές</b> με αίτημα',calHintHold:'Η προκράτηση γίνεται για Σάββατο ή Κυριακή.',
+      calHint:'<i class="lg"></i><b>Κλείνουν άμεσα</b> · οι άλλες με αίτημα',reqTag:'με αίτημα',calHintHold:'Η προκράτηση γίνεται για Σάββατο ή Κυριακή, έως 5 μέρες πριν.',
       mixL:p=>p?`Έτοιμο μενού για ${p} ${p===1?'άτομο':'άτομα'}, με ένα πάτημα`:'Έτοιμο μενού με ένα πάτημα',mixOk:n=>`<b>${n} ${n===1?'πίτσα':'πίτσες'}</b> στο τραπέζι. Άλλαξε ό,τι θέλεις.`,
       eMany:'Συμπλήρωσε τα πεδία με το κόκκινο περίγραμμα.',
       mailQ:m=>`Μήπως εννοείς <b>${m}</b>;`,cDate:'Διάλεξε διαθέσιμη ημερομηνία για να συνεχίσεις.',cItems:'Διάλεξε τουλάχιστον μία Pizza ή Pinsa για να συνεχίσεις.',
-      code:'Κωδικός κράτησης: ',okTitle:'✅ Ευχαριστούμε! Λάβαμε το αίτημά σου',okBtn:'Εντάξει',changeNote:'✏️ Αλλαγές στην παραγγελία γίνονται έως 3 ημέρες πριν από το event: απάντησε στο email της προσφοράς με την τελική σου παραγγελία.',
-      done:(d,m)=>`Η ημερομηνία ${d} κρατήθηκε προσωρινά για σένα. Θα λάβεις την οικονομική προσφορά από το info@bardeque.gr στο email που δήλωσες (${m}) μέσα σε 5 λεπτά. Με ένα κλικ στην «Αποδοχή προσφοράς» η κράτηση ολοκληρώνεται. 📩 Αν δεν το βρεις, έλεγξε τα Ανεπιθύμητα (Spam) και πάτησε «Δεν είναι ανεπιθύμητο».`,
+      code:'Κωδικός κράτησης: ',okTitle:'✅ Ευχαριστούμε! Λάβαμε το αίτημά σου',okBtn:'Εντάξει',changeNote:'Αλλαγές στην παραγγελία γίνονται έως 3 ημέρες πριν από το event: απάντησε στο email της προσφοράς με την τελική σου παραγγελία.',
+      done:(d,m)=>`Η ημερομηνία ${d} κρατήθηκε προσωρινά για σένα. Θα λάβεις την οικονομική προσφορά από το info@bardeque.gr στο email που δήλωσες (${m}) μέσα σε 5 λεπτά. Με ένα κλικ στην «Αποδοχή προσφοράς» η κράτηση ολοκληρώνεται. Αν δεν το βρεις, έλεγξε τα Ανεπιθύμητα (Spam) και πάτησε «Δεν είναι ανεπιθύμητο».`,
       hintBook:'Κράτηση: στέλνεις το αίτημα και το επιβεβαιώνουμε μαζί σου. Προκράτηση: κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή, μέχρι να επιβεβαιώσεις.',
       hintHold:'Προκράτηση: κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή. Τις τελευταίες 7 ημέρες πριν από τη λήξη μπορείς να την ανανεώσεις για έναν ακόμη μήνα. Αν επιβεβαιώσεις μέσα σε αυτό το διάστημα, η προκράτηση γίνεται κράτηση.',
-      holdTag:'Προκρατημένη',wkNote:'<b>Καθημερινή:</b> στείλε το αίτημα και θα σε ενημερώσουμε αν μπορούμε να το καλύψουμε.',wkDone:(d,m)=>`Λάβαμε το αίτημά σου για ${d}. Οι καθημερινές δεν είναι άμεσα διαθέσιμες, γι' αυτό θα το εξετάσουμε και θα σε ενημερώσουμε με email στο ${m} αν μπορούμε να το καλύψουμε. Η ημερομηνία δεν έχει κρατηθεί μέχρι να σου επιβεβαιώσουμε. 📩 Αν δεν δεις το email, έλεγξε τα Ανεπιθύμητα (Spam).`,wkTag:'ΑΙΤΗΜΑ ΚΑΘΗΜΕΡΙΝΗΣ',wkHold:'Οι προκρατήσεις γίνονται μόνο για Σαββατοκύριακα.',hDate:'Διάλεξε πρώτα ημερομηνία στο ημερολόγιο.',hFail:'Κάτι πήγε στραβά. Δοκίμασε ξανά.',
-      holdOk:(d,id)=>`<h4>Η ημερομηνία προκρατήθηκε ✅</h4><p>Κρατάμε την ${d} για σένα για 1 μήνα. Θα λάβεις email με οδηγίες για την επιβεβαίωση και υπενθύμιση πριν από τη λήξη. Κωδικός προκράτησης: ${id}</p>`,
+      holdTag:'Προκρατημένη',soonNote:'<b>Σε λιγότερο από 5 μέρες:</b> στείλε το αίτημα και θα σε ενημερώσουμε αν προλαβαίνουμε.',soonTag:'ΑΙΤΗΜΑ ΣΕ ΛΙΓΟΤΕΡΟ ΑΠΟ 5 ΜΕΡΕΣ',soonDone:(d,m)=>`Λάβαμε το αίτημά σου για ${d}. Είναι σε λιγότερο από 5 μέρες, γι' αυτό θα το εξετάσουμε και θα σε ενημερώσουμε με email στο ${m} αν προλαβαίνουμε. Η ημερομηνία δεν έχει κρατηθεί μέχρι να σου επιβεβαιώσουμε. Αν δεν δεις το email, έλεγξε τα Ανεπιθύμητα (Spam).`,wkNote:'<b>Καθημερινή:</b> στείλε το αίτημα και θα σε ενημερώσουμε αν μπορούμε να το καλύψουμε.',wkDone:(d,m)=>`Λάβαμε το αίτημά σου για ${d}. Οι καθημερινές δεν είναι άμεσα διαθέσιμες, γι' αυτό θα το εξετάσουμε και θα σε ενημερώσουμε με email στο ${m} αν μπορούμε να το καλύψουμε. Η ημερομηνία δεν έχει κρατηθεί μέχρι να σου επιβεβαιώσουμε. Αν δεν δεις το email, έλεγξε τα Ανεπιθύμητα (Spam).`,wkTag:'ΑΙΤΗΜΑ ΚΑΘΗΜΕΡΙΝΗΣ',wkHold:'Οι προκρατήσεις γίνονται μόνο για Σαββατοκύριακα.',hDate:'Διάλεξε πρώτα ημερομηνία στο ημερολόγιο.',hFail:'Κάτι πήγε στραβά. Δοκίμασε ξανά.',
+      holdOk:(d,id)=>`<h4>Η ημερομηνία προκρατήθηκε</h4><p>Κρατάμε την ${d} για σένα για 1 μήνα. Θα λάβεις email με οδηγίες για την επιβεβαίωση και υπενθύμιση πριν από τη λήξη. Κωδικός προκράτησης: ${id}</p>`,
       linkBad:'Ο σύνδεσμος έχει λήξει ή δεν είναι έγκυρος. Επικοινώνησε μαζί μας στο info@bardeque.gr.',
       holdActive:d=>`Η προκράτησή σου για ${d} είναι ενεργή. Διάλεξε το μενού σου και ολοκλήρωσε την κράτηση.`,
       renewBtn:'Ανανέωση προκράτησης για 1 μήνα',renewOk:d=>`Η προκράτηση ανανεώθηκε και ισχύει έως ${d}.`,
@@ -461,16 +475,16 @@ const T = {
       eTaken:'That date was just booked. Please choose another.',eFail:'The booking could not be completed. Please try again.',eAvail:'We couldn’t check availability. Please try again shortly.',
       cPeople:'Tell us how many you will be to continue.',
       holdLink:'Need time? <b>Hold the day for 1 month</b>',holdBack:'‹ Back to the regular booking',
-      calHint:'<b>Weekends</b> instantly · <b>weekdays</b> by request',calHintHold:'Pre-bookings are for Saturdays or Sundays.',
+      calHint:'<i class="lg"></i><b>Instant booking</b> · other days by request',reqTag:'by request',calHintHold:'Pre-bookings are for Saturdays or Sundays, up to 5 days before.',
       mixL:p=>p?`A ready menu for ${p} ${p===1?'guest':'guests'}, in one tap`:'A ready menu in one tap',mixOk:n=>`<b>${n} ${n===1?'pizza':'pizzas'}</b> on the table. Change any of them.`,
       eMany:'Please fill in the fields outlined in red.',
       mailQ:m=>`Did you mean <b>${m}</b>?`,cDate:'Pick an available date to continue.',cItems:'Choose at least one Pizza or Pinsa to continue.',
-      code:'Booking code: ',okTitle:'✅ Thank you! We received your request',okBtn:'OK',changeNote:'✏️ Changes to your order can be made up to 3 days before the event: just reply to the quote email with your final order.',
-      done:(d,m)=>`${d} is now provisionally held for you. You’ll receive your quote from info@bardeque.gr at the email you provided (${m}) within 5 minutes. One click on “Accept offer” (Αποδοχή προσφοράς) and your booking is complete. 📩 If you can’t find it, check your Spam folder and mark it as “Not spam”.`,
+      code:'Booking code: ',okTitle:'✅ Thank you! We received your request',okBtn:'OK',changeNote:'Changes to your order can be made up to 3 days before the event: just reply to the quote email with your final order.',
+      done:(d,m)=>`${d} is now provisionally held for you. You’ll receive your quote from info@bardeque.gr at the email you provided (${m}) within 5 minutes. One click on “Accept offer” (Αποδοχή προσφοράς) and your booking is complete. If you can’t find it, check your Spam folder and mark it as “Not spam”.`,
       hintBook:'Booking: you send your request and we confirm it with you. Pre-booking: we hold the day for 1 month with no deposit, until you confirm.',
       hintHold:'Pre-booking: we hold the day for 1 month with no deposit. In the last 7 days before it expires you can renew it for one more month. If you confirm within this period, your pre-booking becomes a booking.',
-      holdTag:'On hold',wkNote:'<b>Weekday:</b> send your request and we will let you know if we can cover it.',wkDone:(d,m)=>`We received your request for ${d}. Weekdays are not instantly available, so we will review it and email you at ${m} to let you know if we can cover it. The date is not held until we confirm.`,wkTag:'WEEKDAY REQUEST',wkHold:'Pre-bookings are available for weekends only.',hDate:'Please pick a date in the calendar first.',hFail:'Something went wrong. Please try again.',
-      holdOk:(d,id)=>`<h4>Your date is on hold ✅</h4><p>We’re holding ${d} for you for 1 month. You’ll receive an email with instructions to confirm, plus a reminder before it expires. Pre-booking code: ${id}</p>`,
+      holdTag:'On hold',soonNote:'<b>Less than 5 days away:</b> send your request and we will let you know if we can make it.',soonTag:'REQUEST LESS THAN 5 DAYS AWAY',soonDone:(d,m)=>`We received your request for ${d}. It is less than 5 days away, so we will review it and email you at ${m} to let you know if we can make it. The date is not held until we confirm.`,wkNote:'<b>Weekday:</b> send your request and we will let you know if we can cover it.',wkDone:(d,m)=>`We received your request for ${d}. Weekdays are not instantly available, so we will review it and email you at ${m} to let you know if we can cover it. The date is not held until we confirm.`,wkTag:'WEEKDAY REQUEST',wkHold:'Pre-bookings are available for weekends only.',hDate:'Please pick a date in the calendar first.',hFail:'Something went wrong. Please try again.',
+      holdOk:(d,id)=>`<h4>Your date is on hold</h4><p>We’re holding ${d} for you for 1 month. You’ll receive an email with instructions to confirm, plus a reminder before it expires. Pre-booking code: ${id}</p>`,
       linkBad:'This link has expired or is not valid. Please contact us at info@bardeque.gr.',
       holdActive:d=>`Your pre-booking for ${d} is active. Choose your menu and complete your booking.`,
       renewBtn:'Renew pre-booking for 1 month',renewOk:d=>`Your pre-booking has been renewed and is valid until ${d}.`,
@@ -515,7 +529,9 @@ function applyLang(){
   document.querySelectorAll('#langBtn span').forEach(s=>s.classList.toggle('on',s.dataset.l===lang));
   if(!$('submit').disabled) $('submit').textContent = tr('submit');
   renderPicker(); summary(); renderCal(); updateDate(); calcPizza();
+  if(window.bqMenuHome) window.bqMenuHome(window.bqMenuText);
 }
+window.bqMenuText = id => { const x=ALL.find(y=>y[0]===id); return x?descOf(id,x[2]):''; };   /* για το μενού της αρχικής (assets/bq-home.js) */
 /* ---------- Pizza calculator ---------- */
 const SLICES_PER_PIZZA = 8;
 function calcPizza(){
@@ -534,8 +550,6 @@ $('langBtn').onclick = ()=>{ lang = lang==='el'?'en':'el'; try{localStorage.setI
 
 /* ---------- Static render ---------- */
 $('yr').textContent = new Date().getFullYear();
-const mqHTML = '<span><em>Bardeque</em><i>✦</i>Good <em>dough</em><i>✦</i>Real <em>fire</em><i>✦</i>Great <em>people</em><i>✦</i></span>';
-$('mq').innerHTML = mqHTML.repeat(4);
 
 const imgFrame = (src,label) => `<div class="frame" data-label="${label}"><img src="${src}" alt="${label}" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove()"></div>`;
 
@@ -626,10 +640,16 @@ let calMoved = false;
 function jumpToFree(){
   if(calMoved||selected) return;
   const d=new Date(); d.setHours(12,0,0,0);
-  for(let i=0;i<200;i++){ d.setDate(d.getDate()+1); const w=d.getDay(), k=iso(d.getFullYear(),d.getMonth(),d.getDate());
-    if((w===0||w===6)&&!blocked.has(k)&&!holds.has(k)){ cursor.setFullYear(d.getFullYear(),d.getMonth(),1); return; } }
+  for(let i=0;i<200;i++){ d.setDate(d.getDate()+1); const k=iso(d.getFullYear(),d.getMonth(),d.getDate());
+    if(!byRequest(k)&&!blocked.has(k)&&!holds.has(k)){ cursor.setFullYear(d.getFullYear(),d.getMonth(),1); return; } }
 }
 const isWkd = key => { const w=new Date(key+'T12:00').getDay(); return w>=1 && w<=5; };
+/* Τα Σαββατοκύριακα κλείνουν άμεσα έως 5 μέρες πριν (η ζύμη θέλει 96 ώρες). Πιο κοντά, και όλες οι καθημερινές, γίνονται με αίτημα:
+   η μέρα κλειδώνει μόνο όταν εγκριθεί. Όποιος επιβεβαιώνει τη δική του προκράτηση δεν περνά από αυτό τον έλεγχο. */
+const LEAD_DAYS = 5;
+const daysTo = key => { const t=new Date(), [y,m,d]=key.split('-').map(Number); return Math.round((Date.UTC(y,m-1,d)-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5); };
+const isSoon = key => !holdAuth && daysTo(key) < LEAD_DAYS;
+const byRequest = key => isWkd(key) || isSoon(key);
 function renderCal(){
   const g=$('grid'), y=cursor.getFullYear(), m=cursor.getMonth();
   g.innerHTML = tr('dow').map(x=>`<div class="dow">${x}</div>`).join('');
@@ -641,9 +661,9 @@ function renderCal(){
   for(let i=0;i<first;i++) g.insertAdjacentHTML('beforeend','<span></span>');
   for(let d=1;d<=days;d++){
     const dt=new Date(y,m,d), key=iso(y,m,d), b=document.createElement('button');
-    b.className='day'+(isWkd(key)&&!blocked.has(key)&&!holds.has(key)?' wk':'')+(blocked.has(key)?' busy':'')+(holds.has(key)?' hold':'')+(selected===key?' sel':'')+(+dt===+today?' today':'');
-    b.type='button'; b.textContent=d; b.disabled = dt<today || blocked.has(key) || holds.has(key) || (mode==='hold' && isWkd(key));
-    b.setAttribute('aria-label', new Intl.DateTimeFormat(LOC(),{weekday:'long',day:'numeric',month:'long'}).format(dt)+(blocked.has(key)?', '+tr('busy'):(holds.has(key)?', '+tr('holdTag'):'')));
+    b.className='day'+(byRequest(key)&&!blocked.has(key)&&!holds.has(key)?' wk':'')+(blocked.has(key)?' busy':'')+(holds.has(key)?' hold':'')+(selected===key?' sel':'')+(+dt===+today?' today':'');
+    b.type='button'; b.textContent=d; b.disabled = dt<today || blocked.has(key) || holds.has(key) || (mode==='hold' && byRequest(key));
+    b.setAttribute('aria-label', new Intl.DateTimeFormat(LOC(),{weekday:'long',day:'numeric',month:'long'}).format(dt)+(blocked.has(key)?', '+tr('busy'):(holds.has(key)?', '+tr('holdTag'):(byRequest(key)?', '+tr('reqTag'):''))));
     b.setAttribute('aria-pressed', selected===key?'true':'false');
     b.title = blocked.has(key)?tr('busy'):(holds.has(key)?tr('holdTag'):'');
     if(blocked.has(key)) b.dataset.tag=tr('tag');
@@ -654,9 +674,9 @@ function renderCal(){
 }
 function updateDate(){
   $('sumDate').textContent = selected ? longDate(selected) : tr('noDate');
-  const wk = !!selected && isWkd(selected) && mode!=='hold', n=$('calNote');
-  /* πρώτα τι κλείνει άμεσα · με διαλεγμένο Σαββατοκύριακο, η προκράτηση · με καθημερινή, ότι γίνεται με αίτημα */
-  n.innerHTML = mode==='hold' ? tr('calHintHold') : wk ? tr('wkNote') : (selected && !holdAuth) ? '<button type="button" class="hold-link">'+tr('holdLink')+'</button>' : tr('calHint');
+  const wk = !!selected && byRequest(selected) && mode!=='hold', n=$('calNote');
+  /* πρώτα τι κλείνει άμεσα · με διαλεγμένο Σαββατοκύριακο, η προκράτηση · με καθημερινή ή μέρα σε λιγότερο από 5 μέρες, ότι γίνεται με αίτημα */
+  n.innerHTML = mode==='hold' ? tr('calHintHold') : wk ? tr(isSoon(selected)?'soonNote':'wkNote') : (selected && !holdAuth) ? '<button type="button" class="hold-link">'+tr('holdLink')+'</button>' : tr('calHint');
   n.classList.toggle('warn',wk);
   $('holdBox').style.display = (selected && mode==='hold') ? 'block' : 'none';
   if(window.bqChanged) window.bqChanged();
@@ -664,7 +684,7 @@ function updateDate(){
 let mode = 'book';
 function setMode(m){
   mode = m;
-  if(m==='hold' && selected && isWkd(selected)) selected=null;
+  if(m==='hold' && selected && byRequest(selected)) selected=null;
   document.body.classList.toggle('mode-hold', m==='hold');
   updateDate(); renderCal();
 }
@@ -1173,7 +1193,7 @@ function buildPizza(stage,img,id,desc,dir,force,opt){
     A(Lfx.appendChild(mk('ellipse',{cx:100,cy:100,rx:f(OUT),ry:f(OUT*ry),fill:'#ff9a40','fill-opacity':.06})),['bqwarm',BAKE,tb,'ease-in-out']);
     for(let k=0;k<6;k++){const x=100+R(-40,40),y=100+R(-18,24)*ry;A(Lfx.appendChild(mk('ellipse',{cx:f(x),cy:f(y),rx:f(R(9,14)),ry:f(R(15,22)),fill:'url(#bqSteam)',class:'bq-a'})),['bqsteam',2.6,tb+BAKE*.6+k*.42,'ease-out'])}
     if(!still){setTimeout(()=>{if(tok===buildTok)stage.classList.add('oven')},tb*1000);setTimeout(()=>{if(tok===buildTok)stage.classList.remove('oven')},(tb+BAKE+.05)*1000)}
-    say(en?'🔥 Baking in the fire':'🔥 Ψήσιμο στη φωτιά',tb); t+=BAKE};
+    say(en?'Baking in the fire':'Ψήσιμο στη φωτιά',tb); t+=BAKE};
   seq.forEach(({p,i,k,ph})=>{
     if(ph>=3&&!baked) bake();
     const se0=spreadEnd; if(k) k[3](t,k[2]);
@@ -1478,8 +1498,8 @@ $('submit').onclick = async ()=>{
   const netNote=[mine&&!again.sure?'⚠️ Κόπηκε η σύνδεση του πελάτη στην πρώτη αποστολή: έλεγξε ότι η ημέρα είναι κλεισμένη με αυτόν τον κωδικό.':'',
     stale?'⚠️ Σε προηγούμενη προσπάθεια κλείδωσε και η '+fmt(stale.day)+' ('+stale.id+') χωρίς να σταλεί αίτημα: ελευθέρωσέ την.':''].filter(Boolean).join('\n');
   const t=totals();
-  const wkReq = isWkd(selected);
-  let r={ok:true};                                   /* καθημερινή: δεν κλειδώνει την ημέρα μέχρι να εγκριθεί */
+  const wkReq = byRequest(selected), soonReq = isSoon(selected);
+  let r={ok:true};                                   /* με αίτημα: δεν κλειδώνει την ημέρα μέχρι να εγκριθεί */
   if(!wkReq && !mine){ try{ r=await reserve(id); }catch(e){ kept={id,day:selected,sure:false}; offline(); return; } }
   kept=r.ok&&!wkReq?{id,day:selected,sure:true}:null;
   if(!r.ok){ if(r.conflict){ await loadAvailability(); window.bookShow(0); } $('err').textContent = r.conflict?tr('eTaken'):tr('eFail'); reset(); return; }
@@ -1500,13 +1520,13 @@ $('submit').onclick = async ()=>{
         name:$('name').value, phone:$('phone').value, email:$('email').value,
         helpers:String(t.helpers||0), menu:items, order:items, offer_lines:offerLines,
         subtotal:t.subtotal.toFixed(2), vat:t.vat.toFixed(2), total:t.total.toFixed(2), discount:t.discount.toFixed(2),
-        notes:[wkReq?('⚠️ '+tr('wkTag')+' · η ημέρα ΔΕΝ είναι κλειδωμένη μέχρι να εγκριθεί'):'',notesAll(),invNote,netNote].filter(Boolean).join('\n'), lang:lang, details:text
+        notes:[wkReq?('⚠️ '+tr(soonReq?'soonTag':'wkTag')+' · η ημέρα ΔΕΝ είναι κλειδωμένη μέχρι να εγκριθεί'):'',notesAll(),invNote,netNote].filter(Boolean).join('\n'), lang:lang, details:text
       })});
     try{ await send(); }catch(e){ await new Promise(ok=>setTimeout(ok,1500)); await send(); }
   }catch(e){ console.warn(e); offline(); return; }
 
   try{if(localStorage.getItem('bq_consent')==='yes')localStorage.setItem('bq_fn',($('name').value.trim().split(/\s+/)[0]||'').slice(0,30))}catch(e){}
-  try{sessionStorage.setItem('bq-done',JSON.stringify({msg:(wkReq?tr('wkDone'):tr('done'))(longDate(selected),$('email').value),code:tr('code')+id}))}catch(e){}
+  try{sessionStorage.setItem('bq-done',JSON.stringify({msg:(wkReq?tr(soonReq?'soonDone':'wkDone'):tr('done'))(longDate(selected),$('email').value),code:tr('code')+id}))}catch(e){}
   if(window.bqClearDraft) window.bqClearDraft();
   try{history.scrollRestoration='manual'}catch(e){}
   location.replace(location.pathname+location.search);
@@ -1537,8 +1557,8 @@ new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide',e.
 {const hc=document.querySelector('.hero-cta'),mq=matchMedia('(max-width:640px)');if(hc)new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide-hero',e.isIntersecting&&mq.matches)),{threshold:0}).observe(hc);}
 /* τα κουμπιά επικοινωνίας κρύβονται όσο φαίνεται το παιχνίδι, για να μην πατηθούν κατά λάθος */
 /* η μεγάλη φωτογραφία των «στιγμών» εναλλάσσεται με το εφέ φωτιάς (assets/firestage.js) */
-document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('mStage');if(!el||!window.BQFireStage)return;const T='gallery/thumbs/';
-  const own=['assets/moments/acropolis.webp',T+'23-margherita-sliced-top.jpg',T+'24-mortadella-burrata-top.jpg',T+'01-garden-table.jpg'].map(src=>({src})),N=Math.max(4,own.length);
+document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('mStage');if(!el||!window.BQFireStage)return;
+  const own=['assets/moments/villa.webp','assets/moments/oven.webp','assets/moments/garden.webp'].map(src=>({src})),N=Math.max(4,own.length);
   /* πρώτα οι νέες φωτογραφίες (από το Telegram, assets/photos.js) και μετά οι δικές μας, μέχρι N */
   const boot=()=>(window.BQPhotos?BQPhotos.latest(N):Promise.resolve([])).then(rows=>BQFireStage(el,{swipe:false,hold:5200,items:rows.map(r=>({src:r.thumb_url})).concat(own).slice(0,N)}));
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();boot()}},{rootMargin:'500px 0px'});io.observe(el)}else boot();});
@@ -1554,7 +1574,7 @@ document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementBy
   let cur=0, seen=0;
   /* η κάρτα ακριβώς κάτω από το μενού της σελίδας */
   window.bookTop=now=>{
-    const top=Math.max(0,Math.round(form.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle($('book')).scrollMarginTop)||80)));
+    const top=Math.max(0,Math.round(form.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle($('book')).scrollMarginTop)||80)-9));
     if(Math.abs(scrollY-top)<6) return;
     if(window.__lenis) window.__lenis.scrollTo(top,{immediate:!!now}); else scrollTo({top,behavior:now||calm?'instant':'smooth'});
   };
@@ -1614,7 +1634,6 @@ document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementBy
 
 
 /* ---------- Ο κάτοχος προκράτησης από το email ---------- */
-let holdAuth = null;
 async function loadHoldFromLink(){
   const qs = new URLSearchParams(location.search);
   const hId = qs.get('hold'), hT = qs.get('ht');
@@ -1768,62 +1787,6 @@ document.addEventListener('keydown',function(e){
 })();
 </script>
 <script>
-/* Living wood fire in the hero oven. The flames of the photo live in their own layer (FL) and are redrawn every frame
-   with upward-travelling waves, stretching tongues, flicker, glow and rising sparks. Image coordinates 1536x1024. */
-(function(){
-var c=document.getElementById('oven-fire');if(!c||!c.getContext)return;
-var x=c.getContext('2d');if(!x)return;
-x.scale(.5,.5);
-var CLIP=[[652,490],[652,460],[675,430],[709,401],[742,384],[792,364],[842,346],[892,336],[942,330],[992,328],[1042,331],[1092,341],[1140,349],[1173,360],[1207,374],[1240,394],[1273,414],[1300,432],[1317,450],[1330,475],[1339,505],[1339,514],[660,514]];
-var X0=1090,Y0=330,FW=260,FH=175,YB=165;
-var f=new Image();f.src='assets/fire-flames.webp';
-var off=document.createElement('canvas');off.width=FW;off.height=FH;var o=off.getContext('2d');
-function path(){x.beginPath();x.moveTo(CLIP[0][0],CLIP[0][1]);for(var i=1;i<CLIP.length;i++)x.lineTo(CLIP[i][0],CLIP[i][1]);x.closePath()}
-function glow(cx,cy,rx,ry,col,a){x.save();x.translate(cx,cy);x.scale(1,ry/rx);var g=x.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,'rgba('+col+','+a+')');g.addColorStop(1,'rgba('+col+',0)');x.fillStyle=g;x.fillRect(-rx,-rx,2*rx,2*rx);x.restore()}
-var S=[];for(var i=0;i<16;i++)S.push({b:Math.random()*10,p:Math.random()});
-function layer(t,L,al){
- o.clearRect(0,0,FW,FH);
- for(var sx=0;sx<FW;sx+=4){
-  var s=1+.11*Math.sin(t*(3.1+L*.7)+sx*.045+L*2.1)+.06*Math.sin(t*(7.3-L)+sx*.12)+.04*Math.sin(t*13+sx*.3+L);
-  o.drawImage(f,sx,0,4,YB,sx,YB-YB*s,4,YB*s);o.drawImage(f,sx,YB,4,FH-YB,sx,YB,4,FH-YB);
- }
- x.globalAlpha=al;
- for(var sy=0;sy<FH;sy+=2){
-  var h=Math.max(0,Math.min(1,(YB-sy)/YB)),hh=h*Math.sqrt(h);
-  var dx=(Math.sin(sy*.085-t*(6.5+L)+L*1.7)*3.4+Math.sin(sy*.21-t*(11.5-L*.8)+L)*1.5)*hh*1.5;
-  x.drawImage(off,0,sy,FW,2,X0+dx,Y0+sy,FW,2);
- }
-}
-function frame(ms){
- if(!f.complete||!f.naturalWidth)return;
- var t=ms/1000,fl=.92+.08*Math.sin(t*9.3)*Math.sin(t*4.1+1)+.05*Math.sin(t*17.7);
- x.clearRect(0,0,1536,1024);
- x.save();path();x.clip();x.globalCompositeOperation='lighter';
- layer(t,0,.62*fl);layer(t+3.7,1,.50*(2-fl));
- x.globalAlpha=1;
- glow(1215,470,170,70,'255,110,25',.13*fl);
- glow(1230,400,190,110,'255,120,40',.06*fl);
- glow(1165,465,50,30,'255,170,60',.10*(.6+.4*Math.sin(t*6.1)));
- glow(1290,470,45,28,'255,160,50',.10*(.6+.4*Math.sin(t*5.3+2)));
- glow(1235,488,70,22,'255,140,40',.12*(.7+.3*Math.sin(t*8.2+1)));
- for(var i=0;i<S.length;i++){var q=S[i],life=1.6+q.p,u=((t+q.b)%life)/life;
-  var sx=1135+q.p*185+Math.sin(t*2+q.b*3)*8*u,sy=478-u*(110+60*q.p);
-  x.globalAlpha=(1-u)*(u<.1?u*10:1)*.9;x.fillStyle='rgb(255,'+(105+60*(1-u)|0)+',25)';
-  x.beginPath();x.arc(sx,sy,.9+.7*(1-u),0,6.283);x.fill()}
- x.restore();
-}
-var run=false,last=0,vis=true;
-var nf=0,slow=matchMedia('(max-width:760px)').matches;
-function loop(ms){if(!run)return;nf++;if(!slow||nf%2===0)frame(ms);requestAnimationFrame(loop)}
-function start(){if(run||!vis||document.hidden)return;run=true;requestAnimationFrame(loop)}
-function stop(){run=false}
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){f.onload=function(){frame(0)};if(f.complete)frame(0);return}
-if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?start():stop()}).observe(c)}
-document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
-start();
-})();
-</script>
-<script>
 (function(){var c=document.getElementById('storyClip'),b=document.getElementById('storyMore');if(!c||!b)return;
 b.addEventListener('click',function(){var o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);
 b.textContent=(document.documentElement.lang==='en')?(o?'Show less':'Read the full story'):(o?'Λιγότερα':'Διάβασε όλη την ιστορία');
@@ -1834,8 +1797,9 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/photos.js?v=1" defer></script>
 <script src="assets/firestage.js?v=2" defer></script>
-<script src="assets/motion.js?v=1" defer></script>
-<script src="assets/fx2.js?v=3" defer></script>
+<script src="assets/motion.js?v=2" defer></script>
+<script src="assets/fx2.js?v=4" defer></script>
+<script src="assets/bq-home.js?v=1" defer></script>
 <script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=6"></script>
 <script>
@@ -2016,7 +1980,7 @@ function restore(){
 /* ---------- ελεύθερα Σαββατοκύριακα (από το ίδιο ημερολόγιο) ---------- */
 var availBox=$('avail'),availChips=$('availChips'),heroBox=$('heroAvail'),heroChips=$('heroChips'),loaded=false;
 function freeDays(k){
-  var out=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+4);   /* η ζύμη θέλει 96 ώρες */
+  var out=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+LEAD_DAYS);
   for(var i=0;i<180&&out.length<k;i++){
     var w=d.getDay();
     if(w===6||w===0){var key=iso(d.getFullYear(),d.getMonth(),d.getDate());if(!blocked.has(key)&&!holds.has(key))out.push(key)}

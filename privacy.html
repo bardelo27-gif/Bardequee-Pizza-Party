@@ -5,58 +5,53 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Απόρρητο &amp; Cookies | Bardeque</title>
 <meta name="robots" content="noindex"/>
-<meta name="theme-color" content="#f3ece1"/>
+<meta name="theme-color" content="#0b0a08"/>
 <link rel="canonical" href="https://bardeque.gr/privacy.html"/>
 <link rel="icon" href="favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/cormorant-garamond-latin-400-normal.woff2" crossorigin/>
-<link rel="stylesheet" href="assets/bq.css?v=8"/>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
+<link rel="stylesheet" href="assets/bq.css?v=10"/>
 <style>
 html,body{background:var(--cream)}
-.mtop{position:sticky;top:0;z-index:20;padding:max(12px,env(safe-area-inset-top)) 0 10px;background:linear-gradient(var(--cream) 70%,rgba(243,236,225,0))}
-.mtop .in{display:flex;align-items:center;gap:10px;width:min(1000px,calc(100% - 24px));margin:0 auto;height:62px;padding:0 8px;border-radius:999px;background:rgba(16,13,10,.86);box-shadow:0 14px 40px rgba(22,18,14,.18);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.mtop .logo img{width:46px;height:46px}
-.mtop .back{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:999px;color:var(--ivory);font:500 14.5px/1 var(--sans);transition:background-color .3s}
-.mtop .back:hover{background:rgba(255,255,255,.08)}
-.mtop .lng{margin-left:auto;height:42px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--ivory);font:600 13px/1 var(--sans);letter-spacing:.08em;cursor:pointer;transition:background-color .3s,border-color .3s}
-.mtop .lng:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
-.mtop .book{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;background:var(--gm-bg) 0 0/240% 100%;animation:goldShine 6s ease-in-out infinite alternate;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);color:#120f0b;font:600 14.5px/1 var(--sans);white-space:nowrap}
+.mtop{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:var(--night)}
+.mtop .in{display:flex;align-items:center;gap:24px;width:min(1240px,calc(100% - 40px));margin:0 auto;height:70px}
+.mtop .logo img{width:50px;height:50px}
+.mtop .back{color:var(--ivory);font:500 15.5px/1 var(--sans)}
+.mtop .lng{margin-left:auto;height:44px;padding:0 6px;border:0;background:none;color:var(--ivory);font:500 15px/1 var(--sans);cursor:pointer}
+.mtop .book{display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:999px;background:var(--act);color:var(--act-fg);font:600 15.5px/1 var(--sans);white-space:nowrap;transition:background-color .3s}
+.mtop .book:hover{background:var(--act-h)}
 main{width:min(760px,calc(100% - 32px));margin:0 auto;padding:clamp(26px,5vw,56px) 0 90px;color:var(--ink-2)}
-h1{font:400 clamp(46px,7.5vw,84px)/.98 var(--serif);letter-spacing:-.02em;margin:18px 0 10px;color:var(--ink)}
-h1 em{font-style:italic;color:var(--gold-ink);background-image:var(--gm-ink);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.1em .14em .22em .04em;margin:-.1em -.14em -.22em -.04em;animation:goldShine 7s ease-in-out infinite alternate}
-.upd{font-size:13px;color:var(--ink-3);letter-spacing:.04em;margin-bottom:28px}
-.card{padding:clamp(22px,4vw,40px);border-radius:28px;background:var(--paper);border:1px solid var(--line-c);box-shadow:0 30px 80px rgba(22,18,14,.1)}
-h2{font:500 clamp(25px,3.2vw,31px)/1.15 var(--serif);color:var(--ink);margin:30px 0 10px;padding-top:26px;border-top:1px solid var(--line-c)}
+h1{font:340 clamp(46px,6vw,92px)/.98 var(--serif);letter-spacing:-.018em;margin:18px 0 14px;color:var(--ink)}
+.upd{font-size:15px;color:var(--ink-3);margin-bottom:44px}
+h2{font:400 clamp(27px,3vw,36px)/1.12 var(--serif);color:var(--ink);margin:38px 0 12px;padding-top:30px;border-top:1px solid var(--line-c2)}
 .card>section>h2:first-of-type{margin-top:0;padding-top:0;border-top:0}
-p,li{font-size:15.5px;line-height:1.7;margin-bottom:10px}
+p,li{font-size:17px;line-height:1.7;margin-bottom:10px}
 ul{padding-left:20px}
 b{color:var(--ink);font-weight:600}
-main a{color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
-.reset{display:inline-flex;align-items:center;height:46px;margin-top:6px;padding:0 20px;border-radius:999px;border:1px solid var(--line-c2);background:rgba(255,255,255,.6);color:var(--ink);font:600 14px/1 var(--sans);cursor:pointer;transition:background-color .3s,color .3s}
+main a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.reset{display:inline-flex;align-items:center;height:46px;margin-top:6px;padding:0 20px;border-radius:999px;border:1px solid var(--line-c2);background:transparent;color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer;transition:background-color .3s,color .3s}
 .reset:hover{background:var(--ink);color:var(--paper)}
 [data-l="en"]{display:none}
 html[lang="en"] [data-l="el"]{display:none}
 html[lang="en"] [data-l="en"]{display:block}
-@media(max-width:560px){.mtop .back span{display:none}.mtop .book{padding:0 16px}}
-@media(max-width:380px){.mtop .book{display:none}}
+@media(max-width:560px){.mtop .in{gap:16px;height:64px}.mtop .book{height:40px;padding:0 17px;font-size:15px}}
 </style>
 </head>
 <body class="sec-cream">
 <div class="mtop"><div class="in">
 <a class="logo" href="index.html" aria-label="Bardeque"><img src="assets/logo.webp" alt="Bardeque · The Moving Pizza Co." width="96" height="96"/></a>
-<a class="back" href="index.html">← <span id="backT">Αρχική</span></a>
+<a class="back" href="index.html"><span id="backT">Αρχική</span></a>
 <button class="lng" id="lb" type="button" aria-label="English / Ελληνικά">EN</button>
 <a class="book" href="index.html#book" id="bookBtn">Κλείσε ημερομηνία</a>
 </div></div>
 <main>
-<div class="eyebrow">Privacy</div>
 <section data-l="el">
-<h1>Απόρρητο &amp; <em>Cookies.</em></h1>
+<h1>Απόρρητο &amp; Cookies.</h1>
 <p class="upd">Τελευταία ενημέρωση: Δεκέμβριος 2026</p>
 </section>
 <section data-l="en">
-<h1>Privacy &amp; <em>Cookies.</em></h1>
+<h1>Privacy &amp; Cookies.</h1>
 <p class="upd">Last updated: December 2026</p>
 </section>
 <div class="card">

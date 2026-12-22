@@ -1,0 +1,57 @@
+/* Bardeque · σελίδα «Μενού»: κατάλογος εστιατορίου με αληθινές φωτογραφίες */
+.mpage{padding:calc(var(--hdr) + clamp(56px,7vw,112px)) 0 clamp(92px,10vw,160px)}
+.mp-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px 60px;align-items:end;margin-bottom:clamp(34px,4vw,60px)}
+.mp-head .lead{justify-self:end;max-width:38ch}
+.mp-tabs{display:flex;gap:clamp(22px,3vw,44px);margin-bottom:clamp(26px,3vw,44px);overflow-x:auto;scrollbar-width:none}
+.mp-tabs::-webkit-scrollbar{display:none}
+.mp-tabs button{flex:none;padding:10px 0;border:0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;color:var(--ink-3);font:500 17px/1.3 var(--sans);white-space:nowrap;cursor:pointer;transition:color .3s,background-size .45s var(--ease)}
+.mp-tabs button:hover{color:var(--ink)}
+.mp-tabs button.on{color:var(--ink);background-size:100% 1.5px}
+.sheet{display:none}
+.sheet.on{display:block}
+.mpage .ml-list{min-height:calc(min(38vw,470px) * 1.3)}
+.mpage .ml-list li{padding:15px 0}
+.mpage .ml-list h3,.mp-two h3{font-weight:360}
+.tag{display:block;margin-top:3px;font-style:normal;color:var(--ink);font-weight:500}
+.mp-note{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:26px;color:var(--ink-3);font-size:15.5px}
+.mpage #s-pizza .mp-note{padding-left:calc(min(38%,470px) + clamp(40px,6vw,96px))}
+.mp-note .lnk{font-size:15.5px;color:var(--ink)}
+.mp-in{margin-bottom:clamp(26px,3vw,44px)}
+.mp-two{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,6vw,96px)}
+.mp-two li{padding:26px 0 28px;border-top:1px solid var(--line-2)}
+.mp-two h3{font-family:var(--serif);font-size:clamp(34px,3.7vw,60px);line-height:1;letter-spacing:-.014em;margin-bottom:10px}
+.mp-two p{color:var(--ink-3);font-size:16px;line-height:1.5;text-wrap:balance}
+.mp-more.mp-two{display:none}
+.nsw{display:inline-flex;gap:4px;margin-bottom:22px;padding:4px;border-radius:999px;background:var(--cream-2)}
+.nsw button{height:42px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .3s,color .3s}
+.nsw button.on{background:var(--ink);color:var(--paper)}
+.nt{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;text-align:right}
+.nt caption{padding:0 0 12px;color:var(--ink-3);font-size:15px;text-align:left}
+.nt th,.nt td{padding:15px 0 15px 14px;border-top:1px solid var(--line-2);font-weight:400;white-space:nowrap}
+.nt thead th{padding:8px 0 10px 14px;border:0;color:var(--ink-3);font-size:14.5px;font-weight:500}
+.nt tbody tr:last-child>*{border-bottom:1px solid var(--line-2)}
+.nt th:first-child{padding-left:0;text-align:left}
+.nt tbody th{font:380 27px/1.1 var(--serif);color:var(--ink)}
+.nt td:nth-child(2){font-weight:600}
+.nt .sub{color:var(--ink-3)}
+.nnote{margin-top:20px;max-width:74ch;font-size:14.5px;line-height:1.6;color:var(--ink-3)}
+.mp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:clamp(56px,6vw,96px);padding-top:34px;border-top:1px solid var(--line-2);color:var(--ink-3);font-size:15.5px}
+@media(max-width:900px){
+  .mp-head{grid-template-columns:1fr}.mp-head .lead{justify-self:start}
+  .mpage .ml-list li{padding:0}
+  /* όσες δεν έχουν δική τους φωτογραφία γράφονται κάτω από τις φωτογραφίες, σαν γραμμές καταλόγου */
+  .mpage .ml-list li[data-nopic]{display:none}
+  .mp-more.mp-two{display:grid;margin-top:30px}
+  .mpage #s-pizza .mp-note{padding-left:0}
+  .mp-two{grid-template-columns:1fr}.mp-two li{padding:20px 0 22px}.mp-two h3{font-size:36px;margin-bottom:6px}
+  .mp-cta .btn{width:100%}
+}
+/* κινητό: κάθε πίτσα μία μικρή καρτέλα με τις τιμές της σε δύο στήλες, χωρίς οριζόντιο σύρσιμο */
+@media(max-width:760px){
+  .nt,.nt tbody{display:block}.nt thead{display:none}.nt caption{display:block}
+  .nt tr{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;padding:18px 0 20px;border-top:1px solid var(--line-2)}
+  .nt tbody th{grid-column:1/-1;padding:0 0 10px;border:0!important;font-size:34px}
+  .nt td{display:flex;justify-content:space-between;padding:7px 0;border:0!important;font-size:15.5px}
+  .nt td:before{content:attr(data-l);color:var(--ink-3);font-weight:400}
+  .nt td:nth-child(2){grid-column:1/-1;font-size:20px}
+}
