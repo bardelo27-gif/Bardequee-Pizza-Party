@@ -18,8 +18,7 @@
   /* ---------- Lenis smooth scroll (index only, desktop wheel; touch stays native) ---------- */
   var lenis = null;
   if (isIndex && window.Lenis) {
-    var navIn = $('.nav-in'), hdrOff = navIn ? Math.round(navIn.getBoundingClientRect().height + 20) : 90;
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -hdrOff } });
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: true });
     window.__lenis = lenis;              /* the hero video lightbox pauses scrolling while it is open */
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });

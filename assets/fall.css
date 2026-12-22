@@ -28,3 +28,26 @@
 @media(max-height:480px){.hero-fall{min-height:330px}.hero-fall .hero-cta{padding-top:10px;padding-bottom:8px}.hero-fall .hero-book,.hero-fall .hp-ring{min-height:44px;height:44px}.hero-fall .hp-ring{width:44px}.hero-fall .hero-avail{height:48px}.hero-fall h1.hf-name{margin-bottom:8px}.hf-logo{width:auto;max-width:none;height:clamp(50px,15.5vh,68px);margin:0 0 -4px}.hero-fall .hero-in>p{display:none}}
 /* η ταινία πιο κάτω: μόνο η μικρή φράση κάθε σκηνής, χωρίς τίτλους */
 .film-ch p{font-size:clamp(18px,1.4vw,21px);color:var(--ivory)}
+
+/* ===== λίστα με link: στην πρώτη οθόνη δεν υπάρχει μπάρα, μόνο η γλώσσα. Η μπάρα εμφανίζεται μόλις κυλήσεις.
+   Σε κινητό στο πλάι δεν χωράει, οπότε εκεί μένει η γνωστή μπάρα ===== */
+.hf-links{display:none}
+.nav-list .logo,.nav-list .links,.nav-list .mtabs{transition:opacity .3s linear,visibility .3s linear}
+@media(min-height:481px){
+.nav-list:not(.solid){pointer-events:none}
+.nav-list:not(.solid) .logo,.nav-list:not(.solid) .links,.nav-list:not(.solid) .mtabs{opacity:0;visibility:hidden}
+.nav-list:not(.solid) .nav-tools{pointer-events:auto}
+.nav-list:not(.solid):before{opacity:0}
+.hero-list .hero-in{padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,4.4vh,44px))}
+.hero-list .hero-cta{margin-top:clamp(18px,3vh,30px)}
+.hf-links{display:flex;flex-direction:column;align-items:flex-start;margin-top:clamp(18px,4vh,44px)}
+.hf-links a{display:inline-flex;align-items:center;height:clamp(27px,4.3vh,39px);color:var(--ivory);font:500 clamp(17px,2.35vh,22px)/1 var(--sans);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.hf-links a:hover,.hf-links a:focus-visible{background-size:100% 1px}
+}
+@media(min-height:481px) and (max-width:760px){
+.hero-list h1.hf-name{padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+.hf-links{position:relative;z-index:2;order:1;display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:38px;margin:14px 16px 0}
+.hf-links a{height:34px;font-size:17px}
+.hero-list .hero-cta{order:2;margin-top:auto}.hero-list .hero-avail{order:3}
+}
+@media(min-height:481px) and (max-width:760px) and (max-height:700px){.hf-links{margin-top:9px}.hf-links a{height:30px;font-size:16px}}

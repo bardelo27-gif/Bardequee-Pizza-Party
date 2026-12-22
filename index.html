@@ -34,7 +34,7 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
 <link rel="stylesheet" href="assets/bq.css?v=10"/>
 <link rel="stylesheet" href="assets/home.css?v=16"/>
-<link rel="stylesheet" href="assets/fall.css?v=6"/>
+<link rel="stylesheet" href="assets/fall.css?v=7"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -50,7 +50,7 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 <a class="skip" href="#book" data-i18n="skip">Μετάβαση στην κράτηση</a>
 
 <!-- ΜΕΝΟΥ -->
-<header class="nav" id="nav">
+<header class="nav nav-list" id="nav">
 <div class="nav-in">
 <a aria-label="Bardeque" class="logo" href="#top"><img alt="Bardeque · The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/></a>
 <nav class="links" id="links">
@@ -74,7 +74,7 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 </header>
 
 <!-- HERO -->
-<section class="hero hero-fall sec-dark" id="top">
+<section class="hero hero-fall hero-list sec-dark" id="top">
 <div class="hero-bg" aria-hidden="true"><div class="hero-cam"><div class="hf-sky"></div></div><div class="hero-dark"></div><div class="hero-black"></div></div>
 <!-- τα γράμματα της φράσης «Pizza is Passione» πέφτουν και στοιβάζονται εδώ (assets/bq-fall.js)· δεν είναι βίντεο, οπότε παίζει και σε εξοικονόμηση ενέργειας -->
 <canvas id="fall" aria-hidden="true"></canvas>
@@ -85,6 +85,14 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 <a class="btn solid hero-book" href="#book"><span data-i18n="hero_cta">Κλείσε ημερομηνία</span></a>
 <button class="hero-play" type="button" id="heroPlay" aria-label="Δες το βίντεο / Watch the film" aria-haspopup="dialog" aria-controls="heroVideo"><span class="hp-ring"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></span><span class="hp-t" data-i18n="hero_play">Δες το βίντεο</span></button>
 </div>
+<nav class="hf-links" aria-label="Σελίδες">
+<a href="#how" data-i18n="nav_how">Η εμπειρία</a>
+<a href="#story" data-i18n="nav_story">Ιστορία</a>
+<a href="gallery.html" data-i18n="nav_gallery">Gallery</a>
+<a href="menu.html" target="_blank" rel="noopener" data-i18n="nav_menu">Μενού</a>
+<a href="pizza-game.html">The Pizza Game</a>
+<a href="#book" data-i18n="nav_book">Κράτηση</a>
+</nav>
 </div>
 <div class="hero-avail" id="heroAvail" hidden><p class="ha-h"><span class="ha-l" data-i18n="av_hero">Ελεύθερες ημερομηνίες</span><span class="ha-s" data-i18n="av_short">Ελεύθερα</span></p><div class="chips" id="heroChips"></div></div>
 </section>
@@ -1803,11 +1811,11 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/photos.js?v=1" defer></script>
 <script src="assets/firestage.js?v=2" defer></script>
 <script src="assets/motion.js?v=2" defer></script>
-<script src="assets/fx2.js?v=5" defer></script>
+<script src="assets/fx2.js?v=6" defer></script>
 <script src="assets/bq-video.js?v=1" defer></script>
 <script src="assets/bq-home.js?v=4" defer></script>
 <script src="assets/vendor/matter.min.js" defer></script>
-<script src="assets/bq-fall.js?v=3" defer></script>
+<script src="assets/bq-fall.js?v=4" defer></script>
 <script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=6"></script>
 <script>

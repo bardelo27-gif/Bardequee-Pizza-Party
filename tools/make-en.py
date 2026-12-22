@@ -48,7 +48,7 @@ for el in keep:
         for a in ('alt', 'aria-label'):
             v = x.get(a)
             if v and re.search('[α-ωά-ώ]', v):
-                x[a] = next((e + (v[len(g):] if g == 'Πίτσα ' else '') for g, e in ALT.items() if v.startswith(g)), {'Γρήγορη πλοήγηση': 'Quick links', 'Επικοινωνία': 'Contact', 'Στιγμές από τα events της Bardeque': 'Moments from Bardeque events', 'Ζύμη και σάλτσα, live': 'Dough and sauce, live'}.get(v, 'Bardeque'))
+                x[a] = next((e + (v[len(g):] if g == 'Πίτσα ' else '') for g, e in ALT.items() if v.startswith(g)), {'Γρήγορη πλοήγηση': 'Quick links', 'Σελίδες': 'Pages', 'Επικοινωνία': 'Contact', 'Στιγμές από τα events της Bardeque': 'Moments from Bardeque events', 'Ζύμη και σάλτσα, live': 'Dough and sauce, live'}.get(v, 'Bardeque'))
     for a in el.select('a[href]'):
         u = a['href']
         if u == '#book': a['href'] = BOOK
