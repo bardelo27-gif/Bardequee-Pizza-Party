@@ -35,7 +35,7 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 <link rel="stylesheet" href="assets/bq.css?v=10"/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fall/bq-retro.woff2" crossorigin/>
 <link rel="stylesheet" href="assets/home.css?v=16"/>
-<link rel="stylesheet" href="assets/fall.css?v=1"/>
+<link rel="stylesheet" href="assets/fall.css?v=2"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -1552,7 +1552,7 @@ $('submit').onclick = async ()=>{
 
 /* ---------- WhatsApp float: hide over booking summary ---------- */
 new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide',e.isIntersecting)),{threshold:.05}).observe($('book'));
-{const hc=document.querySelector('.hero-cta'),mq=matchMedia('(max-width:640px)');if(hc)new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide-hero',e.isIntersecting&&mq.matches)),{threshold:0}).observe(hc);}
+{const hc=document.querySelector('.hero-cta'),mq=matchMedia('(max-width:760px)');let on=false;const set=()=>$('fDock').classList.toggle('hide-hero',on&&mq.matches);if(hc)new IntersectionObserver(es=>es.forEach(e=>{on=e.isIntersecting;set()}),{threshold:0}).observe(hc);mq.addEventListener&&mq.addEventListener('change',set);}      /* και όταν γυρίζει το κινητό */
 /* τα κουμπιά επικοινωνίας κρύβονται όσο φαίνεται το παιχνίδι, για να μην πατηθούν κατά λάθος */
 /* η μεγάλη φωτογραφία των «στιγμών» εναλλάσσεται με το εφέ φωτιάς (assets/firestage.js) */
 document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('mStage');if(!el||!window.BQFireStage)return;
@@ -1808,7 +1808,7 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/bq-video.js?v=1" defer></script>
 <script src="assets/bq-home.js?v=4" defer></script>
 <script src="assets/vendor/matter.min.js" defer></script>
-<script src="assets/bq-fall.js?v=1" defer></script>
+<script src="assets/bq-fall.js?v=2" defer></script>
 <script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=6"></script>
 <script>

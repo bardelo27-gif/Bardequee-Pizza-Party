@@ -14,18 +14,21 @@
   var seed = 7; function rnd() { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
   function mix(a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; }
   /* χρώματα γραμμάτων: όπως πέφτουν, και μετά όσο «ψήνονται», από πάνω προς τα κάτω */
-  var RAW = [255, 247, 234], WARM = [255, 240, 214], GOLD = [255, 226, 172], CRUST = [255, 210, 138], SHADE = 'rgba(70,6,2,.34)';
+  var RAW = [244, 239, 230], WARM = [248, 230, 188], GOLD = [233, 199, 122], CRUST = [209, 160, 78], SHADE = 'rgba(0,0,0,.5)';
 
   /* ---- μεγέθη: το πάτωμα είναι η γραμμή πάνω από τις ημερομηνίες (στο κινητό, πάνω από το κουμπί) ---- */
+  /* θέση μέσα στην πρώτη οθόνη χωρίς τις κινήσεις του ανοίγματος: η λωρίδα και τα λόγια ανεβαίνουν λίγο στην αρχή, και το πάτωμα έβγαινε πιο χαμηλά */
+  function topOf(e) { var y = 0; while (e && e !== hero) { y += e.offsetTop; e = e.offsetParent; } return y; }
+  function botOf(e) { return topOf(e) + e.offsetHeight; }
   function measure() {
-    var r = hero.getBoundingClientRect(), phone = r.width <= 760, base = (phone && D.querySelector('.hero-fall .hero-cta')) || D.querySelector('.hero-avail'), b = base.getBoundingClientRect();
-    w = r.width; h = r.height; floor = Math.round(b.top - r.top); dpr = Math.min(2, W.devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    var low = h < 480, tall = !phone && h > w, tx = D.querySelector('.hero-fall .hero-in' + (phone ? ' > p' : '')); if (!tx.offsetHeight) tx = D.querySelector('.hero-fall h1'); tx = tx.getBoundingClientRect(); var room = floor - (phone || tall ? tx.bottom - r.top : 70);
-    text = phone ? { x0: -200, x1: w + 200, y1: tx.bottom - r.top + 10 } : { x0: -200, x1: words() - r.left + 26, y1: D.querySelector('.hero-fall .hero-cta').getBoundingClientRect().bottom - r.top + 12 };
+    var r = hero.getBoundingClientRect(), phone = r.width <= 760, cta = D.querySelector('.hero-fall .hero-cta');
+    w = r.width; h = r.height; floor = topOf(phone && cta ? cta : D.querySelector('.hero-avail')); dpr = Math.min(2, W.devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    var flat = h < 480, tall = !phone && h > w, tx = D.querySelector('.hero-fall .hero-in' + (phone ? ' > p' : '')); if (!tx.offsetHeight) tx = D.querySelector('.hero-fall h1'); var yt = botOf(tx), room = floor - (phone || tall ? yt : 70);
+    text = phone ? { x0: -200, x1: w + 200, y1: yt + 10 } : { x0: -200, x1: words() - r.left + 26, y1: botOf(cta) + 12 };
     wideU = Math.max.apply(null, Q.R.map(function (a) { var z = L[a[a.length - 1]]; return z.x + z.w - L[a[0]].x; }));      /* η πιο μεγάλη λέξη, σε μονάδες */
     x0 = phone ? 8 : tall ? 24 : Math.max(w * .36, Math.min(text.x1 - 30, w * .46)); var fit = (w - x0 - (phone ? 8 : 26)) / wideU * 100;
     /* ύψος γραμμάτων: κινητό, κινητό στο πλάι, τάμπλετ όρθιο, υπολογιστής */
-    LH = low ? Math.max(48, Math.min(w * .14, room * .62)) : phone ? Math.max(84, Math.min(fit * 1.46, w * .305, room * .46)) : tall ? Math.max(120, Math.min(fit * 1.3, w * .235, room * .34)) : Math.max(130, Math.min(fit * 1.45, w * .178, (floor - 70) * .36, 420));
+    LH = flat ? Math.max(48, Math.min(w * .14, room * (phone ? .62 : .37))) : phone ? Math.max(84, Math.min(fit * 1.46, w * .305, room * .46)) : tall ? Math.max(120, Math.min(fit * 1.3, w * .235, room * .34)) : Math.max(130, Math.min(fit * 1.45, w * .178, (floor - 70) * .36, 420));
     S = LH / 100;
   }
   function words() { var m = 0; ['p', '.hero-cta'].forEach(function (q) { var e = D.querySelector('.hero-fall ' + q); if (!e) return; var a = D.createRange(); a.selectNodeContents(e); m = Math.max(m, a.getBoundingClientRect().right); }); return m; }
@@ -132,5 +135,5 @@
   new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) wake(); }).observe(hero); D.addEventListener('visibilitychange', function () { if (!D.hidden) wake(); });
   var on = false; function go() { if (on) return; on = true; start(); } if (D.fonts && D.fonts.ready) { D.fonts.ready.then(go); setTimeout(go, 1600); } else go();      /* περιμένει τα γράμματα του κειμένου, για να ξέρει πού τελειώνει */
   W.addEventListener('pageshow', function (e) { if (e.persisted) wake(); });
-  W.BQFall = { again: start, _s: function () { return { items: items.map(function (b) { return [Math.round(b.position.x), Math.round(b.position.y), +b.angle.toFixed(2), b.isSleeping, +b._k]; }), floor: floor, LH: LH, w: w, h: h, clock: clock, q: queue.length }; } };
+  W.BQFall = { again: start, _s: function () { return { items: items.map(function (b) { return [Math.round(b.position.x), Math.round(b.position.y), +b.angle.toFixed(2), b.isSleeping, +b._k]; }), floor: floor, low: Math.round(Math.max.apply(null, items.map(function (b) { return b.bounds.max.y; }))), LH: LH, w: w, h: h, clock: clock, q: queue.length }; } };
 })();

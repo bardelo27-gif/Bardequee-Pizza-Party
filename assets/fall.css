@@ -1,9 +1,9 @@
-/* Bardeque · πρώτη οθόνη: πάνω το όνομα, από κάτω πέφτουν τα γράμματα της φράσης (assets/bq-fall.js). Φόντο ντομάτα. */
+/* Bardeque · πρώτη οθόνη: πάνω το όνομα, από κάτω πέφτουν τα γράμματα της φράσης (assets/bq-fall.js). Φόντο μαύρο με κίτρινη λάμψη. */
 @font-face{font-family:'BQ Retro';src:url(fall/bq-retro.woff2) format('woff2');font-display:block}      /* Caprasimo, μόνο τα γράμματα B a r d e q u · SIL Open Font License */
-.hero-fall{justify-content:flex-start;background:#3d0805}
+.hero-fall{justify-content:flex-start;background:#0b0a08}
 .hero-fall .hero-bg:after{display:none}
-.hf-sky{position:absolute;inset:0;background:linear-gradient(180deg,#3d0805 0%,#6a0f09 16%,#9c1a10 36%,#c92d1b 56%,#e2472a 72%,#d23a20 84%,#8d1b0f 96%,#74140b 100%)}
-.hf-glow{position:absolute;left:50%;top:58%;width:120%;height:70%;margin:-35% 0 0 -60%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,150,80,.42),rgba(255,110,60,.15) 45%,rgba(255,110,60,0) 72%);animation:hfGlow 9s ease-in-out infinite}
+.hf-sky{position:absolute;inset:0;background:linear-gradient(180deg,#0b0a08 0%,#0e0c09 45%,#1a130c 78%,#120d09 100%)}
+.hf-glow{position:absolute;left:50%;top:58%;width:120%;height:70%;margin:-35% 0 0 -60%;background:radial-gradient(50% 50% at 50% 50%,rgba(227,176,92,.26),rgba(201,140,60,.10) 45%,rgba(201,140,60,0) 72%);animation:hfGlow 9s ease-in-out infinite}
 @keyframes hfGlow{0%,100%{transform:translate3d(-12%,0,0) scale(1);opacity:.75}50%{transform:translate3d(14%,-3%,0) scale(1.12);opacity:1}}
 #fall{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #fall.over{cursor:grab}#fall.hold{cursor:grabbing}
@@ -13,13 +13,13 @@
 .hero-fall h1.hf-name{display:flex;justify-content:space-between;font-family:'BQ Retro',var(--serif);font-weight:400;font-size:clamp(72px,min(9.4vw,17vh),168px);line-height:.92;letter-spacing:0;margin:0 0 clamp(18px,3.4vh,34px)}
 .hero-fall p{max-width:25em}
 .hero-fall .hero-avail{margin-top:auto;border-top:0;background:none}
-.hero-fall .hero-avail:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:#0b0a08;border-top:1px solid rgba(255,190,110,.5);box-shadow:0 -10px 34px rgba(70,6,2,.35)}
+.hero-fall .hero-avail:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:#0b0a08;border-top:1px solid rgba(227,176,92,.55);box-shadow:0 -10px 34px rgba(255,150,70,.18)}
 @media(max-width:760px){
   .hero-fall .hero-in{display:contents}
   .hero-fall h1.hf-name,.hero-fall .hero-in>p{position:relative;z-index:2;margin-left:16px;margin-right:16px;pointer-events:none}
   .hero-fall h1.hf-name{padding-top:calc(var(--hdr) + 12px);font-size:clamp(44px,14.2vw,96px);margin-bottom:12px}
   .hero-fall .hero-in>p{font-size:16px}
-  .hero-fall .hero-cta{position:relative;z-index:2;margin:auto 0 0;padding:16px 16px 14px;background:#0b0a08;border-top:1px solid rgba(255,190,110,.5);box-shadow:0 -10px 34px rgba(70,6,2,.35)}
+  .hero-fall .hero-cta{position:relative;z-index:2;margin:auto 0 0;padding:16px 16px 14px;background:#0b0a08;border-top:1px solid rgba(227,176,92,.55);box-shadow:0 -10px 34px rgba(255,150,70,.18)}
   .hero-fall .hero-avail{margin-top:0}
   .hero-fall .hero-avail:before{border-top:0;box-shadow:none}
 }
