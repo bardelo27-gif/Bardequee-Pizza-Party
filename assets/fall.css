@@ -8,6 +8,8 @@
 #fall.over{cursor:grab}#fall.hold{cursor:grabbing}
 .hero-fall .hero-in{padding:calc(var(--hdr) + clamp(16px,3.4vh,36px)) 0 0;pointer-events:none}
 .hero-fall .hero-in a,.hero-fall .hero-in button{pointer-events:auto}
+/* η σκιά πίσω από το μενού σταματά πριν από το όνομα, για να μη γκριζάρουν οι κορυφές του */
+.nav:before{height:100%;background:linear-gradient(rgba(11,10,8,.88),rgba(11,10,8,.6) 62%,rgba(11,10,8,0))}
 /* το όνομα, με τα γράμματα του λογότυπου */
 .hero-fall h1.hf-name{line-height:0;margin:0 0 clamp(18px,3.4vh,34px)}
 .hf-logo{display:block;fill:currentColor;height:calc(clamp(96px,min(9.6vw,16.6vh),168px) * 1.28);margin:-4px 0 calc(clamp(96px,min(9.6vw,16.6vh),168px) * -.13)}
