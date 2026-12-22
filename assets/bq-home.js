@@ -20,7 +20,7 @@ D.addEventListener('touchend', function () { var l = again; again = []; l.forEac
   var v = $('heroFire'); if (!v || calm || poor) return;
   var seen = true;
   function sync() { v._want = seen && !D.hidden; if (!v.src) return; if (v._want) play(v); else v.pause(); }
-  function load() { v.classList.remove('on'); reveal(v, 'on'); v.src = phone.matches ? 'assets/hero-fire-m.mp4?v=1' : 'assets/hero-fire.mp4?v=1'; sync(); }
+  function load() { v.classList.remove('on'); reveal(v, 'on'); v.src = phone.matches ? 'assets/hero-fire-m.mp4?v=2' : 'assets/hero-fire.mp4?v=2'; sync(); }
   after(function () { setTimeout(load, 60); });
   if (phone.addEventListener) phone.addEventListener('change', load);
   if ('IntersectionObserver' in W) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }).observe(v);

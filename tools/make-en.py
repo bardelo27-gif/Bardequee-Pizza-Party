@@ -40,7 +40,7 @@ h = keep[6].select_one('#corpHold'); h.decompose() if h else None
 f = keep[8]; m = f.select_one('#fMail'); m.string = 'info@bardeque.gr'; m['href'] = 'mailto:info@bardeque.gr'
 w = f.select_one('#fWa'); w.string = 'WhatsApp · +30 697 229 5910'; w['href'] = 'https://wa.me/306972295910'; keep[9].select_one('#waFloat')['href'] = 'https://wa.me/306972295910'
 for x in keep[9].select('[data-tip-en]'): x['data-tip'] = x['data-tip-en']
-ALT = {'Ο φούρνος': 'The Bardeque oven with a live fire and two Neapolitan pizzas, on the table of an event', 'Η πρώτη': 'The very first pizza I ever baked', 'Ο σεφ της Bardeque ψ': 'The Bardeque chef baking on a villa terrace',
+ALT = {'Ο φούρνος': 'The Bardeque oven with a live fire, set up at a garden event', 'Η πρώτη': 'The very first pizza I ever baked', 'Ο σεφ της Bardeque ψ': 'The Bardeque chef baking on a villa terrace',
        'Ο σεφ της Bardeque μ': 'The Bardeque chef holding a pizza on a rooftop, with the Acropolis behind', 'Πίτσες της': 'Bardeque pizzas on a garden table', 'Πίτσα Pistachio': 'Pistachio pizza in front of the oven', 'Πίτσα πάνω': 'Pizza on the peel, ready for the oven', 'Πίτσα ': 'Neapolitan pizza '}
 for el in keep:
     for x in [el] + el.select('[alt],[aria-label]'):
