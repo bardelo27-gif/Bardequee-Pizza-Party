@@ -35,7 +35,7 @@
 if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
 <link rel="stylesheet" href="assets/bq.css?v=9"/>
-<link rel="stylesheet" href="assets/home.css?v=10"/>
+<link rel="stylesheet" href="assets/home.css?v=11"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -274,7 +274,7 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 <!-- ΙΣΤΟΡΙΑ -->
 <section class="pad story-sec sec-cream" id="story">
 <div class="wrap story">
-<div class="story-img"><div class="frame" data-label="first pizza"><picture><source type="image/avif" srcset="assets/story-apron-800.avif 800w, assets/story-apron-1400.avif 1400w" sizes="(max-width:900px) 100vw, 46vw"/><img alt="Η πρώτη πίτσα που έβγαλα ποτέ" loading="lazy" decoding="async" width="960" height="960" onerror="this.closest('.frame').classList.add('fallback');this.remove()" src="assets/story-apron.webp"/></picture></div></div>
+<div class="story-img"><div class="frame" data-label="first pizza"><picture><source type="image/avif" srcset="assets/story-apron-800.avif 800w, assets/story-apron-1400.avif 1400w" sizes="(max-width:900px) 100vw, 46vw"/><img alt="Η πρώτη πίτσα που έβγαλα ποτέ" loading="lazy" decoding="async" width="960" height="960" onerror="this.closest('.frame').classList.add('fallback');this.remove()" src="assets/story-apron.webp"/></picture><img class="story-logo" src="assets/logo-ivory.webp" alt="" loading="lazy" decoding="async" width="480" height="480"/></div></div>
 <div class="story-txt">
 <h2 class="h2" data-rb="heading">We cook the way we like to eat.</h2>
 <p class="lead" data-i18n="st_1">Ήμασταν διακοπές με την παρέα στην Καλαμάτα. Εκείνο το βράδυ η πίτσα δεν ήταν αυτό που περιμέναμε, και κάπου ανάμεσα στα γέλια είπα:</p>
