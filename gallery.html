@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/cormorant-garamond-latin-400-normal.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/inter-latin-400-normal.woff2" crossorigin/>
+<link rel="preconnect" href="https://cuagotbmdxmuxnwnoybu.supabase.co" crossorigin/>
 <link rel="stylesheet" href="assets/react-bits.css?v=1796590588"/>
 <script>/* πρώτη επίσκεψη από το εξωτερικό: ξεκινά στα αγγλικά· όποιος διαλέξει γλώσσα, την κρατά */
 (function(){try{if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
@@ -127,6 +128,7 @@ document.getElementById('burger').onclick=()=>document.getElementById('links').c
 document.getElementById('yr').textContent=new Date().getFullYear();
 applyLang();
 </script>
+<script src="assets/photos.js?v=1"></script>
 <script>
 (function(){
   const tabs=document.querySelectorAll('.gal-tabs button');
@@ -137,7 +139,7 @@ applyLang();
     document.querySelectorAll('.gal-pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
     if(b.dataset.pane==='gv'){vids.forEach(v=>vio.observe(v))}else{vids.forEach(v=>{vio.unobserve(v);v.pause()})}});
   {const v=document.querySelector('.gbanner video'); if(v) new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'}).observe(v.parentNode);}
-  const figs=[...document.querySelectorAll('#pgrid figure:not(.vid)')];
+  let figs=[...document.querySelectorAll('#pgrid figure:not(.vid)')];const MAX=figs.length;
   const lb=document.getElementById('lbx'),im=lb.querySelector('img'),ct=lb.querySelector('.ct');let i=0;
   const show=n=>{i=(n+figs.length)%figs.length;const s=figs[i].querySelector('img');im.src=s.dataset.full;im.alt=s.alt;ct.textContent=(i+1)+' / '+figs.length};
   const close=()=>{if(!lb.classList.contains('on'))return;lb.classList.remove('on');document.body.style.overflow='';if(stage){stage.hold(false);stage.go(i)}};
@@ -148,13 +150,20 @@ applyLang();
   const paint=n=>{const f=figs[n],en=document.documentElement.lang==='en';swap(num,String(n+1).padStart(2,'0'));swap(cap,(en&&f.dataset.capEn)||f.dataset.cap||'');
     figs.forEach((x,k)=>x.classList.toggle('on',k===n));
     if(rail.scrollWidth>rail.clientWidth+4)rail.scrollTo({left:f.offsetLeft-rail.clientWidth/2+f.offsetWidth/2,behavior:'smooth'})};
+  /* νέες φωτογραφίες (από το Telegram, assets/photos.js): μπαίνουν πρώτες και βγαίνουν οι πιο παλιές, ο αριθμός μένει ίδιος */
+  const addNew=rows=>{if(!rows.length)return;
+    rail.prepend(...rows.map(r=>{const f=document.createElement('figure'),s=new Image();f.tabIndex=0;f.setAttribute('role','button');f.dataset.cap=r.alt_el;f.dataset.capEn=r.alt_en;
+      s.crossOrigin='anonymous';s.decoding='async';s.alt=r.alt_el;s.dataset.full=r.full_url;s.src=r.thumb_url;f.appendChild(s);return f}));
+    figs=[...rail.querySelectorAll('figure:not(.vid)')];figs.splice(MAX).forEach(f=>f.remove())};
   const initStage=()=>{const el=document.getElementById('fstage');paint(0);if(!el||!window.BQFireStage)return;
     stage=BQFireStage(el,{items:figs.map(f=>{const s=f.querySelector('img');return{src:s.getAttribute('src'),full:s.dataset.full,alt:s.alt}}),onChange:paint});
     document.getElementById('fsPrev').onclick=()=>stage.prev([-.02,.5]);document.getElementById('fsNext').onclick=()=>stage.next([1.02,.5]);
     document.getElementById('fsZoom').onclick=()=>openLb(stage.index);
     new MutationObserver(()=>paint(stage.index)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})};
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initStage);else initStage();
-  figs.forEach((f,n)=>{f.onclick=()=>{if(stage)stage.go(n);else openLb(n)};f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.onclick()}}});
+  const ready=document.readyState==='loading'?new Promise(ok=>document.addEventListener('DOMContentLoaded',ok)):0;
+  Promise.all([window.BQPhotos?BQPhotos.latest(MAX):[],ready]).then(([rows])=>{addNew(rows);
+    figs.forEach((f,n)=>{f.onclick=()=>{if(stage)stage.go(n);else openLb(n)};f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.onclick()}}});
+    initStage()});
   lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=e=>{e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();show(i+1)};
   lb.onclick=e=>{if(e.target===lb)close()};
   document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
@@ -249,7 +258,7 @@ applyLang();
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/firestage.js?v=1" defer></script>
+<script src="assets/firestage.js?v=2" defer></script>
 <script src="assets/motion.js?v=1" defer></script>
 <script src="assets/fx2.js?v=3" defer></script>
 <script src="assets/rb.js?v=1" defer></script>

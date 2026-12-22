@@ -1538,7 +1538,9 @@ new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide',e.
 /* τα κουμπιά επικοινωνίας κρύβονται όσο φαίνεται το παιχνίδι, για να μην πατηθούν κατά λάθος */
 /* η μεγάλη φωτογραφία των «στιγμών» εναλλάσσεται με το εφέ φωτιάς (assets/firestage.js) */
 document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('mStage');if(!el||!window.BQFireStage)return;const T='gallery/thumbs/';
-  const boot=()=>BQFireStage(el,{swipe:false,hold:5200,items:['assets/moments/acropolis.webp',T+'23-margherita-sliced-top.jpg',T+'24-mortadella-burrata-top.jpg',T+'01-garden-table.jpg'].map(src=>({src}))});
+  const own=['assets/moments/acropolis.webp',T+'23-margherita-sliced-top.jpg',T+'24-mortadella-burrata-top.jpg',T+'01-garden-table.jpg'].map(src=>({src})),N=Math.max(4,own.length);
+  /* πρώτα οι νέες φωτογραφίες (από το Telegram, assets/photos.js) και μετά οι δικές μας, μέχρι N */
+  const boot=()=>(window.BQPhotos?BQPhotos.latest(N):Promise.resolve([])).then(rows=>BQFireStage(el,{swipe:false,hold:5200,items:rows.map(r=>({src:r.thumb_url})).concat(own).slice(0,N)}));
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();boot()}},{rootMargin:'500px 0px'});io.observe(el)}else boot();});
 {const fg=document.querySelector('.foot-grid');if(fg)new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide-foot',e.isIntersecting||e.boundingClientRect.top<0)),{threshold:0}).observe(fg);}
 
@@ -1830,7 +1832,8 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/firestage.js?v=1" defer></script>
+<script src="assets/photos.js?v=1" defer></script>
+<script src="assets/firestage.js?v=2" defer></script>
 <script src="assets/motion.js?v=1" defer></script>
 <script src="assets/fx2.js?v=3" defer></script>
 <script src="assets/rb.js?v=1" defer></script>

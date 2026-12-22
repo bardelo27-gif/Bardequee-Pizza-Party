@@ -53,6 +53,9 @@ var FS = [
 
 var ORIGINS = [[0, 1], [1, .15], [.08, 0], [1, .9], [.5, 1.05], [0, .4]];
 
+/* οι φωτογραφίες από τη βάση έρχονται από άλλο domain: χωρίς CORS το WebGL δεν τις δέχεται και χάνεται το εφέ */
+function put(im, u) { try { if (new URL(u, location.href).origin !== location.origin) im.crossOrigin = 'anonymous'; } catch (e) {} im.src = u; }
+
 function BQFireStage(root, opt) {
   opt = opt || {};
   var items = opt.items || [], n = items.length;
@@ -65,7 +68,7 @@ function BQFireStage(root, opt) {
   root.classList.add('fs');
   var cv = document.createElement('canvas'); cv.className = 'fs-cv'; cv.setAttribute('aria-hidden', 'true');
   var la = new Image(), lb = new Image(); la.className = 'fs-im a'; lb.className = 'fs-im b'; la.alt = ''; lb.alt = ''; la.decoding = lb.decoding = 'async';
-  la.src = items[idx].src;
+  put(la, items[idx].src);
   root.insertBefore(lb, root.firstChild); root.insertBefore(la, root.firstChild); root.insertBefore(cv, root.firstChild);
 
   /* ---------- WebGL ---------- */
@@ -82,7 +85,7 @@ function BQFireStage(root, opt) {
       var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       ['uA', 'uB', 'uRes', 'uO', 'uIA', 'uIB', 'uP', 'uT', 'uZA', 'uZB', 'uSeed', 'uD'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
       gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1);
-      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); gl = null; root.classList.remove('fs-gl'); la.src = items[idx].src; lb.style.opacity = 0; });
+      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); gl = null; root.classList.remove('fs-gl'); put(la, items[idx].src); lb.style.opacity = 0; });
     }
   }
   function upload(i, img, q) {
@@ -100,20 +103,20 @@ function BQFireStage(root, opt) {
   /* φορτώνει πρώτα τη μικρή εικόνα (γρήγορα) και μετά, αθόρυβα, τη μεγάλη */
   var loading = {};
   function load(i, cb) {
-    if (!gl) { var im0 = new Image(); im0.onload = im0.onerror = function () { cb && cb(); }; im0.src = items[i].src; return; }
+    if (!gl) { var im0 = new Image(); im0.onload = im0.onerror = function () { cb && cb(); }; put(im0, items[i].src); return; }
     if (tex[i] && tex[i].q) { cb && cb(); if (tex[i].q < 2) full(i); return; }
     if (loading[i]) { loading[i].push(cb); return; }
     loading[i] = [cb];
     var im = new Image(); im.decoding = 'async';
     im.onload = function () { upload(i, im, 1); var l = loading[i] || []; loading[i] = null; l.forEach(function (f) { f && f(); }); full(i); };
     im.onerror = function () { var l = loading[i] || []; loading[i] = null; l.forEach(function (f) { f && f(); }); };
-    im.src = items[i].src;
+    put(im, items[i].src);
   }
   function full(i) {
     var it = items[i]; if (!gl || SAVE || !it.full || it.full === it.src || it._f) return; it._f = 1;
     var im = new Image(); im.decoding = 'async';
     im.onload = function () { var go = function () { if (dead) return; if (nxt >= 0) return setTimeout(go, 300); upload(i, im, 2); }; go(); };
-    im.src = it.full;
+    put(im, it.full);
   }
 
   /* ---------- μέγεθος ---------- */
@@ -155,7 +158,7 @@ function BQFireStage(root, opt) {
   function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
   function finish(now) {
     idx = nxt; nxt = -1; p = 0; aT0 = bT0; acc = 0;
-    if (!gl) { la.src = items[idx].src; lb.style.opacity = 0; }
+    if (!gl) { put(la, items[idx].src); lb.style.opacity = 0; }
     if (pending) { var q = pending; pending = null; if (q[0] !== idx) return api.go(q[0], q[1]); }
     load((idx + 1) % n);
   }
@@ -174,7 +177,7 @@ function BQFireStage(root, opt) {
       load(want, function () {
         busy = false; if (dead) return;
         origin = org; seed = Math.random() * 40; nxt = want; p = 0; tStart = performance.now(); bT0 = tStart;
-        if (!gl) lb.src = items[want].src;
+        if (!gl) put(lb, items[want].src);
         if (opt.onChange) try { opt.onChange(want, items[want]); } catch (e) {}
         start();
       });
