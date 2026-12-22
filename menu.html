@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Μενού πίτσας & pinsa για events | Bardeque</title>
 <meta name="description" content="Το μενού του Bardeque για το event σου: Margherita, Chilli Jam, Pistachio, Black Angus και Pinsa Romana, ψημένες live στον χώρο σου. Με διατροφικά στοιχεία."/>
-<meta name="theme-color" content="#f3ece1"/>
+<meta name="theme-color" content="#0b0a08"/>
 <link rel="canonical" href="https://bardeque.gr/menu.html"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Bardeque · The Moving Pizza Co."/>
@@ -18,99 +18,107 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="favicon.ico?v=4" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/web/cormorant-garamond-latin-400-normal.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-text.woff2" crossorigin/>
 <script>/* πρώτη επίσκεψη από το εξωτερικό: ξεκινά στα αγγλικά· όποιος διαλέξει γλώσσα, την κρατά */
 (function(){try{if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
-<link rel="stylesheet" href="assets/bq.css?v=8"/>
-<style>
-html,body{background:var(--cream)}
-.mtop{position:sticky;top:0;z-index:20;padding:max(12px,env(safe-area-inset-top)) 0 10px;background:linear-gradient(var(--cream) 70%,rgba(243,236,225,0))}
-.mtop .in{display:flex;align-items:center;gap:10px;width:min(1000px,calc(100% - 24px));margin:0 auto;height:62px;padding:0 8px;border-radius:999px;background:rgba(16,13,10,.86);box-shadow:0 14px 40px rgba(22,18,14,.18);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.mtop .logo img{width:46px;height:46px}
-.mtop .back{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:999px;color:var(--ivory);font:500 14.5px/1 var(--sans);transition:background-color .3s}
-.mtop .back:hover{background:rgba(255,255,255,.08)}
-.mtop .book{margin-left:auto;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;background:var(--gm-bg) 0 0/240% 100%;animation:goldShine 6s ease-in-out infinite alternate;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);color:#120f0b;font:600 14.5px/1 var(--sans);white-space:nowrap;transition:background-color .3s}
-.mtop .book:hover{animation-duration:1.6s}
-main{width:min(1000px,calc(100% - 32px));margin:0 auto;padding:clamp(28px,5vw,60px) 0 90px;text-align:center}
-h1{font:400 clamp(52px,8vw,96px)/.95 var(--serif);letter-spacing:-.02em;margin:20px 0 26px;color:var(--ink)}
-h1 em{font-style:italic;color:var(--gold-ink);background-image:var(--gm-ink);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.1em .14em .22em .04em;margin:-.1em -.14em -.22em -.04em;animation:goldShine 7s ease-in-out infinite alternate}
-.tabs{display:flex;gap:4px;max-width:460px;margin:0 auto 26px;padding:4px;border-radius:999px;background:var(--cream-2)}
-.tabs button{flex:1;height:46px;border:0;border-radius:999px;background:transparent;color:var(--ink-3);font:500 14.5px/1 var(--sans);cursor:pointer;transition:background-color .3s,color .3s}
-.tabs button.on{background:var(--ink);color:var(--paper);font-weight:600}
-.sheet{display:none}
-.sheet.on{display:block;animation:shIn .6s var(--ease-out) both}
-@keyframes shIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.paper{width:min(760px,100%);margin:0 auto;padding:clamp(8px,1.4vw,14px);border-radius:28px;background:var(--paper);border:1px solid var(--line-c);box-shadow:0 30px 80px rgba(22,18,14,.14)}
-.paper img{width:100%;height:auto;border-radius:18px;background:#fff}
-.pdf{display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line-c2);background:rgba(255,255,255,.6);color:var(--ink);font:600 14.5px/1 var(--sans);transition:background-color .3s,color .3s}
-.pdf:hover{background:var(--ink);color:var(--paper)}
-.mk{margin-top:34px}
-.note{margin-top:16px;font-size:13.5px;color:var(--ink-3)}
-.tabs{max-width:560px}
-.nsw{display:flex;gap:4px;width:max-content;margin:0 auto 22px;padding:4px;border-radius:999px;background:var(--cream-2)}
-.nsw button{height:40px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:var(--ink-3);font:500 14px/1 var(--sans);cursor:pointer;transition:background-color .3s,color .3s}
-.nsw button.on{background:var(--ink);color:var(--paper);font-weight:600}
-.ngrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;text-align:left}
-.ncard{padding:24px 24px 20px;border-radius:24px;background:var(--paper);border:1px solid var(--line-c);box-shadow:0 18px 50px rgba(22,18,14,.08)}
-.ncard h3{font:400 clamp(26px,3.4vw,32px)/1 var(--serif);margin:0 0 4px;color:var(--ink)}
-.ncard .per{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
-.ncard .kc{display:flex;align-items:baseline;gap:8px;padding:12px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line-c2)}
-.ncard .kc b{font:400 46px/1 var(--serif);color:var(--ink)}
-.ncard .kc span{font-size:14px;color:var(--ink-3)}
-.ncard dl{margin:0}
-.ncard .r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-c);font-size:14.5px;color:var(--ink)}
-.ncard .r.sub{padding-left:16px;color:var(--ink-3);font-size:13.5px}
-.ncard .r:last-child{border-bottom:0}
-.ncard .r b{font-weight:600}
-.nnote{margin:22px auto 0;max-width:640px;font-size:13px;line-height:1.6;color:var(--ink-3)}
-@media(max-width:700px){.ngrid{grid-template-columns:1fr}}
-@media(max-width:700px){main{width:calc(100% - 20px);padding-top:22px}h1{margin:14px 0 18px}.tabs{margin-bottom:16px}.tabs button{height:44px;font-size:14px;padding:0 4px}.paper{padding:4px;border-radius:24px}.paper img{border-radius:20px}}
-@media(max-width:560px){.mtop .back span{display:none}.mtop .book{padding:0 16px}}
-</style>
+<link rel="stylesheet" href="assets/bq.css?v=9"/>
+<link rel="stylesheet" href="assets/menu.css?v=1"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Menu","name":"Bardeque · Pizza & Pinsa Romana","url":"https://bardeque.gr/menu.html","hasMenuSection":[{"@type":"MenuSection","name":"Pizza","hasMenuItem":[{"@type":"MenuItem","name":"Margherita","description":"Tomato sauce, Parmesan, Mozzarella"},{"@type":"MenuItem","name":"Mushrooms","description":"White sauce, Parmesan, Mozzarella, Truffle oil, Mushrooms"},{"@type":"MenuItem","name":"Pesto Basil","description":"Hand made pesto, Parmesan, Mozzarella"},{"@type":"MenuItem","name":"Chilli Jam","description":"Tomato sauce, Parmesan, Mozzarella, Spianata, Chilli Jam"},{"@type":"MenuItem","name":"Pistachio","description":"Pesto Pistachio sauce, Mortadella, Parmesan, Mozzarella, Stracciatella"},{"@type":"MenuItem","name":"Black Angus","description":"Tomato sauce, Parmesan, Mozzarella, Black Angus Ground Beef, Pink pepper"},{"@type":"MenuItem","name":"Pineapple","description":"Parmesan cream, Mozzarella, Pancetta, Pineapple, Hot honey sauce"},{"@type":"MenuItem","name":"Pizza Nutella","description":"Mascarpone, Nutella"}]},{"@type":"MenuSection","name":"Pinsa Romana","hasMenuItem":[{"@type":"MenuItem","name":"Margherita","description":"Σάλτσα ντομάτας, παρμεζάνα, μοτσαρέλα, φρέσκος βασιλικός"},{"@type":"MenuItem","name":"Μανιτάρια","description":"Λευκή σάλτσα, παρμεζάνα, μοτσαρέλα, μανιτάρια, λάδι τρούφας"},{"@type":"MenuItem","name":"Prosciutto","description":"Προσούτο, μοτσαρέλα, παρμεζάνα, ρόκα, ελαιόλαδο"},{"@type":"MenuItem","name":"Chilli Jam","description":"Σάλτσα ντομάτας, παρμεζάνα, μοτσαρέλα, σπιανάτα, chilli jam"},{"@type":"MenuItem","name":"Pistachio","description":"Σάλτσα πέστο φιστικιού, μορταδέλα, παρμεζάνα, μοτσαρέλα, στρατσιατέλα"},{"@type":"MenuItem","name":"Nutella Μασκαρπόνε","description":"Κρέμα Nutella, μασκαρπόνε"}]}]}</script>
 </head>
-<body class="sec-cream">
-<div class="mtop"><div class="in">
-<a class="logo" href="index.html" aria-label="Bardeque"><img src="assets/logo.webp" alt="Bardeque · The Moving Pizza Co." width="96" height="96"/></a>
-<a class="back" href="index.html" id="back">← <span id="backT">Αρχική</span></a>
-<a class="book" href="index.html#book" id="bookBtn">Κλείσε ημερομηνία</a>
-</div></div>
-<main>
-<div class="eyebrow" id="eyebrow">Menu</div>
-<h1 id="ttl">Το μενού μας</h1>
-<div class="tabs" role="tablist">
-<button type="button" class="on" data-t="pizza" id="tPizza" role="tab" aria-selected="true">Pizza</button>
-<button type="button" data-t="pinsa" id="tPinsa" role="tab" aria-selected="false">Pinsa Romana</button>
-<button type="button" data-t="nutri" id="tNutri" role="tab" aria-selected="false">Διατροφικά</button>
+<body>
+<a class="skip" href="#menu" data-i18n="skip">Μετάβαση στο μενού</a>
+<!-- ΜΕΝΟΥ -->
+<header class="nav solid" id="nav">
+<div class="nav-in">
+<a aria-label="Bardeque" class="logo" href="index.html"><img alt="Bardeque · The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/></a>
+<nav class="links" id="links">
+<a href="index.html#how" data-i18n="nav_how">Η εμπειρία</a>
+<a href="index.html#story" data-i18n="nav_story">Ιστορία</a>
+<a href="gallery.html" data-i18n="nav_gallery">Gallery</a>
+<a href="menu.html" aria-current="page" data-i18n="nav_menu">Μενού</a>
+<a href="pizza-game.html">The Pizza Game</a>
+<a class="btn" href="index.html#book" data-i18n="nav_book">Κράτηση</a>
+</nav>
+<div class="nav-tools">
+<button class="lang-btn" id="langBtn" type="button" aria-label="ΕΛ EN, γλώσσα / language"><span data-l="el">ΕΛ</span> <i aria-hidden="true"></i> <span data-l="en">EN</span></button>
+<button aria-label="Menu" class="burger" id="burger" type="button" aria-controls="links" aria-expanded="false"><i></i><i></i><i></i></button>
 </div>
-<section class="sheet on" id="s-pizza">
-<div class="paper"><picture><source media="(max-width:700px)" srcset="menu/pizza-menu-m.webp" width="1080" height="1805"/><img src="menu/pizza-menu.webp?v=2" alt="Το μενού της πίτσας (τα υλικά ακολουθούν σε κείμενο)" width="1067" height="1722" fetchpriority="high"/></picture><ul class="sr-only"><li>Margherita: Tomato sauce, Parmesan, Mozzarella</li><li>Mushrooms: White sauce, Parmesan, Mozzarella, Truffle oil, Mushrooms</li><li>Pesto Basil: Hand made pesto, Parmesan, Mozzarella</li><li>Chilli Jam: Tomato sauce, Parmesan, Mozzarella, Spianata, Chilli Jam</li><li>Pistachio: Pesto Pistachio sauce, Mortadella, Parmesan, Mozzarella, Stracciatella</li><li>Black Angus: Tomato sauce, Parmesan, Mozzarella, Black Angus Ground Beef, Pink pepper</li><li>Pineapple: Parmesan cream, Mozzarella, Pancetta, Pineapple, Hot honey sauce</li><li>Pizza Nutella: Mascarpone, Nutella</li></ul></div>
-<a class="pdf" href="menu/pizza-menu.pdf?v=2" target="_blank" rel="noopener" data-pdf>Άνοιγμα PDF</a>
+<nav class="mtabs" aria-label="Γρήγορη πλοήγηση">
+<a href="gallery.html" data-i18n="nav_gallery">Gallery</a>
+<a href="menu.html" aria-current="page" data-i18n="nav_menu">Μενού</a>
+<a class="on" href="index.html#book" data-i18n="mt_book">Κράτηση</a>
+</nav>
+</div>
+</header>
+<main class="mpage sec-cream sec-paper" id="menu">
+<div class="wrap">
+<div class="mp-head"><h1 class="h2">What we bake.</h1>
+<p class="lead" data-i18n="m_p">Ζύμη που ωριμάζει 96 ώρες, ψημένη μπροστά στους καλεσμένους σου. Στην κράτηση διαλέγεις όσες θέλεις από την καθεμία.</p></div>
+<div class="mp-tabs" role="tablist">
+<button type="button" class="on" data-t="pizza" id="tPizza" role="tab" aria-selected="true" aria-controls="s-pizza">Pizza</button>
+<button type="button" data-t="pinsa" id="tPinsa" role="tab" aria-selected="false" aria-controls="s-pinsa">Pinsa Romana</button>
+<button type="button" data-t="nutri" id="tNutri" role="tab" aria-selected="false" aria-controls="s-nutri" data-i18n="t_nutri">Διατροφικά</button>
+</div>
+<section class="sheet on" id="s-pizza" role="tabpanel" aria-labelledby="tPizza">
+<h2 class="sr-only">Pizza</h2>
+<ul class="ml-list" id="mlList">
+<li class="on"><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/margherita-640.avif 640w, assets/menu/margherita-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/margherita.webp" alt="Πίτσα Margherita" fetchpriority="high" decoding="async" width="1000" height="1250"/></picture></div><h3>Margherita</h3><p><span data-en="Tomato sauce, Parmesan, mozzarella">Σάλτσα ντομάτας, παρμεζάνα, mozzarella</span><i class="tag" data-i18n="veg">Χωρίς κρέας</i></p></li>
+<li><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/mushrooms-640.avif 640w, assets/menu/mushrooms-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/mushrooms.webp" alt="Πίτσα Mushrooms" loading="lazy" decoding="async" width="1000" height="1250"/></picture></div><h3>Mushrooms</h3><p><span data-en="White sauce, Parmesan, mozzarella, mushrooms, truffle oil">Λευκή σάλτσα, παρμεζάνα, mozzarella, μανιτάρια, λάδι τρούφας</span><i class="tag" data-i18n="veg">Χωρίς κρέας</i></p></li>
+<li><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/pesto-basil-640.avif 640w, assets/menu/pesto-basil-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/pesto-basil.webp" alt="Πίτσα Pesto Basil" loading="lazy" decoding="async" width="1000" height="1250"/></picture></div><h3>Pesto Basil</h3><p><span data-en="Basil pesto, Parmesan, mozzarella">Pesto βασιλικού, παρμεζάνα, mozzarella</span><i class="tag" data-i18n="veg">Χωρίς κρέας</i></p></li>
+<li><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/chilli-jam-640.avif 640w, assets/menu/chilli-jam-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/chilli-jam.webp" alt="Πίτσα Chilli Jam" loading="lazy" decoding="async" width="1000" height="1250"/></picture></div><h3>Chilli Jam</h3><p><span data-en="Tomato sauce, Parmesan, mozzarella, spianata, chilli jam">Σάλτσα ντομάτας, παρμεζάνα, mozzarella, spianata, chilli jam</span><i class="tag" data-i18n="hot">Καυτερή</i></p></li>
+<li><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/pistachio-640.avif 640w, assets/menu/pistachio-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/pistachio.webp" alt="Πίτσα Pistachio" loading="lazy" decoding="async" width="1000" height="1250"/></picture></div><h3>Pistachio</h3><p><span data-en="Basil pesto, Parmesan, mozzarella, mortadella, Aegina pistachio">Pesto βασιλικού, παρμεζάνα, mozzarella, μορταδέλα, φιστίκι Αιγίνης</span></p></li>
+<li><div class="ml-pic"><picture><source type="image/avif" srcset="assets/menu/black-angus-640.avif 640w, assets/menu/black-angus-1000.avif 1000w" sizes="(max-width:900px) 212px, 470px"/><img src="assets/menu/black-angus.webp" alt="Πίτσα Black Angus" loading="lazy" decoding="async" width="1000" height="1250"/></picture></div><h3>Black Angus</h3><p><span data-en="Tomato sauce, Parmesan, Black Angus mince, mozzarella, pink pepper">Σάλτσα ντομάτας, παρμεζάνα, κιμάς Black Angus, mozzarella, ροζ πιπέρι</span></p></li>
+<li data-nopic><h3>Pineapple</h3><p><span data-en="Parmesan cream, mozzarella, pancetta, pineapple, hot honey">Κρέμα παρμεζάνας, mozzarella, παντσέτα, ανανάς, hot honey</span><i class="tag" data-i18n="hot">Καυτερή</i></p></li>
+<li data-nopic><h3>Pizza Nutella</h3><p><span data-en="Mascarpone, Nutella. Serves 10">Mascarpone, Nutella. Για 10 άτομα</span></p></li>
+</ul>
+<p class="mp-note"><span data-i18n="m_size">Κάθε πίτσα είναι 30 εκ. και κόβεται σε 8 κομμάτια.</span> <a class="lnk" href="menu/pizza-menu.pdf?v=2" target="_blank" rel="noopener" data-i18n="pdf_o">Άνοιγμα PDF</a> <a class="lnk" href="menu/pizza-menu.pdf?v=2" download="Bardeque Pizza menu.pdf" data-i18n="pdf_d">Κατέβασμα PDF</a></p>
 </section>
-<section class="sheet" id="s-pinsa">
-<div class="paper"><picture><source media="(max-width:700px)" srcset="menu/pinsa-menu-m.webp" width="1080" height="1362"/><img src="menu/pinsa-menu.webp" alt="Το μενού της Pinsa Romana (τα υλικά ακολουθούν σε κείμενο)" width="1653" height="2339" loading="lazy"/></picture><ul class="sr-only"><li>Margherita: Σάλτσα ντομάτας, παρμεζάνα, μοτσαρέλα, φρέσκος βασιλικός</li><li>Μανιτάρια: Λευκή σάλτσα, παρμεζάνα, μοτσαρέλα, μανιτάρια, λάδι τρούφας</li><li>Prosciutto: Προσούτο, μοτσαρέλα, παρμεζάνα, ρόκα, ελαιόλαδο</li><li>Chilli Jam: Σάλτσα ντομάτας, παρμεζάνα, μοτσαρέλα, σπιανάτα, chilli jam</li><li>Pistachio: Σάλτσα πέστο φιστικιού, μορταδέλα, παρμεζάνα, μοτσαρέλα, στρατσιατέλα</li><li>Nutella Μασκαρπόνε: Κρέμα Nutella, μασκαρπόνε</li></ul></div>
-<a class="pdf" href="menu/pinsa-menu.pdf" target="_blank" rel="noopener" data-pdf>Άνοιγμα PDF</a>
+<section class="sheet" id="s-pinsa" role="tabpanel" aria-labelledby="tPinsa">
+<h2 class="sr-only">Pinsa Romana</h2>
+<p class="lead mp-in" data-i18n="m_pinsa">Η Pinsa Romana έχει τη δική της ζύμη, ελαφριά και τραγανή. Την προτείνουμε ιδιαίτερα για παιδικά πάρτι.</p>
+<ul class="mp-two">
+<li><h3>Margherita</h3><p><span data-en="Tomato sauce, Parmesan, mozzarella, fresh basil">Σάλτσα ντομάτας, παρμεζάνα, mozzarella, φρέσκος βασιλικός</span><i class="tag" data-i18n="veg">Χωρίς κρέας</i></p></li>
+<li><h3>Mushrooms</h3><p><span data-en="White sauce, Parmesan, mozzarella, mushrooms, truffle oil">Λευκή σάλτσα, παρμεζάνα, mozzarella, μανιτάρια, λάδι τρούφας</span><i class="tag" data-i18n="veg">Χωρίς κρέας</i></p></li>
+<li><h3>Prosciutto</h3><p><span data-en="Prosciutto, mozzarella, Parmesan, rocket, olive oil">Prosciutto, mozzarella, παρμεζάνα, ρόκα, ελαιόλαδο</span></p></li>
+<li><h3>Chilli Jam</h3><p><span data-en="Tomato sauce, Parmesan, mozzarella, spianata, chilli jam">Σάλτσα ντομάτας, παρμεζάνα, mozzarella, spianata, chilli jam</span><i class="tag" data-i18n="hot">Καυτερή</i></p></li>
+<li><h3>Pistachio</h3><p><span data-en="Pistachio pesto, mortadella, Parmesan, mozzarella, stracciatella">Pesto φιστικιού, μορταδέλα, παρμεζάνα, mozzarella, stracciatella</span></p></li>
+<li><h3>Nutella Mascarpone</h3><p><span data-en="Nutella cream, mascarpone">Κρέμα Nutella, mascarpone</span></p></li>
+</ul>
+<p class="mp-note"><a class="lnk" href="menu/pinsa-menu.pdf" target="_blank" rel="noopener" data-i18n="pdf_o">Άνοιγμα PDF</a> <a class="lnk" href="menu/pinsa-menu.pdf" download="Bardeque Pinsa menu.pdf" data-i18n="pdf_d">Κατέβασμα PDF</a></p>
 </section>
-<section class="sheet" id="s-nutri">
+<section class="sheet" id="s-nutri" role="tabpanel" aria-labelledby="tNutri">
+<h2 class="sr-only" data-i18n="t_nutri">Διατροφικά</h2>
 <div class="nsw" id="nsw" role="group"><button type="button" class="on" data-m="s" id="mS">Ανά κομμάτι</button><button type="button" data-m="w" id="mW">Ανά πίτσα</button></div>
-<div class="ngrid" id="ngrid"></div>
+<div class="nt-wrap"><table class="nt" id="nt"></table></div>
 <p class="nnote" id="nnote"></p>
 </section>
-<a class="btn solid mk" id="mk" href="index.html#book"><span>Φτιάξε το δικό σου μενού</span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-<p class="note" id="note">Φτιάχνεις το δικό σου μενού στην κράτηση και λαμβάνεις την προσφορά με email.</p>
+<div class="mp-cta"><a class="btn solid" id="mk" href="index.html#book"><span data-i18n="mk">Φτιάξε το δικό σου μενού</span></a><p data-i18n="m_note">Δεν πληρώνεις τίποτα τώρα. Η προσφορά έρχεται στο email σου.</p></div>
+</div>
 </main>
+<!-- FOOTER -->
+<footer class="foot sec-dark">
+<div class="wrap">
+<div class="foot-cta">
+<h2 class="foot-h">Bring the fire.</h2>
+<a class="btn solid" href="index.html#book"><span data-i18n="hero_cta">Κλείσε ημερομηνία</span></a>
+</div>
+<div class="foot-grid">
+<div class="foot-brand"><img loading="lazy" decoding="async" alt="Bardeque · The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/><div><h3>The Moving Pizza Co.</h3><p data-i18n="foot_p">Live cooking με Pizza &amp; Pinsa Romana για ιδιωτικά και εταιρικά events.</p></div></div>
+<div><h3 data-i18n="f_contact">Επικοινωνία</h3><a href="mailto:info@bardeque.gr">info@bardeque.gr</a><a href="https://wa.me/306972295910" rel="noopener" target="_blank">WhatsApp · +30 697 229 5910</a><a class="f-vcf" href="/contact.vcf"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg><span data-i18n="vcf">Αποθήκευση επαφής</span></a></div>
+<div><h3 data-i18n="f_follow">Δες μας</h3><a href="https://instagram.com/bardequee" rel="noopener" target="_blank">Instagram<span class="h"> · @bardequee</span></a><a href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank">TikTok<span class="h"> · @bardeque</span></a></div>
+<div><h3 data-i18n="f_explore">Στο site</h3><a href="gallery.html">Gallery</a><a href="menu.html" data-i18n="nav_menu">Μενού</a><a href="pizza-game.html">The Pizza Game</a><a href="index.html#book" data-i18n="nav_book">Κράτηση</a><a href="index.html#corporate" data-i18n="f_corp">Για εταιρείες</a><a href="index.html#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> Bardeque</span><span>Good dough. Real fire. Great people.</span><div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t" data-i18n="review_link">Άφησε μια κριτική</span><span class="rb-ar" aria-hidden="true">→</span></a></div></div>
+</div>
+</footer>
 <script>
 (function(){
-  var lang='el'; try{lang=localStorage.getItem('bq-lang')||'el'}catch(e){}
-  var en=lang==='en', $=function(i){return document.getElementById(i)};
-  document.documentElement.lang=lang;
-  $('backT').textContent=en?'Home':'Αρχική';
-  $('bookBtn').textContent=en?'Book a date':'Κλείσε ημερομηνία';
-  $('ttl').innerHTML=en?'Our <em>menu.</em>':'Το μενού <em>μας.</em>';
-  $('note').textContent=en?'You build your own menu when you book, and receive your quote by email.':'Φτιάχνεις το δικό σου μενού στην κράτηση και λαμβάνεις την προσφορά με email.';
-  document.querySelectorAll('[data-pdf]').forEach(function(a){a.textContent=en?'Open PDF':'Άνοιγμα PDF'});
-  document.title=en?'Pizza & pinsa menu for events | Bardeque':'Μενού πίτσας & pinsa για events | Bardeque';
-  $('mk').querySelector('span').textContent=en?'Build your own menu':'Φτιάξε το δικό σου μενού';
+  var EN={skip:"Skip to the menu",nav_how:"The experience",nav_story:"Story",nav_gallery:"Gallery",nav_menu:"Menu",nav_book:"Book an event",mt_book:"Booking",hero_cta:"Book a date",
+    m_p:"Dough that rests for 96 hours, baked in front of your guests. When you book, choose as many as you like of each.",t_nutri:"Nutrition",m_size:"Every pizza is 30 cm, cut in 8 slices.",pdf_o:"Open PDF",pdf_d:"Download PDF",
+    m_pinsa:"Pinsa Romana has its own dough, light and crispy. We especially recommend it for kids’ parties.",veg:"No meat",hot:"Spicy",mk:"Build your own menu",m_note:"You pay nothing now. Your quote arrives by email.",
+    foot_p:"Live cooking with Pizza &amp; Pinsa Romana for private and corporate events.",f_contact:"Contact",f_follow:"Follow",f_explore:"Explore",vcf:"Save contact",f_corp:"For companies",f_faq:"FAQ",review_link:"Leave a review"};
+  var $=function(i){return document.getElementById(i)},$$=function(q){return [].slice.call(document.querySelectorAll(q))},lang='el',mode='s'; try{lang=localStorage.getItem('bq-lang')||'el'}catch(e){}
   var NU=[
    ['Margherita',[962,44.5,28.3,14.0,128.3,7.3,6.1,6.1],[120,5.6,3.5,1.8,16.0,0.9,0.8,0.8]],
    ['Mushrooms',[1032,44.9,37.2,17.3,126.4,5.7,5.4,5.8],[129,5.6,4.7,2.2,15.8,0.7,0.7,0.7]],
@@ -121,42 +129,28 @@ h1 em{font-style:italic;color:var(--gold-ink);background-image:var(--gm-ink);bac
    ['Pineapple',[1246,52.6,48.4,25.3,146.9,23.7,6.0,7.9],[156,6.6,6.1,3.2,18.4,3.0,0.7,1.0]],
    ['Nutella',[2844,47.5,158.1,72.8,302.2,178.3,5.1,5.5],[356,5.9,19.8,9.1,37.8,22.3,0.6,0.7]]
   ];
-  var L=en?{s:'Per slice',w:'Per whole pizza',ps:'1 slice · 1/8 of a 30 cm pizza',pw:'Whole pizza · 8 slices',k:'kcal',f:'Fat',fs:'of which saturates',c:'Carbohydrate',cs:'of which sugars',p:'Protein',fi:'Fibre',sa:'Salt',tab:'Nutrition',
-   note:'Indicative values calculated from the ingredient weights of each recipe, using standard nutritional tables. They may vary slightly with the brands used and the way the pizza is baked.'}
-  :{s:'Ανά κομμάτι',w:'Ανά πίτσα',ps:'1 κομμάτι · 1/8 πίτσας 30 cm',pw:'Ολόκληρη πίτσα · 8 κομμάτια',k:'kcal',f:'Λιπαρά',fs:'εκ των οποίων κορεσμένα',c:'Υδατάνθρακες',cs:'εκ των οποίων σάκχαρα',p:'Πρωτεΐνη',fi:'Ίνες',sa:'Αλάτι',tab:'Διατροφικά',
-   note:'Ενδεικτικές τιμές, υπολογισμένες από τα γραμμάρια των υλικών κάθε συνταγής με βάση τυπικούς διατροφικούς πίνακες. Μπορεί να διαφέρουν ελαφρώς ανάλογα με τα προϊόντα και το ψήσιμο. Για αλλεργιογόνα ρώτησέ μας πριν την κράτηση.'};
-  $('tNutri').textContent=L.tab; $('mS').textContent=L.s; $('mW').textContent=L.w; $('nnote').textContent=L.note;
-  var mode='s';
-  function g(v){return v.toFixed(1).replace('.',',')}
-  function renderN(){
-    var i=mode==='s'?2:1;
-    $('ngrid').innerHTML=NU.map(function(x){var d=x[i];
-      return '<article class="ncard"><h3>'+x[0]+'</h3><div class="per">'+(mode==='s'?L.ps:L.pw)+'</div>'
-      +'<div class="kc"><b>'+d[0]+'</b><span>'+L.k+'</span></div><dl>'
-      +'<div class="r"><span>'+L.f+'</span><b>'+g(d[2])+' g</b></div>'
-      +'<div class="r sub"><span>'+L.fs+'</span><span>'+g(d[3])+' g</span></div>'
-      +'<div class="r"><span>'+L.c+'</span><b>'+g(d[4])+' g</b></div>'
-      +'<div class="r sub"><span>'+L.cs+'</span><span>'+g(d[5])+' g</span></div>'
-      +'<div class="r"><span>'+L.p+'</span><b>'+g(d[1])+' g</b></div>'
-      +'<div class="r"><span>'+L.fi+'</span><b>'+g(d[6])+' g</b></div>'
-      +'<div class="r"><span>'+L.sa+'</span><b>'+g(d[7])+' g</b></div></dl></article>';
-    }).join('');
-  }
-  document.querySelectorAll('#nsw button').forEach(function(b){b.addEventListener('click',function(){
-    mode=b.dataset.m; document.querySelectorAll('#nsw button').forEach(function(x){x.classList.toggle('on',x===b)}); renderN();
-  })});
-  renderN();
-  var tabs=document.querySelectorAll('.tabs button');
-  tabs.forEach(function(b){
-    b.addEventListener('click',function(){
-      tabs.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});
-      document.querySelectorAll('.sheet').forEach(function(s){s.classList.toggle('on',s.id==='s-'+b.dataset.t)});
-    });
-  });
-  if(location.hash==='#pinsa') $('tPinsa').click();
-  if(location.hash==='#nutrition') $('tNutri').click();
+  var L={en:{s:'Per slice',w:'Per whole pizza',h:['Pizza','kcal','Fat','saturates','Carbs','sugars','Protein','Fibre','Salt'],cs:'Per slice, 1/8 of a 30 cm pizza',cw:'Whole pizza, 8 slices',note:'Indicative values calculated from the ingredient weights of each recipe, using standard nutritional tables. They may vary slightly with the brands used and the way the pizza is baked.'},
+    el:{s:'Ανά κομμάτι',w:'Ανά πίτσα',h:['Πίτσα','kcal','Λιπαρά','κορεσμένα','Υδατ/κες','σάκχαρα','Πρωτεΐνη','Ίνες','Αλάτι'],cs:'Ανά κομμάτι, 1/8 πίτσας 30 εκ.',cw:'Ολόκληρη πίτσα, 8 κομμάτια',note:'Ενδεικτικές τιμές, υπολογισμένες από τα γραμμάρια των υλικών κάθε συνταγής με βάση τυπικούς διατροφικούς πίνακες. Μπορεί να διαφέρουν ελαφρώς ανάλογα με τα προϊόντα και το ψήσιμο. Για αλλεργιογόνα ρώτησέ μας πριν την κράτηση.'}};
+  var O=[0,2,3,4,5,1,6,7];      /* σειρά στηλών: θερμίδες, λιπαρά, κορεσμένα, υδατάνθρακες, σάκχαρα, πρωτεΐνη, ίνες, αλάτι */
+  function num(v,i){return i===0?String(v):(lang==='en'?v.toFixed(1):v.toFixed(1).replace('.',','))+' g'}
+  function table(){var t=L[lang],k=mode==='s'?2:1;
+    $('nt').innerHTML='<caption>'+(mode==='s'?t.cs:t.cw)+'</caption><thead><tr>'+t.h.map(function(x,i){return '<th scope="col"'+(i===3||i===5?' class="sub"':'')+'>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+
+      NU.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+O.map(function(o,i){return '<td data-l="'+t.h[i+1]+'"'+(i===2||i===4?' class="sub"':'')+'>'+num(r[k][o],i)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>'}
+  function apply(){document.documentElement.lang=lang;
+    $$('[data-i18n]').forEach(function(e){if(e._el===undefined)e._el=e.innerHTML;var k=e.dataset.i18n;e.innerHTML=lang==='en'&&EN[k]!==undefined?EN[k]:e._el});
+    $$('[data-en]').forEach(function(e){if(e._el===undefined)e._el=e.textContent;e.textContent=lang==='en'?e.dataset.en:e._el});
+    $$('#langBtn span').forEach(function(s){s.classList.toggle('on',s.dataset.l===lang)});
+    $('mS').textContent=L[lang].s;$('mW').textContent=L[lang].w;$('nnote').textContent=L[lang].note;table();
+    document.title=lang==='en'?'Pizza & pinsa menu for events | Bardeque':'Μενού πίτσας & pinsa για events | Bardeque'}
+  $('langBtn').onclick=function(){lang=lang==='el'?'en':'el';try{localStorage.setItem('bq-lang',lang)}catch(e){}apply()};
+  $('yr').textContent=new Date().getFullYear(); apply();
+  $$('#nsw button').forEach(function(b){b.onclick=function(){mode=b.dataset.m;$$('#nsw button').forEach(function(x){x.classList.toggle('on',x===b)});table()}});
+  var tabs=$$('.mp-tabs button');
+  tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});$$('.sheet').forEach(function(s){s.classList.toggle('on',s.id==='s-'+b.dataset.t)})}});
+  if(location.hash==='#pinsa')$('tPinsa').click(); if(location.hash==='#nutrition')$('tNutri').click();
 })();
 </script>
+<script src="assets/bq-home.js?v=1" defer></script>
 <script src="/track.js?v=6"></script>
 </body>
 </html>
