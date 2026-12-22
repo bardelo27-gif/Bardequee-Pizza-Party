@@ -129,27 +129,28 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 applyLang();
 </script>
 <script src="assets/photos.js?v=1"></script>
+<script src="assets/bq-video.js?v=1"></script>
 <script>
 (function(){
   const tabs=document.querySelectorAll('.gal-tabs button');
   const vids=[...document.querySelectorAll('.gal-pane video')];
   const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
-    if(e.isIntersecting){if(!v.src&&v.dataset.src){v.src=v.dataset.src}const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{v.pause()}}),{threshold:.35});
+    if(e.isIntersecting){if(!v.src&&v.dataset.src){v.src=v.dataset.src}BQV.play(v)}else{BQV.pause(v)}}),{threshold:.35});
   tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===b));
     document.querySelectorAll('.gal-pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
-    if(b.dataset.pane==='gv'){vids.forEach(v=>vio.observe(v))}else{vids.forEach(v=>{vio.unobserve(v);v.pause()})}});
-  {const v=document.querySelector('.gbanner video'); if(v) new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'}).observe(v.parentNode);}
+    if(b.dataset.pane==='gv'){vids.forEach(v=>vio.observe(v))}else{vids.forEach(v=>{vio.unobserve(v);BQV.pause(v)})}});
+  {const v=document.querySelector('.gbanner video'); if(v) new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!v.getAttribute('src'))v.src=v.dataset.src;BQV.play(v)}else BQV.pause(v)}),{rootMargin:'200px 0px'}).observe(v.parentNode);}
   /* Το promo «Made by fire» παίζει μόνο του όσο φαίνεται, βουβό: χωρίς πάτημα οι browsers δεν αφήνουν ήχο.
      Ο ήχος ανοίγει από το κουμπί και κλείνει ξανά όταν το βίντεο φύγει από την οθόνη. Πάτημα πάνω στο βίντεο: παύση. */
   (()=>{const b=document.getElementById('gfilm');if(!b)return;const v=b.querySelector('video'),s=b.querySelector('.vm-snd');
-    const load=()=>{if(!v.getAttribute('src')){v.preload='auto';v.src=v.dataset.src}},play=()=>{load();const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+    const load=()=>{if(!v.getAttribute('src')){v.preload='auto';v.src=v.dataset.src}},play=()=>{load();BQV.play(v)};
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.preload='none';v.src=v.dataset.src;v.controls=true;s.hidden=true;return}
     let held=false;
     v.addEventListener('volumechange',()=>{s.classList.toggle('off',v.muted);s.setAttribute('aria-label',v.muted?'Άνοιξε τον ήχο / Sound on':'Κλείσε τον ήχο / Sound off')});
     s.onclick=()=>{v.muted=!v.muted;if(!v.muted){held=false;play()}};
-    v.onclick=()=>{held=!v.paused;if(held)v.pause();else play()};
+    v.onclick=()=>{held=BQV.playing(v);if(held)BQV.pause(v);else play()};
     const near=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near.disconnect();load()}},{rootMargin:'40px 0px'});near.observe(b); /* μικρό περιθώριο: δεν κατεβαίνει σε όποιον μένει στην κορυφή της σελίδας */
-    new IntersectionObserver(es=>{if(es[es.length-1].intersectionRatio>=.35){if(!held)play()}else{v.pause();v.muted=true}},{threshold:[0,.35]}).observe(b);
+    new IntersectionObserver(es=>{if(es[es.length-1].intersectionRatio>=.35){if(!held)play()}else{BQV.pause(v);v.muted=true}},{threshold:[0,.35]}).observe(b);
   })();
   let figs=[...document.querySelectorAll('#pgrid figure:not(.vid)')];const MAX=figs.length;
   const lb=document.getElementById('lbx'),im=lb.querySelector('img'),ct=lb.querySelector('.ct');let i=0;

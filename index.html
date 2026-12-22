@@ -35,7 +35,7 @@
 if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
 <link rel="stylesheet" href="assets/bq.css?v=10"/>
-<link rel="stylesheet" href="assets/home.css?v=15"/>
+<link rel="stylesheet" href="assets/home.css?v=16"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -1807,7 +1807,8 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/firestage.js?v=2" defer></script>
 <script src="assets/motion.js?v=2" defer></script>
 <script src="assets/fx2.js?v=4" defer></script>
-<script src="assets/bq-home.js?v=3" defer></script>
+<script src="assets/bq-video.js?v=1" defer></script>
+<script src="assets/bq-home.js?v=4" defer></script>
 <script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=6"></script>
 <script>
@@ -2014,13 +2015,13 @@ function pick(key){
 [availChips,heroChips].forEach(function(c){if(c)c.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;pick(b.dataset.d);if(c===heroChips){window.bookShow(0,true);window.bookTop();track('hero_date')}})});
 
 /* ---------- «Στιγμές»: το βίντεο φορτώνει και παίζει μόνο όταν φαίνεται ---------- */
-document.querySelectorAll('.m-video video').forEach(function(v){
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.m-video video').forEach(function(v){
   if(reduce||!('IntersectionObserver' in window))return;
   new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}
-    else v.pause();
+    if(e.isIntersecting){if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;BQV.play(v)}
+    else BQV.pause(v);
   })},{rootMargin:'160px 0px',threshold:.15}).observe(v);
-});
+})});
 
 /* ---------- μενού: κατάσταση burger (αν εμφανιστεί) ---------- */
 var links=$('links'),burger=$('burger'),nav=$('nav');

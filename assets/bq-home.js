@@ -8,18 +8,14 @@ var calm = !!(W.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').mat
 var net = navigator.connection || {}, poor = !!net.saveData || /(^|-)2g$/.test(net.effectiveType || '');
 var phone = matchMedia('(max-width:760px)'), stacked = matchMedia('(max-width:900px)');
 var after = function (fn) { if (D.readyState === 'complete') fn(); else W.addEventListener('load', fn, { once: true }); };
-/* παίξε, και αν ο browser δεν το επιτρέπει ακόμη (π.χ. εξοικονόμηση μπαταρίας), ξαναδοκίμασε στο πρώτο άγγιγμα */
-var again = [];
-function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () { if (again.indexOf(v) < 0) again.push(v); }); }
-/* το βίντεο φαίνεται μόνο αφού ζωγραφιστεί το πρώτο του καρέ, ώστε να μην αναβοσβήνει */
-function reveal(v, cls) { var go = function () { v.classList.add(cls); }; if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(go); else v.addEventListener('playing', function () { setTimeout(go, 90); }, { once: true }); }
-D.addEventListener('touchend', function () { var l = again; again = []; l.forEach(function (v) { if (v._want) play(v); }); }, { passive: true });
+/* παίξε, σταμάτα, εμφάνισε: δουλεύουν και στο Safari σε εξοικονόμηση ενέργειας (assets/bq-video.js) */
+var play = BQV.play, reveal = BQV.reveal;
 
 /* ---------- 1. Το βίντεο στο hero: μπαίνει η ωμή, ψήνεται, βγαίνει (κλείνει εκεί που αρχίζει) ---------- */
 (function () {
   var v = $('heroFire'); if (!v || calm || poor) return;
   var seen = true;
-  function sync() { v._want = seen && !D.hidden; if (!v.src) return; if (v._want) play(v); else v.pause(); }
+  function sync() { v._want = seen && !D.hidden; if (!v.src) return; if (v._want) play(v); else BQV.pause(v); }
   function load() { v.classList.remove('on'); reveal(v, 'on'); v.src = phone.matches ? 'assets/hero-fire-m.mp4?v=3' : 'assets/hero-fire.mp4?v=3'; sync(); }
   after(function () { setTimeout(load, 60); });
   if (phone.addEventListener) phone.addEventListener('change', load);
@@ -34,7 +30,7 @@ D.addEventListener('touchend', function () { var l = again; again = []; l.forEac
   var V = F.map(function (f) { return f.querySelector('video'); }), cur = 0, near = false, on = false, raf = 0, top = 0, len = 1, step = 0;
   function need(i) { var v = V[i]; if (v && near && !poor && !v.src) { reveal(v, 'go'); v.preload = 'auto'; v.src = v.dataset.src; } }
   function roll() {
-    V.forEach(function (v, i) { v._want = on && i === cur && !D.hidden; if (!v.src) return; if (v._want) play(v); else if (i !== cur) setTimeout(function () { if (!v._want) v.pause(); }, 650); else v.pause(); });
+    V.forEach(function (v, i) { v._want = on && i === cur && !D.hidden; if (!v.src) return; if (v._want) play(v); else if (i !== cur) setTimeout(function () { if (!v._want) BQV.pause(v); }, 650); else BQV.pause(v); });
   }
   function measure() { var r = sec.getBoundingClientRect(); top = r.top + W.pageYOffset; len = Math.max(1, sec.offsetHeight - strip.parentNode.offsetHeight); step = stacked.matches ? 0 : F[1].offsetLeft - F[0].offsetLeft; draw(); }
   function draw() {

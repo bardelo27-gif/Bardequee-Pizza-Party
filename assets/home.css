@@ -18,9 +18,9 @@ section[id]{scroll-margin-top:calc(var(--hdr) - 1px)}
 .hero-cam{position:absolute;inset:-14px;container-type:size;transform-origin:78% 44%}
 .hero-stage{position:absolute;inset:0}
 @supports (width:1cqw){.hero-stage{inset:auto;width:max(100cqw,150cqh);height:max(100cqh,66.667cqw);left:calc((100cqw - max(100cqw,150cqh)) * .74);top:calc((100cqh - max(100cqh,66.667cqw)) * .5)}}
-.hero-stage img,.hero-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-stage video{opacity:0;transition:opacity .7s linear}
-.hero-stage video.on{opacity:1}
+.hero-stage img,.hero-stage video,.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-stage video,.hero-stage canvas{opacity:0;transition:opacity .7s linear}
+.hero-stage video.on,.hero-stage canvas.on{opacity:1}
 /* το λογότυπο της σημαίας κρύβεται, γιατί από πάνω κάθεται το λογότυπο του μενού */
 .hero-stage:after{content:"";position:absolute;inset:0;background:radial-gradient(16% 25% at 10.8% 20%,rgba(8,7,6,.97),rgba(8,7,6,.92) 45%,rgba(8,7,6,.5) 72%,rgba(8,7,6,0) 100%)}
 /* σκιά για τα γράμματα, σταθερή */
@@ -67,7 +67,7 @@ html.hero-intro .hero-in,html.hero-intro .hero-avail{opacity:0}
   .hero{min-height:540px}
   .hero-cam{inset:0}
   @supports (width:1cqw){.hero-stage{--hs:max(100cqh - 214px,109cqw);inset:auto;width:calc(var(--hs) * 1.5);height:var(--hs);left:calc(50cqw - var(--hs) * 1.04);top:calc(var(--hs) * -.02)}
-    .hero-stage img,.hero-stage video{inset:0 0 auto auto;left:28.65%;width:71.35%;height:100%;object-fit:fill}}
+    .hero-stage img,.hero-stage video,.hero-stage canvas{inset:0 0 auto auto;left:28.65%;width:71.35%;height:100%;object-fit:fill}}
   @media(orientation:landscape){.hero-stage{top:calc(var(--hs) * -.3)}}
   .hero-bg:after{background:linear-gradient(0deg,#080706 0,#080706 250px,rgba(8,7,6,.86) 292px,rgba(8,7,6,.34) 366px,rgba(8,7,6,0) 440px)}
   .hero-dark{background:radial-gradient(62% 26% at 60% 32%,rgba(5,4,3,0),rgba(5,4,3,.92) 76%,#050403)}
@@ -131,9 +131,9 @@ html.vm-open,html.vm-open body{overflow:hidden}
 .film-f{position:relative;flex:none;width:var(--fw);height:var(--fh);border-radius:var(--r-ph);overflow:hidden;background:#15110d;opacity:.34;transition:opacity .7s linear}
 .film-f.on,.film-strip.all .still{opacity:1}
 .film-f.past{opacity:0;transition-duration:.35s}
-.film-f img,.film-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.film-f video{opacity:0}
-.film-f video.go{opacity:1}
+.film-f img,.film-f video,.film-f canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-f video,.film-f canvas{opacity:0}
+.film-f video.go,.film-f canvas.go{opacity:1}
 /* το κάδρο που φεύγει χάνεται πίσω από σκοτεινή κουρτίνα, δεν περνά κάτω από τα γράμματα */
 .film-pin:before{content:"";position:absolute;z-index:1;left:0;top:0;bottom:0;width:var(--fx);background:linear-gradient(90deg,#080706 calc(100% - 90px),rgba(8,7,6,0))}
 .film-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(var(--hdr) + 6vh);padding-bottom:clamp(56px,10vh,104px);pointer-events:none}

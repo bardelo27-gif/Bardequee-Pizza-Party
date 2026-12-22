@@ -104,7 +104,7 @@ $('yr').textContent=new Date().getFullYear();
 $('toEl').addEventListener('click',function(){{try{{localStorage.setItem('bq-lang','el')}}catch(e){{}}}});
 document.querySelectorAll('a[href="{BOOK}"],a[href="gallery.html"],a[href="menu.html"]').forEach(function(a){{a.addEventListener('click',function(){{try{{localStorage.setItem('bq-lang','en')}}catch(e){{}}}})}});
 var c=$('storyClip'),b=$('storyMore');b.addEventListener('click',function(){{var o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read the full story'}});
-document.querySelectorAll('.m-video video').forEach(function(v){{new IntersectionObserver(function(e){{if(e[0].isIntersecting){{if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){{}})}}else v.pause()}},{{threshold:.2}}).observe(v)}});
+document.addEventListener('DOMContentLoaded',function(){{document.querySelectorAll('.m-video video').forEach(function(v){{new IntersectionObserver(function(e){{if(e[0].isIntersecting){{if(!v.src)v.src=v.dataset.src;BQV.play(v)}}else BQV.pause(v)}},{{threshold:.2}}).observe(v)}})}});
 document.addEventListener('DOMContentLoaded',function(){{var el=$('mStage');if(!el||!window.BQFireStage)return;var io=new IntersectionObserver(function(e){{if(!e[0].isIntersecting)return;io.disconnect();BQFireStage(el,{{swipe:false,hold:5200,items:['villa','oven','garden'].map(function(x){{return{{src:'assets/moments/'+x+'.webp'}}}})}})}},{{rootMargin:'500px 0px'}});io.observe(el)}});
 }})();
 </script>
@@ -114,6 +114,7 @@ document.addEventListener('DOMContentLoaded',function(){{var el=$('mStage');if(!
 <script src="{v('assets/firestage.js')}" defer></script>
 <script src="{v('assets/motion.js')}" defer></script>
 <script src="{v('assets/fx2.js')}" defer></script>
+<script src="{v('assets/bq-video.js')}" defer></script>
 <script src="{v('assets/bq-home.js')}" defer></script>
 <script src="{v('assets/rb.js')}" defer></script>
 <script src="/track.js?v=6"></script>
