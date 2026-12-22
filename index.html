@@ -35,7 +35,7 @@
 if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
 <link rel="stylesheet" href="assets/bq.css?v=10"/>
-<link rel="stylesheet" href="assets/home.css?v=14"/>
+<link rel="stylesheet" href="assets/home.css?v=15"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -78,7 +78,7 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 <section class="hero sec-dark" id="top">
 <div class="hero-bg"><div class="hero-cam"><div class="hero-stage" id="heroStage">
 <picture><source type="image/avif" media="(max-width:760px)" srcset="assets/hero-oven-m.avif?v=3"/><source type="image/avif" srcset="assets/hero-oven.avif?v=7"/><source media="(max-width:760px)" srcset="assets/hero-oven-m.webp?v=3"/><img alt="Ο φούρνος της Bardeque με αναμμένη φωτιά, στημένος σε event στον κήπο" fetchpriority="high" decoding="async" width="1920" height="1280" onerror="this.remove()" src="assets/hero-oven.webp?v=7"/></picture>
-<!-- η φωτιά είναι έτοιμο βίντεο (όχι υπολογισμός την ώρα που παίζει), γι' αυτό κυλάει ομαλά και στα κινητά· το φορτώνει η assets/bq-home.js μετά τη σελίδα -->
+<!-- το ψήσιμο (μπαίνει η ωμή, ψήνεται, βγαίνει) είναι έτοιμο βίντεο, όχι υπολογισμός την ώρα που παίζει, γι' αυτό κυλάει ομαλά και στα κινητά· το φορτώνει η assets/bq-home.js μετά τη σελίδα -->
 <video id="heroFire" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
 </div></div><div class="hero-dark" aria-hidden="true"></div><div class="hero-black" aria-hidden="true"></div></div>
 <div class="wrap hero-in">
@@ -1807,7 +1807,7 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/firestage.js?v=2" defer></script>
 <script src="assets/motion.js?v=2" defer></script>
 <script src="assets/fx2.js?v=4" defer></script>
-<script src="assets/bq-home.js?v=2" defer></script>
+<script src="assets/bq-home.js?v=3" defer></script>
 <script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=6"></script>
 <script>

@@ -15,12 +15,12 @@ function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () { if 
 function reveal(v, cls) { var go = function () { v.classList.add(cls); }; if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(go); else v.addEventListener('playing', function () { setTimeout(go, 90); }, { once: true }); }
 D.addEventListener('touchend', function () { var l = again; again = []; l.forEach(function (v) { if (v._want) play(v); }); }, { passive: true });
 
-/* ---------- 1. Η φωτιά στο hero ---------- */
+/* ---------- 1. Το βίντεο στο hero: μπαίνει η ωμή, ψήνεται, βγαίνει (κλείνει εκεί που αρχίζει) ---------- */
 (function () {
   var v = $('heroFire'); if (!v || calm || poor) return;
   var seen = true;
   function sync() { v._want = seen && !D.hidden; if (!v.src) return; if (v._want) play(v); else v.pause(); }
-  function load() { v.classList.remove('on'); reveal(v, 'on'); v.src = phone.matches ? 'assets/hero-fire-m.mp4?v=2' : 'assets/hero-fire.mp4?v=2'; sync(); }
+  function load() { v.classList.remove('on'); reveal(v, 'on'); v.src = phone.matches ? 'assets/hero-fire-m.mp4?v=3' : 'assets/hero-fire.mp4?v=3'; sync(); }
   after(function () { setTimeout(load, 60); });
   if (phone.addEventListener) phone.addEventListener('change', load);
   if ('IntersectionObserver' in W) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }).observe(v);
