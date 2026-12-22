@@ -84,7 +84,6 @@ page = f'''<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="favicon.ico?v=4" sizes="any"/>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"/>
-<link rel="preload" as="font" type="font/woff2" href="assets/fall/bq-retro.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-text.woff2" crossorigin/>
 <link rel="stylesheet" href="{v('assets/react-bits.css')}"/>

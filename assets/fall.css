@@ -1,5 +1,4 @@
 /* Bardeque · πρώτη οθόνη: πάνω το όνομα, από κάτω πέφτουν τα γράμματα της φράσης (assets/bq-fall.js). Φόντο μαύρο με κίτρινη λάμψη. */
-@font-face{font-family:'BQ Retro';src:url(fall/bq-retro.woff2) format('woff2');font-display:block}      /* Caprasimo, μόνο τα γράμματα B a r d e q u · SIL Open Font License */
 .hero-fall{justify-content:flex-start;background:#0b0a08}
 .hero-fall .hero-bg:after{display:none}
 .hf-sky{position:absolute;inset:0;background:linear-gradient(180deg,#0b0a08 0%,#0e0c09 45%,#1a130c 78%,#120d09 100%)}
@@ -9,22 +8,24 @@
 #fall.over{cursor:grab}#fall.hold{cursor:grabbing}
 .hero-fall .hero-in{padding:calc(var(--hdr) + clamp(16px,3.4vh,36px)) 0 0;pointer-events:none}
 .hero-fall .hero-in a,.hero-fall .hero-in button{pointer-events:auto}
-/* το όνομα, απλωμένο σε όλο το πλάτος */
-.hero-fall h1.hf-name{display:flex;justify-content:space-between;font-family:'BQ Retro',var(--serif);font-weight:400;font-size:clamp(72px,min(9.4vw,17vh),168px);line-height:.92;letter-spacing:0;margin:0 0 clamp(18px,3.4vh,34px)}
+/* το όνομα, με τα γράμματα του λογότυπου */
+.hero-fall h1.hf-name{line-height:0;margin:0 0 clamp(18px,3.4vh,34px)}
+.hf-logo{display:block;fill:currentColor;height:calc(clamp(96px,min(9.6vw,16.6vh),168px) * 1.28);margin:-4px 0 calc(clamp(96px,min(9.6vw,16.6vh),168px) * -.13)}
 .hero-fall p{max-width:25em}
 .hero-fall .hero-avail{margin-top:auto;border-top:0;background:none}
 .hero-fall .hero-avail:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:#0b0a08;border-top:1px solid rgba(227,176,92,.55);box-shadow:0 -10px 34px rgba(255,150,70,.18)}
 @media(max-width:760px){
   .hero-fall .hero-in{display:contents}
   .hero-fall h1.hf-name,.hero-fall .hero-in>p{position:relative;z-index:2;margin-left:16px;margin-right:16px;pointer-events:none}
-  .hero-fall h1.hf-name{padding-top:calc(var(--hdr) + 12px);font-size:clamp(44px,14.2vw,96px);margin-bottom:12px}
+  .hero-fall h1.hf-name{padding-top:calc(var(--hdr) + 12px);margin-bottom:12px}
+  .hf-logo{width:100%;height:auto;margin:-2px 0 -10px}
   .hero-fall .hero-in>p{font-size:16px}
   .hero-fall .hero-cta{position:relative;z-index:2;margin:auto 0 0;padding:16px 16px 14px;background:#0b0a08;border-top:1px solid rgba(227,176,92,.55);box-shadow:0 -10px 34px rgba(255,150,70,.18)}
   .hero-fall .hero-avail{margin-top:0}
   .hero-fall .hero-avail:before{border-top:0;box-shadow:none}
 }
 /* πολύ χαμηλές οθόνες (κινητό στο πλάι): μικρότερο όνομα, χωρίς το κείμενο, για να μένει χώρος να πέσουν τα γράμματα */
-@media(max-height:480px){.hero-fall{min-height:330px}.hero-fall .hero-cta{padding-top:10px;padding-bottom:8px}.hero-fall .hero-book,.hero-fall .hp-ring{min-height:44px;height:44px}.hero-fall .hp-ring{width:44px}.hero-fall .hero-avail{height:48px}.hero-fall h1.hf-name{font-size:clamp(40px,13vh,64px);margin-bottom:8px}.hero-fall .hero-in>p{display:none}}
+@media(max-height:480px){.hero-fall{min-height:330px}.hero-fall .hero-cta{padding-top:10px;padding-bottom:8px}.hero-fall .hero-book,.hero-fall .hp-ring{min-height:44px;height:44px}.hero-fall .hp-ring{width:44px}.hero-fall .hero-avail{height:48px}.hero-fall h1.hf-name{margin-bottom:8px}.hf-logo{width:auto;height:clamp(66px,21vh,92px);margin:-2px 0 -6px}.hero-fall .hero-in>p{display:none}}
 @media(prefers-reduced-motion:reduce){.hf-glow{animation:none}}
 /* η ταινία πιο κάτω: μόνο η μικρή φράση κάθε σκηνής, χωρίς τίτλους */
 .film-ch p{font-size:clamp(18px,1.4vw,21px);color:var(--ivory)}
