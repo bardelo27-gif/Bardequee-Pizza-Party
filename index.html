@@ -25,8 +25,6 @@
 <meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="Live pizza oven με φωτιά και Neapolitan pizzas σε event"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
-<link rel="preload" as="image" type="image/avif" href="assets/hero-oven-m.avif?v=3" media="(max-width:760px)" fetchpriority="high"/>
-<link rel="preload" as="image" type="image/avif" href="assets/hero-oven.avif?v=7" media="(min-width:761px)" fetchpriority="high"/>
 <link rel="preconnect" href="https://cuagotbmdxmuxnwnoybu.supabase.co" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-text.woff2" crossorigin/>
@@ -35,7 +33,9 @@
 if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
 <link rel="stylesheet" href="assets/bq.css?v=10"/>
+<link rel="preload" as="font" type="font/woff2" href="assets/fall/bq-retro.woff2" crossorigin/>
 <link rel="stylesheet" href="assets/home.css?v=16"/>
+<link rel="stylesheet" href="assets/fall.css?v=1"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -75,14 +75,12 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 </header>
 
 <!-- HERO -->
-<section class="hero sec-dark" id="top">
-<div class="hero-bg"><div class="hero-cam"><div class="hero-stage" id="heroStage">
-<picture><source type="image/avif" media="(max-width:760px)" srcset="assets/hero-oven-m.avif?v=3"/><source type="image/avif" srcset="assets/hero-oven.avif?v=7"/><source media="(max-width:760px)" srcset="assets/hero-oven-m.webp?v=3"/><img alt="Ο φούρνος της Bardeque με αναμμένη φωτιά, στημένος σε event στον κήπο" fetchpriority="high" decoding="async" width="1920" height="1280" onerror="this.remove()" src="assets/hero-oven.webp?v=7"/></picture>
-<!-- το ψήσιμο (μπαίνει η ωμή, ψήνεται, βγαίνει) είναι έτοιμο βίντεο, όχι υπολογισμός την ώρα που παίζει, γι' αυτό κυλάει ομαλά και στα κινητά· το φορτώνει η assets/bq-home.js μετά τη σελίδα -->
-<video id="heroFire" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
-</div></div><div class="hero-dark" aria-hidden="true"></div><div class="hero-black" aria-hidden="true"></div></div>
+<section class="hero hero-fall sec-dark" id="top">
+<div class="hero-bg" aria-hidden="true"><div class="hero-cam"><div class="hf-sky"></div><div class="hf-glow"></div></div><div class="hero-dark"></div><div class="hero-black"></div></div>
+<!-- τα γράμματα της φράσης «Pizza is Passione» πέφτουν και στοιβάζονται εδώ (assets/bq-fall.js)· δεν είναι βίντεο, οπότε παίζει και σε εξοικονόμηση ενέργειας -->
+<canvas id="fall" aria-hidden="true"></canvas>
 <div class="wrap hero-in">
-<h1>Made by <em>fire.</em></h1>
+<h1 class="hf-name" aria-label="Bardeque. Pizza is Passione."><span aria-hidden="true">B</span><span aria-hidden="true">a</span><span aria-hidden="true">r</span><span aria-hidden="true">d</span><span aria-hidden="true">e</span><span aria-hidden="true">q</span><span aria-hidden="true">u</span><span aria-hidden="true">e</span></h1>
 <p data-i18n="hero_p">Pizza catering και live cooking. Φέρνουμε τον φούρνο στον χώρο σου και ψήνουμε μπροστά στους καλεσμένους σου.</p>
 <div class="hero-cta">
 <a class="btn solid hero-book" href="#book"><span data-i18n="hero_cta">Κλείσε ημερομηνία</span></a>
@@ -112,10 +110,10 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 <div class="wrap film-in">
 <h2 class="h2" data-rb="heading">From dough<br/>to fire.</h2>
 <div class="film-ch"><ol id="filmCh">
-<li class="on"><h3 data-i18n="f1_h">Ξεκινά με χρόνο</h3><p data-i18n="f1_p">Ζυμώνουμε τέσσερις μέρες πριν. Η ζύμη ωριμάζει αργά, 96 ώρες.</p></li>
-<li><h3 data-i18n="f2_h">Φτιάχνεται μπροστά σου</h3><p data-i18n="f2_p">Στήνουμε τον πάγκο στον χώρο σου και ετοιμάζουμε κάθε πίτσα εκεί, μπροστά στους καλεσμένους σου.</p></li>
-<li><h3 data-i18n="f3_h">Περνά από τη φωτιά</h3><p data-i18n="f3_p">Φουσκωτή στην άκρη, λεπτή στη μέση. Τριάντα εκατοστά, οκτώ κομμάτια, κατευθείαν από τον φούρνο.</p></li>
-<li><h3 data-i18n="f4_h">Όπου κι αν είσαι</h3><p data-i18n="f4_p">Ο φούρνος έρχεται μαζί μας: σε κήπο, ταράτσα, βίλα ή γραφείο, σε όλη την Αττική.</p></li>
+<li class="on"><p data-i18n="f1_p">Ζυμώνουμε τέσσερις μέρες πριν. Η ζύμη ωριμάζει αργά, 96 ώρες.</p></li>
+<li><p data-i18n="f2_p">Στήνουμε τον πάγκο στον χώρο σου και ετοιμάζουμε κάθε πίτσα εκεί, μπροστά στους καλεσμένους σου.</p></li>
+<li><p data-i18n="f3_p">Φουσκωτή στην άκρη, λεπτή στη μέση. Τριάντα εκατοστά, οκτώ κομμάτια, κατευθείαν από τον φούρνο.</p></li>
+<li><p data-i18n="f4_p">Ο φούρνος έρχεται μαζί μας: σε κήπο, ταράτσα ή γραφείο, σε όλη την Αττική.</p></li>
 </ol>
 <div class="film-bar" id="filmBar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </div>
@@ -435,10 +433,10 @@ Object.assign(I18N_EN,{skip:"Skip to booking",av_hero:"Free dates",av_hint:"Tap 
   m_cta:"See all our moments",
   sum_note:"You pay nothing now. You’ll get your quote at the email you provided within 5 minutes."});
 Object.assign(I18N_EN,{nav_how:"The experience",hero_p:"Pizza catering and live cooking. We bring the oven to your place and bake in front of your guests.",hero_play:"Watch the film",
-  f1_h:"It starts with time",f1_p:"We make the dough four days before your event and let it rise slowly, for 96 hours.",
-  f2_h:"Made in front of you",f2_p:"We set up our bench at your place and prepare every pizza there, in front of your guests.",
-  f3_h:"Then the fire",f3_p:"Puffed at the edge, thin in the middle. Thirty centimetres, eight slices, straight from the oven.",
-  f4_h:"Wherever you are",f4_p:"The oven comes with us: to a garden, a rooftop, a villa or an office, anywhere in Attica.",
+  f1_p:"We make the dough four days before your event and let it rise slowly, for 96 hours.",
+  f2_p:"We set up our bench at your place and prepare every pizza there, in front of your guests.",
+  f3_p:"Puffed at the edge, thin in the middle. Thirty centimetres, eight slices, straight from the oven.",
+  f4_p:"The oven comes with us: to a garden, a rooftop or an office, anywhere in Attica.",
   ml_p:"Eight Neapolitan pizzas and six Pinsa Romana. Choose as many as you like of each.",ml_all:"The full menu, with Pinsa and sweet ones",
   st_1:"We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said:",st_q:"“I’ll try to make a better one.”",
   st_2:"I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning.<br/><br/>Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how Bardeque was born. Today we bring the oven to your place and bake right there, in front of your guests.",
@@ -1806,9 +1804,11 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/photos.js?v=1" defer></script>
 <script src="assets/firestage.js?v=2" defer></script>
 <script src="assets/motion.js?v=2" defer></script>
-<script src="assets/fx2.js?v=4" defer></script>
+<script src="assets/fx2.js?v=5" defer></script>
 <script src="assets/bq-video.js?v=1" defer></script>
 <script src="assets/bq-home.js?v=4" defer></script>
+<script src="assets/vendor/matter.min.js" defer></script>
+<script src="assets/bq-fall.js?v=1" defer></script>
 <script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=6"></script>
 <script>

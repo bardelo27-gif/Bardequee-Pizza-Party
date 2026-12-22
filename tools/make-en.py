@@ -33,7 +33,8 @@ for li in soup.select('#mlList li[data-id]'):
     if li['data-id'] in DESC: li.p.string = ', '.join(t.strip() for t in DESC[li['data-id']].split('·'))
 nav, hero = keep[0], keep[1]
 BOOK = './?lang=en#book'
-hero.select_one('#heroAvail').decompose(); play = hero.select_one('#heroPlay')
+hero.select_one('#heroAvail').replace_with(BeautifulSoup('<div class="hero-avail"><p class="ha-h">Good dough. Real fire. Great people.</p></div>', 'html.parser')); # το πάτωμα όπου πέφτουν τα γράμματα
+play = hero.select_one('#heroPlay')
 play.replace_with(BeautifulSoup('<a class="lnk" href="gallery.html">See our events</a>', 'html.parser'))
 nav.select_one('#langBtn').replace_with(BeautifulSoup('<a class="lang-btn" id="toEl" href="./" hreflang="el" lang="el"><span>ΕΛ</span></a>', 'html.parser'))
 h = keep[6].select_one('#corpHold'); h.decompose() if h else None
@@ -83,13 +84,13 @@ page = f'''<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="favicon.ico?v=4" sizes="any"/>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"/>
-<link rel="preload" as="image" type="image/avif" href="{v('assets/hero-oven-m.avif')}" media="(max-width:760px)" fetchpriority="high"/>
-<link rel="preload" as="image" type="image/avif" href="{v('assets/hero-oven.avif')}" media="(min-width:761px)" fetchpriority="high"/>
+<link rel="preload" as="font" type="font/woff2" href="assets/fall/bq-retro.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-text.woff2" crossorigin/>
 <link rel="stylesheet" href="{v('assets/react-bits.css')}"/>
 <link rel="stylesheet" href="{v('assets/bq.css')}"/>
 <link rel="stylesheet" href="{v('assets/home.css')}"/>
+<link rel="stylesheet" href="{v('assets/fall.css')}"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){{document.documentElement.classList.remove("rb-wait")}},2500);
 try{{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.documentElement.classList.add('hero-intro');setTimeout(function(){{document.documentElement.classList.remove('hero-intro')}},3800)}}}}catch(e){{}}</script>
 <script type="application/ld+json">{ld}</script>
@@ -116,6 +117,8 @@ document.addEventListener('DOMContentLoaded',function(){{var el=$('mStage');if(!
 <script src="{v('assets/fx2.js')}" defer></script>
 <script src="{v('assets/bq-video.js')}" defer></script>
 <script src="{v('assets/bq-home.js')}" defer></script>
+<script src="assets/vendor/matter.min.js" defer></script>
+<script src="{v('assets/bq-fall.js')}" defer></script>
 <script src="{v('assets/rb.js')}" defer></script>
 <script src="/track.js?v=6"></script>
 </body>

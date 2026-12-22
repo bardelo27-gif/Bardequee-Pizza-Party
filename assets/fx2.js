@@ -72,7 +72,7 @@
   try { sessionStorage.setItem('bq-hero', '1'); } catch (e) {}
 
   var h1 = $('.hero h1'), fireT = null;
-  if (h1) {
+  if (h1 && !h1.classList.contains('hf-name')) {
     h1.innerHTML = '<span class="ln">Made by </span><span class="ln"><em class="fire"><span class="fire-t">fire.</span><span class="fire-g" aria-hidden="true">fire.</span></em></span>';
     fireT = $('.fire-t', h1);
   }
