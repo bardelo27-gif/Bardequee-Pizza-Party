@@ -75,7 +75,7 @@
 .tk-wrap{display:flex;justify-content:center;min-height:0}
 /* κάρτα TikTok: φαίνεται πάντα (και όταν το embed του TikTok μπλοκάρεται ή αργεί) */
 .tk-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;max-width:780px;min-height:300px;margin:0 auto;padding:40px 22px;border-radius:var(--r-ph);background:var(--paper);text-align:center;color:var(--ink-2)}
-.tk-ico{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--ink);color:var(--ivory)}
+.tk-ico{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--ink);color:var(--paper)}
 .tk-ico svg{width:28px;height:28px}
 .tk-at{font:500 clamp(26px,3vw,34px)/1.1 var(--serif);color:var(--ink);margin-top:4px}
 .tk-t{font-size:15px;color:var(--ink-2)}
@@ -97,7 +97,7 @@
 .fs-zoom:hover{background:var(--ivory);color:#120f0b;transform:scale(1.06)}
 .fs-zoom svg{width:18px;height:18px}
 .fs-side{min-width:0}
-.fs-count{display:flex;align-items:baseline;gap:12px;font:400 20px/1 var(--serif);color:#7a6f61}
+.fs-count{display:flex;align-items:baseline;gap:12px;font:400 20px/1 var(--serif);color:var(--fg-3)}
 .fs-count b{display:inline-block;min-width:1.04em;font:330 clamp(72px,9vw,150px)/.86 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.02em;color:var(--ink)}
 .fs-count b.fs-swap{animation:fsSwap .8s var(--ease) both}
 @keyframes fsSwap{0%{opacity:0;transform:translateY(.35em);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}

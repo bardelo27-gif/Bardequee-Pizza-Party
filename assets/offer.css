@@ -2,7 +2,7 @@
 html,body{min-height:100%;background:var(--night)}
 body{min-height:100svh}
 .of{position:relative;min-height:100svh;display:grid;place-items:center;align-content:center;padding:max(26px,env(safe-area-inset-top)) 16px calc(34px + env(safe-area-inset-bottom));overflow:hidden;isolation:isolate}
-.of-card{position:relative;width:min(520px,100%);padding:36px 40px 40px;border-radius:4px;background:var(--paper);color:var(--ink);text-align:center;--fg:var(--ink);--line-2:var(--line-c2);--bg:var(--paper);animation:ofIn .6s var(--ease-out) both}
+.of-card{position:relative;width:min(520px,100%);padding:36px 40px 40px;border-radius:4px;border:1px solid var(--line-c2);background:var(--paper);color:var(--ink);text-align:center;--fg:var(--ink);--line-2:var(--line-c2);--bg:var(--paper);animation:ofIn .6s var(--ease-out) both}
 @keyframes ofIn{from{opacity:0;transform:translateY(16px)}}
 .of-logo{display:block;width:92px;height:92px;margin:0 auto 26px;border-radius:50%}
 .of-logo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
@@ -23,7 +23,7 @@ body{min-height:100svh}
 .of-btn:hover{border-color:var(--ink)}
 .of-btn:active{transform:scale(.985)}
 .of-btn.yes{border-color:var(--ink);background:var(--ink);color:var(--paper)}
-.of-btn.yes:hover{background:#000}
+.of-btn.yes:hover{background:#fff}
 .of-btn.no{border-color:var(--ink);background:transparent;color:var(--ink)}
 .of-btn.no:hover{background:var(--ink);color:var(--paper)}
 .of-btn:disabled{opacity:.55;cursor:wait}
@@ -68,8 +68,8 @@ body{min-height:100svh}
 .oc-f input:focus,.oc-f textarea:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .of-card .go{margin-top:18px}
 .msg{margin:18px 0 0;padding:14px 18px;border-radius:12px;font-size:15.5px;line-height:1.5}
-.msg.ok{background:#e9f4ea;color:#1f4d27}
-.msg.err{background:#fff0e2;color:#7c2d0b}
+.msg.ok{background:#12251a;color:#a9e2b8}
+.msg.err{background:#2a140d;color:#ffc6b3}
 .msg .en{color:inherit;opacity:.75}
 @media(max-width:560px){.of-card,.of.long .of-card.wide{padding:28px 20px 24px}.of-logo{width:80px;height:80px;margin-bottom:20px}}
 @media(prefers-reduced-motion:reduce){.of-card{animation:none}}

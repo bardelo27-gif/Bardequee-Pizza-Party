@@ -1,7 +1,6 @@
 /* =====================================================================
    Bardeque · design system v3
-   Σκούρο (φωτιά) για hero, ταινία και footer · κρεμ (χαρτί) για περιεχόμενο και κράτηση.
-   Κουμπιά κράτησης (--act): ιβουάρ πάνω στο σκούρο, μαύρα πάνω στο κρεμ. Χρυσό: μόνο λεπτομέρειες.
+   Όλο το site σε μαύρο, από τις 23/12/2026. Κουμπιά κράτησης (--act): ιβουάρ. Χρυσό: μόνο λεπτομέρειες.
    Στρογγυλό = πατιέται. Ίσια γωνία = φωτογραφία.
    Κοινό για όλες τις σελίδες: γραμματοσειρές, χρώματα, μενού, κουμπιά,
    chips, footer, floating dock, μπάνερ cookies, μήνυμα επιτυχίας.
@@ -18,6 +17,7 @@
 
 /* ---------- Tokens ---------- */
 :root{
+  color-scheme:dark;      /* λέει στο Safari (Adaptive Dark Mode, 27.3) ότι το site έχει ήδη τα σωστά σκούρα χρώματα, να μην τα αλλάζει */
   --ink:#16120e;--ink-2:#3d352c;--ink-3:#645a4e;
   --cream:#f3ece1;--cream-2:#e9dfcf;--paper:#fbf8f2;--white:#fffdf9;
   --night:#0b0a08;--night-2:#15120e;--night-3:#1d1914;
@@ -38,15 +38,19 @@
   --gm-bg:linear-gradient(115deg,#a87b2c 0%,#e2b955 20%,#fff0b5 36%,#ecc760 48%,#c4963e 66%,#f5d888 82%,#b78a35 100%);
   --gm-text:linear-gradient(115deg,#b8862f 0%,#e6c063 20%,#fff4c4 36%,#efcd6c 48%,#c99a3c 66%,#f6dc8e 82%,#c0913a 100%);
   --gm-ink:linear-gradient(115deg,#5e410d 0%,#9a7022 22%,#c99c3f 38%,#e3bd62 46%,#b3852f 56%,#7f5913 76%,#a87d2a 100%);
-  --gold-lite:#efcd6c;
+  --gold-lite:#efcd6c;--on-ink:var(--gold-lite);
   /* μεταβλητές που αλλάζουν ανά θέμα ενότητας */
   --bg:var(--night);--fg:var(--ivory);--fg-2:var(--ivory-2);--fg-3:var(--mute-d);--line:var(--line-d);--line-2:var(--line-d2);--accent:var(--gold);--card:var(--night-2);
   /* παλιά ονόματα που χρησιμοποιεί ακόμα κώδικας JS/inline */
   --ivory-rgb:244,239,230;--gold-rgb:201,164,77;--muted:var(--fg-3);--dim:var(--fg-3);--gold2:var(--gold-2);--goldDark:#8C7124;
 }
 .sec-dark{--bg:var(--night);--fg:var(--ivory);--fg-2:var(--ivory-2);--fg-3:var(--mute-d);--line:var(--line-d);--line-2:var(--line-d2);--accent:var(--gold);--card:var(--night-2);--gtxt:var(--gm-text);--ghost:transparent;background:var(--bg);color:var(--fg)}
-.sec-cream{--bg:var(--cream);--fg:var(--ink);--fg-2:var(--ink-2);--fg-3:var(--ink-3);--line:var(--line-c);--line-2:var(--line-c2);--accent:var(--gold-ink);--card:var(--paper);--gtxt:var(--gm-ink);--ghost:transparent;background:var(--bg);color:var(--fg)}
-.sec-paper{--bg:var(--paper)}
+/* Οι ενότητες που ήταν κρεμ κρατούν το όνομα .sec-cream, αλλά μέσα τους τα ίδια ονόματα χρωμάτων είναι πια σκούρα:
+   --cream μαύρο της σελίδας · --paper κάρτα · --white πεδία και ελεύθερες μέρες · --cream-2 ήσυχα κουμπιά · --ink γράμματα και ό,τι είναι διαλεγμένο (ιβουάρ) · --on-ink γράμματα πάνω σε διαλεγμένο */
+.sec-cream,.ok-box,.of-card{--ink:#f4efe6;--ink-2:#d8cfbf;--ink-3:#a1978a;--cream:#0b0a08;--cream-2:#29241d;--paper:#15120e;--white:#211d17;
+  --line-c:rgba(244,239,230,.10);--line-c2:rgba(244,239,230,.18);--gold-ink:#e3c77a;--gm-ink:var(--gm-text);--on-ink:#16120e;--sh-1:none;--sh-2:0 0 0 1px rgba(244,239,230,.08);
+  --bg:var(--cream);--fg:var(--ink);--fg-2:var(--ink-2);--fg-3:var(--ink-3);--line:var(--line-c);--line-2:var(--line-c2);--accent:var(--gold-ink);--card:var(--paper);--gtxt:var(--gm-text);--ghost:transparent}
+.sec-cream{background:var(--bg);color:var(--fg)}
 
 /* ---------- Base ---------- */
 *,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
@@ -82,8 +86,7 @@ button{cursor:pointer}
 .lnk:hover{background-size:0 1px;background-position:100% 100%}
 
 /* ---------- Κουμπιά ---------- */
-.sec-cream{--act:#16120e;--act-h:#000;--act-fg:#fffdf9}
-.nav,.sec-dark,.mtop{--act:#f4efe6;--act-h:#fff;--act-fg:#16120e}
+.nav,.sec-dark,.sec-cream,.ok-box,.mtop{--act:#f4efe6;--act-h:#fff;--act-fg:#16120e}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 30px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--fg);font:600 16px/1.1 var(--sans);text-transform:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
 .btn:hover{border-color:var(--fg);background:var(--fg);color:var(--bg)}
 .btn svg{width:18px;height:10px;flex:none}
@@ -241,7 +244,7 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
 
 /* ---------- Μήνυμα επιτυχίας μετά την κράτηση ---------- */
 .ok-ov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(11,10,8,.72);animation:okIn .4s var(--ease) both}
-.ok-box{position:relative;width:100%;max-width:520px;max-height:90vh;overflow:auto;padding:34px 30px 28px;border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35);font-size:16px;line-height:1.6;animation:okUp .55s var(--ease-out) both}
+.ok-box{position:relative;width:100%;max-width:520px;max-height:90vh;overflow:auto;padding:34px 30px 28px;border-radius:22px;border:1px solid var(--line-c2);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6);font-size:16px;line-height:1.6;animation:okUp .55s var(--ease-out) both}
 .ok-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);margin-bottom:18px}
 .ok-ic svg{width:26px;height:26px}
 .ok-h{font:400 clamp(30px,5vw,40px)/1.05 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
@@ -249,7 +252,7 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
 .ok-code{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:8px 14px;border-radius:999px;background:var(--cream);font-weight:600;font-size:14px}
 .ok-note{margin:0 0 22px;padding:14px 16px;border-radius:12px;background:var(--cream);font-size:14.5px;color:var(--ink-2)}
 .ok-btn{display:block;width:100%;height:54px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:600 16px/1 var(--sans);cursor:pointer;transition:background-color .3s}
-.ok-btn:hover{background:#000}
+.ok-btn:hover{background:#fff}
 @keyframes okIn{from{opacity:0}to{opacity:1}}
 @keyframes okUp{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
 
