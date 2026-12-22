@@ -20,7 +20,8 @@
 .mp-two{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,6vw,96px)}
 .mp-two li{padding:26px 0 28px;border-top:1px solid var(--line-2)}
 .mp-two h3{font-family:var(--serif);font-size:clamp(34px,3.7vw,60px);line-height:1;letter-spacing:-.014em;margin-bottom:10px}
-.mp-two p{color:var(--ink-3);font-size:16px;line-height:1.5;max-width:40ch}
+.mp-two p{color:var(--ink-3);font-size:16px;line-height:1.5;text-wrap:balance}
+.mp-more.mp-two{display:none}
 .nsw{display:inline-flex;gap:4px;margin-bottom:22px;padding:4px;border-radius:999px;background:var(--cream-2)}
 .nsw button{height:42px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .3s,color .3s}
 .nsw button.on{background:var(--ink);color:var(--paper)}
@@ -38,7 +39,9 @@
 @media(max-width:900px){
   .mp-head{grid-template-columns:1fr}.mp-head .lead{justify-self:start}
   .mpage .ml-list li{padding:0}
-  .mpage .ml-list li[data-nopic]{flex-basis:min(62vw,320px);align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border:1px solid var(--line-2);border-radius:var(--r-ph)}
+  /* όσες δεν έχουν δική τους φωτογραφία γράφονται κάτω από τις φωτογραφίες, σαν γραμμές καταλόγου */
+  .mpage .ml-list li[data-nopic]{display:none}
+  .mp-more.mp-two{display:grid;margin-top:30px}
   .mpage #s-pizza .mp-note{padding-left:0}
   .mp-two{grid-template-columns:1fr}.mp-two li{padding:20px 0 22px}.mp-two h3{font-size:36px;margin-bottom:6px}
   .mp-cta .btn{width:100%}

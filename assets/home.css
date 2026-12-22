@@ -294,6 +294,8 @@ body.mode-hold .book-grid{grid-template-columns:minmax(0,860px);justify-content:
 .day.hold:after{color:#8a6a1f}
 .cal-note{margin:0;padding:10px 16px 13px;border-top:1px solid rgba(22,18,14,.08);font-size:12.5px;line-height:1.45;color:var(--ink-3);transition:background-color .3s,color .3s}
 .cal-note b{color:var(--ink);font-weight:600}
+/* υπόμνημα: μικρό άσπρο πλακάκι, ίδιο με τις μέρες που κλείνουν άμεσα */
+.cal-note .lg{display:inline-block;width:26px;height:16px;margin-right:9px;border-radius:5px;background:var(--white);vertical-align:-3px}
 .cal-note.warn{background:rgba(201,164,77,.16);color:#5f4a10}
 .hold-link{display:block;width:100%;margin:-10px 0 -13px;padding:10px 0 13px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .hold-back{display:inline-flex;margin:0 0 14px;padding:9px 16px;border:1px solid var(--line-2);border-radius:999px;background:none;color:var(--ink);font:500 13.5px/1.2 var(--sans);cursor:pointer}
