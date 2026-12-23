@@ -527,7 +527,7 @@ body.mode-hold .ev{display:block}
 /* βήμα 3: στοιχεία */
 .recap{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .recap:empty{display:none}
-@media(min-width:1001px){.recap{display:none}}   /* δίπλα φαίνεται ήδη όλη η σύνοψη */
+@media(min-width:1211px){.recap{display:none}}   /* δίπλα φαίνεται ήδη όλη η σύνοψη */
 .recap button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 11px;border:1px solid var(--line-2);border-radius:999px;background:var(--cream);color:var(--ink);font:500 13px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:background-color .25s,border-color .25s}
 .recap button:hover{border-color:var(--ink);background:var(--white)}
 .recap svg{width:15px;height:15px;color:var(--gold-ink)}
@@ -614,13 +614,13 @@ body.mode-hold .ev{display:block}
   .bstep .err{position:sticky;bottom:80px;z-index:7;margin-top:10px;box-shadow:0 10px 26px rgba(124,45,11,.16)}
   #bStepYou .err{bottom:104px}
 }
-/* τάμπλετ και μικρά laptop: τα στοιχεία σε μία στήλη, για να μη βγαίνουν τα κουμπιά έξω από την κάρτα */
-@media(min-width:761px) and (max-width:820px),(min-width:1001px) and (max-width:1210px){.you{grid-template-columns:minmax(0,1fr);gap:10px}}
+/* όρθιο τάμπλετ: τα στοιχεία σε μία στήλη, για να μη βγαίνουν τα κουμπιά έξω από την κάρτα */
+@media(min-width:761px) and (max-width:820px){.you{grid-template-columns:minmax(0,1fr);gap:10px}}
 @media(max-width:345px){.opt{flex-wrap:wrap;padding:11px}.algy{width:100%}.algy label{flex:1}}
 @media(max-width:370px){.wizard-btn.next{padding:0 14px 0 16px;font-size:14px}.recap button{padding:0 9px;font-size:12px}.algy label{min-width:46px;padding:0 9px}}
 
 /* σύνοψη: σκούρο "εισιτήριο" */
-.summary{position:sticky;top:calc(var(--hdr) + 14px);max-height:calc(var(--vh) - var(--hdr) - 28px);overflow:auto;scrollbar-width:thin;scrollbar-color:#5a4a2a transparent;border-radius:var(--r-lg);color:var(--ivory);background:var(--night-2);box-shadow:var(--sh-2)}
+.summary{position:sticky;top:calc(var(--hdr) + 14px);max-height:calc(var(--vh) - var(--hdr) - 28px);overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#5a4a2a transparent;border-radius:var(--r-lg);color:var(--ivory);background:var(--night-2);box-shadow:var(--sh-2)}
 .summary .eyebrow{color:var(--gold)}
 .sum-h{position:relative;padding:26px 26px 22px;border-bottom:1.5px dashed rgba(244,239,230,.16)}
 .sum-h:before,.sum-h:after{content:"";position:absolute;bottom:-12px;width:24px;height:24px;border-radius:50%;background:var(--cream)}
@@ -646,7 +646,8 @@ body.mode-hold .ev{display:block}
 .sum-note:before{content:"";flex:none;width:7px;height:7px;margin-top:6px;border-radius:50%;background:#58c27d;box-shadow:0 0 0 4px rgba(88,194,125,.16)}
 /* χωρίς τιμές πουθενά στο δημόσιο site */
 #helpLbl,[data-i18n="help_p2"],.summary .sl.sub,.summary .sl.vat,.summary .grand,.mbar,.mbar.show{display:none!important}
-@media(max-width:1000px){
+/* έως 1210px (πλαγιαστό iPad, μικρά laptop) η φόρμα πιάνει όλο το πλάτος: δίπλα στη σύνοψη δεν χωρούσαν ούτε οι αριθμοί των ατόμων */
+@media(max-width:1210px){
   .book-grid{grid-template-columns:minmax(0,1fr)}
   .summary{position:relative;top:0;max-height:none;overflow:visible}
   .book-grid:not([data-step="2"]) .summary{display:none}
