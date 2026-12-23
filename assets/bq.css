@@ -103,11 +103,11 @@ button{cursor:pointer}
 .nav:before{content:"";position:absolute;left:0;right:0;top:0;height:170%;z-index:-1;pointer-events:none;background:linear-gradient(rgba(8,7,6,.66),rgba(8,7,6,.36) 45%,rgba(8,7,6,0));transition:opacity .35s linear}
 .nav.solid{background:var(--night)}
 .nav.solid:before{opacity:0}
-.nav-in{position:relative;display:flex;align-items:center;gap:30px;width:min(1240px,calc(100% - var(--side)));margin:0 auto;height:92px;transition:height .4s var(--ease)}
-.nav.solid .nav-in{height:70px}
+.nav-in{position:relative;display:flex;align-items:center;gap:30px;width:min(1240px,calc(100% - var(--side)));margin:0 auto;height:98px;transition:height .4s var(--ease)}
+.nav.solid .nav-in{height:82px}
 .logo{position:relative;z-index:3;flex:none;display:flex;align-items:center;border-radius:50%;line-height:1}
-.logo img{width:72px;height:72px;object-fit:cover;border-radius:50%;background:#fff;transition:width .4s var(--ease),height .4s var(--ease)}
-.nav.solid .logo img{width:50px;height:50px}
+.logo img{width:80px;height:80px;object-fit:cover;border-radius:50%;background:#fff;transition:width .4s var(--ease),height .4s var(--ease)}
+.nav.solid .logo img{width:68px;height:68px}
 .links{display:flex;align-items:center;gap:32px;margin-left:auto}
 .links a{position:relative;display:inline-flex;align-items:center;height:44px;color:var(--ivory);font:500 15.5px/1 var(--sans)}
 .links a:not(.btn):after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease)}
@@ -124,8 +124,8 @@ button{cursor:pointer}
 .mtabs{display:none}
 /* κινητό/tablet: λογότυπο · Gallery · Μενού · Κράτηση · γλώσσα (πάντα ορατά) */
 @media(max-width:1060px){
-  .nav-in,.nav.solid .nav-in{height:64px;gap:0;width:calc(100% - 30px)}
-  .logo img,.nav.solid .logo img{width:46px;height:46px}
+  .nav-in,.nav.solid .nav-in{height:68px;gap:0;width:calc(100% - 28px)}
+  .logo img,.nav.solid .logo img{width:58px;height:58px}
   .links{display:none}
   .mtabs{display:flex;order:1;flex:1;min-width:0;align-items:center;justify-content:flex-end}
   .mtabs a{display:flex;align-items:center;justify-content:center;height:46px;padding:0 11px;color:var(--ivory);font:500 15.5px/1 var(--sans);white-space:nowrap}
@@ -139,9 +139,13 @@ button{cursor:pointer}
   .lang-btn span.on,.lang-btn i{display:none}      /* φαίνεται η γλώσσα στην οποία θα γυρίσει */
   .lang-btn span{opacity:1}
 }
-@media(max-width:374px){.mtabs a{font-size:14.5px;padding:0 8px}.mtabs a.on{padding:0 14px}.mtabs.adm a{font-size:12.5px;padding:0 4px}.mtabs.adm a.on{padding:0 10px}}
-:root{--hdr:calc(env(safe-area-inset-top,0px) + 70px)}
-@media(max-width:1060px){:root{--hdr:calc(env(safe-area-inset-top,0px) + 64px)}}
+/* στενά κινητά: οι καρτέλες μαζεύονται, ώστε να μην ακουμπούν ποτέ το λογότυπο */
+@media(max-width:389px){.mtabs a{font-size:15px;padding:0 8px}.mtabs a.on{margin:0 2px 0 4px;padding:0 15px}.lang-btn{min-width:34px}}
+@media(max-width:429px){.mtabs.adm a{font-size:13px;padding:0 5px}.mtabs.adm a.on{margin:0 1px 0 3px;padding:0 11px}.mtabs.adm~.nav-tools .lang-btn,.adm+.lang-btn{min-width:32px}}
+@media(max-width:389px){.mtabs.adm a{font-size:12.5px;padding:0 4px}.mtabs.adm a.on{padding:0 10px}}
+@media(max-width:345px){.logo img,.nav.solid .logo img{width:50px;height:50px}.mtabs a{font-size:14px;padding:0 6px}.mtabs a.on{padding:0 12px}.mtabs.adm a{font-size:11.5px;padding:0 3px}.mtabs.adm a.on{padding:0 8px}}
+:root{--hdr:calc(env(safe-area-inset-top,0px) + 82px)}
+@media(max-width:1060px){:root{--hdr:calc(env(safe-area-inset-top,0px) + 68px)}}
 
 /* μικρό μήνυμα επιβεβαίωσης */
 .bq-toast{position:fixed;left:16px;right:16px;top:calc(var(--hdr) + 14px);z-index:9000;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 32px);margin:0 auto;padding:12px 20px 12px 18px;border-radius:24px;background:rgba(16,13,10,.95);color:var(--ivory);font:500 14px/1.35 var(--sans);box-shadow:0 18px 40px rgba(0,0,0,.35);transform:translateY(-14px);opacity:0;transition:opacity .35s var(--ease),transform .45s var(--ease-out);pointer-events:none}
@@ -158,16 +162,18 @@ button{cursor:pointer}
 .ml-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px 60px;align-items:end;margin-bottom:clamp(40px,5vw,76px)}
 .ml-head .lead{max-width:34ch;justify-self:end}
 .ml-list{list-style:none;position:relative;display:flex;flex-direction:column;padding-left:calc(min(38%,470px) + clamp(40px,6vw,96px));min-height:calc(min(38vw,470px) * 1.25)}
-.ml-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:0 28px;align-items:center;flex:1;padding:12px 0;border-top:1px solid var(--line-2);cursor:default;transition:color .3s}
+.ml-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:0 28px;align-items:center;flex:1 1 0;padding:12px 0;border-top:1px solid var(--line-2);cursor:default;transition:color .3s}
 .ml-list li:last-child{border-bottom:1px solid var(--line-2)}
-.ml-list h3{font:360 clamp(34px,3.7vw,60px)/1 var(--serif);letter-spacing:-.014em;color:var(--ink);transition:transform .55s var(--ease),color .3s}
+.ml-list h3{font:360 clamp(34px,3.7vw,60px)/1 var(--serif);letter-spacing:-.014em;color:var(--ink);transition:color .3s}
 .ml-list p{color:var(--ink-3);font-size:15.5px;line-height:1.45;text-align:right;text-wrap:balance}
 .ml-pic{position:absolute;left:0;top:0;bottom:0;width:min(38%,470px);overflow:hidden;border-radius:var(--r-ph);background:var(--cream-2);opacity:0;transition:opacity .5s linear;pointer-events:none}
 .ml-pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease-out)}
 .ml-list li.on .ml-pic{opacity:1;z-index:1}
 .ml-list li.on .ml-pic img{transform:none}
-.ml-list li.on h3{color:var(--accent);transform:translateX(10px)}
-@media(hover:hover) and (min-width:901px){.ml-list li[data-nopic]:hover h3{color:var(--accent)}}
+.ml-list li.on h3{color:var(--accent)}
+/* όσες δεν έχουν ακόμη δική τους φωτογραφία: η ζωγραφιστή πίτσα της κράτησης, στο ίδιο κάδρο */
+.ml-pic.dr{background:radial-gradient(72% 58% at 50% 46%,#33261a 0%,#1f1812 52%,#15120e 100%)}
+.ml-pic.dr img{object-fit:contain;padding:7% 8%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
 .ml-cta{display:flex;align-items:center;gap:20px 34px;flex-wrap:wrap;margin-top:clamp(34px,4vw,54px);padding-left:calc(min(38%,470px) + clamp(40px,6vw,96px))}
 @media(max-width:900px){
   .ml-head{grid-template-columns:1fr}.ml-head .lead{justify-self:start}
@@ -177,7 +183,7 @@ button{cursor:pointer}
   .ml-list li,.ml-list li:last-child{flex:0 0 min(78vw,400px);display:block;padding:0;border:0;scroll-snap-align:start}
   .ml-pic,.ml-list li.on .ml-pic{position:relative;display:block;width:auto;aspect-ratio:4/5;opacity:1;margin-bottom:16px}
   .ml-pic img{transform:none}
-  .ml-list h3,.ml-list li.on h3{font-size:38px;color:var(--ink);transform:none;margin-bottom:6px}
+  .ml-list h3,.ml-list li.on h3{font-size:38px;color:var(--ink);margin-bottom:6px}
   .ml-list p{text-align:left;font-size:16px;max-width:30ch}
   .ml-cta{padding-left:0}
   .ml-cta .btn{width:100%}
@@ -190,7 +196,7 @@ button{cursor:pointer}
 .foot-cta .btn{margin-bottom:clamp(0px,1.3vw,22px)}
 .foot-grid{display:grid;grid-template-columns:1.7fr 1.1fr 1fr .8fr;gap:40px;padding:46px 0 64px;border-top:1px solid var(--line-2)}
 .foot-brand{display:flex;gap:22px;align-items:flex-start}
-.foot-brand img{flex:none;width:84px;height:84px;border-radius:50%;background:#fff;object-fit:cover}
+.foot-brand img{flex:none;width:104px;height:104px;border-radius:50%;background:#fff;object-fit:cover}
 .foot-brand h3{color:var(--ivory)}
 .foot-brand p{max-width:30ch}
 .foot-grid h3{font:500 15px/1.3 var(--sans);color:var(--fg-3);margin-bottom:14px}
@@ -237,7 +243,7 @@ html body #bqc p{flex:1;margin:0;color:var(--ivory-2)}
 html body #bqc a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 html body #bqc .r{flex:none;flex-wrap:nowrap;gap:6px}
 html body #bqc button{flex:none;min-width:0;height:42px;padding:0 18px;border-radius:999px;font:600 13.5px/1 var(--sans);letter-spacing:0;text-transform:none;border:1px solid rgba(255,255,255,.18)}
-html body #bqc .y{background:var(--ivory);border-color:transparent;color:var(--ink)}
+html body #bqc .y{background:var(--ivory);border-color:transparent;color:#16120e}
 html body #bqc .n{background:transparent;color:var(--ivory)}
 @media(max-width:900px){html body #bqc{flex-direction:column;align-items:stretch;gap:10px;border-radius:22px;padding:14px}html body #bqc .r button{flex:1}}
 @media(max-width:640px){html body #bqc{top:calc(var(--hdr) + 8px);bottom:auto;width:calc(100% - 20px);padding:12px 12px 12px;font-size:13px;line-height:1.45;border-radius:18px}html body #bqc button{height:40px;font-size:14px}}
@@ -248,7 +254,10 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
 .ok-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);margin-bottom:18px}
 .ok-ic svg{width:26px;height:26px}
 .ok-h{font:400 clamp(30px,5vw,40px)/1.05 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
-.ok-p{margin:0 0 14px;color:var(--ink-2)}
+.ok-p{margin:0 0 18px;color:var(--ink-2)}
+.ok-p p+p{margin-top:9px}
+.ok-p p:first-child{color:var(--ink);font-weight:600}
+.ok-p p:last-child:not(:first-child){color:var(--ink-3);font-size:14.5px}
 .ok-code{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:8px 14px;border-radius:999px;background:var(--cream);font-weight:600;font-size:14px}
 .ok-note{margin:0 0 22px;padding:14px 16px;border-radius:12px;background:var(--cream);font-size:14.5px;color:var(--ink-2)}
 .ok-btn{display:block;width:100%;height:54px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:600 16px/1 var(--sans);cursor:pointer;transition:background-color .3s}
@@ -260,7 +269,6 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
   *,*:before,*:after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
-@media(max-width:380px){.mtabs.adm a{font-size:11.5px}}
 /* tablet: οι καρτέλες δεξιά, όχι απλωμένες σε όλο το πλάτος */
 @media(min-width:700px) and (max-width:1060px){.mtabs a{padding:0 18px}}
 
@@ -288,6 +296,7 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
 
 /* ---------- Ομαλή μετάβαση από σελίδα σε σελίδα (όπου το υποστηρίζει ο browser) ---------- */
 @view-transition{navigation:auto}
+::view-transition{background:#0b0a08}      /* πίσω από το σβήσιμο φαίνεται πάντα το μαύρο του site, ποτέ άσπρο */
 ::view-transition-old(root){animation:.26s ease both bqVtOut}
 ::view-transition-new(root){animation:.55s cubic-bezier(.2,.7,.2,1) both bqVtIn}
 @keyframes bqVtOut{to{opacity:0;transform:translateY(-10px)}}

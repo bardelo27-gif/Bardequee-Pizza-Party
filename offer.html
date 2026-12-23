@@ -2,6 +2,8 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark"/>
+<style>html{background:#0b0a08}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -9,7 +11,7 @@
 <title>Bardeque · Προσφορά / Offer</title>
 <link rel="icon" href="/favicon.ico?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="/assets/bq.css?v=12">
+<link rel="stylesheet" href="/assets/bq.css?v=13">
 <link rel="stylesheet" href="/assets/offer.css?v=3">
 </head>
 <body class="sec-dark">
@@ -83,7 +85,7 @@
       if (accept) setTimeout(function () { box.insertAdjacentHTML('beforeend', calendar(r)); }, 0);
       return accept
         ? msg(OK, ['Η κράτησή σου ολοκληρώθηκε!', 'Your booking is confirmed!'],
-            ['Σε ευχαριστούμε θερμά που επέλεξες το Bardeque! 🍕 Η ημερομηνία είναι κλεισμένη για σένα και ανυπομονούμε να ψήσουμε για σένα και τους καλεσμένους σου. Το πρωί του event θα λάβεις μια σύντομη υπενθύμιση. Για αλλαγές στην παραγγελία, έως 3 ημέρες πριν, απάντησε στο email της προσφοράς.',
+            ['Σε ευχαριστούμε θερμά που επέλεξες την Bardeque! 🍕 Η ημερομηνία είναι δική σου και ανυπομονούμε να ψήσουμε για σένα και τους καλεσμένους σου. Το πρωί του event θα λάβεις μια σύντομη υπενθύμιση. Για αλλαγές στην παραγγελία, έως 3 ημέρες πριν, απάντησε στο email της προσφοράς.',
              'Thank you so much for choosing Bardeque! Your date is reserved and we look forward to baking for you and your guests. You will get a short reminder on the morning of the event. For changes to your order, up to 3 days before, simply reply to the quote email.'], r)
         : msg(NO, ['Η προσφορά ακυρώθηκε', 'Offer declined'],
             ['Σε ευχαριστούμε που μας ενημέρωσες. Η κράτηση δεν θα προχωρήσει. Αν αλλάξεις γνώμη ή θέλεις μια διαφορετική πρόταση, απάντησε στο email μας ή πάρε μας τηλέφωνο στο ' + TEL + '.',

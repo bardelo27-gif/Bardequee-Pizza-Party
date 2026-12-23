@@ -9,19 +9,18 @@
 .mp-tabs button.on{color:var(--ink);background-size:100% 1.5px}
 .sheet{display:none}
 .sheet.on{display:block}
-.mpage .ml-list{min-height:calc(min(38vw,470px) * 1.3)}
-.mpage .ml-list li{padding:15px 0}
-.mpage .ml-list h3,.mp-two h3{font-weight:360}
-.tag{display:block;margin-top:3px;font-style:normal;color:var(--ink);font-weight:500}
+/* κάθε είδος μία ίδια γραμμή: όνομα και ένδειξη αριστερά, υλικά δεξιά, και πάντα η δική του εικόνα */
+.mpage .ml-list{display:grid;grid-auto-rows:1fr;min-height:calc(min(38vw,470px) * 1.42)}      /* όλες οι γραμμές ίδιο ύψος */
+.mpage .ml-list li{grid-template-columns:auto auto minmax(0,1fr);gap:0 18px;padding:14px 0}
+.mpage .ml-list h3{grid-column:1;font-weight:360;white-space:nowrap}
+.mpage .ml-list p{grid-column:3;justify-self:end;max-width:19em}
+.tag{grid-column:2;display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font:500 14px/1.2 var(--sans);letter-spacing:0;white-space:nowrap}
+.tag:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#58c27d}
+.tag.hot:before{background:var(--ember)}
 .mp-note{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:26px;color:var(--ink-3);font-size:15.5px}
-.mpage #s-pizza .mp-note{padding-left:calc(min(38%,470px) + clamp(40px,6vw,96px))}
+.mpage .mp-note{padding-left:calc(min(38%,470px) + clamp(40px,6vw,96px))}
 .mp-note .lnk{font-size:15.5px;color:var(--ink)}
 .mp-in{margin-bottom:clamp(26px,3vw,44px)}
-.mp-two{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,6vw,96px)}
-.mp-two li{padding:26px 0 28px;border-top:1px solid var(--line-2)}
-.mp-two h3{font-family:var(--serif);font-size:clamp(34px,3.7vw,60px);line-height:1;letter-spacing:-.014em;margin-bottom:10px}
-.mp-two p{color:var(--ink-3);font-size:16px;line-height:1.5;text-wrap:balance}
-.mp-more.mp-two{display:none}
 .nsw{display:inline-flex;gap:4px;margin-bottom:22px;padding:4px;border-radius:999px;background:var(--cream-2)}
 .nsw button{height:42px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .3s,color .3s}
 .nsw button.on{background:var(--ink);color:var(--paper)}
@@ -38,12 +37,15 @@
 .mp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:clamp(56px,6vw,96px);padding-top:34px;border-top:1px solid var(--line-2);color:var(--ink-3);font-size:15.5px}
 @media(max-width:900px){
   .mp-head{grid-template-columns:1fr}.mp-head .lead{justify-self:start}
-  .mpage .ml-list li{padding:0}
-  /* όσες δεν έχουν δική τους φωτογραφία γράφονται κάτω από τις φωτογραφίες, σαν γραμμές καταλόγου */
-  .mpage .ml-list li[data-nopic]{display:none}
-  .mp-more.mp-two{display:grid;margin-top:30px}
-  .mpage #s-pizza .mp-note{padding-left:0}
-  .mp-two{grid-template-columns:1fr}.mp-two li{padding:20px 0 22px}.mp-two h3{font-size:36px;margin-bottom:6px}
+  /* κινητό: όλο το μενού με μια ματιά· εικόνα αριστερά, κείμενο δεξιά, όλα στην ίδια ευθεία */
+  .mpage .ml-list{display:block;min-height:0;margin:0;padding:0;overflow:visible}
+  .mpage .ml-list li,.mpage .ml-list li:last-child{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 18px;align-items:start;padding:16px 0;border-top:1px solid var(--line-2)}
+  .mpage .ml-list li:last-child{border-bottom:1px solid var(--line-2)}
+  .mpage .ml-pic,.mpage .ml-list li.on .ml-pic{grid-column:1;grid-row:1/4;margin:0}
+  .mpage .ml-list h3,.mpage .ml-list li.on h3{grid-column:2;grid-row:1;margin:8px 0 7px;font-size:30px;white-space:normal}
+  .mpage .ml-list p{grid-column:2;grid-row:2;justify-self:start;max-width:none;font-size:15px;line-height:1.45;text-wrap:pretty}
+  .mpage .tag{grid-column:2;grid-row:3;margin-top:9px;font-size:13.5px}
+  .mpage .mp-note{padding-left:0}
   .mp-cta .btn{width:100%}
 }
 /* κινητό: κάθε πίτσα μία μικρή καρτέλα με τις τιμές της σε δύο στήλες, χωρίς οριζόντιο σύρσιμο */

@@ -58,13 +58,16 @@ var play = BQV.play, reveal = BQV.reveal;
 
 /* ---------- 3. Το μενού: η φωτογραφία ακολουθεί την πίτσα που δείχνεις ---------- */
 (function () {
-  var list = $('mlList'); if (!list) return; var li = [].slice.call(list.children);
-  function pick(x) { if (x.classList.contains('on') || !x.querySelector('.ml-pic')) return; li.forEach(function (y) { y.classList.toggle('on', y === x); }); }
-  li.forEach(function (x) { x.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pick(x); }); x.addEventListener('click', function () { pick(x); }); });
-  /* οι φωτογραφίες κατεβαίνουν λίγο πριν φανεί η ενότητα, ώστε η αλλαγή να είναι άμεση */
-  if ('IntersectionObserver' in W) { var io = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; io.disconnect(); list.querySelectorAll('img').forEach(function (m) { m.loading = 'eager'; }); }, { rootMargin: '60% 0px' }); io.observe(list); }
-  /* τα υλικά έρχονται από το ίδιο μενού με την κράτηση, στη γλώσσα της σελίδας */
-  W.bqMenuHome = function (get) { li.forEach(function (x) { var d = get(x.dataset.id); if (d) x.querySelector('p').textContent = d.split('·').map(function (t) { return t.trim(); }).join(', '); }); };
+  var lists = [].slice.call(D.querySelectorAll('.ml-list')); if (!lists.length) return;
+  lists.forEach(function (list) {
+    var li = [].slice.call(list.children);
+    function pick(x) { if (x.classList.contains('on') || !x.querySelector('.ml-pic')) return; li.forEach(function (y) { y.classList.toggle('on', y === x); }); }
+    li.forEach(function (x) { x.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pick(x); }); x.addEventListener('click', function () { pick(x); }); });
+    /* οι φωτογραφίες κατεβαίνουν λίγο πριν φανεί η ενότητα, ώστε η αλλαγή να είναι άμεση */
+    if ('IntersectionObserver' in W) { var io = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; io.disconnect(); list.querySelectorAll('img').forEach(function (m) { m.loading = 'eager'; }); }, { rootMargin: '60% 0px' }); io.observe(list); }
+  });
+  /* στην αρχική τα υλικά έρχονται από το ίδιο μενού με την κράτηση, στη γλώσσα της σελίδας */
+  W.bqMenuHome = function (get) { D.querySelectorAll('.ml-list li[data-id]').forEach(function (x) { var d = get(x.dataset.id); if (d) x.querySelector('p').textContent = d.split('·').map(function (t) { return t.trim(); }).join(', '); }); };
   if (W.bqMenuText) W.bqMenuHome(W.bqMenuText);
 })();
 })();

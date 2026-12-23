@@ -63,6 +63,8 @@ page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<meta name="color-scheme" content="dark"/>
+<style>html{{background:#0b0a08}}</style>
 <base href="../"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Pizza catering in Athens, baked live at your venue | Bardeque</title>
@@ -93,6 +95,7 @@ page = f'''<!DOCTYPE html>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){{document.documentElement.classList.remove("rb-wait")}},2500);
 try{{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.documentElement.classList.add('hero-intro');setTimeout(function(){{document.documentElement.classList.remove('hero-intro')}},3800)}}}}catch(e){{}}</script>
 <script type="application/ld+json">{ld}</script>
+<script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":["/","/index.html","/menu.html","/gallery.html"]}},"eagerness":"moderate"}}]}}</script>
 </head>
 <body>
 <a class="skip" href="{BOOK}">Skip to booking</a>
