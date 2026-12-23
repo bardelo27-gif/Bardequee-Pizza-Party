@@ -34,14 +34,15 @@
 (function(){try{var q=/[?&]lang=(en|el)\b/.exec(location.search);if(q){localStorage.setItem('bq-lang',q[1]);history.replaceState(null,'',location.pathname+location.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'')+location.hash)}
 if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
 <script>/* κάθε ενότητα είναι δική της σελίδα μέσα στην αρχική (assets/bq-pages.js): ποια δείχνουμε, πριν ζωγραφιστεί οτιδήποτε */
-(function(d,h){d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story|corporate|faq|contact|book)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
+(function(d,h){if(/[?&]puzzle\b/.test(location.search))d.classList.add('pz-run');      /* δοκιμή: το παζλ στη θέση των γραμμάτων, μόνο με bardeque.gr/?puzzle (assets/bq-puzzle.js) */
+d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story|corporate|faq|contact|book)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
 <link rel="stylesheet" href="assets/bq.css?v=15"/>
 <link rel="stylesheet" href="assets/home.css?v=21"/>
-<link rel="stylesheet" href="assets/fall.css?v=10"/>
+<link rel="stylesheet" href="assets/fall.css?v=11"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
-(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro','fall-run');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
+(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(!d.classList.contains('pz-run'))d.classList.add('fall-run');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FoodEstablishment","@id":"https://bardeque.gr/#business","name":"Bardeque · The Moving Pizza Co.","alternateName":"Bardeque","url":"https://bardeque.gr/","logo":"https://bardeque.gr/assets/logo.webp","image":"https://bardeque.gr/assets/hero-oven.webp","description":"Live cooking με Pizza και Pinsa Romana στον χώρο σου. Ζύμη 96 ωρών ωρίμανσης, πραγματική φωτιά.","servesCuisine":["Pizza","Pinsa Romana","Italian"],"address":{"@type":"PostalAddress","addressRegion":"Αττική","addressCountry":"GR"},"hasMenu":"https://bardeque.gr/menu.html","areaServed":{"@type":"AdministrativeArea","name":"Αττική"},"telephone":"+306972295910","email":"info@bardeque.gr","sameAs":["https://instagram.com/bardequee","https://www.tiktok.com/@bardeque"],"makesOffer":{"@type":"Offer","itemOffered":{"@type":"Service","name":"Live cooking με Pizza & Pinsa Romana στον χώρο σου","serviceType":"Catering"}}}</script>
 <link rel="icon" href="favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
@@ -1839,7 +1840,8 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/bq-video.js?v=1" defer></script>
 <script src="assets/bq-home.js?v=6" defer></script>
 <script src="assets/vendor/matter.min.js" defer></script>
-<script src="assets/bq-fall.js?v=7" defer onerror="document.documentElement.classList.remove('fall-run')"></script>
+<script src="assets/bq-fall.js?v=8" defer onerror="document.documentElement.classList.remove('fall-run')"></script>
+<script>if(document.documentElement.classList.contains('pz-run'))document.body.appendChild(Object.assign(document.createElement('script'),{src:'assets/bq-puzzle.js?v=1'}))</script>
 <script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=8"></script>
 <script>

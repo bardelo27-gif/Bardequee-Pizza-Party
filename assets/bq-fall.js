@@ -10,6 +10,7 @@
 (function () {
   'use strict';
   var W = window, D = document, H = D.documentElement, M = W.Matter, cv = D.getElementById('fall'), hero = cv && cv.parentNode, run = hero && hero.closest && hero.closest('.hero-run') || hero;
+  if (H.classList.contains('pz-run')) return;      /* δοκιμή παζλ (assets/bq-puzzle.js) */
   if (!cv || !M || !W.Path2D) { H.classList.remove('fall-run'); return; }
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, g = cv.getContext('2d'), STEP = 1000 / 240, REC = 4, TICK = STEP * REC;      /* η ταινία κρατά μία θέση κάθε 4 βήματα της φυσικής */
   /* γράμματα: 100 μονάδες ύψος, y = 0 στη γραμμή βάσης. d: σχήμα, p: τα κομμάτια που συγκρούονται */
