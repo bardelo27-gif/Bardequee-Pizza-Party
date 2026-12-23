@@ -29,11 +29,11 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-text.woff2" crossorigin/>
 <script>/* ποια σελίδα δείχνουμε, πριν ζωγραφιστεί οτιδήποτε (assets/bq-pages.js) */
-(function(d,h){d.setAttribute('data-page',/^(how|story|corporate|faq)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
+(function(d,h){d.setAttribute('data-page',/^(how|story|corporate|faq|contact)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
-<link rel="stylesheet" href="assets/bq.css?v=14"/>
-<link rel="stylesheet" href="assets/home.css?v=20"/>
-<link rel="stylesheet" href="assets/fall.css?v=9"/>
+<link rel="stylesheet" href="assets/bq.css?v=15"/>
+<link rel="stylesheet" href="assets/home.css?v=21"/>
+<link rel="stylesheet" href="assets/fall.css?v=10"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500);
 try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('hero-intro','fall-run');setTimeout(function(){document.documentElement.classList.remove('hero-intro')},3800)}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How do I book a date?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a date, build your menu and send your request in 3 steps. Your quote reaches your inbox within 5 minutes and you accept or decline it with one click. Instant booking is for Saturdays and Sundays, at least 5 days ahead. For a weekday or a closer date, send us a request and we tell you if we can make it."}}, {"@type": "Question", "name": "How many pizzas do I need?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator at the start of the booking gives you an estimate based on your guests and their appetite. Every pizza is 30 cm and cut into 8 slices."}}, {"@type": "Question", "name": "Why are there no prices on the site?", "acceptedAnswer": {"@type": "Answer", "text": "Every event is different, so we email you a detailed quote for your own menu. Quoted prices exclude 24% VAT."}}, {"@type": "Question", "name": "Can I hold a date before I decide?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a pre-booking. We hold the day for 1 month with no deposit, and you can renew it for one more month, up to 2 months in total."}}, {"@type": "Question", "name": "Can I change my order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to 3 days before the event. Reply to the quote email or write to info@bardeque.gr with your final order."}}, {"@type": "Question", "name": "What about allergies?", "acceptedAnswer": {"@type": "Answer", "text": "In the booking form you tell us about any allergies or dietary restrictions among your guests, so we can take them into account before the event."}}, {"@type": "Question", "name": "Do you issue invoices?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the booking form you choose receipt or invoice and give us your company details."}}]}</script>
@@ -50,6 +50,7 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documen
 <a href="gallery.html">Gallery</a>
 <a href="menu.html">Menu</a>
 <a href="pizza-game.html">The Pizza Game</a>
+<a href="en/#contact">Contact</a>
 <a class="btn" href="./?lang=en#book">Book an event</a>
 </nav>
 <div class="nav-tools">
@@ -84,10 +85,10 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documen
 <a href="pizza-game.html">The Pizza Game</a>
 <a href="en/#corporate">Corporate events</a>
 <a href="en/#faq">FAQ</a>
+<a href="en/#contact">Contact</a>
 <a href="./?lang=en#book">Book an event</a>
 </nav>
 </div>
-<div class="hero-avail"><p class="ha-h">Good dough. Real fire. Great people.</p></div>
 </section>
 </div>
 <section class="film sec-dark pg pg-how" id="how">
@@ -167,6 +168,21 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documen
 </div>
 </div>
 </section>
+<section class="pad ct-sec sec-dark pg pg-contact" id="contact">
+<div class="wrap ct-wrap">
+<div class="ct-head">
+<h2 class="h2" data-rb="heading">Contact</h2>
+<p class="lead">Write to us wherever suits you.</p>
+</div>
+<div class="ct-list">
+<a href="mailto:info@bardeque.gr"><span>Email</span><b>info@bardeque.gr</b></a>
+<a href="https://wa.me/306972295910" rel="noopener" target="_blank"><span>WhatsApp</span><b>+30 697 229 5910</b></a>
+<a href="https://instagram.com/bardequee" rel="noopener" target="_blank"><span>Instagram</span><b>@bardequee</b></a>
+<a href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank"><span>TikTok</span><b>@bardeque</b></a>
+</div>
+<div class="ct-save"><a class="btn" href="contact.vcf"><span>Save contact</span></a></div>
+</div>
+</section>
 <footer class="foot sec-dark">
 <div class="wrap">
 <div class="foot-cta">
@@ -175,15 +191,13 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documen
 </div>
 <div class="foot-grid">
 <div class="foot-brand"><img alt="Bardeque · The Moving Pizza Co." decoding="async" height="96" loading="lazy" src="assets/logo.webp" width="96"/><div><h3>The Moving Pizza Co.</h3><p>Live Pizza &amp; Pinsa Romana cooking for private and corporate events.</p></div></div>
-<div><h3>Contact</h3><a href="mailto:info@bardeque.gr" id="fMail">info@bardeque.gr</a><a href="https://wa.me/306972295910" id="fWa" rel="noopener" target="_blank">WhatsApp · +30 697 229 5910</a><a class="f-vcf" href="contact.vcf"><svg aria-hidden="true" height="15" viewbox="0 0 24 24" width="15"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg><span>Save contact</span></a></div>
-<div><h3>Follow</h3><a href="https://instagram.com/bardequee" rel="noopener" target="_blank">Instagram<span class="h"> · @bardequee</span></a><a href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank">TikTok<span class="h"> · @bardeque</span></a></div>
-<div><h3>Explore</h3><a href="en/#top">Home</a><a href="gallery.html">Gallery</a><a href="menu.html">Menu</a><a href="pizza-game.html">The Pizza Game</a><a href="./?lang=en#book">Book an event</a><a href="en/#corporate">Corporate events</a><a href="en/#faq">FAQ</a></div>
+<nav aria-label="Pages" class="foot-nav"><h3>Explore</h3><div><a href="en/#top">Home</a><a href="gallery.html">Gallery</a><a href="menu.html">Menu</a><a href="pizza-game.html">The Pizza Game</a><a href="en/#corporate">Corporate events</a><a href="en/#faq">FAQ</a><a href="en/#contact">Contact</a><a href="./?lang=en#book">Book an event</a></div></nav>
 </div>
 <div class="copy"><span>© <span id="yr"></span> Bardeque</span><span>Good dough. Real fire. Great people.</span><div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t">Leave a review</span><span aria-hidden="true" class="rb-ar">→</span></a></div></div>
 </div>
 </footer>
 <nav aria-label="Contact" class="fdock" id="fDock"><a aria-label="Bardeque" data-tip="Save contact" data-tip-en="Save contact" href="contact.vcf" id="vcfFloat"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15.5 20v-1.6a3.6 3.6 0 0 0-3.6-3.6H6.1a3.6 3.6 0 0 0-3.6 3.6V20M9 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2zM19 8.2v5.6M21.8 11h-5.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></a><a aria-label="WhatsApp" data-tip="WhatsApp" data-tip-en="WhatsApp" href="https://wa.me/306972295910" id="waFloat" rel="noopener" target="_blank"><svg aria-hidden="true" class="ic-wa" viewbox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"></path></svg></a></nav>
-<script src="assets/bq-pages.js?v=1"></script>
+<script src="assets/bq-pages.js?v=2"></script>
 <script>
 (function(){var $=function(i){return document.getElementById(i)},n=$('nav');
 addEventListener('scroll',function(){n.classList.toggle('solid',(window.BQPages&&BQPages.now()!=='home')||scrollY>40+(window.bqRun||0))},{passive:true});
@@ -200,12 +214,12 @@ document.addEventListener('DOMContentLoaded',function(){var el=$('mStage');if(!e
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/firestage.js?v=2" defer></script>
 <script src="assets/motion.js?v=2" defer></script>
-<script src="assets/fx2.js?v=8" defer></script>
+<script src="assets/fx2.js?v=9" defer></script>
 <script src="assets/bq-video.js?v=1" defer></script>
 <script src="assets/bq-home.js?v=6" defer></script>
 <script src="assets/vendor/matter.min.js" defer></script>
-<script src="assets/bq-fall.js?v=6" defer onerror="document.documentElement.classList.remove('fall-run')"></script>
+<script src="assets/bq-fall.js?v=7" defer onerror="document.documentElement.classList.remove('fall-run')"></script>
 <script src="assets/rb.js?v=1" defer></script>
-<script src="/track.js?v=7"></script>
+<script src="/track.js?v=8"></script>
 </body>
 </html>

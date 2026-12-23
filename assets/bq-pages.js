@@ -13,6 +13,7 @@
     story: ['Η ιστορία μας | Bardeque', 'Our story | Bardeque'],
     corporate: ['Πίτσα για εταιρικά events | Bardeque', 'Pizza for corporate events | Bardeque'],
     faq: ['Συχνές ερωτήσεις | Bardeque', 'Frequently asked questions | Bardeque'],
+    contact: ['Επικοινωνία | Bardeque', 'Contact | Bardeque'],
     book: ['Κράτηση | Bardeque', 'Book an event | Bardeque']
   };
   var now = H.getAttribute('data-page') || 'home', key = Date.now(), pos = {};      /* pos: πού ήταν το scroll σε κάθε βήμα του «πίσω» */

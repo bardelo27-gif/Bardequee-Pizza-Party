@@ -20,7 +20,7 @@ T = R['t']
 
 # 2. ποιες ενότητες
 soup = BeautifulSoup(src, 'html.parser')
-K = {q: soup.select_one(q) for q in ('#nav', '#top', '#how', '.moments', '#story', '#corporate', '#faq', 'footer.foot', '#fDock')}      # όλες εκτός από την κράτηση· κάθε μία ανοίγει σαν δική της σελίδα (assets/bq-pages.js)
+K = {q: soup.select_one(q) for q in ('#nav', '#top', '#how', '.moments', '#story', '#corporate', '#faq', '#contact', 'footer.foot', '#fDock')}      # όλες εκτός από την κράτηση· κάθε μία ανοίγει σαν δική της σελίδα (assets/bq-pages.js)
 assert all(K.values()), 'λείπει ενότητα από την index.html'
 keep = list(K.values())
 missing = set()
@@ -32,13 +32,11 @@ for el in keep:
         del x['data-i18n']
 nav, hero, dock = K['#nav'], K['#top'], K['#fDock']
 BOOK = './?lang=en#book'
-hero.select_one('#heroAvail').replace_with(BeautifulSoup('<div class="hero-avail"><p class="ha-h">Good dough. Real fire. Great people.</p></div>', 'html.parser')); # το πάτωμα όπου πέφτουν τα γράμματα
 play = hero.select_one('#heroPlay')
 play.replace_with(BeautifulSoup('<a class="lnk" href="gallery.html">See our events</a>', 'html.parser'))
 nav.select_one('#langBtn').replace_with(BeautifulSoup('<a class="lang-btn" id="toEl" href="./" hreflang="el" lang="el"><span>ΕΛ</span></a>', 'html.parser'))
 h = K['#corporate'].select_one('#corpHold'); h.decompose() if h else None
-f = K['footer.foot']; m = f.select_one('#fMail'); m.string = 'info@bardeque.gr'; m['href'] = 'mailto:info@bardeque.gr'
-w = f.select_one('#fWa'); w.string = 'WhatsApp · +30 697 229 5910'; w['href'] = 'https://wa.me/306972295910'; dock.select_one('#waFloat')['href'] = 'https://wa.me/306972295910'
+dock.select_one('#waFloat')['href'] = 'https://wa.me/306972295910'
 for x in dock.select('[data-tip-en]'): x['data-tip'] = x['data-tip-en']
 ALT = {'Ο φούρνος': 'The Bardeque oven with a live fire, set up at a garden event', 'Η πρώτη': 'The very first pizza I ever baked', 'Ο σεφ της Bardeque ψ': 'The Bardeque chef baking on a villa terrace',
        'Ο σεφ της Bardeque μ': 'The Bardeque chef holding a pizza on a rooftop, with the Acropolis behind', 'Πίτσες της': 'Bardeque pizzas on a garden table', 'Πίτσα Pistachio': 'Pistachio pizza in front of the oven', 'Πίτσα πάνω': 'Pizza on the peel, ready for the oven', 'Πίτσα ': 'Neapolitan pizza '}
@@ -89,7 +87,7 @@ page = f'''<!DOCTYPE html>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-text.woff2" crossorigin/>
 <script>/* ποια σελίδα δείχνουμε, πριν ζωγραφιστεί οτιδήποτε (assets/bq-pages.js) */
-(function(d,h){{d.setAttribute('data-page',/^(how|story|corporate|faq)$/.test(h)?h:'home')}})(document.documentElement,location.hash.slice(1))</script>
+(function(d,h){{d.setAttribute('data-page',/^(how|story|corporate|faq|contact)$/.test(h)?h:'home')}})(document.documentElement,location.hash.slice(1))</script>
 <link rel="stylesheet" href="{v('assets/react-bits.css')}"/>
 <link rel="stylesheet" href="{v('assets/bq.css')}"/>
 <link rel="stylesheet" href="{v('assets/home.css')}"/>

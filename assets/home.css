@@ -10,7 +10,7 @@ section{position:relative}
 section[id]{scroll-margin-top:calc(var(--hdr) - 1px)}
 
 /* ===== κάθε ενότητα είναι δική της σελίδα (assets/bq-pages.js): φαίνεται μόνο αυτή που λέει το <html data-page>. Το footer είναι σε όλες ===== */
-html[data-page=home] .pg:not(.pg-home),html[data-page=how] .pg:not(.pg-how),html[data-page=story] .pg:not(.pg-story),html[data-page=corporate] .pg:not(.pg-corporate),html[data-page=faq] .pg:not(.pg-faq),html[data-page=book] .pg:not(.pg-book){display:none!important}
+html[data-page=home] .pg:not(.pg-home),html[data-page=how] .pg:not(.pg-how),html[data-page=story] .pg:not(.pg-story),html[data-page=corporate] .pg:not(.pg-corporate),html[data-page=faq] .pg:not(.pg-faq),html[data-page=contact] .pg:not(.pg-contact),html[data-page=book] .pg:not(.pg-book){display:none!important}
 .pg h2:focus{outline:none}
 html.pg-in .pg,html.pg-in .foot{animation:bqVtIn .55s cubic-bezier(.2,.7,.2,1) both}      /* όπου ο browser δεν έχει δικές του μεταβάσεις */
 /* στη δική τους σελίδα: η ιστορία ολόκληρη, οι στιγμές κάτω από την ταινία, και στην κράτηση όχι δεύτερο κουμπί κράτησης */
@@ -19,6 +19,7 @@ html[data-page=story] .story-clip>p{visibility:visible;transition:none}
 html[data-page=story] .story-more{display:none}
 html[data-page=how] .moments{padding-top:clamp(20px,3vw,44px)}
 html[data-page=book] .foot-cta{display:none}
+html[data-page=home] .fdock,html[data-page=contact] .fdock{display:none}      /* στην αρχική θα έπεφταν πάνω στα γράμματα, και στην «Επικοινωνία» τα έχει ήδη η σελίδα */
 .pad{padding:clamp(92px,10.5vw,172px) 0}
 
 /* ===================== HERO =====================
@@ -45,7 +46,7 @@ html[data-page=book] .foot-cta{display:none}
 .hero-dark{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:radial-gradient(30% 34% at 79% 45%,rgba(5,4,3,0),rgba(5,4,3,.94) 72%,#050403)}
 html.hero-intro .hero-dark,html.hero-intro .hero-black{opacity:1}
 .hero-black{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:#050403}
-html.hero-intro .hero-in,html.hero-intro .hero-avail{opacity:0}
+html.hero-intro .hero-in{opacity:0}
 .hero-in{position:relative;z-index:2;padding-bottom:clamp(34px,5.6vh,58px)}
 .hero h1{font-family:var(--serif);font-weight:330;font-size:clamp(76px,min(13.4vw,25vh),238px);line-height:.84;letter-spacing:-.026em;margin:0 0 clamp(20px,3.4vh,34px) -.035em}
 .hero h1 .ln{display:block}
@@ -63,16 +64,8 @@ html.hero-intro .hero-in,html.hero-intro .hero-avail{opacity:0}
 .fire-t{position:relative;z-index:1;background:linear-gradient(180deg,#FBE9B4 0%,#F0C566 9%,#D98F38 19%,#FFF4D2 27%,#FFC46A 36%,#F07420 48%,#A8300C 62%,#4A1406 78%,#1C0904 100%);background-size:100% 520%;background-position:50% 0%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .fire-g{position:absolute;left:0;top:0;z-index:0;color:#ff8a2c;filter:blur(.12em);opacity:.42;pointer-events:none;user-select:none;-webkit-user-select:none;animation:fireGlow 3.1s linear infinite}
 @keyframes fireGlow{0%,100%{opacity:.40}13%{opacity:.52}27%{opacity:.36}41%{opacity:.55}58%{opacity:.42}72%{opacity:.58}86%{opacity:.38}}
-/* ελεύθερες ημερομηνίες: μία γραμμή στο κάτω μέρος (γεμίζει από τη JS) */
-.hero-avail{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(24px,4vw,64px);width:min(1240px,calc(100% - var(--side)));margin:0 auto;height:78px;border-top:1px solid rgba(255,255,255,.24)}
-.hero .hero-avail[hidden]{display:flex!important;visibility:hidden}      /* κρατά τον χώρο του μέχρι να έρθουν οι ημερομηνίες */
-.hero-avail .ha-h{flex:none;font:500 15.5px/1.3 var(--sans);color:#cfc5b5}
-.hero-avail .ha-s{display:none}
-.hero-avail .chips{display:flex;gap:clamp(22px,3vw,46px)}
-.hero-avail .chip{height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--ivory);font:500 16.5px/1 var(--sans)}
-.hero-avail .chip:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
 
-/* κινητό: πάνω ο φούρνος με τη φωτιά, κάτω τίτλος, κουμπί και οι ελεύθερες ημερομηνίες.
+/* κινητό: πάνω ο φούρνος με τη φωτιά, κάτω τίτλος και κουμπί.
    Η φωτογραφία έχει ύψος --hs και κεντράρει στη φωτιά· βίντεο και εικόνα έχουν ακριβώς το ίδιο πλαίσιο. */
 @media(max-width:760px){
   .hero{min-height:540px}
@@ -90,13 +83,6 @@ html.hero-intro .hero-in,html.hero-intro .hero-avail{opacity:0}
   .hero-book{flex:1;min-height:56px;padding:0 20px}
   .hp-ring{width:56px;height:56px}
   .hp-t{display:none}
-  .hero-avail{width:auto;margin:0;padding-left:16px;height:62px;gap:16px;border-color:rgba(255,255,255,.18);overflow:hidden}
-  .hero-avail .ha-h{font-size:14.5px}
-  .hero-avail .chips{flex:1;min-width:0;gap:22px;overflow-x:auto;padding-right:16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
-  .hero-avail .chips::-webkit-scrollbar{display:none}
-  .hero-avail .chip{flex:none;font-size:16px}
-  .hero-avail .ha-l{display:none}
-  .hero-avail .ha-s{display:inline}
 }
 @media(max-width:760px) and (max-height:600px){.hero h1{font-size:54px}}
 
@@ -718,6 +704,17 @@ body.mode-hold .ev{display:block}
 .faq-i[open] summary:after{transform:rotate(135deg)}
 .faq-i p{margin:0;padding:0 40px 26px 0;color:var(--ink-2);font-size:17px;line-height:1.65;max-width:60ch}
 @media(max-width:900px){.faq-wrap{grid-template-columns:1fr}.faq-wrap>div:first-child{position:static}}
+
+/* ===================== ΕΠΙΚΟΙΝΩΝΙΑ ===================== */
+.ct-sec{min-height:calc(var(--vh) - 24px);padding-top:calc(var(--hdr) + clamp(34px,8vh,96px));padding-bottom:clamp(34px,7vh,90px)}
+.ct-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:clamp(30px,4.6vh,48px) clamp(34px,6vw,96px)}
+.ct-head .lead{margin-top:clamp(16px,2.6vh,26px)}
+.ct-list{grid-column:2;grid-row:1/3;border-bottom:1px solid var(--line-2)}
+.ct-list a{display:flex;align-items:baseline;gap:20px;padding:clamp(17px,3.1vh,30px) 0;border-top:1px solid var(--line-2)}
+.ct-list span{flex:none;width:clamp(86px,8vw,124px);font:500 15px/1.3 var(--sans);color:var(--fg-3)}
+.ct-list b{font:400 clamp(25px,2.5vw,38px)/1.2 var(--serif);color:var(--fg);white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 94%/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.ct-list a:hover b,.ct-list a:focus-visible b{background-size:100% 1px}
+@media(max-width:900px){.ct-sec{min-height:0;padding-bottom:0}.ct-wrap{grid-template-columns:1fr;grid-template-rows:none}.ct-list{grid-column:1;grid-row:auto}.ct-save .btn{width:100%;max-width:420px}}
 
 /* μικρές οθόνες κινητού (π.χ. iPhone SE με τις μπάρες του Safari): πιο σφιχτά, ώστε κάθε βήμα να χωράει */
 @media(max-width:760px) and (max-height:620px){

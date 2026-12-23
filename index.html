@@ -34,11 +34,11 @@
 (function(){try{var q=/[?&]lang=(en|el)\b/.exec(location.search);if(q){localStorage.setItem('bq-lang',q[1]);history.replaceState(null,'',location.pathname+location.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'')+location.hash)}
 if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
 <script>/* κάθε ενότητα είναι δική της σελίδα μέσα στην αρχική (assets/bq-pages.js): ποια δείχνουμε, πριν ζωγραφιστεί οτιδήποτε */
-(function(d,h){d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story|corporate|faq|book)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
+(function(d,h){d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story|corporate|faq|contact|book)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
-<link rel="stylesheet" href="assets/bq.css?v=14"/>
-<link rel="stylesheet" href="assets/home.css?v=20"/>
-<link rel="stylesheet" href="assets/fall.css?v=9"/>
+<link rel="stylesheet" href="assets/bq.css?v=15"/>
+<link rel="stylesheet" href="assets/home.css?v=21"/>
+<link rel="stylesheet" href="assets/fall.css?v=10"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro','fall-run');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -64,6 +64,7 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 <a href="gallery.html" data-i18n="nav_gallery">Gallery</a>
 <a href="menu.html" data-i18n="nav_menu">Μενού</a>
 <a href="pizza-game.html">The Pizza Game</a>
+<a href="#contact" data-i18n="f_contact">Επικοινωνία</a>
 <a class="btn" href="#book" data-i18n="nav_book">Κράτηση</a>
 </nav>
 <div class="nav-tools">
@@ -100,10 +101,10 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 <a href="pizza-game.html">The Pizza Game</a>
 <a href="#corporate" data-i18n="f_corp">Για εταιρείες</a>
 <a href="#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a>
+<a href="#contact" data-i18n="f_contact">Επικοινωνία</a>
 <a href="#book" data-i18n="nav_book">Κράτηση</a>
 </nav>
 </div>
-<div class="hero-avail" id="heroAvail" hidden><p class="ha-h"><span class="ha-l" data-i18n="av_hero">Ελεύθερες ημερομηνίες</span><span class="ha-s" data-i18n="av_short">Ελεύθερα</span></p><div class="chips" id="heroChips"></div></div>
 </section>
 </div>
 <div class="vmodal" id="heroVideo" role="dialog" aria-modal="true" aria-label="Bardeque live" aria-hidden="true">
@@ -318,6 +319,23 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 </div>
 </section>
 
+<!-- ΕΠΙΚΟΙΝΩΝΙΑ · τα στοιχεία επικοινωνίας είναι μόνο εδώ, όχι στο footer -->
+<section class="pad ct-sec sec-dark pg pg-contact" id="contact">
+<div class="wrap ct-wrap">
+<div class="ct-head">
+<h2 class="h2" data-rb="heading" data-i18n="f_contact">Επικοινωνία</h2>
+<p class="lead" data-i18n="ct_p">Γράψε μας όπου σε βολεύει.</p>
+</div>
+<div class="ct-list">
+<a href="mailto:info@bardeque.gr"><span>Email</span><b>info@bardeque.gr</b></a>
+<a href="https://wa.me/306972295910" rel="noopener" target="_blank"><span>WhatsApp</span><b>+30 697 229 5910</b></a>
+<a href="https://instagram.com/bardequee" rel="noopener" target="_blank"><span>Instagram</span><b>@bardequee</b></a>
+<a href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank"><span>TikTok</span><b>@bardeque</b></a>
+</div>
+<div class="ct-save"><a class="btn" href="/contact.vcf"><span data-i18n="vcf">Αποθήκευση επαφής</span></a></div>
+</div>
+</section>
+
 <!-- FOOTER -->
 <footer class="foot sec-dark">
 <div class="wrap">
@@ -327,9 +345,7 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 </div>
 <div class="foot-grid">
 <div class="foot-brand"><img loading="lazy" decoding="async" alt="Bardeque · The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/><div><h3>The Moving Pizza Co.</h3><p data-i18n="foot_p">Live cooking με Pizza &amp; Pinsa Romana για ιδιωτικά και εταιρικά events.</p></div></div>
-<div><h3 data-i18n="f_contact">Επικοινωνία</h3><a id="fMail"></a><a id="fWa" rel="noopener" target="_blank"></a><a class="f-vcf" href="/contact.vcf"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg><span data-i18n="vcf">Αποθήκευση επαφής</span></a></div>
-<div><h3 data-i18n="f_follow">Δες μας</h3><a href="https://instagram.com/bardequee" rel="noopener" target="_blank">Instagram<span class="h"> · @bardequee</span></a><a href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank">TikTok<span class="h"> · @bardeque</span></a></div>
-<div><h3 data-i18n="f_explore">Στο site</h3><a href="#top" data-i18n="f_home">Αρχική</a><a href="gallery.html">Gallery</a><a href="menu.html" data-i18n="nav_menu">Μενού</a><a href="pizza-game.html">The Pizza Game</a><a href="#book" data-i18n="nav_book">Κράτηση</a><a href="#corporate" data-i18n="f_corp">Για εταιρείες</a><a href="#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a></div>
+<nav class="foot-nav" aria-label="Σελίδες"><h3 data-i18n="f_explore">Στο site</h3><div><a href="#top" data-i18n="f_home">Αρχική</a><a href="gallery.html">Gallery</a><a href="menu.html" data-i18n="nav_menu">Μενού</a><a href="pizza-game.html">The Pizza Game</a><a href="#corporate" data-i18n="f_corp">Για εταιρείες</a><a href="#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a><a href="#contact" data-i18n="f_contact">Επικοινωνία</a><a href="#book" data-i18n="nav_book">Κράτηση</a></div></nav>
 </div>
 <div class="copy"><span>© <span id="yr"></span> Bardeque</span><span>Good dough. Real fire. Great people.</span><div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t" data-i18n="review_link">Άφησε μια κριτική</span><span class="rb-ar" aria-hidden="true">→</span></a></div></div>
 </div>
@@ -337,7 +353,7 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 
 <nav class="fdock" id="fDock" aria-label="Επικοινωνία"><a id="vcfFloat" href="/contact.vcf" aria-label="Αποθήκευση επαφής / Save contact" data-tip="Αποθήκευση επαφής" data-tip-en="Save contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M15.5 20v-1.6a3.6 3.6 0 0 0-3.6-3.6H6.1a3.6 3.6 0 0 0-3.6 3.6V20M9 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2zM19 8.2v5.6M21.8 11h-5.6"/></svg></a><a id="waFloat" rel="noopener" target="_blank" aria-label="WhatsApp" data-tip="WhatsApp" data-tip-en="WhatsApp"><svg class="ic-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"></path></svg></a></nav>
 
-<script src="assets/bq-pages.js?v=1"></script>
+<script src="assets/bq-pages.js?v=2"></script>
 <script>
 /* ================== ΡΥΘΜΙΣΕΙΣ ================== */
 const CONFIG = {
@@ -431,7 +447,7 @@ Object.assign(I18N_EN, {
   l_activity: "Business activity", l_invemail: "Email for the invoice",
   l_invfile: "Or upload a photo / file with the details", inv_pick: "Choose a photo or PDF (up to 10 MB)"
 });
-Object.assign(I18N_EN,{skip:"Skip to booking",f_home:"Home",av_hero:"Free dates",av_hint:"Tap one to start your booking.",av_l:"Free weekends",
+Object.assign(I18N_EN,{skip:"Skip to booking",f_home:"Home",av_hint:"Tap one to start your booking.",av_l:"Free weekends",
   m_cta:"See all our moments"});
 Object.assign(I18N_EN,{nav_how:"The experience",hero_p:"Pizza catering and live cooking. We bring the oven to your place and bake in front of your guests.",hero_play:"Watch the film",
   f1_p:"We make the dough four days before your event and let it rise slowly, for 96 hours.",
@@ -441,8 +457,8 @@ Object.assign(I18N_EN,{nav_how:"The experience",hero_p:"Pizza catering and live 
   ml_p:"Eight Neapolitan pizzas and six Pinsa Romana. Choose as many as you like of each.",ml_all:"See the full menu",
   st_1:"We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said:",st_q:"“I’ll try to make a better one.”",
   st_2:"I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning.<br/><br/>Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how Bardeque was born. Today we bring the oven to your place and bake right there, in front of your guests.",
-  f_contact:"Contact",f_follow:"Follow",f_explore:"Explore"});
-Object.assign(I18N_EN,{hero_cont:"Continue your booking",corp_hold:"Hold a date",st_event:"Event",av_short:"Free",h_event:"How many of you, and when?",
+  f_contact:"Contact",ct_p:"Write to us wherever suits you.",f_explore:"Explore"});
+Object.assign(I18N_EN,{hero_cont:"Continue your booking",corp_hold:"Hold a date",st_event:"Event",h_event:"How many of you, and when?",
   nx_menu:"Continue to menu",nx_last:"Last step",bk:"Back",mx_best:"Favourites",mx_all:"Variety",mx_veg:"No meat",safe:"You pay nothing now",
   l_name:"Name / Company *",l_venue:"Event venue (area or address)",l_notes:"Comments (optional)",l_allergy:"Allergies or dietary needs? *",l_doc:"Receipt or invoice",
   inv_pick:"or upload a photo / PDF with the details",inv_more:"Tax office, address and more (optional)",
@@ -567,10 +583,8 @@ if($('menuBlocks')) $('menuBlocks').innerHTML = ['pizza','pinsa'].map((k,i)=>{
 }).join('');
 
 
-$('fMail').textContent = CONFIG.ownerEmail; $('fMail').href = 'mailto:'+CONFIG.ownerEmail;
 const waNum = CONFIG.ownerWhatsApp;
-$('fWa').textContent = 'WhatsApp · +' + waNum.replace(/^30(\d{3})(\d{3})(\d{4})$/,'30 $1 $2 $3');
-$('fWa').href = $('waFloat').href = 'https://wa.me/'+waNum;
+$('waFloat').href = 'https://wa.me/'+waNum;
 
 /* ---------- Nav ---------- */
 addEventListener('scroll',()=>$('nav').classList.toggle('solid',(window.BQPages&&BQPages.now()!=='home')||scrollY>40+(window.bqRun||0)));      /* bqRun: όσο πέφτουν τα γράμματα με το scroll, η πρώτη οθόνη μένει ίδια (assets/bq-fall.js) */
@@ -1570,7 +1584,6 @@ $('submit').onclick = async ()=>{
 
 /* ---------- WhatsApp float: hide over booking summary ---------- */
 new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide',e.isIntersecting)),{threshold:.05}).observe($('book'));
-{const hc=document.querySelector('.hero-cta'),mq=matchMedia('(max-width:760px)');let on=false;const set=()=>$('fDock').classList.toggle('hide-hero',on&&mq.matches);if(hc)new IntersectionObserver(es=>es.forEach(e=>{on=e.isIntersecting;set()}),{threshold:0}).observe(hc);mq.addEventListener&&mq.addEventListener('change',set);}      /* και όταν γυρίζει το κινητό */
 /* τα κουμπιά επικοινωνίας κρύβονται όσο φαίνεται το παιχνίδι, για να μην πατηθούν κατά λάθος */
 /* η μεγάλη φωτογραφία των «στιγμών» εναλλάσσεται με το εφέ φωτιάς (assets/firestage.js) */
 document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('mStage');if(!el||!window.BQFireStage)return;
@@ -1822,13 +1835,13 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/photos.js?v=1" defer></script>
 <script src="assets/firestage.js?v=2" defer></script>
 <script src="assets/motion.js?v=2" defer></script>
-<script src="assets/fx2.js?v=8" defer></script>
+<script src="assets/fx2.js?v=9" defer></script>
 <script src="assets/bq-video.js?v=1" defer></script>
 <script src="assets/bq-home.js?v=6" defer></script>
 <script src="assets/vendor/matter.min.js" defer></script>
-<script src="assets/bq-fall.js?v=6" defer onerror="document.documentElement.classList.remove('fall-run')"></script>
+<script src="assets/bq-fall.js?v=7" defer onerror="document.documentElement.classList.remove('fall-run')"></script>
 <script src="assets/rb.js?v=1" defer></script>
-<script src="/track.js?v=7"></script>
+<script src="/track.js?v=8"></script>
 <script>
 /* Owner-only "Πίνακας ελέγχου" tab: shown only on the trusted admin device (same token as panel.html); opens panel.html in a new browser tab. Customers never see it. */
 (function(){
@@ -2006,7 +2019,7 @@ function restore(){
 }
 
 /* ---------- ελεύθερα Σαββατοκύριακα (από το ίδιο ημερολόγιο) ---------- */
-var availBox=$('avail'),availChips=$('availChips'),heroBox=$('heroAvail'),heroChips=$('heroChips'),loaded=false;
+var availBox=$('avail'),availChips=$('availChips'),loaded=false;
 function freeDays(k){
   var out=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+LEAD_DAYS);
   for(var i=0;i<180&&out.length<k;i++){
@@ -2021,7 +2034,6 @@ function renderAvail(){
   if(!loaded)return;
   var days=freeDays(6);
   if(availChips&&availBox){availChips.innerHTML=days.map(chip).join('');availBox.hidden=!days.length}
-  if(heroChips&&heroBox){heroChips.innerHTML=days.slice(0,4).map(chip).join('');heroBox.hidden=!days.length}
 }
 var _rc=renderCal;renderCal=function(){_rc.apply(this,arguments);try{renderAvail()}catch(e){}};
 document.addEventListener('bq:avail',function(){loaded=true;renderAvail()});
@@ -2031,7 +2043,7 @@ function pick(key){
   updateDate();renderCal();
   toast((isEn()?'Selected: ':'Επιλέχθηκε: ')+'<b>'+label(key)+'</b>');
 }
-[availChips,heroChips].forEach(function(c){if(c)c.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;pick(b.dataset.d);if(c===heroChips){window.bookShow(0,true);window.bookTop();track('hero_date')}})});
+if(availChips)availChips.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b)pick(b.dataset.d)});
 
 /* ---------- «Στιγμές»: το βίντεο φορτώνει και παίζει μόνο όταν φαίνεται ---------- */
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.m-video video').forEach(function(v){

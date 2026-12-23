@@ -141,7 +141,7 @@
   }
 
   /* ---- 2. Ενότητες που είδε & πόσο κύλισε ---- */
-  var ids = { top: 'top', story: 'story', book: 'book', gallery: 'gallery', how: 'Η εμπειρία', corporate: 'Για εταιρείες', faq: 'Συχνές ερωτήσεις' };
+  var ids = { top: 'top', story: 'story', book: 'book', gallery: 'gallery', how: 'Η εμπειρία', corporate: 'Για εταιρείες', faq: 'Συχνές ερωτήσεις', contact: 'Επικοινωνία' };
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio >= (e.target.id === 'how' ? 0.2 : 0.35)) add('sections', e.target.getAttribute('data-bqs')); });      /* η ταινία είναι ψηλή, ποτέ δεν φαίνεται πάνω από το 1/4 της */

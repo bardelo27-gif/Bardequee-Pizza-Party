@@ -82,8 +82,7 @@
       .fromTo(cam, { scale: 1.07 }, { scale: 1, duration: 5.5, ease: 'power2.out' }, 0)
       .fromTo('.hero-in', { opacity: 0 }, { opacity: 1, duration: 1.1, ease: 'power1.out' }, 0.7)
       .fromTo('.hero h1', { y: 46 }, { y: 0, duration: 1.5 }, 0.7)
-      .fromTo('.hero p, .hero-cta', { y: 26 }, { y: 0, duration: 1.4, stagger: 0.1, clearProps: 'transform' }, 0.85);
-    if ($('.hero-avail')) tl.fromTo('.hero-avail', { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'power1.out' }, 1.5);
+      .fromTo('.hero p, .hf-links, .hero-cta', { y: 26 }, { y: 0, duration: 1.4, stagger: 0.1, clearProps: 'transform' }, 0.85);
     if (fireT) tl.fromTo(fireT, { backgroundPosition: '50% 100%' }, { backgroundPosition: '50% 0%', duration: 1.7, ease: 'power2.inOut' }, 0.8);
     if (quick) tl.timeScale(2.2); else if (window.innerWidth < 760) tl.timeScale(1.5);      /* phones: the words and the button come up sooner */
   }
