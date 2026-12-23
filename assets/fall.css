@@ -2,9 +2,9 @@
 /* η πτώση πάει με το scroll: όσο πέφτουν τα γράμματα η οθόνη μένει στη θέση της, και μετά η σελίδα συνεχίζει κανονικά.
    Το ύψος του :after είναι πόσο scroll κρατάει η πτώση. Η κλάση fall-run μπαίνει στο <head>, όχι με «μείωση κίνησης» */
 .hero-run{position:relative;background:#0b0a08;overflow-anchor:none}      /* overflow-anchor: με ανανέωση στη μέση της πτώσης, ο browser γυρίζει στο ίδιο σημείο */
-.fall-run .hero-run:after{content:"";display:block;height:calc(var(--vh) * 1.15)}
+.fall-run .hero-run:after{content:"";display:block;height:calc(var(--vh) * 1.6)}
 .fall-run .hero-run>.hero{position:sticky;top:min(0px,calc(var(--vh) - 620px))}
-@media(max-width:760px){.fall-run .hero-run:after{height:var(--vh)}.fall-run .hero-run>.hero{top:min(0px,calc(var(--vh) - 540px))}}
+@media(max-width:760px){.fall-run .hero-run:after{height:calc(var(--vh) * 1.4)}.fall-run .hero-run>.hero{top:min(0px,calc(var(--vh) - 540px))}}
 @media(max-height:480px){.fall-run .hero-run>.hero{top:min(0px,calc(var(--vh) - 330px))}}
 .hero-fall{justify-content:flex-start;background:#0b0a08}
 .hero-fall .hero-bg:after{display:none}

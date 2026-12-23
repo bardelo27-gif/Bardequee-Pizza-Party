@@ -42,10 +42,9 @@ var play = BQV.play, reveal = BQV.reveal;
   }
   W.addEventListener('scroll', function () { if (on && !raf) raf = requestAnimationFrame(draw); }, { passive: true });
   W.addEventListener('resize', measure); after(measure); if (W.ResizeObserver) new ResizeObserver(function () { measure(); }).observe(D.body);
-  /* τα πλάνα κατεβαίνουν μόνο όταν αρχίσεις να κατεβαίνεις τη σελίδα */
-  function warm() { if (near || W.pageYOffset < 8) return; near = true; W.removeEventListener('scroll', warm); after(function () { need(cur); need(cur + 1); roll(); }); }
-  W.addEventListener('scroll', warm, { passive: true }); after(warm);
-  new IntersectionObserver(function (e) { on = e[0].isIntersecting; if (on) { need(cur); measure(); } roll(); }).observe(sec);
+  /* τα πλάνα κατεβαίνουν μόνο όταν ανοίξει η σελίδα «Η εμπειρία» */
+  function warm() { if (near) return; near = true; after(function () { need(cur); need(cur + 1); roll(); }); }
+  new IntersectionObserver(function (e) { on = e[e.length - 1].isIntersecting; if (on) { warm(); need(cur); measure(); } roll(); }).observe(sec);
   D.addEventListener('visibilitychange', roll);
 })();
 

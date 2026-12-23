@@ -140,6 +140,7 @@
   var moved = false;
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { window.addEventListener(n, function () { moved = true; }, { passive: true, once: true }); });
   function toHash() {
+    if (root.hasAttribute('data-page')) return;      /* στην αρχική κάθε #ενότητα είναι δική της σελίδα (assets/bq-pages.js) */
     var id = location.hash.slice(1), e = id && id !== 'book' && id !== 'top' && document.getElementById(id); if (!e || moved) return;
     var gap = e.getBoundingClientRect().top - (parseFloat(getComputedStyle(e).scrollMarginTop) || 0); if (Math.abs(gap) < 4) return;
     if (lenis) lenis.scrollTo(window.pageYOffset + gap, { immediate: true, force: true }); else window.scrollTo({ top: window.pageYOffset + gap, behavior: 'instant' });

@@ -129,7 +129,7 @@ button{cursor:pointer}
   .links{display:none}
   .mtabs{display:flex;order:1;flex:1;min-width:0;align-items:center;justify-content:flex-end}
   .mtabs a{display:flex;align-items:center;justify-content:center;height:46px;padding:0 11px;color:var(--ivory);font:500 15.5px/1 var(--sans);white-space:nowrap}
-  .mtabs a[aria-current=page]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+  .mtabs a[aria-current=page]:not(.on){text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
   .mtabs a.on{height:40px;margin:0 4px 0 5px;padding:0 18px;border-radius:999px;background:var(--act);color:var(--act-fg);font-weight:600}
   .mtabs a.on:hover{background:var(--act-h)}
   .mtabs.adm a{font-size:13.5px;padding:0 6px}
@@ -296,6 +296,8 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
 
 /* ---------- Ομαλή μετάβαση από σελίδα σε σελίδα (όπου το υποστηρίζει ο browser) ---------- */
 @view-transition{navigation:auto}
+.nav{view-transition-name:bq-nav}.fdock{view-transition-name:bq-dock}      /* μένουν στη θέση τους όσο αλλάζει η σελίδα από κάτω */
+::view-transition-group(bq-nav){z-index:2}::view-transition-old(bq-nav),::view-transition-new(bq-nav),::view-transition-old(bq-dock),::view-transition-new(bq-dock){animation-duration:.3s}
 ::view-transition{background:#0b0a08}      /* πίσω από το σβήσιμο φαίνεται πάντα το μαύρο του site, ποτέ άσπρο */
 ::view-transition-old(root){animation:.26s ease both bqVtOut}
 ::view-transition-new(root){animation:.55s cubic-bezier(.2,.7,.2,1) both bqVtIn}

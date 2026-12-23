@@ -141,12 +141,12 @@
   }
 
   /* ---- 2. Ενότητες που είδε & πόσο κύλισε ---- */
-  var ids = ['top', 'story', 'book', 'gallery'];
+  var ids = { top: 'top', story: 'story', book: 'book', gallery: 'gallery', how: 'Η εμπειρία', corporate: 'Για εταιρείες', faq: 'Συχνές ερωτήσεις' };
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) add('sections', e.target.getAttribute('data-bqs')); });
-    }, { threshold: 0.35 });
-    ids.forEach(function (id) { var el = document.getElementById(id); if (el) { el.setAttribute('data-bqs', id); io.observe(el); } });
+      es.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio >= (e.target.id === 'how' ? 0.2 : 0.35)) add('sections', e.target.getAttribute('data-bqs')); });      /* η ταινία είναι ψηλή, ποτέ δεν φαίνεται πάνω από το 1/4 της */
+    }, { threshold: [0.2, 0.35] });
+    Object.keys(ids).forEach(function (id) { var el = document.getElementById(id); if (el) { el.setAttribute('data-bqs', ids[id]); io.observe(el); } });
     var f = document.querySelector('footer'); if (f) { f.setAttribute('data-bqs', 'footer'); io.observe(f); }
   }
   addEventListener('scroll', function () {

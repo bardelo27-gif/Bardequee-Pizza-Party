@@ -16,12 +16,13 @@ const g=(m,t)=>{let i=-1;while((i=s.indexOf(m,i+1))>-1)Object.assign(t,eval('('+
 g('const I18N_EN = {',I18N_EN);g('Object.assign(I18N_EN,',I18N_EN);g('Object.assign(I18N_EN, ',I18N_EN);g('const DESC_EN = {',DESC_EN);
 process.stdout.write(JSON.stringify({t:I18N_EN,d:DESC_EN}));'''
 R = json.loads(subprocess.run(['node', '-e', js], input=src, capture_output=True, text=True, check=True).stdout)
-T, DESC = R['t'], R['d']
+T = R['t']
 
 # 2. ποιες ενότητες
 soup = BeautifulSoup(src, 'html.parser')
-keep = [soup.select_one(q) for q in ('#nav', '#top', '#how', '#menuHome', '.moments', '#story', '#corporate', '#faq', 'footer.foot', '#fDock')]
-assert all(keep), 'λείπει ενότητα από την index.html'
+K = {q: soup.select_one(q) for q in ('#nav', '#top', '#how', '.moments', '#story', '#corporate', '#faq', 'footer.foot', '#fDock')}      # όλες εκτός από την κράτηση· κάθε μία ανοίγει σαν δική της σελίδα (assets/bq-pages.js)
+assert all(K.values()), 'λείπει ενότητα από την index.html'
+keep = list(K.values())
 missing = set()
 for el in keep:
     for x in el.select('[data-i18n]'):
@@ -29,18 +30,16 @@ for el in keep:
         if k in T: x.clear(); x.append(BeautifulSoup(T[k], 'html.parser'))
         elif re.search('[α-ωάέήίόύώ]', x.get_text()): missing.add(k)
         del x['data-i18n']
-for li in soup.select('#mlList li[data-id]'):
-    if li['data-id'] in DESC: li.p.string = ', '.join(t.strip() for t in DESC[li['data-id']].split('·'))
-nav, hero = keep[0], keep[1]
+nav, hero, dock = K['#nav'], K['#top'], K['#fDock']
 BOOK = './?lang=en#book'
 hero.select_one('#heroAvail').replace_with(BeautifulSoup('<div class="hero-avail"><p class="ha-h">Good dough. Real fire. Great people.</p></div>', 'html.parser')); # το πάτωμα όπου πέφτουν τα γράμματα
 play = hero.select_one('#heroPlay')
 play.replace_with(BeautifulSoup('<a class="lnk" href="gallery.html">See our events</a>', 'html.parser'))
 nav.select_one('#langBtn').replace_with(BeautifulSoup('<a class="lang-btn" id="toEl" href="./" hreflang="el" lang="el"><span>ΕΛ</span></a>', 'html.parser'))
-h = keep[6].select_one('#corpHold'); h.decompose() if h else None
-f = keep[8]; m = f.select_one('#fMail'); m.string = 'info@bardeque.gr'; m['href'] = 'mailto:info@bardeque.gr'
-w = f.select_one('#fWa'); w.string = 'WhatsApp · +30 697 229 5910'; w['href'] = 'https://wa.me/306972295910'; keep[9].select_one('#waFloat')['href'] = 'https://wa.me/306972295910'
-for x in keep[9].select('[data-tip-en]'): x['data-tip'] = x['data-tip-en']
+h = K['#corporate'].select_one('#corpHold'); h.decompose() if h else None
+f = K['footer.foot']; m = f.select_one('#fMail'); m.string = 'info@bardeque.gr'; m['href'] = 'mailto:info@bardeque.gr'
+w = f.select_one('#fWa'); w.string = 'WhatsApp · +30 697 229 5910'; w['href'] = 'https://wa.me/306972295910'; dock.select_one('#waFloat')['href'] = 'https://wa.me/306972295910'
+for x in dock.select('[data-tip-en]'): x['data-tip'] = x['data-tip-en']
 ALT = {'Ο φούρνος': 'The Bardeque oven with a live fire, set up at a garden event', 'Η πρώτη': 'The very first pizza I ever baked', 'Ο σεφ της Bardeque ψ': 'The Bardeque chef baking on a villa terrace',
        'Ο σεφ της Bardeque μ': 'The Bardeque chef holding a pizza on a rooftop, with the Acropolis behind', 'Πίτσες της': 'Bardeque pizzas on a garden table', 'Πίτσα Pistachio': 'Pistachio pizza in front of the oven', 'Πίτσα πάνω': 'Pizza on the peel, ready for the oven', 'Πίτσα ': 'Neapolitan pizza '}
 for el in keep:
@@ -54,8 +53,9 @@ for el in keep:
         if u == '#book': a['href'] = BOOK
         elif u.startswith('#'): a['href'] = 'en/' + u          # με <base href="../"> οι σύνδεσμοι μέσα στη σελίδα θέλουν το όνομά της
         elif u.startswith('/contact'): a['href'] = u[1:]
+nav.insert_after(BeautifulSoup("<script>if(document.documentElement.getAttribute('data-page')!=='home')document.getElementById('nav').classList.add('solid')</script>", 'html.parser')); keep.insert(1, nav.find_next_sibling('script'))
 body = '\n'.join(str(k) for k in keep)
-faq = [{'@type': 'Question', 'name': d.summary.get_text(), 'acceptedAnswer': {'@type': 'Answer', 'text': d.p.get_text()}} for d in keep[7].select('details')]
+faq = [{'@type': 'Question', 'name': d.summary.get_text(), 'acceptedAnswer': {'@type': 'Answer', 'text': d.p.get_text()}} for d in K['#faq'].select('details')]
 ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'en', 'mainEntity': faq}, ensure_ascii=False)
 v = lambda n: re.search(re.escape(n) + r'\?v=\d+', src).group(0)
 page = f'''<!DOCTYPE html>
@@ -88,6 +88,8 @@ page = f'''<!DOCTYPE html>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-text.woff2" crossorigin/>
+<script>/* ποια σελίδα δείχνουμε, πριν ζωγραφιστεί οτιδήποτε (assets/bq-pages.js) */
+(function(d,h){{d.setAttribute('data-page',/^(how|story|corporate|faq)$/.test(h)?h:'home')}})(document.documentElement,location.hash.slice(1))</script>
 <link rel="stylesheet" href="{v('assets/react-bits.css')}"/>
 <link rel="stylesheet" href="{v('assets/bq.css')}"/>
 <link rel="stylesheet" href="{v('assets/home.css')}"/>
@@ -100,9 +102,10 @@ try{{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.docum
 <body>
 <a class="skip" href="{BOOK}">Skip to booking</a>
 {body}
+<script src="{v('assets/bq-pages.js')}"></script>
 <script>
 (function(){{var $=function(i){{return document.getElementById(i)}},n=$('nav');
-addEventListener('scroll',function(){{n.classList.toggle('solid',scrollY>40+(window.bqRun||0))}},{{passive:true}});
+addEventListener('scroll',function(){{n.classList.toggle('solid',(window.BQPages&&BQPages.now()!=='home')||scrollY>40+(window.bqRun||0))}},{{passive:true}});
 $('yr').textContent=new Date().getFullYear();
 $('toEl').addEventListener('click',function(){{try{{localStorage.setItem('bq-lang','el')}}catch(e){{}}}});
 document.querySelectorAll('a[href="{BOOK}"],a[href="gallery.html"],a[href="menu.html"]').forEach(function(a){{a.addEventListener('click',function(){{try{{localStorage.setItem('bq-lang','en')}}catch(e){{}}}})}});
@@ -122,7 +125,7 @@ document.addEventListener('DOMContentLoaded',function(){{var el=$('mStage');if(!
 <script src="assets/vendor/matter.min.js" defer></script>
 <script src="{v('assets/bq-fall.js')}" defer onerror="document.documentElement.classList.remove('fall-run')"></script>
 <script src="{v('assets/rb.js')}" defer></script>
-<script src="/track.js?v=6"></script>
+<script src="{v('/track.js')}"></script>
 </body>
 </html>
 '''
