@@ -1,12 +1,10 @@
-/* Bardeque · πρώτη οθόνη: πάνω το όνομα, κάτω δεξιά τα γράμματα της φράσης (assets/bq-fall.js). Σκέτο μαύρο φόντο, κρεμ γράμματα. */
-/* στο άνοιγμα τα γράμματα πέφτουν μόνα τους και γράφουν τη φράση. Μετά τα πιάνει ο επισκέπτης, και η σελίδα κυλά κανονικά.
+/* Bardeque · πρώτη οθόνη: πάνω το όνομα, κάτω στο κέντρο τα γράμματα της φράσης (assets/bq-fall.js). Σκέτο μαύρο φόντο, κρεμ γράμματα. */
+/* στο άνοιγμα τα γράμματα πέφτουν μόνα τους και γράφουν τη φράση. Μετά τα πιάνει ο επισκέπτης, ή τα σηκώνει με τη ροδέλα. Η αρχική είναι μόνο αυτή η οθόνη, δεν έχει τίποτα από κάτω.
    --hmin: το μικρότερο ύψος της πρώτης οθόνης, για να χωράνε όνομα, κουμπί και λίστα */
 .hero-run{--hmin:576px;position:relative;background:#0b0a08;overflow-anchor:none}      /* overflow-anchor: με ανανέωση πιο κάτω, ο browser γυρίζει στο ίδιο σημείο */
 .hero-fall{min-height:var(--hmin)}
 @media(max-width:760px){.hero-run{--hmin:512px}}
 @media(max-height:480px){.hero-run{--hmin:290px}}
-/* το πάτωμα όπου κάθονται τα γράμματα: μια λεπτή γραμμή στο τέλος της οθόνης (στο κινητό είναι η γραμμή πάνω από το κουμπί) */
-.hero-fall:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(246,236,214,.2)}
 .hero-fall{justify-content:flex-start;background:#0b0a08}
 .hero-fall .hero-bg:after{display:none}
 .hf-sky{position:absolute;inset:0;background:#0b0a08}
@@ -27,7 +25,6 @@
   .hf-logo{width:62%;max-width:300px;height:auto;margin:2px 0 -5px}
   .hero-fall .hero-in>p{font-size:16px}
   .hero-fall .hero-cta{position:relative;z-index:2;margin:auto 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));background:#0b0a08;border-top:1px solid rgba(246,236,214,.2)}
-  .hero-fall:after{display:none}
 }
 /* πολύ χαμηλές οθόνες (κινητό στο πλάι): μικρότερο όνομα, χωρίς το κείμενο, για να μένει χώρος να πέσουν τα γράμματα */
 @media(max-height:480px){.hero-fall .hero-cta{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}.hero-fall .hero-book,.hero-fall .hp-ring{min-height:44px;height:44px}.hero-fall .hp-ring{width:44px}.hero-fall h1.hf-name{margin-bottom:8px}.hf-logo{width:auto;max-width:none;height:clamp(50px,15.5vh,68px);margin:0 0 -4px}.hero-fall .hero-in>p{display:none}}
@@ -37,6 +34,7 @@
 /* ===== λίστα με link: στην πρώτη οθόνη δεν υπάρχει μπάρα, μόνο η γλώσσα. Η μπάρα εμφανίζεται μόλις κυλήσεις.
    Σε κινητό στο πλάι δεν χωράει, οπότε εκεί μένει η γνωστή μπάρα ===== */
 .hf-links{display:none}
+@media(hover:hover) and (pointer:fine){html[data-page=home]{overscroll-behavior-y:none}}      /* η ροδέλα κουνά μόνο τα γράμματα, όχι όλη τη σελίδα */
 .nav-list .logo,.nav-list .links,.nav-list .mtabs{transition:opacity .3s linear,visibility .3s linear}
 @media(min-height:481px){
 .nav-list:not(.solid){pointer-events:none}
@@ -46,8 +44,9 @@
 .hero-list .hero-in{padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,4.4vh,44px))}
 .hero-list .hero-cta{margin-top:clamp(18px,3vh,30px)}
 .hf-links{display:flex;flex-direction:column;align-items:flex-start;margin-top:clamp(18px,4vh,44px)}
-.hf-links a{display:inline-flex;align-items:center;height:clamp(27px,4.3vh,39px);color:var(--ivory);font:500 clamp(17px,2.35vh,22px)/1 var(--sans);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.hf-links a{display:inline-flex;align-items:center;white-space:nowrap;height:clamp(27px,4.3vh,39px);color:var(--ivory);font:500 clamp(17px,2.35vh,22px)/1 var(--sans);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .45s var(--ease)}
 .hf-links a:hover,.hf-links a:focus-visible{background-size:100% 1px}
+.hf-links a.nav-admin{color:var(--gold-2)}      /* «Πίνακας ελέγχου»: τον βλέπει μόνο ο ιδιοκτήτης */
 }
 /* η γλώσσα διαβάζεται και όταν περνά γράμμα από πίσω της: γίνεται μαύρη πάνω στο κρεμ (στο κινητό τα γράμματα δεν φτάνουν ως εκεί) */
 @media(min-height:481px) and (min-width:761px){.nav-list:not(.solid){mix-blend-mode:difference}}

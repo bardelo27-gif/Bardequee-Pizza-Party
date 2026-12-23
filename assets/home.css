@@ -9,7 +9,7 @@
 section{position:relative}
 section[id]{scroll-margin-top:calc(var(--hdr) - 1px)}
 
-/* ===== κάθε ενότητα είναι δική της σελίδα (assets/bq-pages.js): φαίνεται μόνο αυτή που λέει το <html data-page>. Το footer είναι σε όλες ===== */
+/* ===== κάθε ενότητα είναι δική της σελίδα (assets/bq-pages.js): φαίνεται μόνο αυτή που λέει το <html data-page>. Η αρχική είναι μία οθόνη, χωρίς footer· σε όλες τις άλλες υπάρχει ===== */
 html[data-page=home] .pg:not(.pg-home),html[data-page=how] .pg:not(.pg-how),html[data-page=story] .pg:not(.pg-story),html[data-page=corporate] .pg:not(.pg-corporate),html[data-page=faq] .pg:not(.pg-faq),html[data-page=contact] .pg:not(.pg-contact),html[data-page=book] .pg:not(.pg-book){display:none!important}
 .pg h2:focus{outline:none}
 html.pg-in .pg,html.pg-in .foot{animation:bqVtIn .55s cubic-bezier(.2,.7,.2,1) both}      /* όπου ο browser δεν έχει δικές του μεταβάσεις */
@@ -18,7 +18,7 @@ html[data-page=story] .story-clip{grid-template-rows:1fr;transition:none}
 html[data-page=story] .story-clip>p{visibility:visible;transition:none}
 html[data-page=story] .story-more{display:none}
 html[data-page=how] .moments{padding-top:clamp(20px,3vw,44px)}
-html[data-page=book] .foot-cta{display:none}
+html[data-page=home] .foot,html[data-page=book] .foot-cta{display:none}
 html[data-page=home] .fdock,html[data-page=contact] .fdock{display:none}      /* στην αρχική θα έπεφταν πάνω στα γράμματα, και στην «Επικοινωνία» τα έχει ήδη η σελίδα */
 .pad{padding:clamp(92px,10.5vw,172px) 0}
 
