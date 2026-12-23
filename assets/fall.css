@@ -1,4 +1,11 @@
 /* Bardeque · πρώτη οθόνη: πάνω το όνομα, από κάτω πέφτουν τα γράμματα της φράσης (assets/bq-fall.js). Σκέτο μαύρο φόντο, κρεμ γράμματα. */
+/* η πτώση πάει με το scroll: όσο πέφτουν τα γράμματα η οθόνη μένει στη θέση της, και μετά η σελίδα συνεχίζει κανονικά.
+   Το ύψος του :after είναι πόσο scroll κρατάει η πτώση. Η κλάση fall-run μπαίνει στο <head>, όχι με «μείωση κίνησης» */
+.hero-run{position:relative;background:#0b0a08;overflow-anchor:none}      /* overflow-anchor: με ανανέωση στη μέση της πτώσης, ο browser γυρίζει στο ίδιο σημείο */
+.fall-run .hero-run:after{content:"";display:block;height:calc(var(--vh) * 1.15)}
+.fall-run .hero-run>.hero{position:sticky;top:min(0px,calc(var(--vh) - 620px))}
+@media(max-width:760px){.fall-run .hero-run:after{height:var(--vh)}.fall-run .hero-run>.hero{top:min(0px,calc(var(--vh) - 540px))}}
+@media(max-height:480px){.fall-run .hero-run>.hero{top:min(0px,calc(var(--vh) - 330px))}}
 .hero-fall{justify-content:flex-start;background:#0b0a08}
 .hero-fall .hero-bg:after{display:none}
 .hf-sky{position:absolute;inset:0;background:#0b0a08}
@@ -35,7 +42,7 @@
 .nav-list .logo,.nav-list .links,.nav-list .mtabs{transition:opacity .3s linear,visibility .3s linear}
 @media(min-height:481px){
 .nav-list:not(.solid){pointer-events:none}
-.nav-list:not(.solid) .logo,.nav-list:not(.solid) .links,.nav-list:not(.solid) .mtabs{opacity:0;visibility:hidden}
+.nav-list:not(.solid) .logo,.nav-list:not(.solid) .links,.nav-list:not(.solid) .mtabs{opacity:0;visibility:hidden;transition-duration:.12s}
 .nav-list:not(.solid) .nav-tools{pointer-events:auto}
 .nav-list:not(.solid):before{opacity:0}
 .hero-list .hero-in{padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,4.4vh,44px))}
@@ -44,6 +51,8 @@
 .hf-links a{display:inline-flex;align-items:center;height:clamp(27px,4.3vh,39px);color:var(--ivory);font:500 clamp(17px,2.35vh,22px)/1 var(--sans);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .45s var(--ease)}
 .hf-links a:hover,.hf-links a:focus-visible{background-size:100% 1px}
 }
+/* η γλώσσα διαβάζεται και όταν περνά γράμμα από πίσω της: γίνεται μαύρη πάνω στο κρεμ (στο κινητό τα γράμματα δεν φτάνουν ως εκεί) */
+@media(min-height:481px) and (min-width:761px){.nav-list:not(.solid){mix-blend-mode:difference}}
 @media(min-height:481px) and (max-width:760px){
 .hero-list h1.hf-name{padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
 .hf-links{position:relative;z-index:2;order:1;display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:38px;margin:14px 16px 0}
