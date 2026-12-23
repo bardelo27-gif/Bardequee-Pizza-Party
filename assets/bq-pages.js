@@ -29,6 +29,7 @@
     D.title = T[now][/^en/.test(H.lang) ? 1 : 0];
     D.querySelectorAll('.links a[href*="#"],.mtabs a[href*="#"]').forEach(function (a) { if (a.hash === '#' + now) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (nav && now !== 'home') nav.classList.add('solid');
+    var tint = D.querySelector('meta[name=theme-color]'); if (tint) tint.content = now === 'home' && getComputedStyle(H).getPropertyValue('--h-bg').trim() || '#0b0a08';      /* η μπάρα του κινητού παίρνει το φόντο της σελίδας */
   }
   function swap(p, y, then, still) {
     now = p;      /* αμέσως, γιατί το «πίσω» στέλνει δύο ειδοποιήσεις μαζί (popstate, hashchange) */

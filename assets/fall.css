@@ -1,13 +1,19 @@
 /* Bardeque · πρώτη οθόνη: πάνω το όνομα, κάτω στο κέντρο τα γράμματα της φράσης (assets/bq-fall.js). Σκέτο μαύρο φόντο, κρεμ γράμματα. */
 /* στο άνοιγμα τα γράμματα πέφτουν μόνα τους και γράφουν τη φράση. Μετά τα πιάνει ο επισκέπτης, ή τα σηκώνει με τη ροδέλα. Η αρχική είναι μόνο αυτή η οθόνη, δεν έχει τίποτα από κάτω.
    --hmin: το μικρότερο ύψος της πρώτης οθόνης, για να χωράνε όνομα, κουμπί και λίστα */
-.hero-run{--hmin:576px;position:relative;background:#0b0a08;overflow-anchor:none}      /* overflow-anchor: με ανανέωση πιο κάτω, ο browser γυρίζει στο ίδιο σημείο */
+html{--h-bg:#0b0a08;--h-ink:#f4efe6;--h-ink-2:#ece4d6;--h-line:rgba(246,236,214,.2);--h-ring:rgba(255,255,255,.5);--h-btn:#f4efe6;--h-btn-h:#fff;--h-btn-ink:#16120e;--h-a:#f6ecd6;--h-b:#f6ecd6;--h-dot:}      /* χρώματα: φόντο, κείμενο, γραμμές, κουμπί · --h-a «Pizza is» · --h-b «Passione» · --h-dot οι τελείες των i, αν έχουν δικό τους χρώμα */
+html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
+.hero-run{--hmin:576px;position:relative;background:var(--h-bg);overflow-anchor:none}      /* overflow-anchor: με ανανέωση πιο κάτω, ο browser γυρίζει στο ίδιο σημείο */
 .hero-fall{min-height:var(--hmin)}
 @media(max-width:760px){.hero-run{--hmin:512px}}
 @media(max-height:480px){.hero-run{--hmin:290px}}
-.hero-fall{justify-content:flex-start;background:#0b0a08}
+.hero-fall{justify-content:flex-start;background:var(--h-bg);color:var(--h-ink)}
+.hero-fall .hero-dark,.hero-fall .hero-black{background:var(--h-bg)}
+.hero-fall .hero-in>p{color:var(--h-ink-2)}
+.hero-fall .hero-book{background:var(--h-btn);color:var(--h-btn-ink)}.hero-fall .hero-book:hover{background:var(--h-btn-h);color:var(--h-btn-ink)}
+.hero-fall .hero-play{color:inherit}.hero-fall .hp-ring{border-color:var(--h-ring)}.hero-fall .hero-play:hover .hp-ring{background:var(--h-ink);border-color:var(--h-ink);color:var(--h-bg)}
 .hero-fall .hero-bg:after{display:none}
-.hf-sky{position:absolute;inset:0;background:#0b0a08}
+.hf-sky{position:absolute;inset:0;background:var(--h-bg)}
 #fall{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #fall.over{cursor:grab}#fall.hold{cursor:grabbing}
 .hero-fall .hero-in{padding:calc(var(--hdr) + clamp(20px,5vh,54px)) 0 0;pointer-events:none}
@@ -24,7 +30,7 @@
   .hero-fall h1.hf-name{padding-top:calc(var(--hdr) + 12px);margin-bottom:12px}
   .hf-logo{width:62%;max-width:300px;height:auto;margin:2px 0 -5px}
   .hero-fall .hero-in>p{font-size:16px}
-  .hero-fall .hero-cta{position:relative;z-index:2;margin:auto 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));background:#0b0a08;border-top:1px solid rgba(246,236,214,.2)}
+  .hero-fall .hero-cta{position:relative;z-index:2;margin:auto 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));background:var(--h-bg);border-top:1px solid var(--h-line)}
 }
 /* πολύ χαμηλές οθόνες (κινητό στο πλάι): μικρότερο όνομα, χωρίς το κείμενο, για να μένει χώρος να πέσουν τα γράμματα */
 @media(max-height:480px){.hero-fall .hero-cta{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}.hero-fall .hero-book,.hero-fall .hp-ring{min-height:44px;height:44px}.hero-fall .hp-ring{width:44px}.hero-fall h1.hf-name{margin-bottom:8px}.hf-logo{width:auto;max-width:none;height:clamp(50px,15.5vh,68px);margin:0 0 -4px}.hero-fall .hero-in>p{display:none}}
@@ -44,7 +50,7 @@
 .hero-list .hero-in{padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,4.4vh,44px))}
 .hero-list .hero-cta{margin-top:clamp(18px,3vh,30px)}
 .hf-links{display:flex;flex-direction:column;align-items:flex-start;margin-top:clamp(18px,4vh,44px)}
-.hf-links a{display:inline-flex;align-items:center;white-space:nowrap;height:clamp(27px,4.3vh,39px);color:var(--ivory);font:500 clamp(17px,2.35vh,22px)/1 var(--sans);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.hf-links a{display:inline-flex;align-items:center;white-space:nowrap;height:clamp(27px,4.3vh,39px);color:inherit;font:500 clamp(17px,2.35vh,22px)/1 var(--sans);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .45s var(--ease)}
 .hf-links a:hover,.hf-links a:focus-visible{background-size:100% 1px}
 .hf-links a.nav-admin{color:var(--gold-2)}      /* «Πίνακας ελέγχου»: τον βλέπει μόνο ο ιδιοκτήτης */
 }
@@ -62,3 +68,12 @@
 .hero .pz-tip.on{opacity:1}
 .pz-re{position:absolute;z-index:3;color:var(--ivory);opacity:0;visibility:hidden}
 .pz-re.on{opacity:1;visibility:visible;transition:opacity .6s linear 1.1s,visibility 0s linear 1.1s,background-size .45s var(--ease)}
+/* ===== πρόταση χρωμάτων για την αρχική: φαίνεται μόνο με bardeque.gr/?color=1, 2 ή 3. Οι άλλες σελίδες δεν αλλάζουν ===== */
+/* 1 κόκκινο της ντομάτας */
+html[data-color="1"]{--h-bg:#c5331d;--h-ink:#fdf3e1;--h-ink-2:#fdf3e1;--h-line:rgba(253,243,225,.34);--h-ring:rgba(253,243,225,.7);--h-btn:#fdf3e1;--h-btn-ink:#1a120d;--h-a:#fdf3e1;--h-b:#fdf3e1}
+/* 2 μαύρο, με το «Passione» κόκκινο */
+html[data-color="2"]{--h-b:#e5432a}
+/* 3 πράσινο του βασιλικού, με κόκκινες τελείες στα i */
+html[data-color="3"]{--h-bg:#17392b;--h-ink:#f7eeda;--h-ink-2:#e9e2cd;--h-line:rgba(247,238,218,.26);--h-ring:rgba(247,238,218,.55);--h-btn:#f7eeda;--h-btn-ink:#10271d;--h-a:#f7eeda;--h-b:#f7eeda;--h-dot:#e8472d}
+html[data-color] .nav-list:not(.solid){mix-blend-mode:normal}
+html[data-page=home][data-color] .nav:not(.solid):before{background:linear-gradient(var(--h-bg),transparent)}
