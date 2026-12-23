@@ -1,7 +1,11 @@
-/* Bardeque · πρώτη οθόνη: πάνω το όνομα, κάτω στο κέντρο τα γράμματα της φράσης (assets/bq-fall.js). Σκέτο μαύρο φόντο, κρεμ γράμματα. */
+/* Bardeque · πρώτη οθόνη: πάνω το όνομα, κάτω στο κέντρο τα γράμματα της φράσης (assets/bq-fall.js). Ένα χρώμα φόντο, ένα χρώμα γράμματα. */
 /* στο άνοιγμα τα γράμματα πέφτουν μόνα τους και γράφουν τη φράση. Μετά τα πιάνει ο επισκέπτης, ή τα σηκώνει με τη ροδέλα. Η αρχική είναι μόνο αυτή η οθόνη, δεν έχει τίποτα από κάτω.
    --hmin: το μικρότερο ύψος της πρώτης οθόνης, για να χωράνε όνομα, κουμπί και λίστα */
-html{--h-bg:#0b0a08;--h-ink:#f4efe6;--h-ink-2:#ece4d6;--h-line:rgba(246,236,214,.2);--h-ring:rgba(255,255,255,.5);--h-btn:#f4efe6;--h-btn-h:#fff;--h-btn-ink:#16120e;--h-a:#f6ecd6;--h-b:#f6ecd6;--h-dot:}      /* χρώματα: φόντο, κείμενο, γραμμές, κουμπί · --h-a «Pizza is» · --h-b «Passione» · --h-dot οι τελείες των i, αν έχουν δικό τους χρώμα */
+/* χρώματα της αρχικής: παλ κόκκινο φόντο και κίτρινα γράμματα, από εικόνα που διάλεξε ο ιδιοκτήτης (23/12/2026). Οι άλλες σελίδες μένουν μαύρες.
+   --h-bg φόντο · --h-ink κείμενο · --h-line, --h-ring γραμμές · --h-btn κουμπί · --h-a «Pizza is» · --h-b «Passione» · --h-dot οι τελείες των i, αν έχουν δικό τους χρώμα */
+html{--h-bg:#c35254;--h-ink:#fff;--h-ink-2:#fff;--h-line:rgba(255,255,255,.42);--h-ring:rgba(255,255,255,.75);--h-btn:#fffaf0;--h-btn-h:#fff;--h-btn-ink:#16120e;--h-a:#fefd7e;--h-b:#fefd7e;--h-dot:}
+/* μαύρο, όπως ήταν ως τότε: το κρατούν η δοκιμή του παζλ και η δεύτερη πρόταση χρώματος */
+html.pz-run,html[data-color="2"]{--h-bg:#0b0a08;--h-ink:#f4efe6;--h-ink-2:#ece4d6;--h-line:rgba(246,236,214,.2);--h-ring:rgba(255,255,255,.5);--h-btn:#f4efe6;--h-btn-ink:#16120e;--h-a:#f6ecd6;--h-b:#f6ecd6}
 html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 .hero-run{--hmin:576px;position:relative;background:var(--h-bg);overflow-anchor:none}      /* overflow-anchor: με ανανέωση πιο κάτω, ο browser γυρίζει στο ίδιο σημείο */
 .hero-fall{min-height:var(--hmin)}
@@ -11,7 +15,7 @@ html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 .hero-fall .hero-dark,.hero-fall .hero-black{background:var(--h-bg)}
 .hero-fall .hero-in>p{color:var(--h-ink-2)}
 .hero-fall .hero-book{background:var(--h-btn);color:var(--h-btn-ink)}.hero-fall .hero-book:hover{background:var(--h-btn-h);color:var(--h-btn-ink)}
-.hero-fall .hero-play{color:inherit}.hero-fall .hp-ring{border-color:var(--h-ring)}.hero-fall .hero-play:hover .hp-ring{background:var(--h-ink);border-color:var(--h-ink);color:var(--h-bg)}
+.hero-fall .hero-play,.hero-fall .hero-cta .lnk{color:inherit}.hero-fall .hp-ring{border-color:var(--h-ring)}.hero-fall .hero-play:hover .hp-ring{background:var(--h-ink);border-color:var(--h-ink);color:var(--h-bg)}
 .hero-fall .hero-bg:after{display:none}
 .hf-sky{position:absolute;inset:0;background:var(--h-bg)}
 #fall{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -52,10 +56,14 @@ html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 .hf-links{display:flex;flex-direction:column;align-items:flex-start;margin-top:clamp(18px,4vh,44px)}
 .hf-links a{display:inline-flex;align-items:center;white-space:nowrap;height:clamp(27px,4.3vh,39px);color:inherit;font:500 clamp(17px,2.35vh,22px)/1 var(--sans);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .45s var(--ease)}
 .hf-links a:hover,.hf-links a:focus-visible{background-size:100% 1px}
-.hf-links a.nav-admin{color:var(--gold-2)}      /* «Πίνακας ελέγχου»: τον βλέπει μόνο ο ιδιοκτήτης */
+.hf-links a.nav-admin{color:var(--h-a)}      /* «Πίνακας ελέγχου»: τον βλέπει μόνο ο ιδιοκτήτης */
 }
-/* η γλώσσα διαβάζεται και όταν περνά γράμμα από πίσω της: γίνεται μαύρη πάνω στο κρεμ (στο κινητό τα γράμματα δεν φτάνουν ως εκεί) */
-@media(min-height:481px) and (min-width:761px){.nav-list:not(.solid){mix-blend-mode:difference}}
+/* ό,τι δείχνει η μπάρα πάνω στην αρχική παίρνει τα χρώματά της */
+html[data-page=home] .nav:not(.solid):before{background:linear-gradient(var(--h-bg),transparent)}
+html[data-page=home] .nav:not(.solid) .lang-btn,html[data-page=home] .nav:not(.solid) .mtabs a:not(.on):not(.nav-admin){color:var(--h-ink)}
+@media(min-width:1061px){html[data-page=home] .nav:not(.solid) .lang-btn span:not(.on){opacity:.72}}
+html[data-page=home] .nav:not(.solid) a.nav-admin{color:var(--h-a)!important}
+.hero-run :focus-visible{outline-color:var(--h-ink)}
 @media(min-height:481px) and (max-width:760px){
 .hero-list h1.hf-name{padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
 .hf-links{position:relative;z-index:2;order:1;display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:38px;margin:14px 16px 0}
@@ -68,12 +76,10 @@ html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 .hero .pz-tip.on{opacity:1}
 .pz-re{position:absolute;z-index:3;color:var(--ivory);opacity:0;visibility:hidden}
 .pz-re.on{opacity:1;visibility:visible;transition:opacity .6s linear 1.1s,visibility 0s linear 1.1s,background-size .45s var(--ease)}
-/* ===== πρόταση χρωμάτων για την αρχική: φαίνεται μόνο με bardeque.gr/?color=1, 2 ή 3. Οι άλλες σελίδες δεν αλλάζουν ===== */
+/* ===== οι προτάσεις χρωμάτων που δεν διαλέχτηκαν: φαίνονται μόνο με bardeque.gr/?color=1, 2 ή 3 ===== */
 /* 1 κόκκινο της ντομάτας */
 html[data-color="1"]{--h-bg:#c5331d;--h-ink:#fdf3e1;--h-ink-2:#fdf3e1;--h-line:rgba(253,243,225,.34);--h-ring:rgba(253,243,225,.7);--h-btn:#fdf3e1;--h-btn-ink:#1a120d;--h-a:#fdf3e1;--h-b:#fdf3e1}
 /* 2 μαύρο, με το «Passione» κόκκινο */
 html[data-color="2"]{--h-b:#e5432a}
 /* 3 πράσινο του βασιλικού, με κόκκινες τελείες στα i */
 html[data-color="3"]{--h-bg:#17392b;--h-ink:#f7eeda;--h-ink-2:#e9e2cd;--h-line:rgba(247,238,218,.26);--h-ring:rgba(247,238,218,.55);--h-btn:#f7eeda;--h-btn-ink:#10271d;--h-a:#f7eeda;--h-b:#f7eeda;--h-dot:#e8472d}
-html[data-color] .nav-list:not(.solid){mix-blend-mode:normal}
-html[data-page=home][data-color] .nav:not(.solid):before{background:linear-gradient(var(--h-bg),transparent)}
