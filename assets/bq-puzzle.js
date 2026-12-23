@@ -194,7 +194,7 @@
     if (flat) { x = hero.querySelector('.hero-cta').getBoundingClientRect().left - hero.getBoundingClientRect().left; y = botOf(hero.querySelector('.hero-cta')) + 36; }
     tip.style.left = re.style.left = x + 'px'; tip.style.top = y - 10 + 'px'; re.style.top = y - 17 + 'px'; tip.classList.toggle('on', !tried && left > 0 && (!phone || !!odd)); re.classList.toggle('on', !left);
   }
-  new MutationObserver(ui).observe(H, { attributes: true, attributeFilter: ['lang'] });
+  new MutationObserver(function () { if (on && hero.offsetWidth) start(true); else ui(); }).observe(H, { attributes: true, attributeFilter: ['lang'] });      /* άλλο μήκος στα λόγια, άλλος χώρος για το παζλ */
 
   /* ---- ξεκίνημα, αλλαγή μεγέθους, επιστροφή στην αρχική ---- */
   function start(keep) { if (!hero.offsetWidth) return; build(keep); if (calm) paint(16); wake(); }

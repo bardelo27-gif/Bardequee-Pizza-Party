@@ -93,7 +93,7 @@ page = f'''<!DOCTYPE html>
 <link rel="stylesheet" href="{v('assets/home.css')}"/>
 <link rel="stylesheet" href="{v('assets/fall.css')}"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){{document.documentElement.classList.remove("rb-wait")}},2500);
-try{{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.documentElement.classList.add('hero-intro','fall-run');setTimeout(function(){{document.documentElement.classList.remove('hero-intro')}},3800)}}}}catch(e){{}}</script>
+try{{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.documentElement.classList.add('hero-intro');setTimeout(function(){{document.documentElement.classList.remove('hero-intro')}},3800)}}}}catch(e){{}}</script>
 <script type="application/ld+json">{ld}</script>
 <script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":["/","/index.html","/menu.html","/gallery.html"]}},"eagerness":"moderate"}}]}}</script>
 </head>
@@ -103,7 +103,7 @@ try{{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.docum
 <script src="{v('assets/bq-pages.js')}"></script>
 <script>
 (function(){{var $=function(i){{return document.getElementById(i)}},n=$('nav');
-addEventListener('scroll',function(){{n.classList.toggle('solid',(window.BQPages&&BQPages.now()!=='home')||scrollY>40+(window.bqRun||0))}},{{passive:true}});
+addEventListener('scroll',function(){{n.classList.toggle('solid',(window.BQPages&&BQPages.now()!=='home')||scrollY>40)}},{{passive:true}});
 $('yr').textContent=new Date().getFullYear();
 $('toEl').addEventListener('click',function(){{try{{localStorage.setItem('bq-lang','el')}}catch(e){{}}}});
 document.querySelectorAll('a[href="{BOOK}"],a[href="gallery.html"],a[href="menu.html"]').forEach(function(a){{a.addEventListener('click',function(){{try{{localStorage.setItem('bq-lang','en')}}catch(e){{}}}})}});
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded',function(){{var el=$('mStage');if(!
 <script src="{v('assets/bq-video.js')}" defer></script>
 <script src="{v('assets/bq-home.js')}" defer></script>
 <script src="assets/vendor/matter.min.js" defer></script>
-<script src="{v('assets/bq-fall.js')}" defer onerror="document.documentElement.classList.remove('fall-run')"></script>
+<script src="{v('assets/bq-fall.js')}" defer></script>
 <script src="{v('assets/rb.js')}" defer></script>
 <script src="{v('/track.js')}"></script>
 </body>

@@ -1,19 +1,16 @@
-/* Bardeque · πρώτη οθόνη: πάνω το όνομα, δίπλα και κάτω τα γράμματα της φράσης (assets/bq-fall.js). Σκέτο μαύρο φόντο, κρεμ γράμματα. */
-/* στο άνοιγμα τα γράμματα πέφτουν μόνα τους. Μετά τα πάει το scroll: όσο ανεβοκατεβαίνουν η οθόνη μένει στη θέση της, και ύστερα η σελίδα συνεχίζει κανονικά.
-   Το ύψος του :after είναι πόσο scroll κρατάει αυτό. Η κλάση fall-run μπαίνει στο <head>, όχι με «μείωση κίνησης».
+/* Bardeque · πρώτη οθόνη: πάνω το όνομα, κάτω δεξιά τα γράμματα της φράσης (assets/bq-fall.js). Σκέτο μαύρο φόντο, κρεμ γράμματα. */
+/* στο άνοιγμα τα γράμματα πέφτουν μόνα τους και γράφουν τη φράση. Μετά τα πιάνει ο επισκέπτης, και η σελίδα κυλά κανονικά.
    --hmin: το μικρότερο ύψος της πρώτης οθόνης, για να χωράνε όνομα, κουμπί και λίστα */
 .hero-run{--hmin:576px;position:relative;background:#0b0a08;overflow-anchor:none}      /* overflow-anchor: με ανανέωση πιο κάτω, ο browser γυρίζει στο ίδιο σημείο */
 .hero-fall{min-height:var(--hmin)}
-.fall-run .hero-run:after{content:"";display:block;height:calc(var(--vh) * 1.15)}
-.fall-run .hero-run>.hero{position:sticky;top:min(0px,calc(var(--vh) - var(--hmin)))}
-@media(max-width:760px){.hero-run{--hmin:512px}.fall-run .hero-run:after{height:var(--vh)}}
+@media(max-width:760px){.hero-run{--hmin:512px}}
 @media(max-height:480px){.hero-run{--hmin:290px}}
 /* το πάτωμα όπου κάθονται τα γράμματα: μια λεπτή γραμμή στο τέλος της οθόνης (στο κινητό είναι η γραμμή πάνω από το κουμπί) */
 .hero-fall:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(246,236,214,.2)}
 .hero-fall{justify-content:flex-start;background:#0b0a08}
 .hero-fall .hero-bg:after{display:none}
 .hf-sky{position:absolute;inset:0;background:#0b0a08}
-#fall{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#fall{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #fall.over{cursor:grab}#fall.hold{cursor:grabbing}
 .hero-fall .hero-in{padding:calc(var(--hdr) + clamp(20px,5vh,54px)) 0 0;pointer-events:none}
 .hero-fall .hero-in a,.hero-fall .hero-in button{pointer-events:auto}
