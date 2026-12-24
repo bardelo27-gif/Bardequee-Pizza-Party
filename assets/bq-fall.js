@@ -1,12 +1,12 @@
 /* Bardeque · bq-fall.js: τα γράμματα της πρώτης οθόνης
-   1. Μόλις ανοίξει η αρχική, πετάγονται από κάτω, το καθένα από τυχαίο σημείο και γυρισμένο όπως να 'ναι, και γράφουν «Your Place. Our Fire.» στη μέση της σελίδας.
+   1. Μόλις ανοίξει η αρχική, πετάγονται από κάτω, το καθένα από τυχαίο σημείο και γυρισμένο όπως να 'ναι, και γράφουν «Your Place. Our Fire.»: στον υπολογιστή δεξιά από το «Δες το βίντεο», στη μέση του ύψους, στο κινητό στη μέση.
    2. Η φράση μένει εκεί 3 δευτερόλεπτα (HOLD).
    3. Μετά πέφτουν τυχαία και μένουν σκορπισμένα στο πάτωμα. Κάθε φορά αλλιώς.
    Από τη στιγμή που βγαίνει η φράση, ο επισκέπτης πιάνει όποιο γράμμα θέλει με το ποντίκι ή το δάχτυλο, το πάει όπου θέλει ή το πετάει. Ένα απλό πάτημα το κάνει να πηδήξει.
    Η ροδέλα, ή ένα σύρσιμο με το δάχτυλο προς τα πάνω, τα ξαναπετάει ψηλά: η φράση ξαναβγαίνει, μένει 3 δευτερόλεπτα και ξαναπέφτουν.
    Το πέταγμα είναι σχεδιασμένη κίνηση (μία διαδρομή για κάθε γράμμα). Η πτώση και το χέρι είναι φυσική: Matter.js (MIT, assets/vendor/matter.min.js).
    Ζωγραφίζεται σε ένα canvas: δεν είναι βίντεο, οπότε παίζει παντού, και σε εξοικονόμηση ενέργειας. Σταματά μόνη της όταν δεν αλλάζει κάτι.
-   Με «μείωση κίνησης» δείχνει κατευθείαν τη φράση στη μέση, ακίνητη. */
+   Με «μείωση κίνησης» δείχνει κατευθείαν τη φράση, ακίνητη. */
 (function () {
   'use strict';
   var W = window, D = document, H = D.documentElement, M = W.Matter, cv = D.getElementById('fall'), hero = cv && cv.parentNode;
@@ -36,7 +36,8 @@
     m = /^#(..)(..)(..)$/.exec(BG); LIGHT = !!m && parseInt(m[1], 16) * .3 + parseInt(m[2], 16) * .59 + parseInt(m[3], 16) * .11 > 150;
   }
 
-  /* ---- πού μπαίνει η φράση: όσο πιο κοντά στη μέση της σελίδας και όσο πιο μεγάλη γίνεται, χωρίς να ακουμπά τα λόγια, τα κουμπιά ή τη λίστα, και με χώρο από κάτω για να πέσει ---- */
+  /* ---- πού μπαίνει η φράση, χωρίς να ακουμπά τα λόγια, τα κουμπιά ή τη λίστα και με χώρο από κάτω για να πέσει.
+     Υπολογιστής: δεξιά από το «Δες το βίντεο», στη μέση του ύψους, ως το δεξί περιθώριο · κινητό, όρθιο tablet: όσο πιο κοντά στη μέση της σελίδας και όσο πιο μεγάλη γίνεται ---- */
   function topOf(e) { var y = 0; while (e && e !== hero) { y += e.offsetTop; e = e.offsetParent; } return y; }      /* χωρίς τις κινήσεις του ανοίγματος */
   function botOf(e) { return topOf(e) + e.offsetHeight; }
   function rightOf(what) { var m = 0; what.forEach(function (q) { var e = hero.querySelector(q); if (!e || !e.offsetHeight) return; var a = D.createRange(); a.selectNodeContents(e); m = Math.max(m, a.getBoundingClientRect().right); }); return m - hero.getBoundingClientRect().left; }
@@ -52,6 +53,10 @@
       [[x, low], [far, y]].forEach(function (p, i) { if (i && !aside || p[1] + ph > floor - drop || p[0] + pw > w - left + 1) return; var s = Math.pow(k, .7) * Math.max(.05, 1 - 2.9 * Math.max(0, (p[1] + ph / 2) / h - .5) - 1.7 * (p[0] - x) / w); if (!best || s > best.s) best = { s: s, k: k, x: p[0], y: p[1] }; });
     }
     if (!best) { k = Math.min((w - 2 * left) / Q.R[0].w, Math.max(30, floor - walls[0].y1) * .7 / TOP); best = { k: k, x: (w - Q.R[0].w * k) / 2, y: floor - TOP * k * 1.3 }; }
+    if (!phone && h >= 480) {
+      var x0 = walls[0].x1 + 20, x1 = w - Math.min(120, hero.querySelector('.hero-in').offsetLeft), kr = Math.min((x1 - x0) / Q.R[0].w, h * .5 / TOP);      /* στα στενά παράθυρα δεξιά θα έβγαινε πολύ μικρή: μένει η άλλη θέση */
+      if (kr > best.k * .7) best = { k: kr, x: x0 + (x1 - x0 - Q.R[0].w * kr) / 2, y: (h - TOP * kr) / 2 };
+    }
     k = best.k; LH = k * 100; rows = [{ k: k, x: best.x, y: best.y + TOP * k }, { k: k * UP, x: best.x, y: best.y + (TOP - LINE) * k }];      /* y: πού πατάει κάθε γραμμή */
   }
 
@@ -145,12 +150,15 @@
   function fall() {
     if (mode !== 'on') return; if (D.hidden || !seen) { owed = true; return; } mode = 'down';
     var L = walls.reduce(function (v, q) { return q.y1 > rows[1].y ? Math.max(v, q.x1 - Math.max(0, floor - q.y1 - LH) * .8) : v; }, 0), G0 = eng.gravity.scale * 277.8;      /* L: από πού αρχίζει το πάτωμα που φτάνουν, δίπλα και λίγο κάτω από τη λίστα */
-    queue = all.filter(function (b) { return b._hang; }); queue.forEach(function (b) { b._o = b._tx + some(-1, 1) * LH; }); queue.sort(function (a, b) { return a._o - b._o; });
-    queue.forEach(function (b, i) {
-      var to = clamp(L + (i + some(-.3, 1.3)) * (w - L) / queue.length, L + b._lf, w - b._rt); b._vy = some(0, 2.6); b._vx = 1.2 * (to - b._tx) / (Math.sqrt(2 * Math.max(20, floor - b._dn - b._ty) / G0) + b._vy / G0);      /* 1,2: ό,τι κόβει ο αέρας */
-     
-      b._va = (Math.random() < .75 && Math.abs(b._vx) > .5 ? Math.sign(b._vx) : side()) * some(.012, .055); b._t = clock + (b._row ? some(90, 430) : some(0, 300));
+    queue = all.filter(function (b) { return b._hang; }); var n = queue.length, rest = queue.slice(), i, to, b;
+    queue.forEach(function (b) {
+      b._vy = some(0, 2.6); b._T = Math.sqrt(2 * Math.max(20, floor - b._dn - b._ty) / G0) + b._vy / G0; b._o = b._tx + some(-2.4, 2.4) * LH; b._t = clock + (b._row ? some(90, 430) : some(0, 300));
+      b._vl = walls.reduce(function (v, q) { var d = q.y1 - b._ty + b._up, a = b._tx - b._lf - q.x1; return d > 0 && a > -2 ? Math.max(v, -Math.max(0, a) / (Math.sqrt(2 * d / G0) + 2 * b._vy / G0)) : v; }, -99);      /* πόσο γρήγορα μπορεί να πάει αριστερά πριν βρεθεί κάτω από τα λόγια ή τη λίστα */
     });
+    for (i = 0; i < n; i++) {      /* κάθε θέση στο πάτωμα, από αριστερά, παίρνει ένα γράμμα που φτάνει ως εκεί */
+      to = L + (i + some(-.3, 1.3)) * (w - L) / n; b = rest.reduce(function (m, o) { var a = Math.max(0, m._tx + m._vl * m._T - to - LH * .4), c = Math.max(0, o._tx + o._vl * o._T - to - LH * .4); return c < a || c === a && o._o < m._o ? o : m; }); rest.splice(rest.indexOf(b), 1);
+      b._vx = Math.max(b._vl, 1.2 * (clamp(to, L + b._lf, w - b._rt) - b._tx) / b._T); b._va = (Math.random() < .75 && Math.abs(b._vx) > .5 ? Math.sign(b._vx) : side()) * some(.012, .055);      /* 1,2: ό,τι κόβει ο αέρας */
+    }
     queue.sort(function (a, b) { return a._t - b._t; }); wake();
   }
   /* ένα γράμμα ξεκρεμιέται: ή ήρθε η ώρα του, ή το χτύπησε άλλο */
