@@ -1734,9 +1734,9 @@ applyLang(); loadAvailability().then(loadHoldFromLink);
 var b=document.getElementById('heroPlay'),m=document.getElementById('heroVideo');if(!b||!m)return;
 var v=m.querySelector('video'),x=m.querySelector('.vm-x'),dots=document.getElementById('vmDots'),back=null,root=document.documentElement;
 var D='gallery/video/';
-function V(s,t,fit,snd){return {s:s,t:t,f:D+s+'.mp4',p:D+s+'.jpg',fit:!!fit,snd:!!snd}}
+function V(s,t,fit,snd,ver){return {s:s,t:t,f:D+s+'.mp4'+(ver||''),p:D+s+'.jpg'+(ver||''),fit:!!fit,snd:!!snd}}
 var L=[
- V('made-by-fire','Made by fire',0,1),
+ V('made-by-fire','Made by fire',0,1,'?v=2'),
  V('hero-villa','Live σε βίλα'),
  V('live-cooking','Live cooking'),
  V('mortadella-top','Mortadella'),
