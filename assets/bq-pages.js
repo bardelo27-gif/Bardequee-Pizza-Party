@@ -9,12 +9,12 @@
   var calm = !!(W.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var T = {
     home: [D.title, 'Pizza catering in Athens, baked live at your venue | Bardeque'],
-    how: ['Η εμπειρία: από τη ζύμη στη φωτιά | Bardeque', 'The experience: from dough to fire | Bardeque'],
+    how: ['Η εμπειρία: πώς ψήνουμε στον χώρο σου | Bardeque', 'The experience: how we bake at your place | Bardeque'],
     story: ['Η ιστορία μας | Bardeque', 'Our story | Bardeque'],
-    corporate: ['Πίτσα για εταιρικά events | Bardeque', 'Pizza for corporate events | Bardeque'],
+    corporate: ['Πίτσα για εταιρικές εκδηλώσεις | Bardeque', 'Pizza for corporate events | Bardeque'],
     faq: ['Συχνές ερωτήσεις | Bardeque', 'Frequently asked questions | Bardeque'],
     contact: ['Επικοινωνία | Bardeque', 'Contact | Bardeque'],
-    book: ['Κράτηση | Bardeque', 'Book an event | Bardeque']
+    book: ['Ζήτησε προσφορά | Bardeque', 'Request a quote | Bardeque']
   };
   var now = H.getAttribute('data-page') || 'home', key = Date.now(), pos = {};      /* pos: πού ήταν το scroll σε κάθε βήμα του «πίσω» */
 
@@ -29,7 +29,7 @@
     D.title = T[now][/^en/.test(H.lang) ? 1 : 0];
     D.querySelectorAll('.links a[href*="#"],.mtabs a[href*="#"]').forEach(function (a) { if (a.hash === '#' + now) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (nav && now !== 'home') nav.classList.add('solid');
-    var b = nav && nav.querySelector('.nav-back span'); if (b) { if (!b._was) b._was = b.textContent; b.textContent = now === 'book' && b.getAttribute('data-book') || b._was; }
+    if (nav) nav.querySelectorAll('[data-book],[data-home]').forEach(function (e) { if (!e._was) e._was = e.textContent; e.textContent = e.getAttribute('data-' + now) || e._was; });      /* data-book, data-home: όσα γράφουν κάτι άλλο στην κράτηση ή στην αρχική */
     var tint = D.querySelector('meta[name=theme-color]'); if (tint) tint.content = now === 'home' && getComputedStyle(H).getPropertyValue('--h-bg').trim() || '#0b0a08';      /* η μπάρα του κινητού παίρνει το φόντο της σελίδας */
   }
   function swap(p, y, then, still) {

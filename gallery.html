@@ -36,7 +36,7 @@
 (function(to){try{var L=location,q=/[?&]lang=(en|el)\b/.exec(L.search),s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,''),l,z;if(q)localStorage.setItem('bq-lang',q[1]);l=localStorage.getItem('bq-lang');
 if(!l&&!/bot|crawl|spider|slurp|google|preview|lighthouse|externalhit/i.test(navigator.userAgent)){z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))l='en'}
 if(l==='en')L.replace(to+s+L.hash);else if(q)history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('en/gallery.html')</script>
-<link rel="stylesheet" href="assets/bq.css?v=17"/>
+<link rel="stylesheet" href="assets/bq.css?v=18"/>
 <link rel="stylesheet" href="assets/gallery.css?v=12"/>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/","/menu.html","/gallery.html","/en/"]},"eagerness":"moderate"}]}</script>
 </head>
@@ -48,21 +48,21 @@ if(l==='en')L.replace(to+s+L.hash);else if(q)history.replaceState(null,'',L.path
 <a aria-label="Bardeque" class="logo" href="./"><img alt="Λογότυπο Bardeque, The Moving Pizza Co." data-alt-en="Bardeque logo, The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/></a>
 <nav class="links" id="links">
 <a href="./#how" data-i18n="nav_how">Η εμπειρία</a>
-<a href="./#story" data-i18n="nav_story">Ιστορία</a>
-<a href="gallery.html" aria-current="page" data-i18n="nav_gallery">Φωτογραφίες</a>
+<a href="./#story" data-i18n="t_story">Η ιστορία μας</a>
+<a href="gallery.html" aria-current="page" data-i18n="t_gal">Φωτογραφίες</a>
 <a href="menu.html" data-i18n="nav_menu">Μενού</a>
 
 <a href="./#contact" data-i18n="f_contact">Επικοινωνία</a>
-<a class="btn" href="./#book" data-i18n="nav_book">Κράτηση</a>
+<a class="btn" href="./#book" data-i18n="t_book">Ζήτησε προσφορά</a>
 </nav>
 <div class="nav-tools">
 <a class="lang-btn" id="langBtn" href="en/gallery.html" hreflang="en" aria-label="ΕΛ EN, η σελίδα στα αγγλικά"><span class="on">ΕΛ</span> <i aria-hidden="true"></i> <span>EN</span></a>
 <button aria-label="Μενού" data-aria-en="Menu" class="burger" id="burger" type="button" aria-controls="links" aria-expanded="false"><i></i><i></i><i></i></button>
 </div>
 <nav class="mtabs" aria-label="Γρήγορη πλοήγηση" data-aria-en="Quick links">
-<a href="gallery.html" aria-current="page" data-i18n="nav_gallery">Φωτογραφίες</a>
+<a href="gallery.html" aria-current="page" data-s="Φωτό" data-s-en="Photos" data-i18n="t_gal">Φωτογραφίες</a>
 <a href="menu.html" data-i18n="nav_menu">Μενού</a>
-<a class="on" href="./#book" data-i18n="mt_book">Κράτηση</a>
+<a class="on" href="./#book" data-s="Προσφορά" data-s-en="Quote" data-i18n="t_book">Ζήτησε προσφορά</a>
 </nav>
 </div>
 </header>
@@ -71,13 +71,13 @@ if(l==='en')L.replace(to+s+L.hash);else if(q)history.replaceState(null,'',L.path
 <section id="gallery">
 <div class="wrap">
 <div class="gal-head">
-<div><h1 class="h2" data-rb="heading" data-i18n="h_gal">Κατευθείαν<br/>από τη φωτιά.</h1></div>
-<div><p class="lead" data-i18n="gal_p">Στιγμές από events, ζύμες και ψησίματα. Ό,τι βλέπεις εδώ ψήθηκε live.</p></div>
+<div><h1 class="h2" data-rb="heading" data-i18n="h_gal">Ο φούρνος μας<br/>στις γιορτές σας</h1></div>
+<div><p class="lead" data-i18n="gal_p">Μια βραδιά στην ταράτσα, ένα τραπέζι στον κήπο και μερικές από τις πίτσες που ψήσαμε εκεί.</p></div>
 </div>
 <div class="gal-pane on" id="gp">
 <div class="fshow" id="fshow">
 <div class="fstage" id="fstage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Φωτογραφίες από τα events μας" data-aria-en="Photos from our events">
-<span class="fs-hint" data-i18n="fs_hint">Πάτα για την επόμενη</span>
+<span class="fs-hint" data-i18n="fs_hint">Πάτα για την επόμενη φωτογραφία</span>
 <button class="fs-zoom" id="fsZoom" type="button" aria-label="Μεγέθυνση" data-aria-en="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
 </div>
 <div class="fs-side">
@@ -85,32 +85,32 @@ if(l==='en')L.replace(to+s+L.hash);else if(q)history.replaceState(null,'',L.path
 <p class="fs-cap" id="fsCap" aria-live="polite"></p><!-- μόνο για αναγνώστες οθόνης· δεν φαίνεται -->
 <div class="fs-ctrl"><button class="fs-arrow" id="fsPrev" type="button" aria-label="Προηγούμενη" data-aria-en="Previous"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M18 5H1.5M5.5 1l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><button class="fs-arrow" id="fsNext" type="button" aria-label="Επόμενη" data-aria-en="Next"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="fs-bar" aria-hidden="true"><i></i></div></div>
 <div class="pgrid" id="pgrid">
-<figure tabindex="0" role="button" data-cap="Νύχτα με θέα την Ακρόπολη" data-cap-en="A night with an Acropolis view" data-i="8"><img src="gallery/thumbs/26-acropolis-night.jpg" data-full="gallery/photos/26-acropolis-night.jpg" alt="Ο σεφ της Bardeque κρατά πίτσα δίπλα στον φούρνο, νύχτα, σε μπαλκόνι με θέα την Ακρόπολη" data-alt-en="The Bardeque chef holding a pizza next to the oven at night, on a balcony with an Acropolis view" loading="lazy" decoding="async"/></figure>
-<figure tabindex="0" role="button" data-cap="Τραπέζι στον κήπο" data-cap-en="A table in the garden" data-i="0"><img src="gallery/thumbs/01-garden-table.jpg" data-full="gallery/photos/01-garden-table.jpg" alt="Τρεις ψημένες πίτσες σε ξύλινο τραπέζι βεράντας, δίπλα σε κίτρινα λουλούδια" data-alt-en="Three baked pizzas on a wooden veranda table, next to yellow flowers" loading="lazy" decoding="async"/></figure>
+<figure tabindex="0" role="button" data-cap="Πίτσα στην ταράτσα με θέα την Ακρόπολη" data-cap-en="Pizza on a rooftop with a view of the Acropolis" data-i="8"><img src="gallery/thumbs/26-acropolis-night.jpg" data-full="gallery/photos/26-acropolis-night.jpg" alt="Ο σεφ της Bardeque κρατά πίτσα δίπλα στον φούρνο, νύχτα, σε ταράτσα με θέα την Ακρόπολη" data-alt-en="The Bardeque chef holding a pizza next to the oven at night, on a rooftop with an Acropolis view" loading="lazy" decoding="async"/></figure>
+<figure tabindex="0" role="button" data-cap="Το τραπέζι στον κήπο" data-cap-en="The table in the garden" data-i="0"><img src="gallery/thumbs/01-garden-table.jpg" data-full="gallery/photos/01-garden-table.jpg" alt="Τρεις ψημένες πίτσες σε ξύλινο τραπέζι στον κήπο, δίπλα σε κίτρινα λουλούδια" data-alt-en="Three baked pizzas on a wooden table in the garden, next to yellow flowers" loading="lazy" decoding="async"/></figure>
 <figure tabindex="0" role="button" data-cap="Μορταδέλα, stracciatella & φιστίκι" data-cap-en="Mortadella, stracciatella & pistachio" data-i="1"><img src="gallery/thumbs/24-mortadella-burrata-top.jpg" data-full="gallery/photos/24-mortadella-burrata-top.jpg" alt="Πίτσα με μορταδέλα, stracciatella και φιστίκι, από ψηλά" data-alt-en="Pizza with mortadella, stracciatella and pistachio, seen from above" loading="lazy" decoding="async"/></figure>
 <figure tabindex="0" role="button" data-cap="Πικάντικο σαλάμι & βασιλικός" data-cap-en="Spicy salami & basil" data-i="2"><img src="gallery/thumbs/18-spicy-salami-sliced.jpg" data-full="gallery/photos/18-spicy-salami-sliced.jpg" alt="Κομμένη πίτσα με πικάντικο σαλάμι και βασιλικό" data-alt-en="Sliced pizza with spicy salami and basil" loading="lazy" decoding="async"/></figure>
 <figure tabindex="0" role="button" data-cap="Margherita με fior di latte" data-cap-en="Margherita with fior di latte" data-i="3"><img src="gallery/thumbs/23-margherita-sliced-top.jpg" data-full="gallery/photos/23-margherita-sliced-top.jpg" alt="Κομμένη Margherita με fior di latte και βασιλικό" data-alt-en="Sliced Margherita with fior di latte and basil" loading="lazy" decoding="async"/></figure>
-<figure tabindex="0" role="button" data-cap="Pesto βασιλικού, burrata & φιστίκι, δίπλα στον φούρνο" data-cap-en="Basil pesto, burrata & pistachio, right by the oven" data-i="4"><img src="gallery/thumbs/20-pistachio-burrata-oven.jpg" data-full="gallery/photos/20-pistachio-burrata-oven.jpg" alt="Πίτσα με pesto βασιλικού, burrata και φιστίκι, μπροστά στον φούρνο" data-alt-en="Pizza with basil pesto, burrata and pistachio, in front of the oven" loading="lazy" decoding="async"/></figure>
+<figure tabindex="0" role="button" data-cap="Πέστο βασιλικού, burrata & φιστίκι, δίπλα στον φούρνο" data-cap-en="Basil pesto, burrata & pistachio, right by the oven" data-i="4"><img src="gallery/thumbs/20-pistachio-burrata-oven.jpg" data-full="gallery/photos/20-pistachio-burrata-oven.jpg" alt="Πίτσα με πέστο βασιλικού, burrata και φιστίκι, μπροστά στον φούρνο" data-alt-en="Pizza with basil pesto, burrata and pistachio, in front of the oven" loading="lazy" decoding="async"/></figure>
 <figure tabindex="0" role="button" data-cap="Μανιτάρια & τρούφα" data-cap-en="Mushrooms & truffle" data-i="5"><img src="gallery/thumbs/21-mushroom-truffle.jpg" data-full="gallery/photos/21-mushroom-truffle.jpg" alt="Πίτσα με μανιτάρια και τρούφα, με φουσκωτή άκρη" data-alt-en="Pizza with mushrooms and truffle, with a puffed-up edge" loading="lazy" decoding="async"/></figure>
-<figure tabindex="0" role="button" data-cap="Pesto βασιλικού & fior di latte" data-cap-en="Basil pesto & fior di latte" data-i="6"><img src="gallery/thumbs/22-pesto-fiordilatte.jpg" data-full="gallery/photos/22-pesto-fiordilatte.jpg" alt="Πίτσα με pesto βασιλικού και fior di latte, πάνω σε χαρτί με το λογότυπο της Bardeque" data-alt-en="Pizza with basil pesto and fior di latte, on paper with the Bardeque logo" loading="lazy" decoding="async"/></figure>
+<figure tabindex="0" role="button" data-cap="Πέστο βασιλικού & fior di latte" data-cap-en="Basil pesto & fior di latte" data-i="6"><img src="gallery/thumbs/22-pesto-fiordilatte.jpg" data-full="gallery/photos/22-pesto-fiordilatte.jpg" alt="Πίτσα με πέστο βασιλικού και fior di latte, πάνω σε χαρτί με το λογότυπο της Bardeque" data-alt-en="Pizza with basil pesto and fior di latte, on paper with the Bardeque logo" loading="lazy" decoding="async"/></figure>
 </div>
 </div>
 </div>
 <div class="gtrip"><div class="gfilm" id="gfilm"><video muted loop playsinline preload="none" poster="gallery/video/made-by-fire.jpg?v=2" data-src="gallery/video/made-by-fire.mp4?v=2" aria-label="Βίντεο: ο σεφ της Bardeque φτιάχνει πίτσα σε κήπο" data-aria-en="Video: the Bardeque chef making pizza in a garden"></video><button class="vm-snd off" type="button" aria-label="Άνοιξε τον ήχο" data-aria-en="Sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="c" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/></svg></button></div><figure><picture><source type="image/avif" srcset="assets/film/6-pool.avif"/><img src="assets/film/6-pool.webp" alt="Ο σεφ της Bardeque ετοιμάζει πίτσα δίπλα σε πισίνα" data-alt-en="The Bardeque chef preparing a pizza beside a swimming pool" loading="lazy" decoding="async" width="720" height="1280"/></picture></figure><div class="gbanner"><video muted loop playsinline preload="none" poster="gallery/video/hero-villa-clean.jpg" data-src="gallery/video/hero-villa-clean.mp4" aria-label="Βίντεο: η Bardeque ψήνει σε βεράντα βίλας" data-aria-en="Video: Bardeque baking on a villa terrace"></video></div><figure><picture><source type="image/avif" srcset="assets/film/5-garden.avif"/><img src="assets/film/5-garden.webp" alt="Ο σεφ της Bardeque στρώνει την πίτσα πάνω στο φτυάρι, σε event στον κήπο" data-alt-en="The Bardeque chef settling a pizza on the peel at a garden event" loading="lazy" decoding="async" width="720" height="1280"/></picture></figure></div>
 </div>
 <div class="igsec" id="igsec">
-<div class="ig-head"><div><h2 class="ig-title" data-i18n="h_ig">@bardequee στο Instagram.</h2><p class="ig-sub" data-i18n="ig_sub">Οι τελευταίες μας δημοσιεύσεις και stories, κατευθείαν από εκεί.</p></div>
-<a class="btn ghost" href="https://www.instagram.com/bardequee/" target="_blank" rel="noopener"><span data-i18n="ig_follow">Ακολούθησέ μας</span></a></div>
+<div class="ig-head"><div><h2 class="ig-title" data-i18n="h_ig">@bardequee στο Instagram</h2></div>
+<a class="btn ghost" href="https://www.instagram.com/bardequee/" target="_blank" rel="noopener"><span data-i18n="ig_follow">Ακολούθησέ μας στο Instagram</span></a></div>
 <div class="ig-stories" id="igStories" hidden></div>
 <div class="ig-grid" id="igGrid"></div>
 </div>
 <div class="tksec" id="tksec">
-<div class="ig-head"><div><h2 class="ig-title" data-i18n="h_tk">@bardeque στο TikTok.</h2><p class="ig-sub" data-i18n="tk_sub">Τα τελευταία μας βίντεο στο TikTok, που ενημερώνονται αυτόματα.</p></div>
-<a class="btn ghost" href="https://www.tiktok.com/@bardeque" target="_blank" rel="noopener"><span data-i18n="tk_follow">Δες μας στο TikTok</span></a></div>
+<div class="ig-head"><div><h2 class="ig-title" data-i18n="h_tk">@bardeque στο TikTok</h2></div>
+<a class="btn ghost" href="https://www.tiktok.com/@bardeque" target="_blank" rel="noopener"><span data-i18n="tk_follow">Άνοιξε το TikTok</span></a></div>
 <div class="tk-wrap" id="tkWrap"></div>
 </div>
 </div>
-<div class="wrap gback"><a class="btn ghost" href="./"><span data-i18n="g_home">Αρχική</span></a><a class="btn solid" href="./#book"><span data-i18n="g_book">Κλείσε ημερομηνία</span></a></div>
+<div class="wrap gback"><a class="btn ghost" href="./"><span data-i18n="g_home">Αρχική</span></a></div>
 </section>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Φωτογραφία σε μεγέθυνση" data-aria-en="Enlarged photo"><button class="x" type="button" aria-label="Κλείσιμο" data-aria-en="Close">×</button><button class="pv" type="button" aria-label="Προηγούμενη" data-aria-en="Previous">‹</button><img alt="Φωτογραφία σε μεγέθυνση" data-alt-en="Enlarged photo"/><button class="nx" type="button" aria-label="Επόμενη" data-aria-en="Next">›</button><div class="ct"></div></div>
 <div class="stv" id="stv" role="dialog" aria-modal="true" aria-label="Stories από το Instagram" data-aria-en="Instagram stories"><div class="box"><div class="bars"></div><div class="who">@bardequee</div><div class="media"></div><div class="tap l"></div><div class="tap r"></div></div><button class="x" type="button" aria-label="Κλείσιμο" data-aria-en="Close">×</button></div>
@@ -118,14 +118,14 @@ if(l==='en')L.replace(to+s+L.hash);else if(q)history.replaceState(null,'',L.path
 <footer class="foot sec-dark">
 <div class="wrap">
 <div class="foot-cta">
-<h2 class="foot-h" data-i18n="foot_h">Φέρε τη φωτιά.</h2>
-<a class="btn solid" href="./#book"><span data-i18n="g_book">Κλείσε ημερομηνία</span></a>
+<h2 class="foot-h" data-i18n="foot_h">Πόσοι θα είστε;</h2>
+<a class="btn solid" href="./#book"><span data-i18n="t_book">Ζήτησε προσφορά</span></a>
 </div>
 <div class="foot-grid">
-<div class="foot-brand"><img loading="lazy" decoding="async" alt="Λογότυπο Bardeque, The Moving Pizza Co." data-alt-en="Bardeque logo, The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/><div><h3>The Moving Pizza Co.</h3><p data-i18n="foot_p">Live cooking με Pizza &amp; Pinsa Romana για ιδιωτικά και εταιρικά events.</p></div></div>
-<nav class="foot-nav" aria-label="Σελίδες" data-aria-en="Pages"><h3 data-i18n="f_explore">Στο site</h3><div><a href="./" data-i18n="f_home">Αρχική</a> <a href="gallery.html" data-i18n="nav_gallery">Φωτογραφίες</a> <a href="menu.html" data-i18n="nav_menu">Μενού</a> <a href="./#corporate" data-i18n="f_corp">Για εταιρείες</a> <a href="./#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a> <a href="./#contact" data-i18n="f_contact">Επικοινωνία</a> <a href="./#book" data-i18n="nav_book">Κράτηση</a></div></nav>
+<div class="foot-brand"><img loading="lazy" decoding="async" alt="Λογότυπο Bardeque, The Moving Pizza Co." data-alt-en="Bardeque logo, The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/><div><h3>The Moving Pizza Co.</h3><p data-i18n="foot_p">Ψήνουμε πίτσα και Pinsa Romana σε πάρτι και εταιρικές εκδηλώσεις σε όλη την Αττική.</p></div></div>
+<nav class="foot-nav" aria-label="Σελίδες" data-aria-en="Pages"><h3 data-i18n="f_explore">Στο site</h3><div><a href="./" data-i18n="f_home">Αρχική</a> <a href="gallery.html" data-i18n="t_gal">Φωτογραφίες</a> <a href="menu.html" data-i18n="nav_menu">Μενού</a> <a href="./#corporate" data-i18n="f_corp">Για εταιρείες</a> <a href="./#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a> <a href="./#contact" data-i18n="f_contact">Επικοινωνία</a> <a href="./#book" data-i18n="t_book">Ζήτησε προσφορά</a></div></nav>
 </div>
-<div class="copy"><span>© <span id="yr">2026</span> Bardeque</span> <span data-i18n="motto">Καλή ζύμη. Αληθινή φωτιά. Καλή παρέα.</span> <div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t" data-i18n="review_link">Άφησε μια κριτική</span> <span class="rb-ar" aria-hidden="true">→</span></a></div></div>
+<div class="copy"><span>© <span id="yr">2026</span> Bardeque</span> <div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t" data-i18n="review_link">Άφησε μια κριτική</span> <span class="rb-ar" aria-hidden="true">→</span></a></div></div>
 </div>
 </footer>
 <script>
@@ -252,12 +252,12 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 <script>
 /* ---------- TikTok: κάρτα που φαίνεται πάντα σωστά· το επίσημο embed φορτώνει όταν το ζητήσει ο επισκέπτης ----------
    Το embed του TikTok φέρνει δικά του cookies και συχνά μπλοκάρεται (ad blockers, Safari/Firefox), οπότε δεν φορτώνει μόνο του:
-   ο επισκέπτης πατά «Δες τα βίντεο εδώ» και το site το θυμάται για τις επόμενες επισκέψεις. Αν το TikTok δεν απαντήσει, μένει η κάρτα. */
+   ο επισκέπτης πατά «Δες τα βίντεο στη σελίδα» και το site το θυμάται για τις επόμενες επισκέψεις. Αν το TikTok δεν απαντήσει, μένει η κάρτα. */
 (function(){
   const w=document.getElementById('tkWrap');if(!w)return;
   const ICO='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.6-2.7 6-6 6-3.4 0-6-2.6-5.8-6 .2-3.2 3-5.6 6.4-5.2v3.2c-1.6-.4-3.2.6-3.3 2.1-.1 1.5 1.1 2.7 2.6 2.7 1.6 0 2.7-1.1 2.7-2.9V3z"/></svg>';
-  const T={el:{t:'Τα τελευταία μας βίντεο στο TikTok',load:'Δες τα βίντεο εδώ',open:'Άνοιγμα στο TikTok',note:'Τα βίντεο φορτώνουν από το TikTok, που μπορεί να χρησιμοποιήσει δικά του cookies.'},
-           en:{t:'Our latest TikTok videos',load:'Show the videos here',open:'Open TikTok',note:'The videos load from TikTok, which may use its own cookies.'}};
+  const T={el:{t:'Τα τελευταία μας βίντεο στο TikTok',load:'Δες τα βίντεο στη σελίδα',open:'Άνοιξε το TikTok',note:'Τα βίντεο φορτώνουν από το TikTok, που μπορεί να χρησιμοποιήσει δικά του cookies.'},
+           en:{t:'Our latest TikTok videos',load:'Watch the videos on this page',open:'Open TikTok',note:'The videos load from TikTok, which may use its own cookies.'}};
   const t=()=>T[EN?'en':'el'];
   const card=withLoad=>'<div class="tk-card"><span class="tk-ico">'+ICO+'</span><b class="tk-at">@bardeque</b><span class="tk-t">'+t().t+'</span><div class="tk-acts">'+(withLoad?'<button type="button" class="btn solid tk-load">'+t().load+'</button>':'<a class="btn ghost" href="https://www.tiktok.com/@bardeque" target="_blank" rel="noopener">'+t().open+'</a>')+'</div>'+(withLoad?'<small class="tk-note">'+t().note+'</small>':'')+'</div>';
   let on=false;

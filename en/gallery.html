@@ -36,7 +36,7 @@
 <link href="assets/react-bits.css?v=2" rel="stylesheet"/>
 <script>/* Μία γλώσσα σε κάθε διεύθυνση: εδώ αγγλικά. Όποιος έρχεται με ?lang=el πάει στα ελληνικά */
 (function(to){try{var L=location,q=/[?&]lang=(en|el)\b/.exec(L.search);if(!q)return;var s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'');localStorage.setItem('bq-lang',q[1]);if(q[1]==='el')L.replace(to+s+L.hash);else history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('gallery.html')</script>
-<link href="assets/bq.css?v=17" rel="stylesheet"/>
+<link href="assets/bq.css?v=18" rel="stylesheet"/>
 <link href="assets/gallery.css?v=12" rel="stylesheet"/>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/","/menu.html","/gallery.html","/en/"]},"eagerness":"moderate"}]}</script>
 </head>
@@ -48,20 +48,20 @@
 <a aria-label="Bardeque" class="logo" href="en/"><img alt="Bardeque logo, The Moving Pizza Co." height="96" src="assets/logo.webp" width="96"/></a>
 <nav class="links" id="links">
 <a href="en/#how">The experience</a>
-<a href="en/#story">Story</a>
-<a aria-current="page" href="en/gallery.html">Gallery</a>
+<a href="en/#story">Our story</a>
+<a aria-current="page" href="en/gallery.html">Photos</a>
 <a href="en/menu.html">Menu</a>
 <a href="en/#contact">Contact</a>
-<a class="btn" href="en/#book">Book an event</a>
+<a class="btn" href="en/#book">Request a quote</a>
 </nav>
 <div class="nav-tools">
 <a aria-label="ΕΛ EN, this page in Greek" class="lang-btn" href="gallery.html" hreflang="el" id="langBtn"><span>ΕΛ</span> <i aria-hidden="true"></i> <span class="on">EN</span></a>
 <button aria-controls="links" aria-expanded="false" aria-label="Menu" class="burger" id="burger" type="button"><i></i><i></i><i></i></button>
 </div>
 <nav aria-label="Quick links" class="mtabs">
-<a aria-current="page" href="en/gallery.html">Gallery</a>
+<a aria-current="page" data-s="Photos" href="en/gallery.html">Photos</a>
 <a href="en/menu.html">Menu</a>
-<a class="on" href="en/#book">Booking</a>
+<a class="on" data-s="Quote" href="en/#book">Request a quote</a>
 </nav>
 </div>
 </header>
@@ -70,13 +70,13 @@
 <section id="gallery">
 <div class="wrap">
 <div class="gal-head">
-<div><h1 class="h2" data-rb="heading">Straight from<br/>the fire.</h1></div>
-<div><p class="lead">Moments from our events, doughs and bakes. Everything you see here was baked live.</p></div>
+<div><h1 class="h2" data-rb="heading">Our oven<br/>at your parties</h1></div>
+<div><p class="lead">An evening on a rooftop, a table in the garden and some of the pizzas we baked there.</p></div>
 </div>
 <div class="gal-pane on" id="gp">
 <div class="fshow" id="fshow">
 <div aria-label="Photos from our events" aria-roledescription="carousel" class="fstage" id="fstage" role="group" tabindex="0">
-<span class="fs-hint">Tap for the next one</span>
+<span class="fs-hint">Tap for the next photo</span>
 <button aria-label="Zoom in" class="fs-zoom" id="fsZoom" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path></svg></button>
 </div>
 <div class="fs-side">
@@ -84,8 +84,8 @@
 <p aria-live="polite" class="fs-cap" id="fsCap"></p>
 <div class="fs-ctrl"><button aria-label="Previous" class="fs-arrow" id="fsPrev" type="button"><svg aria-hidden="true" viewbox="0 0 18 10"><path d="M18 5H1.5M5.5 1l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></button><button aria-label="Next" class="fs-arrow" id="fsNext" type="button"><svg aria-hidden="true" viewbox="0 0 18 10"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></button><div aria-hidden="true" class="fs-bar"><i></i></div></div>
 <div class="pgrid" id="pgrid">
-<figure data-cap="A night with an Acropolis view" data-i="8" role="button" tabindex="0"><img alt="The Bardeque chef holding a pizza next to the oven at night, on a balcony with an Acropolis view" data-full="gallery/photos/26-acropolis-night.jpg" decoding="async" loading="lazy" src="gallery/thumbs/26-acropolis-night.jpg"/></figure>
-<figure data-cap="A table in the garden" data-i="0" role="button" tabindex="0"><img alt="Three baked pizzas on a wooden veranda table, next to yellow flowers" data-full="gallery/photos/01-garden-table.jpg" decoding="async" loading="lazy" src="gallery/thumbs/01-garden-table.jpg"/></figure>
+<figure data-cap="Pizza on a rooftop with a view of the Acropolis" data-i="8" role="button" tabindex="0"><img alt="The Bardeque chef holding a pizza next to the oven at night, on a rooftop with an Acropolis view" data-full="gallery/photos/26-acropolis-night.jpg" decoding="async" loading="lazy" src="gallery/thumbs/26-acropolis-night.jpg"/></figure>
+<figure data-cap="The table in the garden" data-i="0" role="button" tabindex="0"><img alt="Three baked pizzas on a wooden table in the garden, next to yellow flowers" data-full="gallery/photos/01-garden-table.jpg" decoding="async" loading="lazy" src="gallery/thumbs/01-garden-table.jpg"/></figure>
 <figure data-cap="Mortadella, stracciatella &amp; pistachio" data-i="1" role="button" tabindex="0"><img alt="Pizza with mortadella, stracciatella and pistachio, seen from above" data-full="gallery/photos/24-mortadella-burrata-top.jpg" decoding="async" loading="lazy" src="gallery/thumbs/24-mortadella-burrata-top.jpg"/></figure>
 <figure data-cap="Spicy salami &amp; basil" data-i="2" role="button" tabindex="0"><img alt="Sliced pizza with spicy salami and basil" data-full="gallery/photos/18-spicy-salami-sliced.jpg" decoding="async" loading="lazy" src="gallery/thumbs/18-spicy-salami-sliced.jpg"/></figure>
 <figure data-cap="Margherita with fior di latte" data-i="3" role="button" tabindex="0"><img alt="Sliced Margherita with fior di latte and basil" data-full="gallery/photos/23-margherita-sliced-top.jpg" decoding="async" loading="lazy" src="gallery/thumbs/23-margherita-sliced-top.jpg"/></figure>
@@ -98,18 +98,18 @@
 <div class="gtrip"><div class="gfilm" id="gfilm"><video aria-label="Video: the Bardeque chef making pizza in a garden" data-src="gallery/video/made-by-fire.mp4?v=2" loop="" muted="" playsinline="" poster="gallery/video/made-by-fire.jpg?v=2" preload="none"></video><button aria-label="Sound on" class="vm-snd off" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"></path><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.4 7.4 0 0 1 0 10.4"></path><path class="c" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"></path></svg></button></div><figure><picture><source srcset="assets/film/6-pool.avif" type="image/avif"/><img alt="The Bardeque chef preparing a pizza beside a swimming pool" decoding="async" height="1280" loading="lazy" src="assets/film/6-pool.webp" width="720"/></picture></figure><div class="gbanner"><video aria-label="Video: Bardeque baking on a villa terrace" data-src="gallery/video/hero-villa-clean.mp4" loop="" muted="" playsinline="" poster="gallery/video/hero-villa-clean.jpg" preload="none"></video></div><figure><picture><source srcset="assets/film/5-garden.avif" type="image/avif"/><img alt="The Bardeque chef settling a pizza on the peel at a garden event" decoding="async" height="1280" loading="lazy" src="assets/film/5-garden.webp" width="720"/></picture></figure></div>
 </div>
 <div class="igsec" id="igsec">
-<div class="ig-head"><div><h2 class="ig-title">@bardequee on Instagram.</h2><p class="ig-sub">Our latest posts and stories, straight from Instagram.</p></div>
-<a class="btn ghost" href="https://www.instagram.com/bardequee/" rel="noopener" target="_blank"><span>Follow us</span></a></div>
+<div class="ig-head"><div><h2 class="ig-title">@bardequee on Instagram</h2></div>
+<a class="btn ghost" href="https://www.instagram.com/bardequee/" rel="noopener" target="_blank"><span>Follow us on Instagram</span></a></div>
 <div class="ig-stories" hidden="" id="igStories"></div>
 <div class="ig-grid" id="igGrid"></div>
 </div>
 <div class="tksec" id="tksec">
-<div class="ig-head"><div><h2 class="ig-title">@bardeque on TikTok.</h2><p class="ig-sub">Our latest TikTok videos, updated automatically.</p></div>
-<a class="btn ghost" href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank"><span>Watch us on TikTok</span></a></div>
+<div class="ig-head"><div><h2 class="ig-title">@bardeque on TikTok</h2></div>
+<a class="btn ghost" href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank"><span>Open TikTok</span></a></div>
 <div class="tk-wrap" id="tkWrap"></div>
 </div>
 </div>
-<div class="wrap gback"><a class="btn ghost" href="en/"><span>Home</span></a><a class="btn solid" href="en/#book"><span>Book a date</span></a></div>
+<div class="wrap gback"><a class="btn ghost" href="en/"><span>Home</span></a></div>
 </section>
 <div aria-label="Enlarged photo" aria-modal="true" class="lbx" id="lbx" role="dialog"><button aria-label="Close" class="x" type="button">×</button><button aria-label="Previous" class="pv" type="button">‹</button><img alt="Enlarged photo"/><button aria-label="Next" class="nx" type="button">›</button><div class="ct"></div></div>
 <div aria-label="Instagram stories" aria-modal="true" class="stv" id="stv" role="dialog"><div class="box"><div class="bars"></div><div class="who">@bardequee</div><div class="media"></div><div class="tap l"></div><div class="tap r"></div></div><button aria-label="Close" class="x" type="button">×</button></div>
@@ -117,14 +117,14 @@
 <footer class="foot sec-dark">
 <div class="wrap">
 <div class="foot-cta">
-<h2 class="foot-h">Bring the fire.</h2>
-<a class="btn solid" href="en/#book"><span>Book a date</span></a>
+<h2 class="foot-h">How many of you?</h2>
+<a class="btn solid" href="en/#book"><span>Request a quote</span></a>
 </div>
 <div class="foot-grid">
-<div class="foot-brand"><img alt="Bardeque logo, The Moving Pizza Co." decoding="async" height="96" loading="lazy" src="assets/logo.webp" width="96"/><div><h3>The Moving Pizza Co.</h3><p>Live cooking with Pizza &amp; Pinsa Romana for private and corporate events.</p></div></div>
-<nav aria-label="Pages" class="foot-nav"><h3>Explore</h3><div><a href="en/">Home</a> <a href="en/gallery.html">Gallery</a> <a href="en/menu.html">Menu</a> <a href="en/#corporate">Corporate events</a> <a href="en/#faq">FAQ</a> <a href="en/#contact">Contact</a> <a href="en/#book">Book an event</a></div></nav>
+<div class="foot-brand"><img alt="Bardeque logo, The Moving Pizza Co." decoding="async" height="96" loading="lazy" src="assets/logo.webp" width="96"/><div><h3>The Moving Pizza Co.</h3><p>We bake pizza and Pinsa Romana at parties and corporate events all over Attica.</p></div></div>
+<nav aria-label="Pages" class="foot-nav"><h3>Explore</h3><div><a href="en/">Home</a> <a href="en/gallery.html">Photos</a> <a href="en/menu.html">Menu</a> <a href="en/#corporate">Corporate events</a> <a href="en/#faq">FAQ</a> <a href="en/#contact">Contact</a> <a href="en/#book">Request a quote</a></div></nav>
 </div>
-<div class="copy"><span>© <span id="yr">2026</span> Bardeque</span> <span>Good dough. Real fire. Great people.</span> <div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t">Leave a review</span> <span aria-hidden="true" class="rb-ar">→</span></a></div></div>
+<div class="copy"><span>© <span id="yr">2026</span> Bardeque</span> <div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t">Leave a review</span> <span aria-hidden="true" class="rb-ar">→</span></a></div></div>
 </div>
 </footer>
 <script>
@@ -251,12 +251,12 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 <script>
 /* ---------- TikTok: κάρτα που φαίνεται πάντα σωστά· το επίσημο embed φορτώνει όταν το ζητήσει ο επισκέπτης ----------
    Το embed του TikTok φέρνει δικά του cookies και συχνά μπλοκάρεται (ad blockers, Safari/Firefox), οπότε δεν φορτώνει μόνο του:
-   ο επισκέπτης πατά «Δες τα βίντεο εδώ» και το site το θυμάται για τις επόμενες επισκέψεις. Αν το TikTok δεν απαντήσει, μένει η κάρτα. */
+   ο επισκέπτης πατά «Δες τα βίντεο στη σελίδα» και το site το θυμάται για τις επόμενες επισκέψεις. Αν το TikTok δεν απαντήσει, μένει η κάρτα. */
 (function(){
   const w=document.getElementById('tkWrap');if(!w)return;
   const ICO='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.6-2.7 6-6 6-3.4 0-6-2.6-5.8-6 .2-3.2 3-5.6 6.4-5.2v3.2c-1.6-.4-3.2.6-3.3 2.1-.1 1.5 1.1 2.7 2.6 2.7 1.6 0 2.7-1.1 2.7-2.9V3z"/></svg>';
-  const T={el:{t:'Τα τελευταία μας βίντεο στο TikTok',load:'Δες τα βίντεο εδώ',open:'Άνοιγμα στο TikTok',note:'Τα βίντεο φορτώνουν από το TikTok, που μπορεί να χρησιμοποιήσει δικά του cookies.'},
-           en:{t:'Our latest TikTok videos',load:'Show the videos here',open:'Open TikTok',note:'The videos load from TikTok, which may use its own cookies.'}};
+  const T={el:{t:'Τα τελευταία μας βίντεο στο TikTok',load:'Δες τα βίντεο στη σελίδα',open:'Άνοιξε το TikTok',note:'Τα βίντεο φορτώνουν από το TikTok, που μπορεί να χρησιμοποιήσει δικά του cookies.'},
+           en:{t:'Our latest TikTok videos',load:'Watch the videos on this page',open:'Open TikTok',note:'The videos load from TikTok, which may use its own cookies.'}};
   const t=()=>T[EN?'en':'el'];
   const card=withLoad=>'<div class="tk-card"><span class="tk-ico">'+ICO+'</span><b class="tk-at">@bardeque</b><span class="tk-t">'+t().t+'</span><div class="tk-acts">'+(withLoad?'<button type="button" class="btn solid tk-load">'+t().load+'</button>':'<a class="btn ghost" href="https://www.tiktok.com/@bardeque" target="_blank" rel="noopener">'+t().open+'</a>')+'</div>'+(withLoad?'<small class="tk-note">'+t().note+'</small>':'')+'</div>';
   let on=false;

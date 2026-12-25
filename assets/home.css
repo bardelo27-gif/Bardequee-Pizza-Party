@@ -190,8 +190,9 @@ html.vm-open,html.vm-open body{overflow:hidden}
 
 /* ===================== Κράτηση ===================== */
 .book-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px 60px;align-items:end;margin-bottom:clamp(34px,4vw,58px)}
-.book-side .lead{max-width:36ch}
+.book-side .lead{max-width:44ch}
 .book-side{justify-self:end}
+body.mode-hold .book-head{display:none}      /* στην προκράτηση μιλάει ο τίτλος πάνω από το ημερολόγιο */
 @media(max-width:860px){.book-head{grid-template-columns:1fr;gap:18px;margin-bottom:24px}.book-side{justify-self:start}}
 
 /* ένα κουτί τη φορά: φαίνεται μόνο ό,τι έχει το όνομα του κουτιού στο data-b (index.html, BOX). Το ελάχιστο ύψος κρατά την κάρτα στην ίδια θέση όσο αλλάζουν τα κουτιά */
@@ -252,7 +253,7 @@ html.vm-open,html.vm-open body{overflow:hidden}
 .seg button{flex:1;min-width:0;height:44px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:background-color .3s var(--ease),color .3s,box-shadow .3s;-webkit-tap-highlight-color:transparent}
 .seg button:hover{color:var(--ink)}
 .seg button.on{background:var(--ink);color:var(--paper);box-shadow:0 6px 16px rgba(22,18,14,.18)}
-.ev-l{color:var(--ink-3);font:500 13px/1.2 var(--sans)}
+.ev-l{color:var(--ink-3);font:500 13.5px/1.45 var(--sans)}
 
 /* βήμα 1: άτομα, όρεξη, ώρα αριστερά · ημερολόγιο δεξιά (στο κινητό: άτομα, ημερολόγιο, ώρα + όρεξη) */
 .booking-wizard{--avail:calc(var(--vh) - var(--hdr) - 8px);--else:522px}      /* --else: όσα πιάνει το κουτί της μέρας εκτός από τις ίδιες τις μέρες, που παίρνουν ό,τι ύψος μένει */
@@ -330,8 +331,9 @@ body.mode-hold #bookingStepper,body.mode-hold [data-box=day] .bstep-h,[data-held
 @media(max-width:760px){
   .bstep-h{margin:20px 0 14px}
   .bstep-h h3,.hold-top h3{font-size:29px}
-  .step-dot{padding-top:12px;gap:6px;font-size:13px}
+  .step-dot{flex:1 1 auto;padding-top:12px;gap:6px;font-size:clamp(11px,3.35vw,13px)}.booking-stepper{gap:clamp(4px,1.9vw,8px)}
   .step-dot span{width:18px;height:18px;font-size:10.5px}
+  @media(max-width:345px){.step-dot{gap:4px;letter-spacing:-.015em}.step-dot span{width:14px;height:14px;font-size:9px}}      /* «Τα στοιχεία σου» ολόκληρο και στο πιο στενό κινητό */
   .ff>input,.ff>select,.ff>textarea{height:54px;padding:21px 14px 6px}
   .ff>textarea{height:54px;min-height:54px;padding-top:23px}
   .ff>label{left:15px;top:9px;font-size:11.5px}
@@ -514,6 +516,7 @@ body.mode-hold #bookingStepper,body.mode-hold [data-box=day] .bstep-h,[data-held
 .ff[data-b]>label{left:19px;top:12px;font-size:12.5px}
 .ff[data-b]>textarea{height:132px;min-height:132px;padding:29px 18px 12px;font-size:17px;overflow:auto}
 #ffAlg,.inv-box{margin-top:12px}
+.ftip{margin:11px 4px 0;color:var(--ink-3);font:400 14px/1.5 var(--sans)}      /* μικρή βοήθεια κάτω από πεδίο */
 .opt{border-radius:22px}
 .opt.bad{box-shadow:0 0 0 4px rgba(255,138,107,.3)}
 .algy{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -577,7 +580,7 @@ body.mode-hold #bookingStepper,body.mode-hold [data-box=day] .bstep-h,[data-held
   .wizard-btn.next{padding:0 20px 0 22px}
   .pick-hint{flex:1;width:auto;max-width:120px}
   .wizard-nav .submit{flex:1;height:52px;padding:0 10px;font-size:15.5px}
-  .safe{display:none}
+  [data-box=send] .wizard-nav{flex-wrap:wrap}[data-box=send] .safe{order:-1;flex:0 0 100%;justify-content:center;margin-top:2px}
   .bstep .err{bottom:80px;margin-top:10px}
 }
 /* στα στενά κινητά, όπου δίπλα στο «Πίσω» πρέπει να χωρέσει και κάτι άλλο, μένει το βελάκι */
@@ -639,6 +642,7 @@ body.mode-hold #bookingStepper,body.mode-hold [data-box=day] .bstep-h,[data-held
 .story-clip.open>p{visibility:visible;transition:none}
 .story-clip>p:before{content:"";display:block;height:clamp(24px,2.6vw,38px)}
 .story-more{margin-top:clamp(24px,2.6vw,38px)}
+.story-sign{margin-top:clamp(20px,2.2vw,30px);color:var(--ink);font:400 clamp(24px,2vw,30px)/1.2 var(--serif)}
 @media(max-width:900px){.story{grid-template-columns:1fr}.story-img{width:100%;max-width:560px}}
 
 /* ===================== Εταιρικά ===================== */

@@ -9,9 +9,10 @@
      data-i18n="όνομα"       το κείμενο του στοιχείου: tools/en.json
      data-alt-en             περιγραφή εικόνας
      data-aria-en            ό,τι ακούει όποιος χρησιμοποιεί αναγνώστη οθόνης
-     data-en, data-cap-en, data-tip-en, data-label-en, data-book-en   το ίδιο, για άλλα σημεία
+     data-en, data-cap-en, data-tip-en, data-label-en, data-book-en, data-home-en, data-s-en   το ίδιο, για άλλα σημεία
      HEAD, πιο κάτω          τίτλος, περιγραφή και ό,τι διαβάζει το Google
      T, μέσα στην index.html   τα μηνύματα της κράτησης, και στις δύο γλώσσες
+   Στις ελληνικές σελίδες ενημερώνει μόνο όσα διαβάζει το Google για τις ερωτήσεις και το μενού (schema.org), ώστε να λένε ό,τι και η σελίδα.
    Αν λείψει μετάφραση ή μείνει ελληνικό κείμενο, το λέει στο τέλος και σταματά.
    Το en/privacy.html γράφεται με το χέρι."""
 import json, os, re, sys
@@ -57,6 +58,22 @@ def dishes(soup):
     return [{'@type': 'MenuSection', 'name': s.h2.get_text(), 'hasMenuItem': [{'@type': 'MenuItem', 'name': li.h3.get_text(), 'description': li.p.get_text()} for li in s.select('.ml-list > li')]} for s in soup.select('#s-pizza, #s-pinsa')]
 
 
+def questions(soup): return [{'@type': 'Question', 'name': q.summary.get_text(), 'acceptedAnswer': {'@type': 'Answer', 'text': q.p.get_text()}} for q in soup.select('#faq details')]
+
+
+def sync(name):
+    """η ελληνική σελίδα: οι ερωτήσεις και το μενού για το Google, όπως γράφονται στη σελίδα"""
+    p = os.path.join(ROOT, name); src = open(p, encoding='utf-8').read(); soup = BeautifulSoup(src, 'html.parser')
+    def one(m):
+        d = json.loads(m.group(2))
+        if d['@type'] == 'FAQPage': d['mainEntity'] = questions(soup)
+        elif d['@type'] == 'Menu': d['hasMenuSection'] = dishes(soup)
+        else: return m.group(0)
+        return m.group(1) + json.dumps(d, ensure_ascii=False) + m.group(3)
+    new = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', one, src, flags=re.S)
+    if new != src: open(p, 'w', encoding='utf-8').write(new); print(name, '· ενημερώθηκε ό,τι διαβάζει το Google')
+
+
 def build(name):
     soup = BeautifulSoup(open(os.path.join(ROOT, name), encoding='utf-8').read(), 'html.parser'); wrong = []; here = '' if name == 'index.html' else name; home = here or './'
     for c in soup.find_all(string=lambda s: isinstance(s, Comment)): c.extract()
@@ -66,7 +83,7 @@ def build(name):
         if k in T: x.clear(); x.append(BeautifulSoup(T[k], 'html.parser'))
         elif GR.search(x.get_text()): wrong.append('χωρίς μετάφραση: ' + k)
     for x in soup.select('[data-en]'): x.string = x['data-en']; del x['data-en']
-    for a, b in (('data-alt-en', 'alt'), ('data-aria-en', 'aria-label'), ('data-tip-en', 'data-tip'), ('data-cap-en', 'data-cap'), ('data-label-en', 'data-label'), ('data-book-en', 'data-book')):
+    for a, b in (('data-alt-en', 'alt'), ('data-aria-en', 'aria-label'), ('data-tip-en', 'data-tip'), ('data-cap-en', 'data-cap'), ('data-label-en', 'data-label'), ('data-book-en', 'data-book'), ('data-home-en', 'data-home'), ('data-s-en', 'data-s')):
         for x in soup.select('[%s]' % a): x[b] = x[a]; del x[a]
     # σύνδεσμοι και διακόπτης γλώσσας
     for a in soup.select('a[href]'): a['href'] = address(a['href'])
@@ -85,13 +102,12 @@ def build(name):
         t = x.string or ''
         if x.get('type') == 'application/ld+json':
             d = json.loads(t)
-            if d['@type'] == 'FAQPage': d['inLanguage'] = 'en'; d['mainEntity'] = [{'@type': 'Question', 'name': q.summary.get_text(), 'acceptedAnswer': {'@type': 'Answer', 'text': q.p.get_text()}} for q in soup.select('#faq details')]
+            if d['@type'] == 'FAQPage': d['inLanguage'] = 'en'; d['mainEntity'] = questions(soup)
             elif d['@type'] == 'FoodEstablishment': d.update(BUSINESS)
             elif d['@type'] == 'Menu': d['url'] = url; d['inLanguage'] = 'en'; d['name'] = 'Bardeque · Pizza & Pinsa Romana'; d['hasMenuSection'] = dishes(soup)
             x.string = json.dumps(d, ensure_ascii=False)
             if GR.search(x.string): wrong.append('ελληνικά στο ' + d['@type'])
         elif 'Μία γλώσσα σε κάθε διεύθυνση' in t: x.string = BACK % home
-        elif x.get('src', '').startswith('assets/bq-fall-el.js'): x.decompose()      # η φράση που πέφτει: «Your Place. Our Fire.», μέσα στο assets/bq-fall.js
     # έμεινε κάπου ελληνικό κείμενο;
     seen = BeautifulSoup(str(soup), 'html.parser')
     for x in seen.select('script,style,#langBtn'): x.decompose()
@@ -103,4 +119,5 @@ def build(name):
 
 
 if __name__ == '__main__':
+    for n in HEAD: sync(n)
     sys.exit(1 if sum([build(n) for n in HEAD], []) else 0)

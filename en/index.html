@@ -42,8 +42,8 @@ var c=/[?&]color=([1-4])\b/.exec(location.search);if(c)d.setAttribute('data-colo
 var f=/[?&]font=([1-9])\b/.exec(location.search);if(f)d.setAttribute('data-font',f[1]);      /* τα γράμματα της αρχικής μόνο με μία γραμματοσειρά, bardeque.gr/?font=1 ως 9 (assets/bq-fall-fonts.js) */
 d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story|corporate|faq|contact|book)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
 <link href="assets/react-bits.css?v=2" rel="stylesheet"/>
-<link href="assets/bq.css?v=17" rel="stylesheet"/>
-<link href="assets/home.css?v=24" rel="stylesheet"/>
+<link href="assets/bq.css?v=18" rel="stylesheet"/>
+<link href="assets/home.css?v=25" rel="stylesheet"/>
 <link href="assets/fall.css?v=22" rel="stylesheet"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
@@ -54,7 +54,7 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <link href="favicon-16x16.png?v=4" rel="icon" sizes="16x16" type="image/png"/>
 <link href="icon-192.png?v=4" rel="icon" sizes="192x192" type="image/png"/>
 <link href="apple-touch-icon.png?v=4" rel="apple-touch-icon" sizes="180x180"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I book a date?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a date, build your menu and send your request in 3 steps. Your quote reaches your inbox within 5 minutes and you accept or decline it with one click. Instant booking is for Saturdays and Sundays, at least 5 days ahead. For a weekday or a closer date, send us a request and we tell you if we can make it."}}, {"@type": "Question", "name": "How many pizzas do I need?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator at the start of the booking gives you an estimate based on your guests and their appetite. Every pizza is 30 cm and cut into 8 slices."}}, {"@type": "Question", "name": "Why are there no prices on the site?", "acceptedAnswer": {"@type": "Answer", "text": "Every event is different, so we email you a detailed quote for your own menu. Quoted prices exclude 24% VAT."}}, {"@type": "Question", "name": "Can I hold a date before I decide?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a pre-booking. We hold the day for 1 month with no deposit, and you can renew it for one more month, up to 2 months in total."}}, {"@type": "Question", "name": "Can I change my order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to 3 days before the event. Reply to the quote email or write to info@bardeque.gr with your final order."}}, {"@type": "Question", "name": "What about allergies?", "acceptedAnswer": {"@type": "Answer", "text": "In the booking form you tell us about any allergies or dietary restrictions among your guests, so we can take them into account before the event."}}, {"@type": "Question", "name": "Do you issue invoices?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the booking form you choose receipt or invoice and give us your company details."}}], "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I book?", "acceptedAnswer": {"@type": "Answer", "text": "For an available Saturday or Sunday, send the request at least 5 days ahead. You’ll receive the quote by email and you can accept it from there. For weekdays or closer dates we check availability first."}}, {"@type": "Question", "name": "How many pizzas should I plan for?", "acceptedAnswer": {"@type": "Answer", "text": "The form works out the quantity. For example, for 25 adults with a normal appetite we suggest about 19 pizzas."}}, {"@type": "Question", "name": "How will I know the cost?", "acceptedAnswer": {"@type": "Answer", "text": "We’ll email you a quote for the menu you chose. Prices do not include 24% VAT."}}, {"@type": "Question", "name": "Can you hold a date?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for one month with no deposit. You can renew it for one more month."}}, {"@type": "Question", "name": "Can I make changes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to 3 days before the event. Reply to the quote email or write to info@bardeque.gr."}}, {"@type": "Question", "name": "What if someone has an allergy?", "acceptedAnswer": {"@type": "Answer", "text": "Mention the allergy in the form. If you have questions about the ingredients, talk to us before you book."}}, {"@type": "Question", "name": "Can I get an invoice?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose “Invoice” in the form and fill in the company’s details."}}], "inLanguage": "en"}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/","/menu.html","/gallery.html","/en/"]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -67,20 +67,20 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <a aria-label="Bardeque" class="logo" href="en/#top"><img alt="Bardeque logo, The Moving Pizza Co." height="96" src="assets/logo.webp" width="96"/></a>
 <nav class="links" id="links">
 <a href="en/#how">The experience</a>
-<a href="en/#story">Story</a>
-<a href="en/gallery.html">Gallery</a>
+<a href="en/#story">Our story</a>
+<a href="en/gallery.html">Photos</a>
 <a href="en/menu.html">Menu</a>
 <a href="en/#contact">Contact</a>
-<a class="btn" href="en/#book">Book an event</a>
+<a class="btn" href="en/#book">Request a quote</a>
 </nav>
 <div class="nav-tools">
 <a aria-label="ΕΛ EN, this page in Greek" class="lang-btn" href="./" hreflang="el" id="langBtn"><span>ΕΛ</span> <i aria-hidden="true"></i> <span class="on">EN</span></a>
 <button aria-controls="links" aria-expanded="false" aria-label="Menu" class="burger" id="burger" type="button"><i></i><i></i><i></i></button>
 </div>
 <nav aria-label="Quick links" class="mtabs">
-<a href="en/gallery.html">Gallery</a>
+<a data-home="Gallery" data-s="Photos" href="en/gallery.html">Photos</a>
 <a href="en/menu.html">Menu</a>
-<a class="on" href="en/#book">Booking</a>
+<a class="on" data-home="Booking" data-s="Quote" href="en/#book">Request a quote</a>
 </nav>
 </div>
 </header>
@@ -133,18 +133,18 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <div class="film-strip" id="filmStrip">
 <div class="film-f on"><picture><source srcset="assets/film/1-dough.avif" type="image/avif"/><img alt="The Bardeque chef topping pizzas with mozzarella on the wooden bench" decoding="async" height="1280" loading="lazy" src="assets/film/1-dough.webp" width="720"/></picture><video aria-hidden="true" data-src="assets/film/1-dough.mp4" disablepictureinpicture="" loop="" muted="" playsinline="" preload="none" tabindex="-1"></video></div>
 <div class="film-f"><picture><source srcset="assets/film/2-table.avif" type="image/avif"/><img alt="Mozzarella going on a raw pizza with tomato sauce, just before the oven" decoding="async" height="1280" loading="lazy" src="assets/film/2-table.webp" width="720"/></picture><video aria-hidden="true" data-src="assets/film/2-table.mp4" disablepictureinpicture="" loop="" muted="" playsinline="" preload="none" tabindex="-1"></video></div>
-<div class="film-f"><picture><source srcset="assets/film/3-fire.avif" type="image/avif"/><img alt="A pizza baking in the Bardeque oven on a balcony, with the Parthenon lit up behind" decoding="async" height="1280" loading="lazy" src="assets/film/3-fire.webp" width="720"/></picture><video aria-hidden="true" data-src="assets/film/3-fire.mp4" disablepictureinpicture="" loop="" muted="" playsinline="" preload="none" tabindex="-1"></video></div>
-<div class="film-f"><picture><source srcset="assets/film/4-anywhere.avif" type="image/avif"/><img alt="A baked pizza coming out of the oven on an Athens balcony at night, below the Acropolis" decoding="async" height="1280" loading="lazy" src="assets/film/4-anywhere.webp" width="720"/></picture><video aria-hidden="true" data-src="assets/film/4-anywhere.mp4" disablepictureinpicture="" loop="" muted="" playsinline="" preload="none" tabindex="-1"></video></div>
+<div class="film-f"><picture><source srcset="assets/film/3-fire.avif" type="image/avif"/><img alt="A pizza baking in the Bardeque oven on a rooftop, with the Parthenon lit up behind" decoding="async" height="1280" loading="lazy" src="assets/film/3-fire.webp" width="720"/></picture><video aria-hidden="true" data-src="assets/film/3-fire.mp4" disablepictureinpicture="" loop="" muted="" playsinline="" preload="none" tabindex="-1"></video></div>
+<div class="film-f"><picture><source srcset="assets/film/4-anywhere.avif" type="image/avif"/><img alt="A baked pizza coming out of the oven on an Athens rooftop at night, below the Acropolis" decoding="async" height="1280" loading="lazy" src="assets/film/4-anywhere.webp" width="720"/></picture><video aria-hidden="true" data-src="assets/film/4-anywhere.mp4" disablepictureinpicture="" loop="" muted="" playsinline="" preload="none" tabindex="-1"></video></div>
 <div class="film-f still"><picture><source srcset="assets/film/5-garden.avif" type="image/avif"/><img alt="The Bardeque chef settling a pizza on the peel at a garden event" decoding="async" height="1280" loading="lazy" src="assets/film/5-garden.webp" width="720"/></picture></div>
 <div class="film-f still"><picture><source srcset="assets/film/6-pool.avif" type="image/avif"/><img alt="The Bardeque chef preparing a pizza beside a swimming pool" decoding="async" height="1280" loading="lazy" src="assets/film/6-pool.webp" width="720"/></picture></div>
 </div>
 <div class="wrap film-in">
-<h2 class="h2" data-rb="heading">From dough<br/>to fire.</h2>
+<h2 class="h2" data-rb="heading">How we bake<br/>at your place</h2>
 <div class="film-ch"><ol id="filmCh">
-<li class="on"><p>We make the dough four days before your event and let it rise slowly, for 96 hours.</p></li>
-<li><p>We set up our bench at your place and prepare every pizza there, in front of your guests.</p></li>
-<li><p>Puffed at the edge, thin in the middle. Thirty centimetres, eight slices, straight from the oven.</p></li>
-<li><p>The oven comes with us: to a garden, a rooftop or an office, anywhere in Attica.</p></li>
+<li class="on"><p>We make the dough four days before your party.</p></li>
+<li><p>On the day, we bring the oven and set up our bench right where you’ll be gathering.</p></li>
+<li><p>We stretch the dough thin in the middle and let the edge puff up in the oven.</p></li>
+<li><p>As soon as the pizza comes out, we cut it in eight. Stand next to the oven and you’ll get the first slice.</p></li>
 </ol>
 <div aria-hidden="true" class="film-bar" id="filmBar"><i></i><i></i><i></i><i></i></div>
 </div>
@@ -155,25 +155,25 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <section class="pad booking sec-cream pg pg-book" id="book">
 <div class="wrap">
 <div class="book-head">
-<h2 class="h2" data-rb="heading">Bring the fire<br/>to your event.</h2>
-<div class="book-side"><p class="lead">Three steps and you’re done. You pay nothing now. Your quote reaches your inbox within 5 minutes.</p>
+<h2 class="h2" data-rb="heading">What are you planning?</h2>
+<div class="book-side"><p class="lead">Tell us how many of you there will be and when you’re getting together. We’ll suggest how many pizzas to plan for, and then you choose the flavours. You don’t pay anything now.</p>
 </div>
 </div>
 <div class="book-grid" data-box="who" data-step="0" id="form">
 <div class="book-card">
 <div aria-label="Booking steps" class="booking-stepper" id="bookingStepper" role="group">
-<button class="step-dot active" data-step="0" type="button"><span>1</span> <em>Event</em></button>
-<button class="step-dot" data-step="1" type="button"><span>2</span> <em>Menu</em></button>
-<button class="step-dot" data-step="2" type="button"><span>3</span> <em>Details</em></button>
+<button class="step-dot active" data-step="0" type="button"><span>1</span> <em>The event</em></button>
+<button class="step-dot" data-step="1" type="button"><span>2</span> <em>The menu</em></button>
+<button class="step-dot" data-step="2" type="button"><span>3</span> <em>Your details</em></button>
 </div>
 <div class="booking-wizard" id="bookingWizard">
 
 <div class="bstep" id="bStepEvent">
 <div class="bstep-h"><h3 id="evH">How many of you?</h3></div>
-<div class="hold-top" data-b="day"><button class="hold-back" id="holdBack" type="button"></button><h3>Pre-book a date</h3><p id="modeHint"></p></div>
+<div class="hold-top" data-b="day"><button class="hold-back" id="holdBack" type="button"></button><h3>Which date should we hold for you?</h3><p id="modeHint"></p></div>
 <div class="ev">
 <div class="ev-who on" data-b="who" id="evWho">
-<p class="ev-l">Tell us how many you are, we’ll tell you how many pizzas</p>
+<p class="ev-l">If you don’t know yet how many are coming, put in a rough number.</p>
 <div class="nf" id="nfAdults"><button aria-label="−" class="num-b" data-step="-1" tabindex="-1" type="button">−</button><div class="nf-m"><label for="cAdults">Adults</label><input autocomplete="off" id="cAdults" inputmode="numeric" max="999" min="0" type="number" value="0"/></div><button aria-label="+" class="num-b" data-first="10" data-step="1" tabindex="-1" type="button">+</button></div>
 <div class="nf" id="nfKids"><button aria-label="−" class="num-b" data-step="-1" tabindex="-1" type="button">−</button><div class="nf-m"><label for="cKids">Children</label><input autocomplete="off" id="cKids" inputmode="numeric" max="999" min="0" type="number" value="0"/></div><button aria-label="+" class="num-b" data-step="1" tabindex="-1" type="button">+</button></div>
 </div>
@@ -206,7 +206,7 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <div class="bstep" id="bStepMenu">
 <div class="bstep-h"><h3>Your menu</h3></div>
 <div class="menu-top">
-<div class="tabs"><button class="tab on" data-t="pizza" type="button">Pizza</button><button class="tab" data-t="pinsa" type="button">Pinsa Romana</button></div>
+<div class="tabs"><button class="tab on" data-t="pizza" type="button">Pizzas</button><button class="tab" data-t="pinsa" type="button">Pinsa Romana</button></div>
 <div class="mix" id="mix"><span class="mix-l" id="mixL"></span><div class="mix-b"><button class="mix-c" data-mix="best" type="button">Favourites</button><button class="mix-c" data-mix="all" type="button">Variety</button><button class="mix-c" data-mix="veg" type="button">No meat</button><button aria-label="Clear choices" class="mix-x" hidden="" id="mixClear" type="button"><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg></button></div></div>
 </div>
 <div id="picker"></div>
@@ -214,20 +214,21 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 </div>
 
 <div class="bstep" id="bStepYou">
-<div class="bstep-h"><h3 id="youH">Where should we send the quote?</h3></div>
+<div class="bstep-h"><h3 id="youH">Which email should we send the quote to?</h3></div>
 <div class="you">
 <div class="ff" data-b="name" id="ffName"><label for="name">Name / Company *</label><input autocapitalize="words" autocomplete="name" enterkeyhint="next" id="name"/></div>
 <div class="ff" data-b="phone" id="ffPhone"><label for="phone">Phone *</label><input autocomplete="tel" enterkeyhint="next" id="phone" type="tel"/></div>
 <div class="ff" data-b="email" id="ffEmail"><label for="email">Email *</label><input autocapitalize="off" autocomplete="email" enterkeyhint="next" id="email" inputmode="email" type="email"/></div>
 <button class="mailfix" data-b="email" hidden="" id="mailFix" type="button"></button>
-<div class="ff" data-b="venue" id="ffVenue"><label for="venue">Area or address, if you know it</label><input autocomplete="street-address" enterkeyhint="next" id="venue"/></div>
+<div class="ff" data-b="venue" id="ffVenue"><label for="venue">Area or address</label><input aria-describedby="venueTip" autocomplete="street-address" enterkeyhint="next" id="venue"/></div>
+<p class="ftip" data-b="venue" id="venueTip">If you don’t know the address yet, just write the area.</p>
 <div aria-labelledby="youH" class="opt" data-b="alg" id="optAlg" role="radiogroup"><div class="algy"><label><input name="algy" type="radio" value="no"/> <span>No</span></label><label><input name="algy" type="radio" value="yes"/> <span>Yes</span></label></div></div>
-<div class="ff" data-b="alg" hidden="" id="ffAlg"><label for="allergyTxt">Which ones? For example gluten, lactose, nuts</label><input enterkeyhint="next" id="allergyTxt"/></div>
+<div class="ff" data-b="alg" hidden="" id="ffAlg"><label for="allergyTxt">What should we avoid?</label><input aria-describedby="algTip" enterkeyhint="next" id="allergyTxt"/><p class="ftip" id="algTip">Tell us which foods we should avoid and whether it’s an allergy or another restriction.</p></div>
 <div aria-labelledby="youH" class="opt" data-b="doc" id="optDoc" role="radiogroup"><div class="algy"><label><input checked="" name="doc" type="radio" value="receipt"/> <span>Receipt</span></label><label><input name="doc" type="radio" value="invoice"/> <span>Invoice</span></label></div></div>
 <div class="inv-box" data-b="doc" hidden="" id="invBox">
 <div class="ff" id="ffCompany"><label for="invCompany">Company name *</label><input autocomplete="organization" id="invCompany"/></div>
 <div class="ff" id="ffAfm"><label for="invAfm">VAT number *</label><input id="invAfm" inputmode="numeric" maxlength="14"/></div>
-<label class="inv-up"><input accept="image/*,application/pdf" id="invFile" type="file"/><span>Choose a photo or PDF (up to 10 MB)</span><em id="invFileName"></em></label>
+<label class="inv-up"><input accept="image/*,application/pdf" id="invFile" type="file"/><span>or upload a photo or PDF with the details</span><em id="invFileName"></em></label>
 <details class="inv-more"><summary>Tax office, address and more (optional)</summary><div class="inv-m">
 <div class="ff"><label for="invDoy">Tax office</label><input id="invDoy"/></div>
 <div class="ff"><label for="invAddr">Registered address</label><input id="invAddr"/></div>
@@ -247,7 +248,7 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 </div>
 </div>
 <div class="rev-r"><div class="rev-l" id="revList"></div>
-<p class="sum-note" id="sumNote">You pay nothing now. Your quote reaches your inbox within 5 minutes.</p></div>
+<p class="sum-note" id="sumNote">You’ll receive the quote by email within 5 minutes. From there you can accept or decline it.</p></div>
 </div>
 <div class="wizard-nav"><button class="wizard-btn back" data-go="back" type="button"><i aria-hidden="true">‹</i> <span>Back</span></button><p class="safe" data-b="send"><i aria-hidden="true"></i><span>You pay nothing now</span></p><button class="wizard-btn next" data-go="next" type="button"><span>Continue</span> <i aria-hidden="true">›</i></button><button class="submit" data-b="send" id="submit" type="button">Send me the quote</button></div>
 </div>
@@ -263,7 +264,7 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <div class="bento">
 <figure class="m1" id="mStage"><img alt="The Bardeque chef sliding a pizza into the oven on a villa terrace" decoding="async" height="1240" loading="lazy" src="assets/moments/villa.webp" width="800"/></figure>
 <figure class="m2 m-video"><video aria-label="Video: the Bardeque chef spreading sauce on the dough" data-src="gallery/video/sauce-dough.mp4" loop="" muted="" playsinline="" poster="assets/moments/sauce-poster.webp" preload="none"></video></figure>
-<figure class="m3"><picture><source srcset="assets/moments/garden-table.avif" type="image/avif"/><img alt="Three baked pizzas on a wooden veranda table, next to yellow flowers" decoding="async" height="900" loading="lazy" src="assets/moments/garden-table.webp" width="720"/></picture></figure>
+<figure class="m3"><picture><source srcset="assets/moments/garden-table.avif" type="image/avif"/><img alt="Three baked pizzas on a wooden table in the garden, next to yellow flowers" decoding="async" height="900" loading="lazy" src="assets/moments/garden-table.webp" width="720"/></picture></figure>
 <figure class="m4"><picture><source srcset="assets/moments/pistachio-oven-2.avif" type="image/avif"/><img alt="Pizza with basil pesto, burrata and pistachio, fresh out of the oven" decoding="async" height="900" loading="lazy" src="assets/moments/pistachio-oven-2.webp" width="720"/></picture></figure>
 <figure class="m5"><picture><source srcset="assets/moments/raw-peel.avif" type="image/avif"/><img alt="A raw Margherita with mozzarella and basil on the peel, ready for the oven" decoding="async" height="900" loading="lazy" src="assets/moments/raw-peel.webp" width="720"/></picture></figure>
 <a class="m6 bento-cta" href="en/gallery.html"><b>See all our moments</b></a>
@@ -275,24 +276,25 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <div class="wrap story">
 <div class="story-img"><div class="frame" data-label="The first pizza"><picture><source sizes="(max-width:900px) 100vw, 46vw" srcset="assets/story-apron-800.avif 800w, assets/story-apron-1400.avif 1400w" type="image/avif"/><img alt="Me with the very first pizza I ever baked, on the peel" decoding="async" height="960" loading="lazy" onerror="this.closest('.frame').classList.add('fallback');this.remove()" src="assets/story-apron.webp" width="960"/></picture><img alt="Bardeque logo, The Moving Pizza Co." class="story-logo" decoding="async" height="480" loading="lazy" src="assets/logo-ivory.webp" width="480"/></div></div>
 <div class="story-txt">
-<h2 class="h2" data-rb="heading">We cook the way we like to eat.</h2>
-<p class="lead">We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said:</p>
+<h2 class="h2" data-rb="heading">This was<br/>my first pizza.</h2>
+<p class="lead">The pizza that got me into the kitchen was a different one. We were on holiday in Kalamata with friends and one night we ordered pizza. We weren’t too keen on it, and half joking I said…</p>
 <blockquote>“I’ll try to make a better one.”</blockquote>
-<div class="story-clip" id="storyClip"><p class="lead">I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning.<br/><br/>Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how Bardeque was born. Today we bring the oven to your place and bake right there, in front of your guests.</p></div>
+<div class="story-clip" id="storyClip"><p class="lead">In the end I took it seriously. I started making dough in my kitchen. Some pizzas turned out well, others not at all. I took classes too. I’m still learning.<br/><br/>At first I baked for my friends. Then I started taking the oven with me to their parties. That’s more or less how Bardeque began.</p></div>
+<p class="story-sign">Panagiotis</p>
 <button aria-controls="storyClip" aria-expanded="false" class="lnk story-more" id="storyMore" type="button">Read the full story</button>
 </div>
 </div>
 </section>
 
 <section class="corp-sec sec-dark pg pg-corporate" id="corporate">
-<div class="corp-pic"><picture><source sizes="(max-width:900px) 266px, 46vw" srcset="assets/corp-night-800.avif 800w, assets/corp-night-1440.avif 1440w" type="image/avif"/><img alt="The Bardeque chef holding a pizza next to the oven at night, on a balcony with an Acropolis view" decoding="async" height="1920" loading="lazy" src="assets/corp-night.webp" width="1440"/></picture></div>
+<div class="corp-pic"><picture><source sizes="(max-width:900px) 266px, 46vw" srcset="assets/corp-night-800.avif 800w, assets/corp-night-1440.avif 1440w" type="image/avif"/><img alt="The Bardeque chef holding a pizza next to the oven at night, on a rooftop with an Acropolis view" decoding="async" height="1920" loading="lazy" src="assets/corp-night.webp" width="1440"/></picture></div>
 <div class="wrap corp-in">
-<h2 class="h2" data-rb="heading">Corporate events.</h2>
-<p class="lead">Live pizza for corporate events, team building and launches, at your offices or any venue you choose. We bring the oven and bake in front of your team.</p>
+<h2 class="h2" data-rb="heading">Pizza for<br/>your team</h2>
+<p class="lead">Organising the company party? We can bake at your office or at the venue you’ve chosen. Tell us how many of you there will be and we’ll send you a quote as a PDF.</p>
 <ul class="corp-list">
-<li><h3>Formal quote</h3><p>A detailed quote as a PDF by email, ready for internal approval.</p></li>
-<li><h3>Invoice</h3><p>Choose invoice when booking and give us your company details.</p></li>
-<li><h3>Date on hold</h3><p>We hold the day for up to 2 months with no deposit while approvals run.</p></li>
+<li><h3>Quote as a PDF</h3><p>You’ll receive the detailed quote as a PDF, ready to forward for approval.</p></li>
+<li><h3>Invoice</h3><p>If you need an invoice, select it in the form and fill in the company’s name and VAT number.</p></li>
+<li><h3>Hold a date</h3><p>Waiting for approval? We can hold the date for you for one month with no deposit. If you need more time, you can renew the hold for one more month.</p></li>
 </ul>
 <div class="corp-cta"><a class="btn solid" href="en/#book"><span>Request a quote</span></a><button class="lnk" id="corpHold" type="button">Hold a date</button><a class="lnk" href="mailto:info@bardeque.gr">info@bardeque.gr</a></div>
 </div>
@@ -301,17 +303,17 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <section class="pad faq faq-sec sec-cream pg pg-faq" id="faq">
 <div class="wrap faq-wrap">
 <div>
-<h2 class="h2" data-rb="heading">Good to know.</h2>
-<p class="lead">Everything you need to know before you book.</p>
+<h2 class="h2" data-rb="heading">Before you<br/>book a date</h2>
+<p class="lead">Everything you need to know.</p>
 </div>
 <div class="faq-list">
-<details class="faq-i"><summary>How do I book a date?</summary> <p>Pick a date, build your menu and send your request in 3 steps. Your quote reaches your inbox within 5 minutes and you accept or decline it with one click. Instant booking is for Saturdays and Sundays, at least 5 days ahead. For a weekday or a closer date, send us a request and we tell you if we can make it.</p></details>
-<details class="faq-i"><summary>How many pizzas do I need?</summary> <p>The calculator at the start of the booking gives you an estimate based on your guests and their appetite. Every pizza is 30 cm and cut into 8 slices.</p></details>
-<details class="faq-i"><summary>Why are there no prices on the site?</summary> <p>Every event is different, so we email you a detailed quote for your own menu. Quoted prices exclude 24% VAT.</p></details>
-<details class="faq-i"><summary>Can I hold a date before I decide?</summary> <p>Yes, with a pre-booking. We hold the day for 1 month with no deposit, and you can renew it for one more month, up to 2 months in total.</p></details>
-<details class="faq-i"><summary>Can I change my order?</summary> <p>Yes, up to 3 days before the event. Reply to the quote email or write to info@bardeque.gr with your final order.</p></details>
-<details class="faq-i"><summary>What about allergies?</summary> <p>In the booking form you tell us about any allergies or dietary restrictions among your guests, so we can take them into account before the event.</p></details>
-<details class="faq-i"><summary>Do you issue invoices?</summary> <p>Yes. In the booking form you choose receipt or invoice and give us your company details.</p></details>
+<details class="faq-i"><summary>How do I book?</summary> <p>For an available Saturday or Sunday, send the request at least 5 days ahead. You’ll receive the quote by email and you can accept it from there. For weekdays or closer dates we check availability first.</p></details>
+<details class="faq-i"><summary>How many pizzas should I plan for?</summary> <p>The form works out the quantity. For example, for 25 adults with a normal appetite we suggest about 19 pizzas.</p></details>
+<details class="faq-i"><summary>How will I know the cost?</summary> <p>We’ll email you a quote for the menu you chose. Prices do not include 24% VAT.</p></details>
+<details class="faq-i"><summary>Can you hold a date?</summary> <p>Yes, for one month with no deposit. You can renew it for one more month.</p></details>
+<details class="faq-i"><summary>Can I make changes?</summary> <p>Yes, up to 3 days before the event. Reply to the quote email or write to info@bardeque.gr.</p></details>
+<details class="faq-i"><summary>What if someone has an allergy?</summary> <p>Mention the allergy in the form. If you have questions about the ingredients, talk to us before you book.</p></details>
+<details class="faq-i"><summary>Can I get an invoice?</summary> <p>Yes. Choose “Invoice” in the form and fill in the company’s details.</p></details>
 </div>
 </div>
 </section>
@@ -320,7 +322,7 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <div class="wrap ct-wrap">
 <div class="ct-head">
 <h2 class="h2" data-rb="heading">Contact</h2>
-<p class="lead">Write to us wherever suits you.</p>
+<p class="lead">Thinking of having the party on your rooftop and not sure the oven will fit? Message us on WhatsApp and we’ll work it out together.</p>
 </div>
 <div class="ct-list">
 <a href="mailto:info@bardeque.gr"><span>Email</span> <b>info@bardeque.gr</b></a>
@@ -335,14 +337,14 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <footer class="foot sec-dark">
 <div class="wrap">
 <div class="foot-cta">
-<h2 class="foot-h">Bring the fire.</h2>
-<a class="btn solid" href="en/#book"><span>Book a date</span></a>
+<h2 class="foot-h">How many of you?</h2>
+<div class="foot-go"><a class="btn solid" href="en/#book"><span>Request a quote</span></a><p class="foot-area">We come to you, anywhere in Attica</p></div>
 </div>
 <div class="foot-grid">
-<div class="foot-brand"><img alt="Bardeque logo, The Moving Pizza Co." decoding="async" height="96" loading="lazy" src="assets/logo.webp" width="96"/><div><h3>The Moving Pizza Co.</h3><p>Live cooking with Pizza &amp; Pinsa Romana for private and corporate events.</p></div></div>
-<nav aria-label="Pages" class="foot-nav"><h3>Explore</h3><div><a href="en/#top">Home</a> <a href="en/gallery.html">Gallery</a> <a href="en/menu.html">Menu</a> <a href="en/#corporate">Corporate events</a> <a href="en/#faq">FAQ</a> <a href="en/#contact">Contact</a> <a href="en/#book">Book an event</a></div></nav>
+<div class="foot-brand"><img alt="Bardeque logo, The Moving Pizza Co." decoding="async" height="96" loading="lazy" src="assets/logo.webp" width="96"/><div><h3>The Moving Pizza Co.</h3><p>We bake pizza and Pinsa Romana at parties and corporate events all over Attica.</p></div></div>
+<nav aria-label="Pages" class="foot-nav"><h3>Explore</h3><div><a href="en/#top">Home</a> <a href="en/gallery.html">Photos</a> <a href="en/menu.html">Menu</a> <a href="en/#corporate">Corporate events</a> <a href="en/#faq">FAQ</a> <a href="en/#contact">Contact</a> <a href="en/#book">Request a quote</a></div></nav>
 </div>
-<div class="copy"><span>© <span id="yr">2026</span> Bardeque</span> <span>Good dough. Real fire. Great people.</span> <div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t">Leave a review</span> <span aria-hidden="true" class="rb-ar">→</span></a></div></div>
+<div class="copy"><span>© <span id="yr">2026</span> Bardeque</span> <div class="rev-badge"><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank"><span class="rb-t">Leave a review</span> <span aria-hidden="true" class="rb-ar">→</span></a></div></div>
 </div>
 </footer>
 <nav aria-label="Contact" class="fdock" id="fDock"><a aria-label="Save contact" data-tip="Save contact" href="/contact.vcf" id="vcfFloat"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15.5 20v-1.6a3.6 3.6 0 0 0-3.6-3.6H6.1a3.6 3.6 0 0 0-3.6 3.6V20M9 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2zM19 8.2v5.6M21.8 11h-5.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></a><a aria-label="WhatsApp" data-tip="WhatsApp" id="waFloat" rel="noopener" target="_blank"><svg aria-hidden="true" class="ic-wa" viewbox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"></path></svg></a></nav>
@@ -369,14 +371,14 @@ const MENUS = {
     desc:'Live pizza εμπειρία με ζύμη 96 ωρών αργής ωρίμανσης και ψήσιμο μπροστά στους καλεσμένους.',
     desc_en:'A live pizza experience with 96-hour slow-fermented dough, baked right in front of your guests.',
     items:[
-      ['pz-margherita','Margherita','Σάλτσα ντομάτας · παρμεζάνα · mozzarella',13],
-      ['pz-mushrooms','Mushrooms','Λευκή σάλτσα · παρμεζάνα · mozzarella · μανιτάρια · λάδι τρούφας',14],
-      ['pz-pesto','Pesto Basil','Pesto βασιλικού · παρμεζάνα · mozzarella',15],
-      ['pz-chilly','Chilli Jam','Σάλτσα ντομάτας · παρμεζάνα · mozzarella · spianata · chilli jam',17],
-      ['pz-pistachio','Pistachio','Pesto βασιλικού · παρμεζάνα · mozzarella · μορταδέλα · φιστίκι Αιγίνης',19],
-      ['pz-angus','Black Angus','Σάλτσα ντομάτας · παρμεζάνα · κιμάς Black Angus · mozzarella · ροζ πιπέρι',20],
-      ['pz-pineapple','Pineapple','Κρέμα παρμεζάνας · mozzarella · παντσέτα · ανανάς · hot honey',21],
-      ['pz-nutella','Pizza Nutella','Mascarpone · Nutella',20]
+      ['pz-margherita','Margherita','Σάλτσα ντομάτας · παρμεζάνα · μοτσαρέλα',13],
+      ['pz-mushrooms','Mushrooms','Λευκή σάλτσα · παρμεζάνα · μοτσαρέλα · μανιτάρια · λάδι τρούφας',14],
+      ['pz-pesto','Pesto Basil','Πέστο βασιλικού · παρμεζάνα · μοτσαρέλα',15],
+      ['pz-chilly','Chilli Jam','Σάλτσα ντομάτας · παρμεζάνα · μοτσαρέλα · πικάντικο σαλάμι spianata · μαρμελάδα τσίλι',17],
+      ['pz-pistachio','Pistachio','Πέστο βασιλικού · παρμεζάνα · μοτσαρέλα · μορταδέλα · φιστίκι Αιγίνης',19],
+      ['pz-angus','Black Angus','Σάλτσα ντομάτας · παρμεζάνα · κιμάς Black Angus · μοτσαρέλα · ροζ πιπέρι',20],
+      ['pz-pineapple','Pineapple','Κρέμα παρμεζάνας · μοτσαρέλα · παντσέτα · ανανάς · καυτερό μέλι',21],
+      ['pz-nutella','Pizza Nutella','Μασκαρπόνε · Nutella',20]
     ]
   },
   pinsa: {
@@ -384,12 +386,12 @@ const MENUS = {
     desc:'Ξεχωριστή εμπειρία Pinsa Romana με τη δική της ζύμη, ελαφριά και τραγανή υφή. Η υπηρεσία Pinsa προτείνεται ιδιαίτερα για παιδικά πάρτι.',
     desc_en:'A distinct Pinsa Romana experience with its own dough: light and crispy. Pinsa is especially recommended for kids’ parties.',
     items:[
-      ['pn-margherita','Margherita','Σάλτσα ντομάτας · παρμεζάνα · mozzarella · φρέσκος βασιλικός',10],
-      ['pn-mushrooms','Mushrooms','Λευκή σάλτσα · παρμεζάνα · mozzarella · μανιτάρια · λάδι τρούφας',12],
-      ['pn-prosciutto','Prosciutto','Prosciutto · mozzarella · παρμεζάνα · ρόκα · ελαιόλαδο',13],
-      ['pn-chilli','Chilli Jam','Σάλτσα ντομάτας · παρμεζάνα · mozzarella · spianata · chilli jam',15],
-      ['pn-pistachio','Pistachio','Pesto φιστικιού · μορταδέλα · παρμεζάνα · mozzarella · stracciatella',16],
-      ['pn-nutella','Nutella Mascarpone','Κρέμα Nutella · mascarpone',13]
+      ['pn-margherita','Margherita','Σάλτσα ντομάτας · παρμεζάνα · μοτσαρέλα · φρέσκος βασιλικός',10],
+      ['pn-mushrooms','Mushrooms','Λευκή σάλτσα · παρμεζάνα · μοτσαρέλα · μανιτάρια · λάδι τρούφας',12],
+      ['pn-prosciutto','Prosciutto','Προσούτο · μοτσαρέλα · παρμεζάνα · ρόκα · ελαιόλαδο',13],
+      ['pn-chilli','Chilli Jam','Σάλτσα ντομάτας · παρμεζάνα · μοτσαρέλα · πικάντικο σαλάμι spianata · μαρμελάδα τσίλι',15],
+      ['pn-pistachio','Pistachio','Πέστο φιστικιού · μορταδέλα · παρμεζάνα · μοτσαρέλα · stracciatella',16],
+      ['pn-nutella','Nutella Mascarpone','Κρέμα Nutella · μασκαρπόνε',13]
     ]
   }
 };
@@ -437,39 +439,39 @@ const lang = document.documentElement.lang==='en' ? 'en' : 'el';
 const T = {
   el:{noDate:'Δεν έχεις διαλέξει ημερομηνία ακόμη',noItems:'Δεν έχεις διαλέξει πίτσες ακόμη.',helpName:'Βοηθητικό προσωπικό',busy:'Κλεισμένη ημερομηνία',tag:'Κλεισμένη',
       dow:['ΔΕ','ΤΡ','ΤΕ','ΠΕ','ΠΑ','ΣΑ','ΚΥ'],less:'λιγότερα',more:'περισσότερα',sending:'Αποστολή…',submit:'Στείλε μου την προσφορά',submitReq:'Στείλε το αίτημα',
-      sumNote:'Δεν πληρώνεις τίποτα τώρα. Μέσα σε 5 λεπτά έχεις την προσφορά στο email σου.',sumNoteReq:'Δεν πληρώνεις τίποτα τώρα. Θα σου απαντήσουμε με email αν μπορούμε εκείνη τη μέρα.',
+      sumNote:'Θα λάβεις την προσφορά με email μέσα σε 5 λεπτά. Από εκεί μπορείς να τη δεχτείς ή να την απορρίψεις.',sumNoteReq:'Θα ελέγξουμε αν μπορούμε να έρθουμε εκείνη τη μέρα και θα σου απαντήσουμε με email.',
       eDate:'Διάλεξε διαθέσιμη ημερομηνία.',eItems:'Διάλεξε τουλάχιστον μία πίτσα ή pinsa.',eName:'Συμπλήρωσε ονοματεπώνυμο.',ePhone:'Συμπλήρωσε ένα σωστό τηλέφωνο.',eEmail:'Συμπλήρωσε έγκυρο email.',eAlg:'Απάντησε αν υπάρχει κάποια αλλεργία.',eAlgTxt:'Γράψε ποια αλλεργία ή ποιος περιορισμός υπάρχει.',
       eTaken:'Η ημερομηνία μόλις έκλεισε. Διάλεξε άλλη.',eFail:'Δεν ολοκληρώθηκε η κράτηση. Δοκίμασε ξανά.',eAvail:'Δεν ήταν δυνατός ο έλεγχος διαθεσιμότητας. Δοκίμασε ξανά σε λίγο.',
       cPeople:'Γράψε πόσοι θα είστε για να συνεχίσεις.',
-      holdLink:'Θέλεις χρόνο; <b>Κράτα τη μέρα για 1 μήνα</b>',holdBack:'‹ Πίσω στην κανονική κράτηση',
-      keyNow:'Άμεση κράτηση',keyAsk:'Με αίτημα',keyFree:'Ελεύθερη',calHint:'<b>Με αίτημα:</b> σου απαντάμε αν μπορούμε.',reqTag:'με αίτημα',nowTag:'άμεση κράτηση',calHintHold:'Για Σάββατο ή Κυριακή, το αργότερο 5 μέρες πριν.',
-      mixL:p=>p?`Έτοιμο μενού για ${p} ${p===1?'άτομο':'άτομα'}, με ένα πάτημα`:'Έτοιμο μενού με ένα πάτημα',mixOk:n=>`<b>${n} ${n===1?'πίτσα':'πίτσες'}</b> στο τραπέζι. Άλλαξε ό,τι θέλεις.`,
+      holdLink:'Θέλεις χρόνο; <b>Κράτα τη μέρα για 1 μήνα</b>',holdBack:'‹ Πίσω στη φόρμα προσφοράς',
+      keyNow:'Άμεση κράτηση',keyAsk:'Με αίτημα',keyFree:'Ελεύθερη',calHint:'<b>Με αίτημα:</b> θα ελέγξουμε αν είμαστε διαθέσιμοι εκείνη τη μέρα και θα σου απαντήσουμε με email.',reqTag:'με αίτημα',nowTag:'άμεση κράτηση',
+      mixL:p=>`Θες μια ιδέα${p?` για ${p} ${p===1?'άτομο':'άτομα'}`:''}; Διάλεξε ένα μενού και άλλαξε ό,τι θέλεις.`,mixOk:n=>`<b>${n} ${n===1?'πίτσα':'πίτσες'}</b> στο τραπέζι. Άλλαξε ό,τι θέλεις.`,
       mailQ:m=>`Μήπως εννοείς <b>${m}</b>;`,cDate:'Διάλεξε διαθέσιμη ημερομηνία για να συνεχίσεις.',cItems:'Διάλεξε τουλάχιστον μία πίτσα ή pinsa για να συνεχίσεις.',
-      code:'Κωδικός κράτησης: ',okTitle:'Ευχαριστούμε! Κρατήσαμε τη μέρα για σένα',okTitleReq:'Ευχαριστούμε! Λάβαμε το αίτημά σου',okBtn:'Εντάξει',cont:'Συνέχισε την κράτηση',changeNote:'Αλλαγές στην παραγγελία γίνονται έως 3 ημέρες πριν από το event: απάντησε στο email της προσφοράς με την τελική σου παραγγελία.',
+      code:'Κωδικός κράτησης: ',okTitle:'Ευχαριστούμε! Κρατήσαμε τη μέρα για σένα',okTitleReq:'Ευχαριστούμε! Λάβαμε το αίτημά σου',okBtn:'Εντάξει',cont:'Συνέχισε την κράτηση',changeNote:'Αλλαγές στην παραγγελία γίνονται έως 3 μέρες πριν από την εκδήλωση: απάντησε στο email της προσφοράς με την τελική σου παραγγελία.',
       done:(d,m)=>`${d}\nΜέσα σε 5 λεπτά θα έχεις την οικονομική προσφορά στο ${m}. Πάτα «Αποδοχή προσφοράς» στο email και η κράτηση ολοκληρώνεται. Μέχρι τότε η μέρα κρατιέται προσωρινά.\nΔεν το βλέπεις; Ψάξε στα Ανεπιθύμητα (Spam) για το info@bardeque.gr και πάτα «Δεν είναι ανεπιθύμητο».`,
       hintBook:'Κράτηση: στέλνεις το αίτημα και το επιβεβαιώνουμε μαζί σου. Προκράτηση: κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή, μέχρι να επιβεβαιώσεις.',
-      hintHold:'Κρατάμε τη μέρα για 1 μήνα, χωρίς προκαταβολή.',
-      holdTag:'Προκρατημένη',soonNote:'<b>Κοντινή μέρα, με αίτημα:</b> σου απαντάμε αν προλαβαίνουμε.',soonTag:'ΑΙΤΗΜΑ ΣΕ ΛΙΓΟΤΕΡΟ ΑΠΟ 5 ΜΕΡΕΣ',soonDone:(d,m)=>`${d}\nΕίναι σε λιγότερο από 5 μέρες, γι’ αυτό θα δούμε αν προλαβαίνουμε και θα σου απαντήσουμε στο ${m}. Μέχρι τότε η μέρα δεν έχει κρατηθεί.\nΔεν βλέπεις την απάντηση; Ψάξε και στα Ανεπιθύμητα (Spam).`,wkNote:'<b>Με αίτημα:</b> σου απαντάμε αν μπορούμε.',wkDone:(d,m)=>`${d}\nΘα δούμε αν μπορούμε εκείνη τη μέρα και θα σου απαντήσουμε στο ${m}. Μέχρι τότε η μέρα δεν έχει κρατηθεί.\nΔεν βλέπεις την απάντηση; Ψάξε και στα Ανεπιθύμητα (Spam).`,wkTag:'ΑΙΤΗΜΑ ΚΑΘΗΜΕΡΙΝΗΣ',wkHold:'Οι προκρατήσεις γίνονται μόνο για Σαββατοκύριακα.',hFail:'Κάτι πήγε στραβά. Δοκίμασε ξανά.',
+      hintHold:'Διάλεξε ένα διαθέσιμο Σάββατο ή μια Κυριακή, τουλάχιστον 5 μέρες πριν από την εκδήλωση. Σου κρατάμε την ημερομηνία για έναν μήνα χωρίς προκαταβολή.',
+      holdTag:'Προκρατημένη',soonNote:'<b>Κοντινή μέρα, με αίτημα:</b> θα ελέγξουμε αν είμαστε διαθέσιμοι εκείνη τη μέρα και θα σου απαντήσουμε με email.',soonTag:'ΑΙΤΗΜΑ ΣΕ ΛΙΓΟΤΕΡΟ ΑΠΟ 5 ΜΕΡΕΣ',soonDone:(d,m)=>`${d}\nΕίναι σε λιγότερο από 5 μέρες, γι’ αυτό θα δούμε αν προλαβαίνουμε και θα σου απαντήσουμε στο ${m}. Μέχρι τότε η μέρα δεν έχει κρατηθεί.\nΔεν βλέπεις την απάντηση; Ψάξε και στα Ανεπιθύμητα (Spam).`,wkNote:'<b>Με αίτημα:</b> θα ελέγξουμε αν είμαστε διαθέσιμοι εκείνη τη μέρα και θα σου απαντήσουμε με email.',wkDone:(d,m)=>`${d}\nΘα δούμε αν μπορούμε εκείνη τη μέρα και θα σου απαντήσουμε στο ${m}. Μέχρι τότε η μέρα δεν έχει κρατηθεί.\nΔεν βλέπεις την απάντηση; Ψάξε και στα Ανεπιθύμητα (Spam).`,wkTag:'ΑΙΤΗΜΑ ΚΑΘΗΜΕΡΙΝΗΣ',wkHold:'Οι προκρατήσεις γίνονται μόνο για Σαββατοκύριακα.',hFail:'Κάτι πήγε στραβά. Δοκίμασε ξανά.',
       holdOk:(d,id)=>`<h4>Η ημερομηνία προκρατήθηκε</h4><p>Κρατάμε την ${d} για σένα για 1 μήνα. Θα λάβεις email με οδηγίες για την επιβεβαίωση και υπενθύμιση πριν από τη λήξη. Κωδικός προκράτησης: ${id}</p>`,
       linkBad:'Ο σύνδεσμος έχει λήξει ή δεν είναι έγκυρος. Επικοινώνησε μαζί μας στο info@bardeque.gr.',
       holdActive:d=>`Η προκράτησή σου για ${d} είναι ενεργή. Διάλεξε το μενού σου και ολοκλήρωσε την κράτηση.`,
       renewBtn:'Ανανέωση προκράτησης για 1 μήνα',renewOk:d=>`Η προκράτηση ανανεώθηκε και ισχύει έως ${d}.`,
       renewNo:'Η ανανέωση γίνεται τις τελευταίες 7 ημέρες πριν από τη λήξη και η προκράτηση διαρκεί έως 2 μήνες συνολικά. Αν έχει λήξει ή έχει φτάσει το όριο, επικοινώνησε μαζί μας στο info@bardeque.gr.'},
   en:{noDate:'No date selected yet',noItems:'No pizzas selected yet.',helpName:'Extra staff',busy:'Date already booked',tag:'Booked',
-      dow:['MO','TU','WE','TH','FR','SA','SU'],less:'fewer',more:'more',sending:'Sending…',submit:'Send me the quote',submitReq:'Send request',
-      sumNote:'You pay nothing now. Your quote reaches your inbox within 5 minutes.',sumNoteReq:'You pay nothing now. We will email you to say if we can make it that day.',
+      dow:['MO','TU','WE','TH','FR','SA','SU'],less:'fewer',more:'more',sending:'Sending…',submit:'Send me the quote',submitReq:'Send the request',
+      sumNote:'You’ll receive the quote by email within 5 minutes. From there you can accept or decline it.',sumNoteReq:'We’ll check if we can make it that day and reply to you by email.',
       eDate:'Please pick an available date.',eItems:'Please choose at least one pizza or pinsa.',eName:'Please enter your full name.',ePhone:'Please enter a valid phone number.',eEmail:'Please enter a valid email.',eAlg:'Please tell us whether there are any allergies.',eAlgTxt:'Please specify the allergy or restriction.',
       eTaken:'That date was just booked. Please choose another.',eFail:'The booking could not be completed. Please try again.',eAvail:'We couldn’t check availability. Please try again shortly.',
       cPeople:'Tell us how many you will be to continue.',
-      holdLink:'Need time? <b>Hold the day for 1 month</b>',holdBack:'‹ Back to the regular booking',
-      keyNow:'Instant booking',keyAsk:'On request',keyFree:'Free',calHint:'<b>On request:</b> we tell you if we can make it.',reqTag:'on request',nowTag:'instant booking',calHintHold:'For Saturdays or Sundays, at least 5 days ahead.',
-      mixL:p=>p?`A ready menu for ${p} ${p===1?'guest':'guests'}, in one tap`:'A ready menu in one tap',mixOk:n=>`<b>${n} ${n===1?'pizza':'pizzas'}</b> on the table. Change any of them.`,
+      holdLink:'Need time? <b>Hold the day for 1 month</b>',holdBack:'‹ Back to the quote form',
+      keyNow:'Instant booking',keyAsk:'On request',keyFree:'Free',calHint:'<b>On request:</b> we’ll check if we’re available that day and reply to you by email.',reqTag:'on request',nowTag:'instant booking',
+      mixL:p=>`Want an idea${p?` for ${p} ${p===1?'person':'people'}`:''}? Pick a menu and change anything you like.`,mixOk:n=>`<b>${n} ${n===1?'pizza':'pizzas'}</b> on the table. Change any of them.`,
       mailQ:m=>`Did you mean <b>${m}</b>?`,cDate:'Pick an available date to continue.',cItems:'Choose at least one Pizza or Pinsa to continue.',
       code:'Booking code: ',okTitle:'Thank you! We are holding the day for you',okTitleReq:'Thank you! We received your request',okBtn:'OK',cont:'Continue your booking',changeNote:'Changes to your order can be made up to 3 days before the event: just reply to the quote email with your final order.',
       done:(d,m)=>`${d}\nYour quote will reach ${m} within 5 minutes. Click “Accept offer” (Αποδοχή προσφοράς) in the email and your booking is complete. Until then the day is held provisionally.\nCan’t find it? Look in your Spam folder for info@bardeque.gr and mark it as “Not spam”.`,
       hintBook:'Booking: you send your request and we confirm it with you. Pre-booking: we hold the day for 1 month with no deposit, until you confirm.',
-      hintHold:'We hold the day for 1 month, with no deposit.',
-      holdTag:'On hold',soonNote:'<b>Soon, on request:</b> we tell you if we can make it.',soonTag:'REQUEST LESS THAN 5 DAYS AWAY',soonDone:(d,m)=>`${d}\nIt is less than 5 days away, so we will check if we can make it and reply to ${m}. Until then the day is not held.\nCan’t find our reply? Look in your Spam folder too.`,wkNote:'<b>On request:</b> we tell you if we can make it.',wkDone:(d,m)=>`${d}\nWe will check if we can make it that day and reply to ${m}. Until then the day is not held.\nCan’t find our reply? Look in your Spam folder too.`,wkTag:'WEEKDAY REQUEST',wkHold:'Pre-bookings are available for weekends only.',hFail:'Something went wrong. Please try again.',
+      hintHold:'Pick an available Saturday or Sunday, at least 5 days before the event. We hold the date for you for one month with no deposit.',
+      holdTag:'On hold',soonNote:'<b>Soon, on request:</b> we’ll check if we’re available that day and reply to you by email.',soonTag:'REQUEST LESS THAN 5 DAYS AWAY',soonDone:(d,m)=>`${d}\nIt is less than 5 days away, so we will check if we can make it and reply to ${m}. Until then the day is not held.\nCan’t find our reply? Look in your Spam folder too.`,wkNote:'<b>On request:</b> we’ll check if we’re available that day and reply to you by email.',wkDone:(d,m)=>`${d}\nWe will check if we can make it that day and reply to ${m}. Until then the day is not held.\nCan’t find our reply? Look in your Spam folder too.`,wkTag:'WEEKDAY REQUEST',wkHold:'Pre-bookings are available for weekends only.',hFail:'Something went wrong. Please try again.',
       holdOk:(d,id)=>`<h4>Your date is on hold</h4><p>We’re holding ${d} for you for 1 month. You’ll receive an email with instructions to confirm, plus a reminder before it expires. Pre-booking code: ${id}</p>`,
       linkBad:'This link has expired or is not valid. Please contact us at info@bardeque.gr.',
       holdActive:d=>`Your pre-booking for ${d} is active. Choose your menu and complete your booking.`,
@@ -477,31 +479,33 @@ const T = {
       renewNo:'Renewal opens in the last 7 days before expiry, and a pre-booking can last up to 2 months in total. If it has expired or reached the limit, please contact us at info@bardeque.gr.'}
 };
 /* η ερώτηση κάθε κουτιού της κράτησης (η σειρά τους: BOX, πιο κάτω) και οι ετικέτες στη σύνοψη του τελευταίου */
-Object.assign(T.el,{q:{who:'Πόσοι θα είστε;',app:'Τι όρεξη έχει η παρέα;',day:'Ποια μέρα;',time:'Τι ώρα ξεκινάμε;',name:'Πώς σε λένε;',phone:'Σε ποιο τηλέφωνο σε βρίσκουμε;',email:'Πού να στείλουμε την προσφορά;',emailReq:'Πού να σου απαντήσουμε;',
-    venue:'Πού θα γίνει το event;',alg:'Αλλεργίες ή διατροφικοί περιορισμοί;',doc:'Απόδειξη ή τιμολόγιο;',notes:'Κάτι άλλο που πρέπει να ξέρουμε;',send:'Είναι όλα σωστά;',hemail:'Πού να στείλουμε την επιβεβαίωση;'},
-  r:{name:'Όνομα',phone:'Τηλέφωνο',email:'Email',venue:'Χώρος',alg:'Αλλεργίες',doc:'Παραστατικό',notes:'Σχόλια',none:'Δεν τον έγραψες ακόμη',no:'Όχι',receipt:'Απόδειξη',invoice:'Τιμολόγιο'}});
-Object.assign(T.en,{q:{who:'How many of you?',app:'How hungry will you be?',day:'Which day?',time:'What time do we start?',name:'What’s your name?',phone:'What’s the best number to reach you?',email:'Where should we send the quote?',emailReq:'Where should we reply?',
-    venue:'Where is the event?',alg:'Any allergies or dietary needs?',doc:'Receipt or invoice?',notes:'Anything else we should know?',send:'Is everything right?',hemail:'Where should we send the confirmation?'},
-  r:{name:'Name',phone:'Phone',email:'Email',venue:'Venue',alg:'Allergies',doc:'Document',notes:'Comments',none:'Not filled in yet',no:'None',receipt:'Receipt',invoice:'Invoice'}});
+Object.assign(T.el,{q:{who:'Πόσοι θα είστε;',app:'Τι όρεξη έχει η παρέα;',day:'Πότε θα γίνει η εκδήλωση;',time:'Τι ώρα ξεκινάμε;',name:'Σε ποιο όνομα να βγάλουμε την προσφορά;',hname:'Σε ποιο όνομα να κάνουμε την προκράτηση;',phone:'Σε ποιο τηλέφωνο σε βρίσκουμε;',email:'Σε ποιο email να στείλουμε την προσφορά;',emailReq:'Σε ποιο email να σου απαντήσουμε;',
+    venue:'Πού θα γίνει η εκδήλωση;',alg:'Αλλεργίες ή διατροφικοί περιορισμοί;',doc:'Απόδειξη ή τιμολόγιο;',notes:'Κάτι άλλο που πρέπει να ξέρουμε;',send:'Είναι όλα σωστά;',hemail:'Σε ποιο email να στείλουμε την επιβεβαίωση;'},
+  r:{name:'Όνομα',phone:'Τηλέφωνο',email:'Email',venue:'Χώρος',alg:'Αλλεργίες',doc:'Παραστατικό',notes:'Σχόλια',none:'Δεν έχει δηλωθεί',no:'Όχι',receipt:'Απόδειξη',invoice:'Τιμολόγιο'}});
+Object.assign(T.en,{q:{who:'How many of you?',app:'How hungry will you be?',day:'When is the event?',time:'What time do we start?',name:'What name should we put on the quote?',hname:'What name should we hold the date under?',phone:'What’s the best number to reach you?',email:'Which email should we send the quote to?',emailReq:'Which email should we reply to?',
+    venue:'Where is the event?',alg:'Any allergies or dietary needs?',doc:'Receipt or invoice?',notes:'Anything else we should know?',send:'Is everything right?',hemail:'Which email should we send the confirmation to?'},
+  r:{name:'Name',phone:'Phone',email:'Email',venue:'Venue',alg:'Allergies',doc:'Document',notes:'Comments',none:'Not given',no:'None',receipt:'Receipt',invoice:'Invoice'}});
 const DESC_EN = {
-  'pz-margherita':'Tomato sauce · parmesan · mozzarella',
-  'pz-mushrooms':'White sauce · parmesan · mozzarella · mushrooms · truffle oil',
-  'pz-pesto':'Basil pesto · parmesan · mozzarella',
-  'pz-chilly':'Tomato sauce · parmesan · mozzarella · spianata · chilli jam',
-  'pz-pistachio':'Basil pesto · parmesan · mozzarella · mortadella · Aegina pistachio',
-  'pz-angus':'Tomato sauce · parmesan · Black Angus mince · mozzarella · pink pepper',
+  'pz-margherita':'Tomato sauce · Parmesan · mozzarella',
+  'pz-mushrooms':'White sauce · Parmesan · mozzarella · mushrooms · truffle oil',
+  'pz-pesto':'Basil pesto · Parmesan · mozzarella',
+  'pz-chilly':'Tomato sauce · Parmesan · mozzarella · spicy spianata salami · chilli jam',
+  'pz-pistachio':'Basil pesto · Parmesan · mozzarella · mortadella · Aegina pistachio',
+  'pz-angus':'Tomato sauce · Parmesan · Black Angus mince · mozzarella · pink pepper',
   'pz-nutella':'Mascarpone · Nutella',
   'pz-pineapple':'Parmesan cream · mozzarella · pancetta · pineapple · hot honey',
-  'pn-margherita':'Tomato sauce · parmesan · mozzarella · fresh basil',
-  'pn-mushrooms':'White sauce · parmesan · mozzarella · mushrooms · truffle oil',
-  'pn-prosciutto':'Prosciutto · mozzarella · parmesan · rocket · olive oil',
-  'pn-chilli':'Tomato sauce · parmesan · mozzarella · spianata · chilli jam',
-  'pn-pistachio':'Pistachio pesto sauce · mortadella · parmesan · mozzarella · stracciatella',
+  'pn-margherita':'Tomato sauce · Parmesan · mozzarella · fresh basil',
+  'pn-mushrooms':'White sauce · Parmesan · mozzarella · mushrooms · truffle oil',
+  'pn-prosciutto':'Prosciutto · mozzarella · Parmesan · rocket · olive oil',
+  'pn-chilli':'Tomato sauce · Parmesan · mozzarella · spicy spianata salami · chilli jam',
+  'pn-pistachio':'Pistachio pesto · mortadella · Parmesan · mozzarella · stracciatella',
   'pn-nutella':'Nutella cream · mascarpone'
 };
 const tr = k => (T[lang]&&T[lang][k]!==undefined)?T[lang][k]:T.el[k];
 const LOC = () => lang==='en'?'en-GB':'el-GR';
 const descOf = (id,d) => lang==='en'?(DESC_EN[id]||d):d;
+/* τα υλικά σε μία πρόταση, ακριβώς όπως στη σελίδα του μενού: «Σάλτσα ντομάτας, παρμεζάνα και μοτσαρέλα» */
+const inWords = d => { const p=d.split('·').map(t=>t.trim()).filter(Boolean), z=p.pop(); return p.length?p.join(', ')+(lang==='en'?' and ':' και ')+z:z; };
 function start(){
   $('modeHint').textContent = tr('hintHold'); $('holdBack').textContent = tr('holdBack');
   renderPicker(); summary(); renderCal(); updateDate(); calcPizza();
@@ -518,8 +522,8 @@ function calcPizza(){
   const slices = adults*SLICES_PER_PIZZA*app + kids*3;
   const pizzas = Math.ceil(slices/SLICES_PER_PIZZA);
   out.innerHTML = lang==='en'
-    ? `You need about <b>${pizzas}</b> ${pizzas===1?'pizza':'pizzas'}`
-    : `Χρειάζεσαι περίπου <b>${pizzas}</b> ${pizzas===1?'πίτσα':'πίτσες'}`;
+    ? `Plan for about <b>${pizzas}</b> ${pizzas===1?'pizza':'pizzas'}.`
+    : `Υπολόγισε περίπου <b>${pizzas}</b> ${pizzas===1?'πίτσα':'πίτσες'}.`;
 }
 ['cAdults','cKids','cApp'].forEach(id=>{const el=$(id); if(el){el.addEventListener('input',calcPizza);el.addEventListener('change',calcPizza);}});
 
@@ -635,7 +639,7 @@ function updateDate(){
   $('sumDate').textContent = selected ? longDate(selected) : tr('noDate');
   const wk = !!selected && byRequest(selected) && mode!=='hold', n=$('calNote');
   /* μία γραμμή κάτω από το υπόμνημα: τι σημαίνει «με αίτημα» · με διαλεγμένο Σαββατοκύριακο, η προκράτηση */
-  n.innerHTML = mode==='hold' ? tr('calHintHold') : wk ? tr(isSoon(selected)?'soonNote':'wkNote') : (selected && !holdAuth) ? '<button type="button" class="hold-link">'+tr('holdLink')+'</button>' : tr('calHint');
+  n.innerHTML = mode==='hold' ? '' : wk ? tr(isSoon(selected)?'soonNote':'wkNote') : (selected && !holdAuth) ? '<button type="button" class="hold-link">'+tr('holdLink')+'</button>' : tr('calHint');
   n.classList.toggle('warn',wk); n.classList.toggle('idle',!selected && mode!=='hold');
   sayKind();
   if(window.bqChanged) window.bqChanged();
@@ -1119,7 +1123,7 @@ function buildPizza(stage,img,id,desc,dir,force,opt){
     [/τρούφ|truffle/,4,.6,(t,d)=>drizzle(t,d,'#e2b23c')],
     [/ελαιόλαδ|olive oil/,4,.6,(t,d)=>drizzle(t,d,'#c9b83e')],
     [/spianata|σπιανάτ/,2,.6,spian],
-    [/chilli/,3,.55,jam],
+    [/chilli|τσίλι/,3,.55,jam],
     [/μορταδ|mortadel/,3,.6,mort],
     [/φιστίκ|pistachio/,4,.55,pist],
     [/rib eye/,3,.55,rib],
@@ -1275,14 +1279,14 @@ function renderPicker(){
   }
   function infoR(){
     const [id,n,d,pr]=items[actIdx[tab]]; const dd=descOf(id,d);
-    info.innerHTML=`<h4 class="show-name">${n}</h4>${dd?`<p class="show-desc">${dd}</p>`:''}${sizeNote(id)}<div class="show-buy"><div class="qty"><button type="button" data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button type="button" data-a="+" aria-label="${tr('more')}">+</button></div></div>`;
+    info.innerHTML=`<h4 class="show-name">${n}</h4>${dd?`<p class="show-desc">${inWords(dd)}</p>`:''}${sizeNote(id)}<div class="show-buy"><div class="qty"><button type="button" data-a="-" aria-label="${tr('less')}">−</button><b>${qty[id]}</b><button type="button" data-a="+" aria-label="${tr('more')}">+</button></div></div>`;
     const out=info.querySelector('.qty b');
     info.querySelectorAll('.qty button').forEach(bt=>holdRepeat(bt,()=>{
       const up=bt.dataset.a==='+', v=Math.max(0,qty[id]+(up?1:-1)); if(v===qty[id]) return;
       qty[id]=v; out.textContent=v; if(window.bqManual) window.bqManual(); badges(); summary();
       if(up){stage.classList.remove('bq-pop');void stage.offsetWidth;stage.classList.add('bq-pop');clearTimeout(stage._pop);stage._pop=setTimeout(()=>stage.classList.remove('bq-pop'),420)}}));
   }
-  function setImg(dir){ const it=items[actIdx[tab]]; img.alt=it[1]; buildPizza(stage,img,it[0],it[2],dir||0); }
+  function setImg(dir){ const it=items[actIdx[tab]]; if(img) img.alt=it[1]; buildPizza(stage,img,it[0],it[2],dir||0); }
   /* επιλογή: η πίτσα έρχεται μπροστά, το τραπέζι γυρίζει από τον πιο κοντινό δρόμο */
   function select(ni,a){
     let dir=ni-actIdx[tab]; if(Math.abs(dir)>n/2) dir-=Math.sign(dir)*n;
@@ -1549,12 +1553,12 @@ document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementBy
   window.bookTop=now=>{
     if(window.BQPages&&BQPages.now()!=='book'){ BQPages.go('book',()=>window.bookTop(true)); return; }      /* η κράτηση είναι δική της σελίδα */
     const top=Math.max(0,Math.round(form.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle($('book')).scrollMarginTop)||80)-9));
-    if(Math.abs(scrollY-top)<6) return;
+    if(Math.abs(scrollY-top)<6||cur==='who'&&mode==='book'&&scrollY<top&&innerHeight>480) return;      /* στο πρώτο κουτί μένει και η εισαγωγή από πάνω */
     if(window.__lenis) window.__lenis.scrollTo(top,{immediate:!!now}); else scrollTo({top,behavior:now||calm?'instant':'smooth'});
   };
   /* το πρώτο κουτί πριν από το k που δεν είναι έτοιμο */
   const until=k=>{ for(const b of list().slice(0,Math.max(0,at(k)))){ const p=miss(b); if(p) return [b,p]; } return null; };
-  window.bookTitle=()=>{ const q=tr('q'), k=cur.replace(/^h(?!email)/,''); (stepOf(cur)?$('youH'):$('evH')).textContent=(k==='email'&&askDay()&&q.emailReq)||q[k]||''; };
+  window.bookTitle=()=>{ const q=tr('q'), k=cur==='hphone'?'phone':cur; (stepOf(cur)?$('youH'):$('evH')).textContent=(k==='email'&&askDay()&&q.emailReq)||q[k]||''; };
   window.bookReady=()=>steps[stepOf(cur)].querySelector('.next').classList.toggle('ready',!miss(cur));      /* συμπληρώθηκε το κουτί: το κουμπί «ανάβει» */
   /* ο κέρσορας μπαίνει μόνος του εκεί που γράφεις· στο κινητό μόνο όπου χρειάζεται πληκτρολόγιο */
   function enter(k){
@@ -1821,8 +1825,7 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script defer="" src="assets/bq-home.js?v=6"></script>
 <script defer="" src="assets/vendor/matter.min.js"></script>
 <script defer="" src="assets/bq-sky.js?v=2"></script>
-
-<script defer="" src="assets/bq-fall.js?v=20"></script>
+<script defer="" src="assets/bq-fall.js?v=19"></script>
 <script defer="" src="assets/bq-list.js?v=1"></script>
 <script>if(document.documentElement.classList.contains('pz-run'))document.body.appendChild(Object.assign(document.createElement('script'),{src:'assets/bq-puzzle.js?v=3'}))</script>
 <script defer="" src="assets/rb.js?v=2"></script>

@@ -162,6 +162,18 @@ html[data-page=home] .nav-in>.nav-back{display:none}
 @media(max-width:389px){.mtabs.adm a{font-size:12.5px;padding:0 4px}.mtabs.adm a.on{padding:0 10px}}
 @media(max-width:374px){.mtabs.adm a{font-size:12px;padding:0 3px}.mtabs.adm a.on{padding:0 8px}}
 @media(max-width:345px){html .nav-in>.logo img{width:40px!important;height:40px!important}.mtabs a{font-size:13.5px;padding:0 5px}.mtabs a.on{padding:0 11px}.lang-btn{min-width:30px}.mtabs.adm a{font-size:11px;padding:0 2px}.mtabs.adm a.on{padding:0 7px}}
+/* σε κινητό οι δύο μεγάλες λέξεις της μπάρας γράφονται σύντομα: «Φωτό» και «Προσφορά» (data-s). Στη σελίδα μένει ολόκληρο το κείμενό τους */
+@media(max-width:620px){
+  html:not([data-page=home]) .mtabs a[data-s]{font-size:0;text-decoration:none}
+  html:not([data-page=home]) .mtabs a[data-s]:after{content:attr(data-s);font-size:var(--tab,15.5px)}
+  html:not([data-page=home]) .mtabs a[data-s][aria-current=page]:not(.on):after{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+  .mtabs.adm{--tab:13.5px}
+}
+/* η «Προσφορά» είναι λίγο πιο μακριά από την «Κράτηση»: στα στενά κινητά τα κενά μαζεύονται λίγο ακόμη */
+@media(max-width:396px){html:not([data-page=home]) .mtabs.adm a{padding:0 4px}html:not([data-page=home]) .mtabs.adm a.on{padding:0 9px}}@media(max-width:374px){html:not([data-page=home]) .mtabs.adm a{padding:0 3px}html:not([data-page=home]) .mtabs.adm a.on{padding:0 8px}}
+@media(max-width:345px){html:not([data-page=home]) .mtabs a{padding:0 4px}html:not([data-page=home]) .mtabs a.on{padding:0 9px}html:not([data-page=home]) .mtabs.adm a{padding:0 1.5px}html:not([data-page=home]) .mtabs.adm a.on{padding:0 6px}}
+@media(min-width:1061px) and (max-width:1130px){.links{gap:16px}.links a.btn{padding:0 20px}}
+@media(max-width:429px){.mtabs.adm{--tab:13px}}@media(max-width:389px){.mtabs{--tab:15px}.mtabs.adm{--tab:12.5px}}@media(max-width:374px){.mtabs.adm{--tab:12px}}@media(max-width:345px){.mtabs{--tab:13px}.mtabs.adm{--tab:10.5px}}
 :root{--hdr:calc(env(safe-area-inset-top,0px) + 82px)}
 @media(max-width:1060px){:root{--hdr:calc(env(safe-area-inset-top,0px) + 68px)}}
 
@@ -210,8 +222,12 @@ html[data-page=home] .nav-in>.nav-back{display:none}
 /* ---------- Footer ---------- */
 .foot{position:relative;padding:clamp(100px,12vw,190px) 0 calc(30px + env(safe-area-inset-bottom));overflow:hidden}
 .foot-cta{display:flex;align-items:flex-end;justify-content:space-between;gap:36px 48px;flex-wrap:wrap;padding-bottom:clamp(44px,min(8vw,9vh),120px)}      /* με το ύψος: σε χαμηλό παράθυρο το τέλος της σελίδας χωράει ολόκληρο κάτω από την μπάρα */
-.foot-h{font-family:var(--serif);font-weight:330;font-size:clamp(68px,min(12vw,22vh),208px);line-height:.88;letter-spacing:-.024em;margin-left:-.03em}
+.foot-h{font-family:var(--serif);font-weight:330;font-size:clamp(68px,min(12vw,22vh,18.6vw - 55px),190px);line-height:.88;letter-spacing:-.024em;margin-left:-.03em}
+html[lang=en] .foot-h{font-size:clamp(58px,min(22vh,14.8vw - 51px),149px)}      /* ο τίτλος και το κουμπί σε μία γραμμή, σε κάθε οθόνη */
 .foot-cta .btn{margin-bottom:clamp(0px,1.3vw,22px)}
+/* δίπλα στο κουμπί, μόνο στη σελίδα «Η εμπειρία» */
+html:not([data-page=how]) .foot-area{display:none}
+.foot-go{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:14px}.foot-area{margin:0;color:var(--ivory-2);font:400 16px/1.4 var(--sans)}      /* στην «Εμπειρία»: η φράση ακριβώς πάνω από το κουμπί, που μένει στη θέση που έχει σε κάθε σελίδα */
 .foot-grid{display:flex;justify-content:space-between;gap:40px 60px;padding:clamp(34px,6vh,46px) 0 clamp(38px,7vh,64px);border-top:1px solid var(--line-2)}
 .foot-nav>div{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;justify-content:start;column-gap:clamp(44px,5.4vw,84px)}
 .foot-brand{display:flex;gap:22px;align-items:flex-start}
@@ -228,7 +244,8 @@ html[data-page=home] .nav-in>.nav-back{display:none}
 .rb-ar{display:none}
 .copy{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--fg-3)}
 @media(max-width:760px){.foot-grid{flex-direction:column}}
-@media(max-width:560px){.foot-cta .btn{width:100%}}
+@media(max-width:760px){.foot-cta{flex-direction:column;align-items:flex-start}.foot-go{flex-direction:row;align-items:center;gap:22px}.foot-cta .btn{margin-bottom:0}html .foot-h{font-size:min(max(68px,12vw),(100vw - 32px)/4.95)}html[lang=en] .foot-h{font-size:min(max(68px,12vw),(100vw - 32px)/6.2)}}
+@media(max-width:560px){.foot-cta .btn,.foot-go{width:100%}.foot-go{flex-direction:column;gap:14px}}
 
 /* ---------- Floating dock (επαφή / WhatsApp) ---------- */
 .fdock{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:999px;background:var(--night);box-shadow:0 8px 24px rgba(0,0,0,.22);transition:opacity .35s var(--ease),transform .35s var(--ease)}
@@ -271,13 +288,16 @@ html body #bqc .n{background:transparent;color:var(--ivory)}
 .ok-ic svg{width:26px;height:26px}
 .ok-h{font:400 clamp(30px,5vw,40px)/1.05 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
 .ok-p{margin:0 0 18px;color:var(--ink-2)}
-.ok-p p+p{margin-top:9px}
+.ok-p p+p{margin-top:9px}.ok-p{overflow-wrap:anywhere}
 .ok-p p:first-child{color:var(--ink);font-weight:600}
 .ok-p p:last-child:not(:first-child){color:var(--ink-3);font-size:14.5px}
 .ok-code{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:8px 14px;border-radius:999px;background:var(--cream);font-weight:600;font-size:14px}
 .ok-note{margin:0 0 22px;padding:14px 16px;border-radius:12px;background:var(--cream);font-size:14.5px;color:var(--ink-2)}
 .ok-btn{display:block;width:100%;height:54px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:600 16px/1 var(--sans);cursor:pointer;transition:background-color .3s}
 .ok-btn:hover{background:#fff}
+/* σε χαμηλή οθόνη μαζεύονται τα κενά, για να φαίνεται ολόκληρο το κουμπί */
+@media(max-height:800px){.ok-ov{padding:12px}.ok-box{max-height:96vh;max-height:calc(100dvh - 24px);padding:20px 24px 18px;line-height:1.48}.ok-ic{width:42px;height:42px;margin-bottom:11px}.ok-ic svg{width:20px;height:20px}.ok-h{font-size:clamp(25px,4.2vw,33px);margin-bottom:8px}.ok-p{margin-bottom:12px}.ok-code{margin-bottom:11px}.ok-note{margin-bottom:14px;padding:11px 14px;font-size:14px}.ok-btn{height:50px;position:sticky;bottom:6px;box-shadow:0 0 0 7px var(--paper),0 16px 0 7px var(--paper)}}
+@media(max-height:660px){.ok-ic{display:none}}
 @keyframes okIn{from{opacity:0}to{opacity:1}}
 @keyframes okUp{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
 
