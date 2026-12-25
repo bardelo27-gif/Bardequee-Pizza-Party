@@ -43,7 +43,7 @@
   /* ---- ζωγραφική ---- */
   var gl = null, u = {}, tex = null, buf = new Uint8Array(N * ROWS * 4), slow = false;      /* slow: υπολογιστής χωρίς κάρτα γραφικών, ζωγραφίζει με λιγότερα pixel και λιγότερα καρέ */
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var FS = 'precision highp float;uniform sampler2D pal;uniform vec2 size;uniform vec3 sk;uniform vec4 glow;uniform vec4 text;uniform float t;' +
+  var FS = 'precision highp float;uniform sampler2D pal;uniform vec2 size;uniform vec3 sk;uniform vec4 glow;uniform vec4 text;uniform float t;uniform float lit;' +
     'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}' +
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y)*2.-1.;}' +
     'float flow(vec2 p){return noise(p)*.66+noise(p*2.03+7.1)*.34;}' +
@@ -55,9 +55,9 @@
     'float free=max(smoothstep(text.x,text.x+text.z,q.x),smoothstep(text.y,text.y+text.w,y));' +
     'vec2 w=vec2(flow(v*vec2(1.9,2.7)+vec2(t*.105,-t*.070)),flow(v*vec2(1.6,1.9)+vec2(-t*.082,t*.060)+31.));' +
     'float d=flow(v*vec2(1.5,2.9)+w*.6+vec2(t*.120,t*.045)+11.);' +
-    /* λάμψη πίσω από τη φράση, για να ξεχωρίζουν τα σκούρα γράμματα εκεί που ο ουρανός είναι ακόμα σκοτεινός. Στον υπολογιστή ανεβαίνει ψηλότερα και σβήνει πριν από τα άσπρα κείμενα */
+    /* λάμψη πίσω από τη φράση, για να ξεχωρίζουν τα σκούρα γράμματα εκεί που ο ουρανός είναι ακόμα σκοτεινός. Στον υπολογιστή ανεβαίνει ψηλότερα και σβήνει πριν από τα άσπρα κείμενα. lit: ανάβει όταν βγαίνει η φράση, χαμηλώνει όταν τα γράμματα είναι κάτω */
     'float pc=step(text.x,size.x);vec2 o1=(q-glow.xy)/max(glow.zw,vec2(1.));o1.y+=.26*pc;o1.y*=mix(1.,.80,pc);o1.x=mix(abs(o1.x),pow(abs(o1.x),2.1),pc);' +
-    'float e=glow.w>1.?smoothstep(1.,0.,length(o1))*(1.-.85*smoothstep(-.1,.8,(y-glow.y)/glow.w))*mix(1.,smoothstep(text.x-text.z*.08,text.x+text.z*mix(1.,.42,smoothstep(glow.y-glow.w*.75,glow.y-glow.w*.3,y)),q.x),pc):0.;' +
+    'float e=glow.w>1.?smoothstep(1.,0.,length(o1))*(1.-.85*smoothstep(-.1,.8,(y-glow.y)/glow.w))*mix(1.,smoothstep(text.x-text.z*.08,text.x+text.z*mix(1.,.42,smoothstep(glow.y-glow.w*.75,glow.y-glow.w*.3,y)),q.x),pc)*lit:0.;' +
     'float row=clamp(.5+.34*(q.x/size.x*2.-1.)+.62*w.y-.12*(y/size.y-.5),0.,1.);' +
     'float L=at(p+d*mix(1.5,9.,free)*smoothstep(0.,14.,p),row).x;vec3 c=at(p+w.x*mix(9.,24.,free)*smoothstep(0.,22.,p)*(1.-.7*smoothstep(56.,84.,p)),row);' +
     'float up=max(0.,.80-L)*mix(.64,min(1.,1.25*e+.1),pc)*e;L+=up;vec2 h=(c.yz-.5)/1.4*(1.-.25*up);' +
@@ -71,7 +71,7 @@
     pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false; gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); var a = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); }); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    ['size', 'sk', 'glow', 'text', 't'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); }); return true;
+    ['size', 'sk', 'glow', 'text', 't', 'lit'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); }); return true;
   }
 
   /* ---- ποιος ουρανός περνά τώρα ---- */
@@ -95,18 +95,18 @@
   function clamp(v, a, b) { return Math.max(a || 0, Math.min(b || 1, v)); }
 
   /* ---- μέτρα και καρέ ---- */
-  var K = .5, w = 0, h = 0, M = null, raf = 0, last = 0, lastBar = 0, seen = true, live = false, rush = 0;
+  var K = .5, w = 0, h = 0, M = null, raf = 0, last = 0, lastBar = 0, seen = true, live = false, rush = 0, lit = 1;
   function fit(q) {
     M = q; w = q.w; h = q.h; K = Math.min(.5, (slow ? 400 : 820) / Math.max(w, h)); cv.width = Math.max(2, Math.round(w * K)); cv.height = Math.max(2, Math.round(h * K)); gl.viewport(0, 0, cv.width, cv.height);
     gl.uniform2f(u.size, cv.width, cv.height); gl.uniform3f(u.sk, q.a * K, q.b * K, q.c * K); gl.uniform4f(u.glow, q.sx * K, q.sy * K, q.sw * K, q.sh * K); gl.uniform4f(u.text, q.tx * K, q.ty * K, q.tw * K, q.th * K); draw();
   }
   function draw() {
-    dye(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, ROWS, 0, gl.RGBA, gl.UNSIGNED_BYTE, buf); gl.uniform1f(u.t, (T + seed) % 4000); gl.drawArrays(gl.TRIANGLES, 0, 3); if (!live) { live = true; cv.classList.add('on'); }
+    dye(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, ROWS, 0, gl.RGBA, gl.UNSIGNED_BYTE, buf); gl.uniform1f(u.t, (T + seed) % 4000); gl.uniform1f(u.lit, lit); gl.drawArrays(gl.TRIANGLES, 0, 3); if (!live) { live = true; cv.classList.add('on'); }
     if (T - lastBar > .3 || T < lastBar) { lastBar = T; var c = M.phone ? rgb(.17, top[0] * .9, top[1] * .9).map(function (v) { v = clamp(v); return Math.round(255 * (v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055)); }) : null; bar.style.backgroundColor = c ? 'rgba(' + c + ',.996)' : ''; }      /* κινητό: η μπάρα με το κουμπί παίρνει το σκούρο χρώμα της στιγμής. Το .996: με τελείως αδιαφανή μπάρα από πάνω, ο Chrome χωρίς κάρτα γραφικών έκοβε μια λωρίδα του ουρανού */
   }
   function frame(now) {
     raf = 0; if (!seen || D.hidden || !M || gl.isContextLost()) { last = 0; return; } raf = requestAnimationFrame(frame); if (film && film.getAttribute('aria-hidden') === 'false') { last = 0; return; } if (last && now - last < (slow ? 48 : 31)) return;      /* όσο παίζει το βίντεο από πάνω, περιμένει */
-    var dt = last ? Math.min(.1, (now - last) / 1000) : .033; last = now; T += dt * (1 + rush); rush *= Math.exp(-dt / .55); draw();
+    var dt = last ? Math.min(.1, (now - last) / 1000) : .033; last = now; T += dt * (1 + rush); rush *= Math.exp(-dt / .55); lit += ((W.BQFall && !W.BQFall.high() ? .12 : 1) - lit) * (1 - Math.exp(-dt / .8)); draw();
   }
   function run() { if (!raf && live) { last = 0; raf = requestAnimationFrame(frame); } }
 
@@ -117,5 +117,5 @@
   /* αν το κινητό πάρει πίσω τη μνήμη των γραφικών, μένει ο ακίνητος ουρανός από κάτω, ώσπου να την ξαναδώσει */
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); live = false; cv.classList.remove('on'); bar.style.backgroundColor = ''; }); cv.addEventListener('webglcontextrestored', function () { if (make()) set(M); });
   new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) run(); }).observe(hero); D.addEventListener('visibilitychange', function () { if (!D.hidden) run(); }); W.addEventListener('pageshow', run);
-  W.BQSky = { _seed: function (s) { seed = s; }, _at: function (s) { T = s; if (raf) cancelAnimationFrame(raf); raf = 1; lastBar = -9; draw(); }, _t: function () { return T; }, _mix: function () { return mix(T).map(function (v) { return +v.toFixed(2); }); }, _slow: function () { return slow; } };
+  W.BQSky = { _lit: function (v) { if (v !== undefined) lit = v; return lit; }, _seed: function (s) { seed = s; }, _at: function (s) { T = s; if (raf) cancelAnimationFrame(raf); raf = 1; lastBar = -9; draw(); }, _t: function () { return T; }, _mix: function () { return mix(T).map(function (v) { return +v.toFixed(2); }); }, _slow: function () { return slow; } };
 })();
