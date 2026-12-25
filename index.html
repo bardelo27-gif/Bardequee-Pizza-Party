@@ -36,7 +36,7 @@ if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOp
 <script>/* κάθε ενότητα είναι δική της σελίδα μέσα στην αρχική (assets/bq-pages.js): ποια δείχνουμε, πριν ζωγραφιστεί οτιδήποτε */
 (function(d,h){if(/[?&]puzzle\b/.test(location.search))d.classList.add('pz-run');      /* δοκιμή: το παζλ στη θέση των γραμμάτων, μόνο με bardeque.gr/?puzzle (assets/bq-puzzle.js) */
 var c=/[?&]color=([1-4])\b/.exec(location.search);if(c)d.setAttribute('data-color',c[1]);      /* άλλα χρώματα για την αρχική, μόνο με bardeque.gr/?color=1, 2, 3 ή 4 (assets/fall.css) */
-var f=/[?&]font=([2-4])\b/.exec(location.search);if(f)d.setAttribute('data-font',f[1]);      /* άλλες γραμματοσειρές για τα γράμματα που πέφτουν, μόνο με bardeque.gr/?font=2, 3 ή 4 (assets/bq-fall-fonts.js) */
+var f=/[?&]font=([1-9])\b/.exec(location.search);if(f)d.setAttribute('data-font',f[1]);      /* τα γράμματα της αρχικής μόνο με μία γραμματοσειρά, bardeque.gr/?font=1 ως 9 (assets/bq-fall-fonts.js) */
 d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story|corporate|faq|contact|book)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
 <link rel="stylesheet" href="assets/bq.css?v=15"/>
@@ -1842,8 +1842,8 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/bq-video.js?v=1" defer></script>
 <script src="assets/bq-home.js?v=6" defer></script>
 <script src="assets/vendor/matter.min.js" defer></script>
-<script src="assets/bq-sky.js?v=1" defer></script>
-<script src="assets/bq-fall.js?v=17" defer></script>
+<script src="assets/bq-sky.js?v=2" defer></script>
+<script src="assets/bq-fall.js?v=18" defer></script>
 <script>if(document.documentElement.classList.contains('pz-run'))document.body.appendChild(Object.assign(document.createElement('script'),{src:'assets/bq-puzzle.js?v=2'}))</script>
 <script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=8"></script>

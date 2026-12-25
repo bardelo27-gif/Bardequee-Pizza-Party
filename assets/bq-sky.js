@@ -57,7 +57,7 @@
     'float d=flow(v*vec2(1.5,2.9)+w*.6+vec2(t*.120,t*.045)+11.);' +
     /* λάμψη πίσω από τη φράση, για να ξεχωρίζουν τα σκούρα γράμματα εκεί που ο ουρανός είναι ακόμα σκοτεινός. Στον υπολογιστή ανεβαίνει ψηλότερα και σβήνει πριν από τα άσπρα κείμενα. lit: ανάβει όταν βγαίνει η φράση, χαμηλώνει όταν τα γράμματα είναι κάτω */
     'float pc=step(text.x,size.x);vec2 o1=(q-glow.xy)/max(glow.zw,vec2(1.));o1.y+=.26*pc;o1.y*=mix(1.,.80,pc);o1.x=mix(abs(o1.x),pow(abs(o1.x),2.1),pc);' +
-    'float e=glow.w>1.?smoothstep(1.,0.,length(o1))*(1.-.85*smoothstep(-.1,.8,(y-glow.y)/glow.w))*mix(1.,smoothstep(text.x-text.z*.08,text.x+text.z*mix(1.,.42,smoothstep(glow.y-glow.w*.75,glow.y-glow.w*.3,y)),q.x),pc)*lit:0.;' +
+    'float e=glow.w>1.?smoothstep(1.,0.,length(o1))*(1.-.85*smoothstep(-.1,.8,(y-glow.y)/glow.w))*mix(1.,smoothstep(text.x-text.z*.08,text.x+text.z*mix(1.,.42,smoothstep(glow.y-glow.w*1.02,glow.y-glow.w*.56,y)),q.x),pc)*lit:0.;' +
     'float row=clamp(.5+.34*(q.x/size.x*2.-1.)+.62*w.y-.12*(y/size.y-.5),0.,1.);' +
     'float L=at(p+d*mix(1.5,9.,free)*smoothstep(0.,14.,p),row).x;vec3 c=at(p+w.x*mix(9.,24.,free)*smoothstep(0.,22.,p)*(1.-.7*smoothstep(56.,84.,p)),row);' +
     'float up=max(0.,.80-L)*mix(.64,min(1.,1.25*e+.1),pc)*e;L+=up;vec2 h=(c.yz-.5)/1.4*(1.-.25*up);' +
@@ -110,12 +110,18 @@
   }
   function run() { if (!raf && live) { last = 0; raf = requestAnimationFrame(frame); } }
 
-  if (!make()) { cv.remove(); return; }
+  /* τα γράμματα (assets/bq-fall.js) παίρνουν από εδώ την ώρα του ουρανού, ποιος ουρανός περνά, και φτιάχνουν τα δικά τους χρώματα */
+  function css(L, a, b) {      /* όσο πιο έντονο γίνεται, χωρίς να βγαίνει από τα χρώματα της οθόνης */
+    for (var n = 0, c; n < 14; n++) { c = rgb(L, a, b); if (Math.min(c[0], c[1], c[2]) > -.002 && Math.max(c[0], c[1], c[2]) < 1.002) break; a *= .92; b *= .92; }
+    return 'rgb(' + c.map(function (v) { v = clamp(v); return Math.round(255 * (v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055)); }) + ')';
+  }
+  W.BQSky = { t: function () { return T; }, mix: mix, lab: lab, css: css };
+  if (!make()) { cv.remove(); var t0 = performance.now(); W.BQSky.t = function () { return (performance.now() - t0) / 1000; }; return; }
   function set(q) { if (q && q.w) { fit(q); run(); } }
   W.addEventListener('bq:sky', function (e) { set(e.detail); }); set(W.BQSkyAt);
   W.addEventListener('bq:gust', function (e) { rush = Math.min(3, Math.max(rush, e.detail / 7)); });
   /* αν το κινητό πάρει πίσω τη μνήμη των γραφικών, μένει ο ακίνητος ουρανός από κάτω, ώσπου να την ξαναδώσει */
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); live = false; cv.classList.remove('on'); bar.style.backgroundColor = ''; }); cv.addEventListener('webglcontextrestored', function () { if (make()) set(M); });
   new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) run(); }).observe(hero); D.addEventListener('visibilitychange', function () { if (!D.hidden) run(); }); W.addEventListener('pageshow', run);
-  W.BQSky = { _lit: function (v) { if (v !== undefined) lit = v; return lit; }, _seed: function (s) { seed = s; }, _at: function (s) { T = s; if (raf) cancelAnimationFrame(raf); raf = 1; lastBar = -9; draw(); }, _t: function () { return T; }, _mix: function () { return mix(T).map(function (v) { return +v.toFixed(2); }); }, _slow: function () { return slow; } };
+  Object.assign(W.BQSky, { _lit: function (v) { if (v !== undefined) lit = v; return lit; }, _seed: function (s) { seed = s; }, _at: function (s) { T = s; if (raf) cancelAnimationFrame(raf); raf = 1; lastBar = -9; draw(); }, _t: function () { return T; }, _mix: function () { return mix(T).map(function (v) { return +v.toFixed(2); }); }, _slow: function () { return slow; } });
 })();
