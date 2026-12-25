@@ -192,16 +192,12 @@ html.vm-open,html.vm-open body{overflow:hidden}
 .book-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px 60px;align-items:end;margin-bottom:clamp(34px,4vw,58px)}
 .book-side .lead{max-width:36ch}
 .book-side{justify-self:end}
-.avail{margin-top:22px}
-.avail-l{display:block;font:500 15px/1.3 var(--sans);color:var(--ink-3);margin-bottom:11px}
-.avail-chips{display:flex;flex-wrap:wrap;gap:8px}
-.avail .chip{background:var(--paper);border-color:var(--line-2);color:var(--ink)}
-.avail .chip:hover{border-color:var(--ink)}
-.avail .chip.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
-@media(max-width:860px){.book-head{grid-template-columns:1fr;gap:18px;margin-bottom:24px}.book-side{justify-self:start}.book-side .avail{display:none}}
+@media(max-width:860px){.book-head{grid-template-columns:1fr;gap:18px;margin-bottom:24px}.book-side{justify-self:start}}
 
-.book-grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px;align-items:start}
-body.mode-hold .book-grid{grid-template-columns:minmax(0,860px);justify-content:center}
+/* ένα κουτί τη φορά: φαίνεται μόνο ό,τι έχει το όνομα του κουτιού στο data-b (index.html, BOX). Το ελάχιστο ύψος κρατά την κάρτα στην ίδια θέση όσο αλλάζουν τα κουτιά */
+.book-grid{max-width:620px;min-height:calc(var(--vh) - var(--hdr) - 18px);margin:0 auto;transition:max-width .5s var(--ease)}
+.book-grid:is([data-box=menu],[data-box=send]){max-width:920px}
+#form [data-b]:not(.on){display:none!important}
 .book-card{position:relative;min-width:0;padding:22px 28px 26px;border-radius:var(--r-xl);background:var(--paper);box-shadow:var(--sh-2)}
 #bookingWizard,#bStepII,#picker{min-width:0;max-width:100%}
 
@@ -210,9 +206,7 @@ body.mode-hold .book-grid{grid-template-columns:minmax(0,860px);justify-content:
 .step-dot{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:14px 0 0;border:0;background:none;color:var(--ink-3);font:500 13.5px/1.2 var(--sans);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
 .step-dot:before,.step-dot:after{content:"";position:absolute;left:0;top:0;height:2px}
 .step-dot:before{right:0;background:var(--line-2)}
-.step-dot:after{width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-out)}
-.step-dot.active:after,.step-dot.is-done:after{transform:none}
-.step-dot.is-done:after{background:var(--ink)}
+.step-dot:after{width:100%;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .6s var(--ease-out)}      /* --p: πόσα κουτιά του βήματος έχεις περάσει */
 .step-dot span{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--cream-2);color:var(--ink-2);font:600 11px/1 var(--sans);transition:background-color .3s,color .3s}
 .step-dot em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal}
 .step-dot.active{color:var(--ink);font-weight:600}
@@ -223,10 +217,9 @@ body.mode-hold .book-grid{grid-template-columns:minmax(0,860px);justify-content:
 
 /* βήματα: εναλλαγή */
 .booking-wizard .bstep{display:none}
-.booking-wizard .bstep.wizard-active{display:block;animation:wizIn .45s var(--ease-out) both}
-@keyframes wizIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.bstep-h{margin:22px 0 16px}
-.bstep-h h3,.hold-top h3{font:400 clamp(28px,2.5vw,36px)/1.05 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.booking-wizard .bstep.wizard-active{display:block}
+.bstep-h{margin:clamp(24px,4.2vh,40px) 0 clamp(16px,2.6vh,24px)}
+.bstep-h h3,.hold-top h3{font:400 clamp(32px,3vw,42px)/1.05 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:balance;outline:0}
 .nudge{animation:nudge .45s var(--ease)}
 @keyframes nudge{0%,100%{transform:none}20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}}
 
@@ -260,22 +253,26 @@ body.mode-hold .book-grid{grid-template-columns:minmax(0,860px);justify-content:
 .seg button{flex:1;min-width:0;height:44px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:background-color .3s var(--ease),color .3s,box-shadow .3s;-webkit-tap-highlight-color:transparent}
 .seg button:hover{color:var(--ink)}
 .seg button.on{background:var(--ink);color:var(--paper);box-shadow:0 6px 16px rgba(22,18,14,.18)}
-.ev-l,.seg-l{color:var(--ink-3);font:500 13px/1.2 var(--sans)}
+.ev-l{color:var(--ink-3);font:500 13px/1.2 var(--sans)}
 
 /* βήμα 1: άτομα, όρεξη, ώρα αριστερά · ημερολόγιο δεξιά (στο κινητό: άτομα, ημερολόγιο, ώρα + όρεξη) */
-.booking-wizard{--avail:calc(var(--vh) - var(--hdr) - 8px)}
-.ev{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);grid-template-areas:"who cal" "app cal" "time cal" "res cal";grid-template-rows:auto auto auto 1fr;gap:14px 24px;align-items:start}
-.ev-who{grid-area:who;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ev-l{grid-column:1/-1}
-.ev-app{grid-area:app}.ev-time{grid-area:time}.ev-res{grid-area:res}.ev-cal{grid-area:cal}
-.app-sel{display:none}
-.seg-l{margin-bottom:9px}
+.booking-wizard{--avail:calc(var(--vh) - var(--hdr) - 8px);--else:522px}      /* --else: όσα πιάνει το κουτί της μέρας εκτός από τις ίδιες τις μέρες, που παίρνουν ό,τι ύψος μένει */
+body.mode-hold .booking-wizard{--hold:56px}
+@media(max-height:789px){.booking-wizard{--else:436px}.avail{display:none}}
+.ev-who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ev-l,.hold-renew{grid-column:1/-1}
+.app-sel{display:none}      /* κρατά μόνο την τιμή· διαλέγεις με τα κουμπιά */
+.ev-res{margin-top:12px}
+.avail{margin-top:18px}
+.avail-l{display:block;margin-bottom:10px;color:var(--ink-3);font:500 13px/1.2 var(--sans)}
+.avail-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.avail-chips::-webkit-scrollbar{display:none}
+.avail-chips .chip{flex:1 0 auto;justify-content:center;height:38px;padding:0 11px;font-size:13px}
 .pcalc-res{display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:18px;background:var(--cream-2);color:var(--ink);font:400 21px/1.2 var(--serif)}
 .pcalc-res b{font:600 24px/1 var(--sans);color:var(--gold);background-image:var(--gm-text);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
 .pcalc-res:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,164,77,.2)}
 .pcalc-res:empty{display:none}
 .pcalc-note{display:block;margin-top:10px;font-size:12px;line-height:1.5;color:var(--ink-3)}
-@media(max-height:740px){.pcalc-note{display:none}}
 
 /* ημερολόγιο: κάθε είδος ημέρας έχει τη δική του όψη, ίδια με το υπόμνημα από κάτω
    γεμάτο πλακάκι με πράσινη κουκκίδα = άμεση κράτηση · σκέτο περίγραμμα = με αίτημα · γραμμές = κλεισμένη · χρυσό περίγραμμα = προκρατημένη */
@@ -288,7 +285,7 @@ body.mode-hold .book-grid{grid-template-columns:minmax(0,860px);justify-content:
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:2px 12px 8px}
 .dow{text-align:center;font:500 12.5px/1 var(--sans);color:var(--ink-3);padding:7px 0}
 .dow:nth-child(6),.dow:nth-child(7){color:var(--gold-ink)}
-.day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;height:clamp(30px,calc((var(--avail) - 392px - var(--key2,0) * 24px) / var(--rows,5) - 4px),50px);padding:0;border:0;border-radius:12px;background:var(--day);color:var(--ink);font:600 15.5px/1 var(--sans);cursor:pointer;overflow:hidden;transition:background-color .2s,color .2s,transform .2s var(--ease),box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;height:clamp(30px,calc((var(--avail) - var(--else) - var(--hold,0px)) / var(--rows,5) - 4px),50px);padding:0;border:0;border-radius:12px;background:var(--day);color:var(--ink);font:600 15.5px/1 var(--sans);cursor:pointer;overflow:hidden;transition:background-color .2s,color .2s,transform .2s var(--ease),box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .day:hover:not(:disabled){background:#3a3327}
 .day:not(.wk):not(:disabled):before{content:"";position:absolute;left:50%;bottom:11%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#58c27d}
 .day:active:not(:disabled){transform:scale(.94)}
@@ -319,25 +316,21 @@ body.mode-hold .book-grid{grid-template-columns:minmax(0,860px);justify-content:
 .hold-link:hover b{text-decoration-color:var(--ink)}
 
 /* προκράτηση */
-.hold-top{display:none;margin:20px 0 16px}
+.hold-top{margin:clamp(20px,3.4vh,32px) 0 16px}
+body:not(.mode-hold) .hold-top{display:none!important}
 .hold-top p{margin-top:8px;max-width:62ch;color:var(--ink-2);font-size:14.5px;line-height:1.55}
-.hold-box{display:none;margin:14px 0 4px;padding:18px;border-radius:var(--r-md);background:var(--cream)}
+
 .hold-box h4{font:400 26px/1.1 var(--serif);color:var(--ink);margin:0 0 8px}
 .hold-box p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2)}
-.hold-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.hold-box .submit{margin-top:12px}
 .hold-box .hold-terms{margin-top:14px;font-size:12.5px;color:var(--ink-3)}
 .hold-terms b{color:var(--ink)}
-body.mode-hold #bookingStepper,body.mode-hold #sumAnchor,body.mode-hold .ev>*:not(.ev-cal),body.mode-hold #bookingWizard .wizard-nav,body.mode-hold .bstep-h{display:none!important}
-body.mode-hold #bookingWizard>.bstep{display:none!important}
-body.mode-hold #bookingWizard>#bStepEvent,body.mode-hold .hold-top{display:block!important}
-body.mode-hold .ev{display:block}
+body.mode-hold #bookingStepper,body.mode-hold [data-box=day] .bstep-h,[data-held] :is(.bstep-h,.wizard-nav){display:none}
 .hold-renew{margin:14px 0 6px}
 .hold-renew .renew-msg{font-size:14px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
 
 @media(max-width:760px){
-  .bstep-h{margin:14px 0 12px}
-  .bstep-h h3,.hold-top h3{font-size:27px}
+  .bstep-h{margin:20px 0 14px}
+  .bstep-h h3,.hold-top h3{font-size:29px}
   .step-dot{padding-top:12px;gap:6px;font-size:13px}
   .step-dot span{width:18px;height:18px;font-size:10.5px}
   .ff>input,.ff>select,.ff>textarea{height:54px;padding:21px 14px 6px}
@@ -346,31 +339,24 @@ body.mode-hold .ev{display:block}
   .nf{grid-template-columns:44px minmax(0,1fr) 44px;height:58px}
   .nf-m label{top:9px;font-size:11.5px}
   .nf-m input{padding-top:21px;font-size:20px}
-  .ev{grid-template-columns:1fr 1fr;grid-template-areas:"who who" "cal cal" "time app";grid-template-rows:none;gap:10px}
-  .ev-l,.app-seg,.ev-res{display:none}
-  .app-sel{display:block}
+  .booking-wizard{--else:404px}
+  .ev-who{gap:8px}
   .cal-h{padding:6px 8px 2px}
   .cal-h span{font-size:21px}
   .cal-h button{width:36px;height:36px}
   .cal-grid{gap:3px;padding:0 8px 6px}
   .dow{padding:5px 0}
-  .day{height:clamp(27px,calc((var(--avail) - 454px - var(--key2,0) * 20px) / var(--rows,5) - 3px),46px);font-size:15px;border-radius:10px}
+  .day{height:clamp(27px,calc((var(--avail) - var(--else) - var(--hold,0px) - var(--key2,0) * 20px) / var(--rows,5) - 3px),46px);font-size:15px;border-radius:10px}
   .cal-key{gap:4px 14px;padding:8px 12px 0;font-size:12px;line-height:16px}
   .cal-key span{gap:6px}
   .cal-key i{width:16px;height:16px}
   .cal-note{padding:4px 12px 8px;font-size:12px;line-height:1.35}
   .hold-link{margin:-4px 0 -8px;padding:4px 0 8px}
-  .hold-f{grid-template-columns:1fr}
   .hold-top{margin:8px 0 12px}
 }
 /* στενά κινητά: οι τρεις ενδείξεις μένουν σε μία γραμμή */
 @media(max-width:389px){.cal-key{gap:4px 8px}.cal-key span{gap:5px}.cal-key i{width:14px;height:14px;border-radius:4px}}
-/* τα περισσότερα κινητά, με τις μπάρες του Safari ανοιχτές: ο τίτλος φεύγει για να χωράει όλο το βήμα */
-@media(max-width:760px) and (max-height:699px){
-  #bStepEvent .bstep-h,#bStepYou .bstep-h{display:none}
-  #bStepEvent .ev,#bStepYou .recap{margin-top:14px}
-  .day{height:clamp(27px,calc((var(--avail) - 389px - var(--key2,0) * 20px) / var(--rows,5) - 3px),46px)}
-}
+@media(max-width:760px) and (max-height:729px){.booking-wizard{--else:324px}}
 
 /* μενού: καρτέλες & "σκηνή" με το τραπέζι */
 .booking-wizard .tabs{display:flex;gap:4px;padding:4px;margin:0;border-radius:999px;background:var(--cream-2)}
@@ -522,26 +508,20 @@ body.mode-hold .ev{display:block}
 .sum-thumb .show-step{display:none}
 
 /* βήμα 3: στοιχεία */
-.recap{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.recap:empty{display:none}
-@media(min-width:1211px){.recap{display:none}}   /* δίπλα φαίνεται ήδη όλη η σύνοψη */
-.recap button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 11px;border:1px solid var(--line-2);border-radius:999px;background:var(--cream);color:var(--ink);font:500 13px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:background-color .25s,border-color .25s}
-.recap button:hover{border-color:var(--ink);background:var(--white)}
-.recap svg{width:15px;height:15px;color:var(--gold-ink)}
-.you{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;align-items:start}
-.you-c,.you-o{display:grid;gap:10px;min-width:0}
-.you-c{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr)}
-#ffEmail,#ffVenue,.mailfix{grid-column:1/-1}
-.mailfix{justify-self:start;margin:-2px 0 2px;padding:9px 14px;border:0;border-radius:12px;background:rgba(201,164,77,.2);color:#f0dca4;font:500 13.5px/1.35 var(--sans);text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.mailfix{grid-column:1/-1}
+.mailfix{margin-top:10px;padding:9px 14px;border:0;border-radius:12px;background:rgba(201,164,77,.2);color:#f0dca4;font:500 13.5px/1.35 var(--sans);text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .mailfix b{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:6px 6px 6px 16px;border-radius:16px;border:1px solid var(--line-2);background:var(--white)}
-.opt.bad{border-color:#ff8a6b;background:#2a140d;box-shadow:0 0 0 4px rgba(255,138,107,.16)}
-.opt-l{color:var(--ink-2);font:500 13.5px/1.3 var(--sans);text-wrap:balance}
-.algy{display:flex;flex:none;gap:4px;padding:0}
-.algy label{position:relative;display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:58px;margin:0;padding:0 15px;border-radius:12px;background:var(--cream);color:var(--ink);font:500 14px/1 var(--sans);cursor:pointer;transition:background-color .25s,color .25s;-webkit-tap-highlight-color:transparent}
-.algy label:hover{background:var(--cream-2)}
+.ff[data-b]>input,.ff[data-b]>select{height:66px;padding:26px 18px 8px;font-size:18px}
+.ff[data-b]>label{left:19px;top:12px;font-size:12.5px}
+.ff[data-b]>textarea{height:132px;min-height:132px;padding:29px 18px 12px;font-size:17px;overflow:auto}
+#allergyTxt,.inv-box{margin-top:12px}
+.opt{border-radius:22px}
+.opt.bad{box-shadow:0 0 0 4px rgba(255,138,107,.3)}
+.algy{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.algy label{position:relative;display:flex;align-items:center;justify-content:center;height:66px;border-radius:18px;border:1px solid var(--line-2);background:var(--white);color:var(--ink);font:500 17px/1 var(--sans);cursor:pointer;transition:background-color .25s,color .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
+.algy label:hover{border-color:rgba(244,239,230,.36)}
 .algy input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.algy label:has(input:checked){background:var(--ink);color:var(--on-ink);font-weight:600}
+.algy label:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--on-ink);font-weight:600}
 .algy label:has(input:focus-visible){outline:2px solid var(--gold-ink);outline-offset:2px}
 .bot{display:none!important}
 
@@ -559,11 +539,12 @@ body.mode-hold .ev{display:block}
 .inv-more[open] summary{margin-bottom:8px}
 .inv-m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 
-/* πλοήγηση βημάτων: στο κινητό μένει πάντα κάτω, εκεί που είναι ο αντίχειρας */
-.wizard-nav{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+/* «Πίσω» και «Συνέχεια»: φαίνονται πάντα, όσο χαμηλή κι αν είναι η οθόνη ή μεγάλο το κουτί */
+.wizard-nav{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:12px;margin:18px -28px -26px;padding:16px 28px 26px;border-radius:0 0 var(--r-xl) var(--r-xl);background:linear-gradient(var(--line),var(--line)) 50% 0/calc(100% - 56px) 1px no-repeat var(--paper)}
 .wizard-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:54px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:600 15px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:background-color .3s,border-color .3s,color .3s,box-shadow .3s,transform .3s var(--ease);-webkit-tap-highlight-color:transparent}
 .wizard-btn i{font-style:normal;font-size:20px;line-height:1;transform:translateY(-1px)}
 .wizard-btn:hover{border-color:var(--ink)}
+[data-first] .wizard-btn.back,:is([data-box=send],[data-box=hemail]) .wizard-btn.next{display:none}      /* στο πρώτο κουτί δεν έχει πίσω, στο τελευταίο στέλνεις */
 .wizard-btn:active,.submit:active{transform:scale(.98)}
 .wizard-btn.next{flex:none;margin-left:auto;padding:0 24px 0 28px;background:var(--cream-2);border-color:var(--cream-2);color:var(--ink-2)}
 .wizard-btn.next i{color:inherit}
@@ -587,54 +568,51 @@ body.mode-hold .ev{display:block}
 .wizard-nav .submit{flex:none;width:auto;height:54px;margin:0 0 0 auto}
 .err{margin-top:12px;padding:11px 15px;border-radius:14px;background:#2a140d;border:1px solid rgba(255,138,107,.42);color:#ffc6b3;font-size:14px;line-height:1.45;white-space:pre-line}
 .err:empty{display:none}
+.bstep .err{position:sticky;bottom:98px;z-index:7;box-shadow:0 10px 26px rgba(0,0,0,.3)}      /* ακριβώς πάνω από τα κουμπιά, όχι από πίσω τους */
 @media(max-width:760px){
   .book-card{padding:14px 14px 16px;border-radius:30px}
-  .you,.you-c,.you-o{gap:8px}
-  .you{grid-template-columns:minmax(0,1fr)}
-  .recap{gap:5px;margin-bottom:10px}
-  .recap button{height:34px;padding:0 12px;font-size:12.5px}
-  .recap svg{display:none}
-  .opt{min-height:54px;padding:5px 5px 5px 15px}
-  .opt-l{font-size:13px}
-  .algy label{height:42px;min-width:52px;padding:0 12px;font-size:13.5px}
-  .wizard-nav{position:sticky;bottom:0;z-index:6;gap:10px;margin:8px -14px -16px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:0;border-radius:0 0 30px 30px;background:linear-gradient(rgba(21,18,14,0),rgba(21,18,14,.94) 12px,var(--paper) 22px)}
+  .algy{gap:8px}
+  .wizard-nav{gap:10px;margin:8px -14px -16px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-radius:0 0 30px 30px;background:linear-gradient(rgba(21,18,14,0),rgba(21,18,14,.94) 12px,var(--paper) 22px)}
   .wizard-btn{height:52px}
-  .wizard-btn.back{flex:none;width:52px;padding:0}
-  .wizard-btn.back span{display:none}
-  .wizard-btn.back i{font-size:24px}
+  .wizard-btn.back{flex:none;padding:0 18px 0 14px}
   .wizard-btn.next{padding:0 20px 0 22px}
   .pick-hint{flex:1;width:auto;max-width:120px}
-  .wizard-nav .submit{flex:1;height:52px;padding:0 18px}
-  #bStepYou .wizard-nav{flex-wrap:wrap;row-gap:8px}
-  .safe{order:3;width:100%;justify-content:center;font-size:12.5px}
-  /* το μήνυμα κάθεται ακριβώς πάνω από το κουμπί, όχι από πίσω του */
-  .bstep .err{position:sticky;bottom:80px;z-index:7;margin-top:10px;box-shadow:0 10px 26px rgba(124,45,11,.16)}
-  #bStepYou .err{bottom:104px}
+  .wizard-nav .submit{flex:1;height:52px;padding:0 10px;font-size:15.5px}
+  .safe{display:none}
+  .bstep .err{bottom:80px;margin-top:10px}
 }
-/* όρθιο τάμπλετ: τα στοιχεία σε μία στήλη, για να μη βγαίνουν τα κουμπιά έξω από την κάρτα */
-@media(min-width:761px) and (max-width:820px){.you{grid-template-columns:minmax(0,1fr);gap:10px}}
-@media(max-width:345px){.opt{flex-wrap:wrap;padding:11px}.algy{width:100%}.algy label{flex:1}}
-@media(max-width:370px){.wizard-btn.next{padding:0 14px 0 16px;font-size:14px}.recap button{padding:0 9px;font-size:12px}.algy label{min-width:46px;padding:0 9px}}
+/* στα στενά κινητά, όπου δίπλα στο «Πίσω» πρέπει να χωρέσει και κάτι άλλο, μένει το βελάκι */
+@media(max-width:389px){:is([data-box=menu],[data-box=send]) .back{width:52px;padding:0!important}:is([data-box=menu],[data-box=send]) .back span{display:none}:is([data-box=menu],[data-box=send]) .back i{font-size:24px}}
 
 /* σύνοψη: σκούρο "εισιτήριο" */
-.summary{position:sticky;top:calc(var(--hdr) + 14px);max-height:calc(var(--vh) - var(--hdr) - 28px);overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#5a4a2a transparent;border-radius:var(--r-lg);color:var(--ivory);background:var(--night-2);box-shadow:var(--sh-2)}
-.summary .eyebrow{color:var(--gold)}
-.sum-h{position:relative;padding:26px 26px 22px;border-bottom:1.5px dashed rgba(244,239,230,.16)}
-.sum-h:before,.sum-h:after{content:"";position:absolute;bottom:-12px;width:24px;height:24px;border-radius:50%;background:var(--cream)}
+.rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.rev-tip{grid-column:1/-1;margin-top:-6px;color:var(--ink-3);font:400 14.5px/1.4 var(--sans)}
+.rev-l button{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:12px;width:100%;padding:13px 18px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .25s}
+.rev-l button:first-child{border-top:0}
+.rev-l button:after{content:"›";color:var(--ink-3);font:400 17px/1 var(--sans)}
+@media(hover:hover){.rev-l button:hover,.sum-body:hover{background:var(--cream-2)}}
+.rev-l span{color:var(--ink-3);font:500 13px/1.3 var(--sans)}
+.rev-l b{font:500 15px/1.35 var(--sans);overflow-wrap:anywhere}
+.rev-l .no{color:var(--ink-3);font-weight:400}
+.summary,.rev-l{overflow:hidden;border-radius:var(--r-md);color:var(--ivory);background:var(--cream)}
+.sum-h{position:relative;padding:18px 20px 20px;border-bottom:1.5px dashed rgba(244,239,230,.16)}
+.sum-h:before,.sum-h:after{content:"";position:absolute;bottom:-12px;width:24px;height:24px;border-radius:50%;background:var(--paper)}
 .sum-h:before{left:-12px}.sum-h:after{right:-12px}
-.sum-h h3{font:400 34px/1.05 var(--serif);letter-spacing:-.01em}
-.sum-date{margin-top:10px;font-size:14.5px;color:var(--ivory-2)}
+.sum-date{display:block;padding:0;border:0;background:none;color:var(--ivory);font:400 25px/1.15 var(--serif);text-align:left;text-wrap:balance;cursor:pointer}
 .sum-date:first-letter{text-transform:uppercase}
 .sum-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .sum-meta:empty{display:none}
-.sum-meta span{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13px;color:var(--ivory)}
+.sum-meta>*{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13px;color:var(--ivory)}
+.sum-meta button{font-family:var(--sans);cursor:pointer;transition:border-color .25s}
+.sum-meta button:hover{border-color:var(--ivory)}
 .sum-meta svg{width:14px;height:14px;color:var(--gold)}
 .sum-meta i{flex:none;width:8px;height:8px;border-radius:50%;background:#58c27d}
 .sum-meta .ask i{background:none;box-shadow:inset 0 0 0 1.5px var(--ivory-2)}
-.sum-body{padding:14px 26px 22px}
+.sum-body{padding:14px 20px 16px;cursor:pointer;transition:background-color .25s}
 .sl{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;font-size:14px;color:var(--ivory-2);border-bottom:1px solid rgba(244,239,230,.07)}
 .sl b{font-weight:600;color:var(--ivory);white-space:nowrap}
-.sl.sl-it{padding:6px 0}
+.sl.sl-it{padding:4px 0}
+.sl-it .sum-thumb{width:38px;height:38px}
 .sl-it .sit{display:flex;align-items:center;gap:12px}
 .summary .sl-total{border-bottom:0;margin-top:6px;padding-top:14px;border-top:1px solid rgba(244,239,230,.14);font-weight:600;color:var(--ivory)}
 .summary .sl-total b{font:600 22px/1 var(--sans);color:var(--gold);background-image:var(--gm-text);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
@@ -643,12 +621,7 @@ body.mode-hold .ev{display:block}
 .sum-note:before{content:"";flex:none;width:7px;height:7px;margin-top:6px;border-radius:50%;background:#58c27d;box-shadow:0 0 0 4px rgba(88,194,125,.16)}
 /* χωρίς τιμές πουθενά στο δημόσιο site */
 #helpLbl,[data-i18n="help_p2"],.summary .sl.sub,.summary .sl.vat,.summary .grand,.mbar,.mbar.show{display:none!important}
-/* έως 1210px (πλαγιαστό iPad, μικρά laptop) η φόρμα πιάνει όλο το πλάτος: δίπλα στη σύνοψη δεν χωρούσαν ούτε οι αριθμοί των ατόμων */
-@media(max-width:1210px){
-  .book-grid{grid-template-columns:minmax(0,1fr)}
-  .summary{position:relative;top:0;max-height:none;overflow:visible}
-  .book-grid:not([data-step="2"]) .summary{display:none}
-}
+@media(max-width:700px){.rev{grid-template-columns:minmax(0,1fr);gap:10px}}
 
 /* ===================== Ιστορία ===================== */
 .story{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,8vw,130px);align-items:center}
@@ -718,24 +691,23 @@ body.mode-hold .ev{display:block}
 
 /* μικρές οθόνες κινητού (π.χ. iPhone SE με τις μπάρες του Safari): πιο σφιχτά, ώστε κάθε βήμα να χωράει */
 @media(max-width:760px) and (max-height:620px){
-  .bstep-h{margin:10px 0 8px}
-  .bstep-h h3{font-size:23px}
-  .nf,.ff>input,.ff>select,.ff>textarea{height:50px}
-  .ff>textarea{min-height:50px}
+  .bstep-h,.hold-top{margin:12px 0 10px}
+  .bstep-h h3,.hold-top h3{font-size:25px}
+  .nf{height:50px}
   .nf-m input{font-size:18px}
-  .day{height:clamp(26px,calc((var(--avail) - 380px) / 6),40px)}
+  .booking-wizard{--else:300px}
   .cal-h button{width:32px;height:32px}
   .cal-note.idle{display:none}
   .wizard-btn,.wizard-nav .submit{height:48px}
-  .wizard-btn.back{width:48px}
   .mix-l{display:none}
 }
 
 /* χαμηλές οθόνες laptop: πιο σφιχτά κενά, ώστε το βήμα να χωράει ολόκληρο */
 @media(min-width:761px) and (max-height:700px){
+  .booking-wizard{--else:374px}
   .book-card{padding:16px 28px 18px}
   .bstep-h{margin:14px 0 12px}
-  .wizard-nav{margin-top:12px;padding-top:12px}
+  .wizard-nav{margin:12px -28px -18px;padding:12px 28px 18px}
   .wizard-btn,.wizard-nav .submit{height:50px}
 }
 

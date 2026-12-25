@@ -40,7 +40,7 @@ var f=/[?&]font=([1-9])\b/.exec(location.search);if(f)d.setAttribute('data-font'
 d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story|corporate|faq|contact|book)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
 <link rel="stylesheet" href="assets/bq.css?v=16"/>
-<link rel="stylesheet" href="assets/home.css?v=22"/>
+<link rel="stylesheet" href="assets/home.css?v=23"/>
 <link rel="stylesheet" href="assets/fall.css?v=19"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
@@ -153,16 +153,15 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 </div>
 </section>
 
-<!-- ΚΡΑΤΗΣΗ · 3 βήματα: το event → το μενού → τα στοιχεία -->
+<!-- ΚΡΑΤΗΣΗ · 3 βήματα: το event → το μενού → τα στοιχεία. Κάθε φορά φαίνεται ένα μόνο κουτί: το data-b λέει σε ποιο κουτί ανήκει κάθε πεδίο, η σειρά τους είναι στο BOX πιο κάτω -->
 <section class="pad booking sec-cream pg pg-book" id="book">
 <div class="wrap">
 <div class="book-head">
 <h2 class="h2" data-rb="heading">Bring the fire<br/>to your event.</h2>
 <div class="book-side"><p class="lead" data-i18n="book_p">Τρία βήματα και τελείωσες. Δεν πληρώνεις τίποτα τώρα. Μέσα σε 5 λεπτά έχεις την προσφορά στο email σου.</p>
-<div class="avail" id="avail" hidden><span class="avail-l" data-i18n="av_l">Ελεύθερα Σαββατοκύριακα</span><div class="avail-chips" id="availChips"></div></div>
 </div>
 </div>
-<div class="book-grid" id="form" data-step="0">
+<div class="book-grid" id="form" data-step="0" data-box="who">
 <div class="book-card">
 <div class="booking-stepper" id="bookingStepper" role="group" aria-label="Βήματα κράτησης">
 <button type="button" class="step-dot active" data-step="0"><span>1</span><em data-i18n="st_event">Το event</em></button>
@@ -173,39 +172,38 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 
 <!-- 1 · πόσοι και πότε -->
 <div class="bstep" id="bStepEvent">
-<div class="bstep-h"><h3 data-i18n="h_event">Πόσοι θα είστε και πότε;</h3></div>
-<div class="hold-top"><button type="button" class="hold-back" id="holdBack"></button><h3 data-i18n="hold_h">Προκράτηση ημερομηνίας</h3><p id="modeHint"></p></div>
+<div class="bstep-h"><h3 id="evH">Πόσοι θα είστε;</h3></div>
+<div class="hold-top" data-b="day"><button type="button" class="hold-back" id="holdBack"></button><h3 data-i18n="hold_h">Προκράτηση ημερομηνίας</h3><p id="modeHint"></p></div>
 <div class="ev">
-<div class="ev-who" id="evWho">
+<div class="ev-who on" id="evWho" data-b="who">
 <p class="ev-l" data-i18n="calc_h">Πες μας πόσοι είστε, σου λέμε πόσες πίτσες</p>
 <div class="nf" id="nfAdults"><button type="button" class="num-b" data-step="-1" aria-label="−" tabindex="-1">−</button><div class="nf-m"><label for="cAdults" data-i18n="calc_adults">Ενήλικες</label><input id="cAdults" type="number" min="0" max="999" inputmode="numeric" placeholder="0" autocomplete="off"/></div><button type="button" class="num-b" data-step="1" data-first="10" aria-label="+" tabindex="-1">+</button></div>
 <div class="nf" id="nfKids"><button type="button" class="num-b" data-step="-1" aria-label="−" tabindex="-1">−</button><div class="nf-m"><label for="cKids" data-i18n="calc_kids">Παιδιά</label><input id="cKids" type="number" min="0" max="999" inputmode="numeric" placeholder="0" autocomplete="off"/></div><button type="button" class="num-b" data-step="1" aria-label="+" tabindex="-1">+</button></div>
 </div>
-<div class="ev-cal">
+<div class="ev-cal" data-b="day">
 <div class="cal" id="cal">
 <div class="cal-h"><button type="button" aria-label="Προηγούμενος μήνας" id="prev">‹</button><span id="month" aria-live="polite"></span><button type="button" aria-label="Επόμενος μήνας" id="next">›</button></div>
 <div class="cal-grid" id="grid"></div>
 <div class="cal-key" id="calKey"></div>
 <p class="cal-note" id="calNote" role="status"></p>
 </div>
+<div class="avail" id="avail" hidden><span class="avail-l" data-i18n="av_l">Ελεύθερα Σαββατοκύριακα</span><div class="avail-chips" id="availChips"></div></div>
 </div>
-<div class="ev-app"><div class="ff app-sel"><label for="cApp" data-i18n="calc_app">Όρεξη της παρέας</label><select id="cApp" class="time-select"><option value="0.5" data-i18n="calc_app1">Ελαφριά</option><option value="0.75" selected data-i18n="calc_app2">Κανονική</option><option value="1" data-i18n="calc_app3">Μεγάλη</option></select></div>
-<div class="app-seg"><p class="seg-l" data-i18n="calc_app">Όρεξη της παρέας</p><div class="seg" id="appSeg" role="group" aria-label="Όρεξη της παρέας"><button type="button" data-v="0.5" data-i18n="calc_app1">Ελαφριά</button><button type="button" data-v="0.75" class="on" data-i18n="calc_app2">Κανονική</button><button type="button" data-v="1" data-i18n="calc_app3">Μεγάλη</button></div></div></div>
-<div class="ff ev-time"><label for="time" data-i18n="l_time">Ώρα έναρξης</label><select id="time" class="time-select"></select></div>
-<div class="ev-res"><div class="pcalc-res" id="pcalcRes" aria-live="polite"></div><small class="pcalc-note" data-i18n="calc_note">Ενδεικτικός υπολογισμός: ½ πίτσα ανά ενήλικα αν η όρεξη είναι ελαφριά, ¾ αν είναι κανονική, 1 αν είναι μεγάλη, και 3 κομμάτια ανά παιδί (8 κομμάτια ανά πίτσα).</small></div>
+<div class="ev-app" data-b="app"><div class="ff app-sel"><label for="cApp" data-i18n="calc_app">Όρεξη της παρέας</label><select id="cApp" class="time-select"><option value="0.5" data-i18n="calc_app1">Ελαφριά</option><option value="0.75" selected data-i18n="calc_app2">Κανονική</option><option value="1" data-i18n="calc_app3">Μεγάλη</option></select></div>
+<div class="seg" id="appSeg" role="group" aria-label="Όρεξη της παρέας"><button type="button" data-v="0.5" data-i18n="calc_app1">Ελαφριά</button><button type="button" data-v="0.75" class="on" data-i18n="calc_app2">Κανονική</button><button type="button" data-v="1" data-i18n="calc_app3">Μεγάλη</button></div></div>
+<div class="ff ev-time" data-b="time"><label for="time" data-i18n="l_time">Ώρα έναρξης</label><select id="time" class="time-select"></select></div>
+<div class="ev-res on" data-b="who app"><div class="pcalc-res" id="pcalcRes" aria-live="polite"></div><small class="pcalc-note" data-b="app" data-i18n="calc_note">Ενδεικτικός υπολογισμός: ½ πίτσα ανά ενήλικα αν η όρεξη είναι ελαφριά, ¾ αν είναι κανονική, 1 αν είναι μεγάλη, και 3 κομμάτια ανά παιδί (8 κομμάτια ανά πίτσα).</small></div>
 <input type="hidden" id="guests" value=""/>
 </div>
-<div class="hold-box" id="holdBox">
+<div class="hold-box" id="holdBox" data-b="hname hphone hemail">
 <div class="hold-f">
-<div class="ff"><label for="hName" data-i18n="hl_name">Ονοματεπώνυμο *</label><input id="hName" autocomplete="name" autocapitalize="words"/></div>
-<div class="ff"><label for="hPhone" data-i18n="l_phone">Τηλέφωνο *</label><input id="hPhone" type="tel" autocomplete="tel"/></div>
-<div class="ff"><label for="hEmail">Email *</label><input id="hEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off"/></div>
+<div class="ff" data-b="hname"><label for="hName" data-i18n="hl_name">Ονοματεπώνυμο *</label><input id="hName" autocomplete="name" autocapitalize="words"/></div>
+<div class="ff" data-b="hphone"><label for="hPhone" data-i18n="l_phone">Τηλέφωνο *</label><input id="hPhone" type="tel" autocomplete="tel"/></div>
+<div class="ff" data-b="hemail"><label for="hEmail">Email *</label><input id="hEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off"/></div>
 </div>
-<button class="submit" id="hBtn" type="button" data-i18n="hold_btn">Προκράτηση για 1 μήνα</button>
-<div class="err" id="hErr" role="alert"></div>
-<p class="hold-terms" data-i18n="hold_terms"><b>Όροι προκράτησης:</b> Η ημερομηνία δεσμεύεται προσωρινά για 1 μήνα, χωρίς προκαταβολή. Τις τελευταίες 7 ημέρες πριν από τη λήξη μπορείς να την ανανεώσεις για έναν ακόμη μήνα (έως 2 μήνες συνολικά). Αν επιβεβαιώσεις μέσα σε αυτό το διάστημα, η κράτηση γίνεται οριστική.</p>
+<p class="hold-terms" data-b="hemail" data-i18n="hold_terms"><b>Όροι προκράτησης:</b> Η ημερομηνία δεσμεύεται προσωρινά για 1 μήνα, χωρίς προκαταβολή. Τις τελευταίες 7 ημέρες πριν από τη λήξη μπορείς να την ανανεώσεις για έναν ακόμη μήνα (έως 2 μήνες συνολικά). Αν επιβεβαιώσεις μέσα σε αυτό το διάστημα, η κράτηση γίνεται οριστική.</p>
 </div>
-<div class="wizard-nav"><div class="wz-mini" id="miniEvent" aria-live="polite"></div><button type="button" class="wizard-btn next" data-go="1"><span data-i18n="nx_menu">Συνέχεια στο μενού</span><i aria-hidden="true">›</i></button></div>
+<div class="wizard-nav"><button type="button" class="wizard-btn back" data-go="back"><i aria-hidden="true">‹</i><span data-i18n="bk">Πίσω</span></button><button type="button" class="wizard-btn next" data-go="next"><span data-i18n="nx">Συνέχεια</span><i aria-hidden="true">›</i></button><button class="submit" id="hBtn" data-b="hemail" type="button" data-i18n="hold_btn">Προκράτηση για 1 μήνα</button></div>
 </div>
 
 <!-- 2 · το μενού -->
@@ -216,26 +214,22 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <div class="mix" id="mix"><span class="mix-l" id="mixL"></span><div class="mix-b"><button type="button" class="mix-c" data-mix="best" data-i18n="mx_best">Αγαπημένες</button><button type="button" class="mix-c" data-mix="all" data-i18n="mx_all">Ποικιλία</button><button type="button" class="mix-c" data-mix="veg" data-i18n="mx_veg">Χωρίς κρέας</button><button type="button" class="mix-x" id="mixClear" aria-label="Καθάρισμα επιλογών" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div></div>
 </div>
 <div id="picker"></div>
-<div class="wizard-nav"><button type="button" class="wizard-btn back" data-go="0" aria-label="Πίσω"><i aria-hidden="true">‹</i><span data-i18n="bk">Πίσω</span></button><div class="wz-mini pick-hint" id="pickHint" aria-live="polite"></div><button type="button" class="wizard-btn next" data-go="2"><span data-i18n="nx_last">Τελευταίο βήμα</span><i aria-hidden="true">›</i></button></div>
+<div class="wizard-nav"><button type="button" class="wizard-btn back" data-go="back"><i aria-hidden="true">‹</i><span data-i18n="bk">Πίσω</span></button><div class="wz-mini pick-hint" id="pickHint" aria-live="polite"></div><button type="button" class="wizard-btn next" data-go="next"><span data-i18n="nx">Συνέχεια</span><i aria-hidden="true">›</i></button></div>
 </div>
 
 <!-- 3 · τα στοιχεία -->
 <div class="bstep" id="bStepYou">
 <div class="bstep-h"><h3 id="youH">Πού να στείλουμε την προσφορά;</h3></div>
-<div class="recap" id="recap"></div>
 <div class="you">
-<div class="you-c">
-<div class="ff" id="ffName"><label for="name" data-i18n="l_name">Όνομα / Εταιρεία *</label><input autocomplete="name" autocapitalize="words" enterkeyhint="next" id="name"/></div>
-<div class="ff" id="ffPhone"><label for="phone" data-i18n="l_phone">Τηλέφωνο *</label><input autocomplete="tel" enterkeyhint="next" id="phone" type="tel"/></div>
-<div class="ff" id="ffEmail"><label for="email">Email *</label><input autocomplete="email" autocapitalize="off" enterkeyhint="next" id="email" type="email" inputmode="email"/></div>
-<button type="button" class="mailfix" id="mailFix" hidden></button>
-<div class="ff" id="ffVenue"><label for="venue" data-i18n="l_venue">Χώρος event (περιοχή ή διεύθυνση)</label><input id="venue" autocomplete="street-address" enterkeyhint="done"/></div>
-</div>
-<div class="you-o">
-<div class="opt" id="optAlg"><span class="opt-l" data-i18n="l_allergy">Αλλεργίες ή διατροφικοί περιορισμοί; *</span><div class="algy"><label><input name="algy" type="radio" value="no"/> <span data-i18n="a_no">Όχι</span></label><label><input name="algy" type="radio" value="yes"/> <span data-i18n="a_yes">Ναι</span></label></div></div>
-<input id="allergyTxt" data-i18n-ph="ph_allergy" placeholder="Γράψε ποια, π.χ. γλουτένη, λακτόζη, ξηροί καρποί"/>
-<div class="opt" id="optDoc"><span class="opt-l" data-i18n="l_doc">Παραστατικό</span><div class="algy"><label><input checked="" name="doc" type="radio" value="receipt"/> <span data-i18n="doc_r">Απόδειξη</span></label><label><input name="doc" type="radio" value="invoice"/> <span data-i18n="doc_i">Τιμολόγιο</span></label></div></div>
-<div class="inv-box" id="invBox" hidden>
+<div class="ff" id="ffName" data-b="name"><label for="name" data-i18n="l_name">Όνομα / Εταιρεία *</label><input autocomplete="name" autocapitalize="words" enterkeyhint="next" id="name"/></div>
+<div class="ff" id="ffPhone" data-b="phone"><label for="phone" data-i18n="l_phone">Τηλέφωνο *</label><input autocomplete="tel" enterkeyhint="next" id="phone" type="tel"/></div>
+<div class="ff" id="ffEmail" data-b="email"><label for="email">Email *</label><input autocomplete="email" autocapitalize="off" enterkeyhint="next" id="email" type="email" inputmode="email"/></div>
+<button type="button" class="mailfix" id="mailFix" data-b="email" hidden></button>
+<div class="ff" id="ffVenue" data-b="venue"><label for="venue" data-i18n="l_venue">Περιοχή ή διεύθυνση, αν την ξέρεις</label><input id="venue" autocomplete="street-address" enterkeyhint="next"/></div>
+<div class="opt" id="optAlg" data-b="alg" role="radiogroup" aria-labelledby="youH"><div class="algy"><label><input name="algy" type="radio" value="no"/> <span data-i18n="a_no">Όχι</span></label><label><input name="algy" type="radio" value="yes"/> <span data-i18n="a_yes">Ναι</span></label></div></div>
+<input id="allergyTxt" data-b="alg" enterkeyhint="next" data-i18n-ph="ph_allergy" placeholder="Γράψε ποια, π.χ. γλουτένη, λακτόζη, ξηροί καρποί"/>
+<div class="opt" id="optDoc" data-b="doc" role="radiogroup" aria-labelledby="youH"><div class="algy"><label><input checked="" name="doc" type="radio" value="receipt"/> <span data-i18n="doc_r">Απόδειξη</span></label><label><input name="doc" type="radio" value="invoice"/> <span data-i18n="doc_i">Τιμολόγιο</span></label></div></div>
+<div class="inv-box" id="invBox" data-b="doc" hidden>
 <div class="ff" id="ffCompany"><label for="invCompany" data-i18n="l_company">Επωνυμία *</label><input autocomplete="organization" id="invCompany"/></div>
 <div class="ff" id="ffAfm"><label for="invAfm" data-i18n="l_afm">ΑΦΜ *</label><input id="invAfm" inputmode="numeric" maxlength="14"/></div>
 <label class="inv-up"><input accept="image/*,application/pdf" id="invFile" type="file"/><span data-i18n="inv_pick">ή ανέβασε φωτογραφία / PDF με τα στοιχεία</span><em id="invFileName"></em></label>
@@ -246,27 +240,26 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <div class="ff"><label for="invEmail" data-i18n="l_invemail">Email για το τιμολόγιο</label><input id="invEmail" type="email" inputmode="email" autocapitalize="off"/></div>
 </div></details>
 </div>
-<div class="ff ff-t" id="ffNotes"><label for="notes" data-i18n="l_notes">Σχόλια (προαιρετικά)</label><textarea id="notes" rows="1"></textarea></div>
+<div class="ff ff-t" id="ffNotes" data-b="notes"><label for="notes" data-i18n="l_notes">Σχόλια (προαιρετικά)</label><textarea id="notes" rows="3"></textarea></div>
 </div>
+<div class="rev" id="review" data-b="send">
+<p class="rev-tip" data-i18n="rev_tip">Πάτα ό,τι θέλεις να αλλάξεις.</p>
+<div class="summary" id="sumAnchor">
+<div class="sum-h"><button type="button" class="sum-date" id="sumDate" data-go="day"></button><div class="sum-meta" id="sumMeta"></div></div>
+<div class="sum-body" data-go="menu" role="button" tabindex="0">
+<div id="sumItems"></div>
+<div class="sl sl-total"><span id="totLbl">Πίτσες συνολικά</span><b id="totP"></b></div>
+</div>
+</div>
+<div class="rev-r"><div class="rev-l" id="revList"></div>
+<p class="sum-note" id="sumNote">Δεν πληρώνεις τίποτα τώρα. Μέσα σε 5 λεπτά έχεις την προσφορά στο email σου.</p></div>
 </div>
 <label class="bot"><input id="botcheck" type="checkbox"/> bot</label>
-<div class="wizard-nav"><button type="button" class="wizard-btn back" data-go="1" aria-label="Πίσω"><i aria-hidden="true">‹</i><span data-i18n="bk">Πίσω</span></button><p class="safe"><i aria-hidden="true"></i><span data-i18n="safe">Δεν πληρώνεις τίποτα τώρα</span></p><button class="submit" id="submit" type="button">Στείλε μου την προσφορά</button></div>
+<div class="wizard-nav"><button type="button" class="wizard-btn back" data-go="back"><i aria-hidden="true">‹</i><span data-i18n="bk">Πίσω</span></button><p class="safe" data-b="send"><i aria-hidden="true"></i><span data-i18n="safe">Δεν πληρώνεις τίποτα τώρα</span></p><button type="button" class="wizard-btn next" data-go="next"><span data-i18n="nx">Συνέχεια</span><i aria-hidden="true">›</i></button><button class="submit" id="submit" data-b="send" type="button">Στείλε μου την προσφορά</button></div>
 </div>
 </div>
 <div class="err" id="err" role="alert"></div>
 </div>
-<aside class="summary" id="sumAnchor">
-<div class="sum-h">
-<h3 data-i18n="sum_h">Σύνοψη κράτησης</h3>
-<div class="sum-date" id="sumDate">Δεν έχεις διαλέξει ημερομηνία ακόμη</div>
-<div class="sum-meta" id="sumMeta"></div>
-</div>
-<div class="sum-body">
-<div id="sumItems"></div>
-<div class="sl sl-total"><span id="totLbl">Πίτσες συνολικά</span><b id="totP"></b></div>
-<p class="sum-note" id="sumNote">Δεν πληρώνεις τίποτα τώρα. Μέσα σε 5 λεπτά έχεις την προσφορά στο email σου.</p>
-</div>
-</aside>
 </div>
 </div>
 </section>
@@ -474,14 +467,14 @@ Object.assign(I18N_EN,{nav_how:"The experience",hero_p:"Pizza catering and live 
   f_contact:"Contact",ct_p:"Write to us wherever suits you.",f_explore:"Explore"});
 Object.assign(I18N_EN,{nav_back:"Back",nav_reviews:"Reviews",hl_how:"96-hour dough, baked in front of you.",hl_how_a:"See how it works",hl_story_a:"The full story",hl_photos:"Photos",hl_nutri:"Nutrition",
   hl_corp:"Live pizza at your offices or any venue.",hl_corp_a:"See what we offer",hl_faq_a:"All questions",hl_rev_a:"Read our Google reviews",hl_rev_b:"Leave yours"});      /* όσα ανοίγουν μέσα στη λίστα της αρχικής */
-Object.assign(I18N_EN,{hero_cont:"Continue your booking",corp_hold:"Hold a date",st_event:"Event",h_event:"How many of you, and when?",
-  nx_menu:"Continue to menu",nx_last:"Last step",bk:"Back",mx_best:"Favourites",mx_all:"Variety",mx_veg:"No meat",safe:"You pay nothing now",
-  l_name:"Name / Company *",l_venue:"Event venue (area or address)",l_notes:"Comments (optional)",l_allergy:"Allergies or dietary needs? *",l_doc:"Receipt or invoice",
+Object.assign(I18N_EN,{hero_cont:"Continue your booking",corp_hold:"Hold a date",st_event:"Event",
+  nx:"Continue",rev_tip:"Tap anything you want to change.",bk:"Back",mx_best:"Favourites",mx_all:"Variety",mx_veg:"No meat",safe:"You pay nothing now",
+  l_name:"Name / Company *",l_venue:"Area or address, if you know it",l_notes:"Comments (optional)",
   inv_pick:"or upload a photo / PDF with the details",inv_more:"Tax office, address and more (optional)",
   book_p:"Three steps and you’re done. You pay nothing now. Your quote reaches your inbox within 5 minutes."});
 const T = {
   el:{noDate:'Δεν έχεις διαλέξει ημερομηνία ακόμη',noItems:'Δεν έχεις διαλέξει πίτσες ακόμη.',helpName:'Βοηθητικό προσωπικό',busy:'Κλεισμένη ημερομηνία',tag:'Κλεισμένη',
-      dow:['ΔΕ','ΤΡ','ΤΕ','ΠΕ','ΠΑ','ΣΑ','ΚΥ'],less:'λιγότερα',more:'περισσότερα',sending:'Αποστολή…',submit:'Στείλε μου την προσφορά',submitReq:'Στείλε το αίτημα',youH:'Πού να στείλουμε την προσφορά;',youHReq:'Πού να σου απαντήσουμε;',
+      dow:['ΔΕ','ΤΡ','ΤΕ','ΠΕ','ΠΑ','ΣΑ','ΚΥ'],less:'λιγότερα',more:'περισσότερα',sending:'Αποστολή…',submit:'Στείλε μου την προσφορά',submitReq:'Στείλε το αίτημα',
       sumNote:'Δεν πληρώνεις τίποτα τώρα. Μέσα σε 5 λεπτά έχεις την προσφορά στο email σου.',sumNoteReq:'Δεν πληρώνεις τίποτα τώρα. Θα σου απαντήσουμε με email αν μπορούμε εκείνη τη μέρα.',
       eDate:'Διάλεξε διαθέσιμη ημερομηνία.',eItems:'Διάλεξε τουλάχιστον μία Pizza ή Pinsa.',eName:'Συμπλήρωσε ονοματεπώνυμο.',ePhone:'Συμπλήρωσε ένα σωστό τηλέφωνο.',eEmail:'Συμπλήρωσε έγκυρο email.',eAlg:'Απάντησε αν υπάρχει κάποια αλλεργία.',eAlgTxt:'Γράψε ποια αλλεργία ή ποιος περιορισμός υπάρχει.',
       eTaken:'Η ημερομηνία μόλις έκλεισε. Διάλεξε άλλη.',eFail:'Δεν ολοκληρώθηκε η κράτηση. Δοκίμασε ξανά.',eAvail:'Δεν ήταν δυνατός ο έλεγχος διαθεσιμότητας. Δοκίμασε ξανά σε λίγο.',
@@ -489,20 +482,19 @@ const T = {
       holdLink:'Θέλεις χρόνο; <b>Κράτα τη μέρα για 1 μήνα</b>',holdBack:'‹ Πίσω στην κανονική κράτηση',
       keyNow:'Άμεση κράτηση',keyAsk:'Με αίτημα',keyFree:'Ελεύθερη',calHint:'<b>Με αίτημα:</b> σου απαντάμε αν μπορούμε.',reqTag:'με αίτημα',nowTag:'άμεση κράτηση',calHintHold:'Για Σάββατο ή Κυριακή, το αργότερο 5 μέρες πριν.',
       mixL:p=>p?`Έτοιμο μενού για ${p} ${p===1?'άτομο':'άτομα'}, με ένα πάτημα`:'Έτοιμο μενού με ένα πάτημα',mixOk:n=>`<b>${n} ${n===1?'πίτσα':'πίτσες'}</b> στο τραπέζι. Άλλαξε ό,τι θέλεις.`,
-      eMany:'Συμπλήρωσε τα πεδία με το κόκκινο περίγραμμα.',
       mailQ:m=>`Μήπως εννοείς <b>${m}</b>;`,cDate:'Διάλεξε διαθέσιμη ημερομηνία για να συνεχίσεις.',cItems:'Διάλεξε τουλάχιστον μία Pizza ή Pinsa για να συνεχίσεις.',
       code:'Κωδικός κράτησης: ',okTitle:'Ευχαριστούμε! Κρατήσαμε τη μέρα για σένα',okTitleReq:'Ευχαριστούμε! Λάβαμε το αίτημά σου',okBtn:'Εντάξει',changeNote:'Αλλαγές στην παραγγελία γίνονται έως 3 ημέρες πριν από το event: απάντησε στο email της προσφοράς με την τελική σου παραγγελία.',
       done:(d,m)=>`${d}\nΜέσα σε 5 λεπτά θα έχεις την οικονομική προσφορά στο ${m}. Πάτα «Αποδοχή προσφοράς» στο email και η κράτηση ολοκληρώνεται. Μέχρι τότε η μέρα κρατιέται προσωρινά.\nΔεν το βλέπεις; Ψάξε στα Ανεπιθύμητα (Spam) για το info@bardeque.gr και πάτα «Δεν είναι ανεπιθύμητο».`,
       hintBook:'Κράτηση: στέλνεις το αίτημα και το επιβεβαιώνουμε μαζί σου. Προκράτηση: κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή, μέχρι να επιβεβαιώσεις.',
-      hintHold:'Προκράτηση: κρατάμε τη μέρα για 1 μήνα χωρίς προκαταβολή. Τις τελευταίες 7 ημέρες πριν από τη λήξη μπορείς να την ανανεώσεις για έναν ακόμη μήνα. Αν επιβεβαιώσεις μέσα σε αυτό το διάστημα, η προκράτηση γίνεται κράτηση.',
-      holdTag:'Προκρατημένη',soonNote:'<b>Κοντινή μέρα, με αίτημα:</b> σου απαντάμε αν προλαβαίνουμε.',soonTag:'ΑΙΤΗΜΑ ΣΕ ΛΙΓΟΤΕΡΟ ΑΠΟ 5 ΜΕΡΕΣ',soonDone:(d,m)=>`${d}\nΕίναι σε λιγότερο από 5 μέρες, γι’ αυτό θα δούμε αν προλαβαίνουμε και θα σου απαντήσουμε στο ${m}. Μέχρι τότε η μέρα δεν έχει κρατηθεί.\nΔεν βλέπεις την απάντηση; Ψάξε και στα Ανεπιθύμητα (Spam).`,wkNote:'<b>Με αίτημα:</b> σου απαντάμε αν μπορούμε.',wkDone:(d,m)=>`${d}\nΘα δούμε αν μπορούμε εκείνη τη μέρα και θα σου απαντήσουμε στο ${m}. Μέχρι τότε η μέρα δεν έχει κρατηθεί.\nΔεν βλέπεις την απάντηση; Ψάξε και στα Ανεπιθύμητα (Spam).`,wkTag:'ΑΙΤΗΜΑ ΚΑΘΗΜΕΡΙΝΗΣ',wkHold:'Οι προκρατήσεις γίνονται μόνο για Σαββατοκύριακα.',hDate:'Διάλεξε πρώτα ημερομηνία στο ημερολόγιο.',hFail:'Κάτι πήγε στραβά. Δοκίμασε ξανά.',
+      hintHold:'Κρατάμε τη μέρα για 1 μήνα, χωρίς προκαταβολή.',
+      holdTag:'Προκρατημένη',soonNote:'<b>Κοντινή μέρα, με αίτημα:</b> σου απαντάμε αν προλαβαίνουμε.',soonTag:'ΑΙΤΗΜΑ ΣΕ ΛΙΓΟΤΕΡΟ ΑΠΟ 5 ΜΕΡΕΣ',soonDone:(d,m)=>`${d}\nΕίναι σε λιγότερο από 5 μέρες, γι’ αυτό θα δούμε αν προλαβαίνουμε και θα σου απαντήσουμε στο ${m}. Μέχρι τότε η μέρα δεν έχει κρατηθεί.\nΔεν βλέπεις την απάντηση; Ψάξε και στα Ανεπιθύμητα (Spam).`,wkNote:'<b>Με αίτημα:</b> σου απαντάμε αν μπορούμε.',wkDone:(d,m)=>`${d}\nΘα δούμε αν μπορούμε εκείνη τη μέρα και θα σου απαντήσουμε στο ${m}. Μέχρι τότε η μέρα δεν έχει κρατηθεί.\nΔεν βλέπεις την απάντηση; Ψάξε και στα Ανεπιθύμητα (Spam).`,wkTag:'ΑΙΤΗΜΑ ΚΑΘΗΜΕΡΙΝΗΣ',wkHold:'Οι προκρατήσεις γίνονται μόνο για Σαββατοκύριακα.',hFail:'Κάτι πήγε στραβά. Δοκίμασε ξανά.',
       holdOk:(d,id)=>`<h4>Η ημερομηνία προκρατήθηκε</h4><p>Κρατάμε την ${d} για σένα για 1 μήνα. Θα λάβεις email με οδηγίες για την επιβεβαίωση και υπενθύμιση πριν από τη λήξη. Κωδικός προκράτησης: ${id}</p>`,
       linkBad:'Ο σύνδεσμος έχει λήξει ή δεν είναι έγκυρος. Επικοινώνησε μαζί μας στο info@bardeque.gr.',
       holdActive:d=>`Η προκράτησή σου για ${d} είναι ενεργή. Διάλεξε το μενού σου και ολοκλήρωσε την κράτηση.`,
       renewBtn:'Ανανέωση προκράτησης για 1 μήνα',renewOk:d=>`Η προκράτηση ανανεώθηκε και ισχύει έως ${d}.`,
       renewNo:'Η ανανέωση γίνεται τις τελευταίες 7 ημέρες πριν από τη λήξη και η προκράτηση διαρκεί έως 2 μήνες συνολικά. Αν έχει λήξει ή έχει φτάσει το όριο, επικοινώνησε μαζί μας στο info@bardeque.gr.'},
   en:{noDate:'No date selected yet',noItems:'No pizzas selected yet.',helpName:'Extra staff',busy:'Date already booked',tag:'Booked',
-      dow:['MO','TU','WE','TH','FR','SA','SU'],less:'fewer',more:'more',sending:'Sending…',submit:'Send me the quote',submitReq:'Send request',youH:'Where should we send the quote?',youHReq:'Where should we reply?',
+      dow:['MO','TU','WE','TH','FR','SA','SU'],less:'fewer',more:'more',sending:'Sending…',submit:'Send me the quote',submitReq:'Send request',
       sumNote:'You pay nothing now. Your quote reaches your inbox within 5 minutes.',sumNoteReq:'You pay nothing now. We will email you to say if we can make it that day.',
       eDate:'Please pick an available date.',eItems:'Please choose at least one pizza or pinsa.',eName:'Please enter your full name.',ePhone:'Please enter a valid phone number.',eEmail:'Please enter a valid email.',eAlg:'Please tell us whether there are any allergies.',eAlgTxt:'Please specify the allergy or restriction.',
       eTaken:'That date was just booked. Please choose another.',eFail:'The booking could not be completed. Please try again.',eAvail:'We couldn’t check availability. Please try again shortly.',
@@ -510,19 +502,25 @@ const T = {
       holdLink:'Need time? <b>Hold the day for 1 month</b>',holdBack:'‹ Back to the regular booking',
       keyNow:'Instant booking',keyAsk:'On request',keyFree:'Free',calHint:'<b>On request:</b> we tell you if we can make it.',reqTag:'on request',nowTag:'instant booking',calHintHold:'For Saturdays or Sundays, at least 5 days ahead.',
       mixL:p=>p?`A ready menu for ${p} ${p===1?'guest':'guests'}, in one tap`:'A ready menu in one tap',mixOk:n=>`<b>${n} ${n===1?'pizza':'pizzas'}</b> on the table. Change any of them.`,
-      eMany:'Please fill in the fields outlined in red.',
       mailQ:m=>`Did you mean <b>${m}</b>?`,cDate:'Pick an available date to continue.',cItems:'Choose at least one Pizza or Pinsa to continue.',
       code:'Booking code: ',okTitle:'Thank you! We are holding the day for you',okTitleReq:'Thank you! We received your request',okBtn:'OK',changeNote:'Changes to your order can be made up to 3 days before the event: just reply to the quote email with your final order.',
       done:(d,m)=>`${d}\nYour quote will reach ${m} within 5 minutes. Click “Accept offer” (Αποδοχή προσφοράς) in the email and your booking is complete. Until then the day is held provisionally.\nCan’t find it? Look in your Spam folder for info@bardeque.gr and mark it as “Not spam”.`,
       hintBook:'Booking: you send your request and we confirm it with you. Pre-booking: we hold the day for 1 month with no deposit, until you confirm.',
-      hintHold:'Pre-booking: we hold the day for 1 month with no deposit. In the last 7 days before it expires you can renew it for one more month. If you confirm within this period, your pre-booking becomes a booking.',
-      holdTag:'On hold',soonNote:'<b>Soon, on request:</b> we tell you if we can make it.',soonTag:'REQUEST LESS THAN 5 DAYS AWAY',soonDone:(d,m)=>`${d}\nIt is less than 5 days away, so we will check if we can make it and reply to ${m}. Until then the day is not held.\nCan’t find our reply? Look in your Spam folder too.`,wkNote:'<b>On request:</b> we tell you if we can make it.',wkDone:(d,m)=>`${d}\nWe will check if we can make it that day and reply to ${m}. Until then the day is not held.\nCan’t find our reply? Look in your Spam folder too.`,wkTag:'WEEKDAY REQUEST',wkHold:'Pre-bookings are available for weekends only.',hDate:'Please pick a date in the calendar first.',hFail:'Something went wrong. Please try again.',
+      hintHold:'We hold the day for 1 month, with no deposit.',
+      holdTag:'On hold',soonNote:'<b>Soon, on request:</b> we tell you if we can make it.',soonTag:'REQUEST LESS THAN 5 DAYS AWAY',soonDone:(d,m)=>`${d}\nIt is less than 5 days away, so we will check if we can make it and reply to ${m}. Until then the day is not held.\nCan’t find our reply? Look in your Spam folder too.`,wkNote:'<b>On request:</b> we tell you if we can make it.',wkDone:(d,m)=>`${d}\nWe will check if we can make it that day and reply to ${m}. Until then the day is not held.\nCan’t find our reply? Look in your Spam folder too.`,wkTag:'WEEKDAY REQUEST',wkHold:'Pre-bookings are available for weekends only.',hFail:'Something went wrong. Please try again.',
       holdOk:(d,id)=>`<h4>Your date is on hold</h4><p>We’re holding ${d} for you for 1 month. You’ll receive an email with instructions to confirm, plus a reminder before it expires. Pre-booking code: ${id}</p>`,
       linkBad:'This link has expired or is not valid. Please contact us at info@bardeque.gr.',
       holdActive:d=>`Your pre-booking for ${d} is active. Choose your menu and complete your booking.`,
       renewBtn:'Renew pre-booking for 1 month',renewOk:d=>`Your pre-booking has been renewed and is valid until ${d}.`,
       renewNo:'Renewal opens in the last 7 days before expiry, and a pre-booking can last up to 2 months in total. If it has expired or reached the limit, please contact us at info@bardeque.gr.'}
 };
+/* η ερώτηση κάθε κουτιού της κράτησης (η σειρά τους: BOX, πιο κάτω) και οι ετικέτες στη σύνοψη του τελευταίου */
+Object.assign(T.el,{q:{who:'Πόσοι θα είστε;',app:'Τι όρεξη έχει η παρέα;',day:'Ποια μέρα;',time:'Τι ώρα ξεκινάμε;',name:'Πώς σε λένε;',phone:'Σε ποιο τηλέφωνο σε βρίσκουμε;',email:'Πού να στείλουμε την προσφορά;',emailReq:'Πού να σου απαντήσουμε;',
+    venue:'Πού θα γίνει το event;',alg:'Αλλεργίες ή διατροφικοί περιορισμοί;',doc:'Απόδειξη ή τιμολόγιο;',notes:'Κάτι άλλο που πρέπει να ξέρουμε;',send:'Είναι όλα σωστά;',hemail:'Πού να στείλουμε την επιβεβαίωση;'},
+  r:{name:'Όνομα',phone:'Τηλέφωνο',email:'Email',venue:'Χώρος',alg:'Αλλεργίες',doc:'Παραστατικό',notes:'Σχόλια',none:'Δεν τον έγραψες ακόμη',no:'Όχι',receipt:'Απόδειξη',invoice:'Τιμολόγιο'}});
+Object.assign(T.en,{q:{who:'How many of you?',app:'How hungry will you be?',day:'Which day?',time:'What time do we start?',name:'What’s your name?',phone:'What’s the best number to reach you?',email:'Where should we send the quote?',emailReq:'Where should we reply?',
+    venue:'Where is the event?',alg:'Any allergies or dietary needs?',doc:'Receipt or invoice?',notes:'Anything else we should know?',send:'Is everything right?',hemail:'Where should we send the confirmation?'},
+  r:{name:'Name',phone:'Phone',email:'Email',venue:'Venue',alg:'Allergies',doc:'Document',notes:'Comments',none:'Not filled in yet',no:'None',receipt:'Receipt',invoice:'Invoice'}});
 const DESC_EN = {
   'pz-margherita':'Tomato sauce · parmesan · mozzarella',
   'pz-mushrooms':'White sauce · parmesan · mozzarella · mushrooms · truffle oil',
@@ -636,29 +634,24 @@ async function reserve(id){
   return {ok:false,conflict:r.status===409||/23505|duplicate|date_held/i.test(t)};
 }
 async function placeHold(){
-  const err=[];
+  if(window.bookGap()) return;                         /* κάτι λείπει: άνοιξε το κουτί του */
   const n=$('hName').value.trim(), em=$('hEmail').value.trim(), ph=$('hPhone').value.trim();
-  if(!selected) err.push(tr('hDate'));
-  if(!n) err.push(tr('eName'));
-  if(!/^\S+@\S+\.\S+$/.test(em)) err.push(tr('eEmail'));
-  if(!ph) err.push(tr('ePhone'));
-  $('hErr').textContent = err.join('\n'); if(err.length) return;
-  $('hBtn').disabled=true;
+  $('err').textContent=''; $('hBtn').disabled=true;
   const day = selected;
   let r;
   try{ r = await fetch(CONFIG.supabaseUrl+'/rest/v1/rpc/create_hold',{method:'POST',headers:headers(),body:JSON.stringify({p_date:day,p_name:n,p_email:em,p_phone:ph})}); }
-  catch(e){ $('hErr').textContent=tr('eNet'); $('hBtn').disabled=false; return; }
+  catch(e){ $('err').textContent=tr('eNet'); $('hBtn').disabled=false; return; }
   if(!r.ok){
-    const t = await r.text();
-    $('hErr').textContent = /date_taken/.test(t) ? tr('eTaken') : tr('hFail');
-    $('hBtn').disabled=false; await loadAvailability(); return;
+    const taken = /date_taken/.test(await r.text());
+    $('hBtn').disabled=false; await loadAvailability();
+    if(taken) window.bookShow('day'); $('err').textContent = taken ? tr('eTaken') : tr('hFail'); return;
   }
   const id = await r.json();
   try{
     await fetch(CONFIG.holdWebhook,{method:'POST',mode:'no-cors',body:new URLSearchParams({booking_id:String(id),date:day,name:n,email:em,phone:ph})});
   }catch(e){console.warn(e)}
   holds.add(day); renderCal();
-  $('holdBox').innerHTML = tr('holdOk')(fmt(day),String(id));
+  $('holdBox').innerHTML = tr('holdOk')(fmt(day),String(id)); $('form').dataset.held='';
 }
 
 /* ---------- Calendar (Δευτέρα πρώτη) ---------- */
@@ -715,7 +708,6 @@ function updateDate(){
   /* μία γραμμή κάτω από το υπόμνημα: τι σημαίνει «με αίτημα» · με διαλεγμένο Σαββατοκύριακο, η προκράτηση */
   n.innerHTML = mode==='hold' ? tr('calHintHold') : wk ? tr(isSoon(selected)?'soonNote':'wkNote') : (selected && !holdAuth) ? '<button type="button" class="hold-link">'+tr('holdLink')+'</button>' : tr('calHint');
   n.classList.toggle('warn',wk); n.classList.toggle('idle',!selected && mode!=='hold');
-  $('holdBox').style.display = (selected && mode==='hold') ? 'block' : 'none';
   sayKind();
   if(window.bqChanged) window.bqChanged();
 }
@@ -723,7 +715,7 @@ function updateDate(){
 const askDay = () => !!selected && byRequest(selected);
 function sayKind(){
   const q = askDay() ? 'Req' : '';
-  $('youH').textContent=tr('youH'+q); $('sumNote').textContent=tr('sumNote'+q);
+  $('sumNote').textContent=tr('sumNote'+q); if(window.bookTitle) window.bookTitle();
   if(!$('submit').disabled) $('submit').textContent=tr('submit'+q);
 }
 let mode = 'book';
@@ -733,8 +725,8 @@ function setMode(m){
   document.body.classList.toggle('mode-hold', m==='hold');
   updateDate(); renderCal();
 }
-const holdSwitch=()=>{ setMode(mode==='hold'?'book':'hold'); window.bookTop(); };
-$('holdBack').onclick=holdSwitch; $('corpHold').onclick=()=>{ if(mode!=='hold') holdSwitch(); else window.bookTop(); }; $('calNote').addEventListener('click',e=>{ if(e.target.closest('.hold-link')) holdSwitch(); });
+const holdSwitch=()=>{ window.bookMode(mode==='hold'?'book':'hold'); window.bookTop(); };
+$('holdBack').onclick=holdSwitch; $('corpHold').onclick=()=>{ window.bookMode('hold'); window.bookTop(); }; $('calNote').addEventListener('click',e=>{ if(e.target.closest('.hold-link')) holdSwitch(); });
 $('prev').onclick=()=>{calMoved=true;cursor.setMonth(cursor.getMonth()-1);renderCal()};
 $('next').onclick=()=>{calMoved=true;cursor.setMonth(cursor.getMonth()+1);renderCal()};
 /* πάτημα: μία φορά · κράτημα: συνεχόμενα, όλο και πιο γρήγορα (fn παίρνει πόσες φορές έχει επαναληφθεί) */
@@ -1521,23 +1513,14 @@ Object.assign(T.en,{eNet:'Not sent, the connection dropped. Check your internet 
    Το επόμενο πάτημα στέλνει το ίδιο αίτημα με τον ίδιο κωδικό, αντί να βγάλει «η ημερομηνία μόλις έκλεισε». */
 let kept=null;
 $('submit').onclick = async ()=>{
-  const err=[], bad=[], miss=(m,id)=>{err.push(m); if(id) bad.push(id)};
-  if(!selected){ window.bookShow(0); $('err').textContent=tr('eDate'); return; }
-  if(!ALL.some(([id])=>qty[id])){ window.bookShow(1); $('err').textContent=tr('eItems'); return; }
-  if(!$('name').value.trim()) miss(tr('eName'),'name');
-  if($('phone').value.replace(/\D/g,'').length<8) miss(tr('ePhone'),'phone');
-  if(!/^\S+@\S+\.\S+$/.test($('email').value.trim())) miss(tr('eEmail'),'email');
-  const alg=document.querySelector('input[name=algy]:checked');
-  if(!alg) miss(tr('eAlg'),'optAlg'); else if(alg.value==='yes' && !$('allergyTxt').value.trim()) miss(tr('eAlgTxt'),'allergyTxt');
-  invErrors().forEach((m,i)=>miss(m,i?null:(invVal('invCompany')?'invAfm':'invCompany')));
-  $('err').textContent = err.length>2 ? tr('eMany') : err.join('\n'); window.bookBad(bad); if(err.length) return;
+  if(window.bookGap()) return;                         /* κάτι λείπει: άνοιξε το κουτί του */
 
   $('submit').disabled=true; $('submit').textContent=tr('sending');
   const reset=()=>{$('submit').disabled=false;sayKind()};
   const again=kept&&kept.day===selected?kept:null, stale=kept&&kept.sure&&!again?kept:null;
   await loadAvailability();
   const mine=!!again&&(again.sure||blocked.has(selected));   /* η πρώτη προσπάθεια είχε φτάσει: η μέρα είναι ήδη δική του */
-  if(!mine && (!selected || blocked.has(selected) || (holds.has(selected) && !holdAuth))){ kept=null; selected=null; updateDate(); renderCal(); window.bookShow(0); $('err').textContent=tr('eTaken'); reset(); return; }
+  if(!mine && (!selected || blocked.has(selected) || (holds.has(selected) && !holdAuth))){ kept=null; selected=null; updateDate(); renderCal(); window.bookShow('day'); $('err').textContent=tr('eTaken'); reset(); return; }
 
   const id=again?again.id:'BQ-'+selected.replaceAll('-','').slice(2)+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
   const offline=()=>{ $('err').textContent=tr('eNet'); reset(); };
@@ -1548,7 +1531,7 @@ $('submit').onclick = async ()=>{
   let r={ok:true};                                   /* με αίτημα: δεν κλειδώνει την ημέρα μέχρι να εγκριθεί */
   if(!wkReq && !mine){ try{ r=await reserve(id); }catch(e){ kept={id,day:selected,sure:false}; offline(); return; } }
   kept=r.ok&&!wkReq?{id,day:selected,sure:true}:null;
-  if(!r.ok){ if(r.conflict){ await loadAvailability(); window.bookShow(0); } $('err').textContent = r.conflict?tr('eTaken'):tr('eFail'); reset(); return; }
+  if(!r.ok){ if(r.conflict){ await loadAvailability(); window.bookShow('day'); } $('err').textContent = r.conflict?tr('eTaken'):tr('eFail'); reset(); return; }
   if(!wkReq) blocked.add(selected);
 
   const invOk = await saveInvoice(id);
@@ -1609,14 +1592,28 @@ document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementBy
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();boot()}},{rootMargin:'500px 0px'});io.observe(el)}else boot();});
 {const fg=document.querySelector('.foot-grid');if(fg)new IntersectionObserver(es=>es.forEach(e=>$('fDock').classList.toggle('hide-foot',e.isIntersecting||e.boundingClientRect.top<0)),{threshold:0}).observe(fg);}
 
-/* ---------- Κράτηση σε 3 βήματα ----------
-   1 το event (άτομα, ημερομηνία, ώρα) · 2 το μενού · 3 τα στοιχεία.
-   Το «πίσω» του browser / κινητού γυρίζει στο προηγούμενο βήμα, όχι έξω από το site. */
+/* ---------- Κράτηση: ένα κουτί τη φορά ----------
+   Τρία βήματα (το event · το μενού · τα στοιχεία), κομμένα σε κουτιά με μία ερώτηση το καθένα. Φαίνεται μόνο το κουτί που συμπληρώνεις.
+   «Συνέχεια»: στο επόμενο, αν το κουτί είναι σωστό. «Πίσω», όπως και το «πίσω» του browser ή του κινητού: στο προηγούμενο, όχι έξω από το site. Ό,τι έχεις γράψει μένει.
+   Νέο κουτί: ένα όνομα στο BOX, το data-b του στο HTML, η ερώτησή του στο T.*.q και, αν είναι υποχρεωτικό, τι του λείπει στο MISS. */
 (()=>{
-  const form=$('form'), steps=['bStepEvent','bStepMenu','bStepYou'].map($), dots=[...document.querySelectorAll('#bookingStepper .step-dot')];
-  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const people=()=>(Number($('cAdults').value)||0)+(Number($('cKids').value)||0);
-  let cur=0, seen=0;
+  const BOX={book:['who','app','day','time','menu','name','phone','email','venue','alg','doc','notes','send'],hold:['day','hname','hphone','hemail']};
+  const stepOf=k=>/^(who|app|day|time|h)/.test(k)?0:k==='menu'?1:2;
+  const form=$('form'), wiz=$('bookingWizard'), steps=['bStepEvent','bStepMenu','bStepYou'].map($), dots=[...document.querySelectorAll('#bookingStepper .step-dot')], parts=[...form.querySelectorAll('[data-b]')];
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, touch=matchMedia('(pointer: coarse)').matches;
+  const val=id=>$(id).value.trim();
+  const mail=id=>!/^\S+@\S+\.\S+$/.test(val(id))&&[tr('eEmail'),id], tel=id=>val(id).replace(/\D/g,'').length<8&&[tr('ePhone'),id], who=id=>!val(id)&&[tr('eName'),id];
+  /* τι λείπει από κάθε κουτί: [μήνυμα, σε ποιο σημείο] */
+  const MISS={
+    who:()=>!((Number($('cAdults').value)||0)+(Number($('cKids').value)||0))&&[tr('cPeople'),'evWho'],
+    day:()=>!selected&&[tr('cDate'),'cal'],
+    menu:()=>!ALL.some(([id])=>qty[id])&&[tr('cItems'),'mix'],
+    name:()=>who('name'), phone:()=>tel('phone'), email:()=>mail('email'), hname:()=>who('hName'), hphone:()=>tel('hPhone'), hemail:()=>mail('hEmail'),
+    alg:()=>{ const a=document.querySelector('input[name=algy]:checked'); return !a?[tr('eAlg'),'optAlg']:a.value==='yes'&&!val('allergyTxt')&&[tr('eAlgTxt'),'allergyTxt']; },
+    doc:()=>{ const e=invErrors(); return e.length>0&&[e.join('\n'),invVal('invCompany')?'invAfm':'invCompany']; }
+  };
+  const list=()=>BOX[mode], at=k=>list().indexOf(k), miss=k=>MISS[k]&&MISS[k]()||null;
+  let cur='', seen=0, goal='';                         /* goal: γύρισες πίσω για να διορθώσεις κάτι· η «Συνέχεια» σε ξαναπάει εκεί που ήσουν */
   /* η κάρτα ακριβώς κάτω από το μενού της σελίδας */
   window.bookTop=now=>{
     if(window.BQPages&&BQPages.now()!=='book'){ BQPages.go('book',()=>window.bookTop(true)); return; }      /* η κράτηση είναι δική της σελίδα */
@@ -1624,57 +1621,89 @@ document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementBy
     if(Math.abs(scrollY-top)<6) return;
     if(window.__lenis) window.__lenis.scrollTo(top,{immediate:!!now}); else scrollTo({top,behavior:now||calm?'instant':'smooth'});
   };
-  function problem(i){
-    if(i===0){ if(!people()) return [tr('cPeople'),'evWho']; if(!selected) return [tr('cDate'),'cal']; }
-    if(i===1 && !ALL.some(([id])=>qty[id])) return [tr('cItems'),'mix'];
-    return null;
+  /* το πρώτο κουτί πριν από το k που δεν είναι έτοιμο */
+  const until=k=>{ for(const b of list().slice(0,Math.max(0,at(k)))){ const p=miss(b); if(p) return [b,p]; } return null; };
+  window.bookTitle=()=>{ const q=tr('q'), k=cur.replace(/^h(?!email)/,''); (stepOf(cur)?$('youH'):$('evH')).textContent=(k==='email'&&askDay()&&q.emailReq)||q[k]||''; };
+  window.bookReady=()=>steps[stepOf(cur)].querySelector('.next').classList.toggle('ready',!miss(cur));      /* συμπληρώθηκε το κουτί: το κουμπί «ανάβει» */
+  /* ο κέρσορας μπαίνει μόνος του εκεί που γράφεις· στο κινητό μόνο όπου χρειάζεται πληκτρολόγιο */
+  function enter(k){
+    const id={who:'cAdults',time:'time',notes:'notes',hname:'hName',hphone:'hPhone',hemail:'hEmail'}[k]||k, f=/^(name|phone|email|venue|hname|hphone|hemail)$/.test(k)||!touch?$(id):null;
+    const el=f&&f.matches('input,select,textarea')?f:k==='day'&&mode==='hold'?form.querySelector('.hold-top h3'):steps[stepOf(k)].querySelector('.bstep-h h3');
+    if(el.tagName==='H3') el.tabIndex=-1; el.focus({preventScroll:true});
   }
-  const until=to=>{ for(let i=0;i<to;i++){ const p=problem(i); if(p) return [i,p]; } return null; };
-  function show(i,quiet){
-    cur=Math.max(0,Math.min(steps.length-1,i));
-    const st=steps[cur]; $('err').textContent=''; st.insertBefore($('err'),st.querySelector('.wizard-nav'));
-    steps.forEach((s,n)=>s.classList.toggle('wizard-active',n===cur));
-    dots.forEach((d,n)=>{d.classList.toggle('active',n===cur);d.classList.toggle('is-done',n<cur);if(n===cur)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});
-    form.dataset.step=cur;
-    if(cur>seen){ seen=cur; document.dispatchEvent(new CustomEvent('bq:track',{detail:'step_'+(cur+1)})); }
-    if(window.bqStep) window.bqStep(cur);
-    if(!quiet) window.bookTop();
+  /* o: {quiet: χωρίς κύλιση, focus: βάλε τον κέρσορα, kept: το ιστορικό του browser το ξέρει ήδη} */
+  function show(k,o){
+    o=o||{}; if(at(k)<0) k=list()[0];
+    const s=stepOf(k), st=steps[s], was=cur, dx=was&&at(k)<at(was)?-20:20, h0=was&&wiz.offsetHeight, old=parts.filter(p=>p.classList.contains('on')); cur=k;
+    form.dataset.step=s; form.dataset.box=k; form.toggleAttribute('data-first',at(k)===0);
+    $('err').textContent=''; st.insertBefore($('err'),st.querySelector('.wizard-nav'));
+    steps.forEach((x,n)=>x.classList.toggle('wizard-active',n===s));
+    parts.forEach(p=>p.classList.toggle('on',p.dataset.b.split(' ').includes(k)));
+    const mine=list().filter(b=>stepOf(b)===s);
+    dots.forEach((d,n)=>{ d.classList.toggle('active',n===s); d.classList.toggle('is-done',n<s); d.style.setProperty('--p',n<s?1:n>s?0:(mine.indexOf(k)+1)/mine.length); if(n===s) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current'); });
+    if(!o.kept&&(!window.BQPages||BQPages.now()==='book')) try{ history.replaceState(Object.assign({},history.state,{bqb:k,bqm:mode}),''); }catch(e){}
+    if(goal&&at(k)>=at(goal)) goal='';
+    window.bookTitle(); window.bookReady();
+    if(s>seen){ seen=s; document.dispatchEvent(new CustomEvent('bq:track',{detail:'step_'+(s+1)})); }
+    if(window.bqStep) window.bqStep(k);
+    if(was&&was!==k&&!calm&&!o.quiet&&wiz.animate){
+      const t={duration:380,easing:'cubic-bezier(.22,.8,.3,1)'}, h1=wiz.offsetHeight;
+      [st.querySelector('.bstep-h h3'),...parts.filter(p=>p.classList.contains('on')&&!old.includes(p))].forEach(x=>x.animate([{opacity:0,transform:'translateX('+dx+'px)'},{opacity:1,transform:'none'}],t));
+      if(Math.abs(h1-h0)>4) wiz.animate([{height:h0+'px',overflow:'clip'},{height:h1+'px',overflow:'clip'}],t);
+    }
+    if(!o.quiet) window.bookTop();
+    if(o.focus) enter(k);
   }
-  function goTo(to){
-    if(to<=cur){ show(to); return; }
-    const u=until(to);
-    if(u){ if(u[0]!==cur) show(u[0]); $('err').textContent=u[1][0]; const el=$(u[1][1]); if(el){el.classList.remove('nudge');void el.offsetWidth;el.classList.add('nudge')} return; }
-    try{history.pushState({bqs:to},'')}catch(e){}
-    show(to);
+  const push=k=>{ try{ history.pushState({bqb:k,bqm:mode,bqp:cur},''); }catch(e){} };      /* bqp: το κουτί που μένει ακριβώς πριν στο ιστορικό */
+  /* τι λείπει: μήνυμα, κόκκινο περίγραμμα στο πεδίο και ο κέρσορας μέσα του, ή ένα μικρό κούνημα */
+  function say(p){
+    const el=$(p[1]), f=el.matches('input,textarea')?el:null, box=el.closest('.ff')||el; $('err').textContent=p[0];
+    if(f||el.matches('.opt')) box.classList.add('bad'); if(f){ f.setAttribute('aria-invalid','true'); f.focus({preventScroll:true}); }
+    box.classList.remove('nudge'); void box.offsetWidth; box.classList.add('nudge');
   }
-  function back(){ let st=null; try{st=history.state}catch(e){} if(cur>0&&st&&st.bqs===cur) history.back(); else show(cur-1); }
+  function go(k){
+    const u=until(k); if(u&&u[0]!==cur) goal=k; const to=u?u[0]:k;
+    if(to!==cur){ push(to); show(to,{kept:true,focus:true}); }
+    if(u) say(u[1]);
+  }
+  function next(){
+    const p=miss(cur); if(p){ say(p); return; }
+    const u=goal&&until(goal), to=goal?(u?u[0]:goal):list()[at(cur)+1]; let st=null; try{ st=history.state; }catch(e){}
+    if(!to) return; if(goal===to&&st&&st.bqb===cur&&st.bqp===to) history.back(); else go(to);
+  }
+  function back(){
+    let st=null; try{ st=history.state; }catch(e){}
+    if(st&&st.bqb===cur&&st.bqp) history.back(); else if(at(cur)>0) show(list()[at(cur)-1],{focus:true});
+  }
   addEventListener('popstate',e=>{
-    if(e.bqPage||(window.BQPages&&BQPages.now()!=='book')) return;          /* άλλαξε σελίδα, όχι βήμα (assets/bq-pages.js) */
-    const i=(e.state&&e.state.bqs)||0; if(i===cur||until(i)) return;
-    const r=form.getBoundingClientRect(); show(i,r.bottom<0||r.top>innerHeight);
+    if(e.bqPage||(window.BQPages&&BQPages.now()!=='book')) return;          /* άλλαξε σελίδα, όχι κουτί (assets/bq-pages.js) */
+    const st=e.state||{}, m=st.bqm||'book'; if(m!==mode) setMode(m);
+    const k=at(st.bqb)<0?list()[0]:st.bqb, u=until(k), r=form.getBoundingClientRect();
+    if(k===cur&&!u) return; show(u?u[0]:k,{quiet:r.bottom<0||r.top>innerHeight,focus:true,kept:!u});
   });
-  dots.forEach((d,i)=>d.addEventListener('click',()=>goTo(i)));
-  form.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(!b) return; b.classList.contains('back')?back():goTo(Number(b.dataset.go)); });
-  /* κόκκινο περίγραμμα σε ό,τι λείπει, και ο κέρσορας στο πρώτο */
-  window.bookBad=ids=>{
-    form.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad')); form.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
-    let first=null;
-    ids.forEach(id=>{ const el=$(id); if(!el) return; (el.closest('.ff')||el).classList.add('bad'); if(el.matches('input,textarea')) el.setAttribute('aria-invalid','true'); first=first||el; });
-    if(!first) return;
-    const f=first.matches('input,textarea')?first:null; if(f) f.focus({preventScroll:true});
-    (first.closest('.ff')||first).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});
-  };
-  const fix=e=>{ const b=e.target.closest('.bad'); if(!b) return; b.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); if(!form.querySelector('.bad')) $('err').textContent=''; };
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{ const k=list().find(b=>stepOf(b)===i); if(i!==stepOf(cur)||at(k)<at(cur)) go(k); }));
+  form.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'), k=b&&b.dataset.go; if(!b) return; if(k==='next') next(); else if(k==='back') back(); else { goal=cur; push(k); show(k,{kept:true,focus:true}); } });
+  const fix=e=>{ const b=e.target.closest('.bad'); if(b){ b.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); } if(b||!miss(cur)) $('err').textContent=''; window.bookReady(); };
   form.addEventListener('input',fix); form.addEventListener('change',fix);
-  /* Enter: στο επόμενο πεδίο */
-  steps[2].addEventListener('keydown',e=>{ if(e.key!=='Enter'||!e.target.matches('.ff input')) return; e.preventDefault();
-    const all=[...steps[2].querySelectorAll('.ff input,#allergyTxt')].filter(x=>x.offsetParent), n=all[all.indexOf(e.target)+1]; if(n) n.focus(); else e.target.blur(); });
+  /* Enter: στο επόμενο πεδίο του κουτιού και, στο τελευταίο, «Συνέχεια» */
+  form.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' '||e.isComposing) return;
+    if(e.target.matches('[role=button]')){ e.preventDefault(); e.target.click(); return; }
+    if(e.key!=='Enter'||!e.target.matches('input:not([type=file]):not([type=checkbox])')) return; e.preventDefault();
+    const all=[...form.querySelectorAll('.on input:not([type=file]):not([type=radio]),input.on')].filter(x=>x.offsetParent), n=all[all.indexOf(e.target)+1];
+    if(n&&(e.target.type!=='radio'||miss(cur))) n.focus(); else if(cur==='hemail') $('hBtn').click(); else next();
+  });
+  /* κανονική κράτηση ↔ προκράτηση */
+  window.bookMode=m=>{ if(mode===m) return; goal=''; setMode(m); const u=until('day'); show(u?u[0]:'day',{quiet:true}); };
   /* όλα τα κουμπιά «Κράτηση» πάνε κατευθείαν στη φόρμα */
   document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href="#book"]'); if(!a) return;
-    e.preventDefault(); e.stopPropagation(); $('links').classList.remove('open'); if(mode==='hold') setMode('book'); window.bookTop(); },true);
+    e.preventDefault(); e.stopPropagation(); $('links').classList.remove('open'); window.bookMode('book'); window.bookTop(); },true);
   if(document.documentElement.getAttribute('data-page')==='book') addEventListener('load',()=>setTimeout(()=>{ if(!window.BQPages||BQPages.now()==='book') window.bookTop(true); },60));
-  window.bookShow=(i,quiet)=>show(i,quiet); window.bookStep=()=>cur; window.bookUntil=until;
-  show(0,true);
+  /* πριν από την αποστολή: αν κάτι λείπει, ανοίγει το κουτί του */
+  window.bookGap=()=>{ const last=list()[list().length-1], u=until(last)||(miss(last)?[last,miss(last)]:null); if(!u) return false; if(u[0]!==cur){ goal=last; push(u[0]); show(u[0],{kept:true,focus:true}); } say(u[1]); return true; };
+  /* από την αποστολή, όταν η μέρα έκλεισε στο μεταξύ: διαλέγεις άλλη και γυρίζεις στο τελευταίο κουτί */
+  window.bookShow=(k,quiet)=>{ if(!quiet&&k!==cur){ goal=cur; push(k); } show(k,{quiet:quiet,kept:!quiet}); }; window.bookBox=()=>cur; window.bookUntil=until;
+  show('who',{quiet:true});
 })();
 
 
@@ -1692,11 +1721,11 @@ async function loadHoldFromLink(){
   selected = String(h.booking_date).slice(0,10);
   $('name').value = h.name; $('email').value = h.email; $('phone').value = h.phone;
   updateDate(); renderCal();
-  $('err').textContent = tr('holdActive')(fmt(selected));
   const box = document.createElement('div');
   box.className = 'hold-renew';
   box.innerHTML = '<button type="button" class="wizard-btn" id="renewBtn">'+tr('renewBtn')+'</button><p class="renew-msg" id="renewMsg"></p>';
-  $('err').parentNode.insertBefore(box, $('err'));
+  $('evWho').appendChild(box);
+  window.bookShow('who',true); $('err').textContent = tr('holdActive')(fmt(selected));
   $('renewBtn').onclick = async () => {
     const msg = $('renewMsg'); msg.textContent = '';
     const rr = await fetch(CONFIG.supabaseUrl+'/rest/v1/rpc/renew_hold',{method:'POST',headers:headers(),body:JSON.stringify({p_id:hId,p_token:hT}),cache:'no-store'});
@@ -1930,28 +1959,28 @@ function noun(n){var pz=countOf('Pizza'),pn=countOf('Pinsa');if(isEn())return pn
 function guestsTxt(p){return p+' '+(isEn()?(p===1?'guest':'guests'):(p===1?'άτομο':'άτομα'))}
 function label(key,long){return new Intl.DateTimeFormat(LOC(),{weekday:'short',day:'numeric',month:'short'}).format(new Date(key+'T12:00'))}
 function meta(){
-  var en=isEn(),t=$('time').value,p=ppl(),s=suggest(),n=countOf(),out=[];
+  var t=$('time').value,p=ppl(),s=suggest(),n=countOf(),out=[];
   if(selected&&mode!=='hold'){var ask=byRequest(selected);out.push('<span class="'+(ask?'ask':'now')+'"><i></i>'+tr(ask?'keyAsk':'keyNow')+'</span>')}      /* ίδια ένδειξη με το ημερολόγιο */
-  if(t)out.push('<span>'+IC.time+t+'</span>');
-  if(p)out.push('<span>'+IC.ppl+guestsTxt(p)+'</span>');
-  if(s&&!n)out.push('<span>'+IC.pz+(en?'About ':'Περίπου ')+s+(en?(s===1?' pizza':' pizzas'):(s===1?' πίτσα':' πίτσες'))+'</span>');
+  if(t)out.push('<button type="button" data-go="time">'+IC.time+t+'</button>');
+  if(p)out.push('<button type="button" data-go="who">'+IC.ppl+guestsTxt(p)+'</button>');
   $('sumMeta').innerHTML=out.join('');
-  /* δίπλα στο κουμπί του 1ου βήματος */
-  $('miniEvent').innerHTML=p?'<b>'+guestsTxt(p)+'</b><small>≈ '+s+(en?(s===1?' pizza':' pizzas'):(s===1?' πίτσα':' πίτσες'))+'</small>':'';
-  document.querySelector('#bStepEvent .next').classList.toggle('ready',!!(p&&selected));
-  /* δίπλα στο κουμπί του 2ου βήματος: πόσες διάλεξες από όσες χρειάζεσαι */
+  /* δίπλα στο κουμπί του μενού: πόσες διάλεξες από όσες χρειάζεσαι */
   $('pickHint').innerHTML='<b>'+n+(s?'<em> / '+s+'</em>':'')+'</b><small>'+noun(n)+'</small>'+(s?'<span class="bar"><i style="width:'+Math.min(100,Math.round(n/s*100))+'%"></i></span>':'');
-  document.querySelector('#bStepMenu .next').classList.toggle('ready',n>0);
   $('mixL').innerHTML=T[lang].mixL(p);$('mixClear').hidden=!n;
   document.querySelectorAll('.mix-c').forEach(function(b){var on=!!mix&&mix.kind===b.dataset.mix&&mix.tab===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
-  recap();changed();
+  review();if(window.bookReady)window.bookReady();changed();
 }
-function recap(){
-  var p=ppl(),n=countOf(),o=[];
-  if(selected)o.push('<button type="button" data-go="0">'+IC.cal+label(selected)+' · '+$('time').value+'</button>');
-  if(p)o.push('<button type="button" data-go="0">'+IC.ppl+guestsTxt(p)+'</button>');
-  if(n)o.push('<button type="button" data-go="1">'+IC.pz+n+' '+noun(n)+'</button>');
-  $('recap').innerHTML=o.join('');
+/* τελευταίο κουτί: όσα έγραψες, κάθε γραμμή ανοίγει το κουτί της */
+function review(){
+  if(!window.bookBox||window.bookBox()!=='send')return;
+  var r=tr('r'),a=document.querySelector('input[name=algy]:checked'),v=function(id){return $(id).value.trim()},inv=docType()==='invoice',f=$('invFile').files[0],box=$('revList');
+  var rows=[['name',v('name')],['phone',v('phone')],['email',v('email')],['venue',v('venue')],['alg',!a?'':a.value==='yes'?v('allergyTxt'):r.no],['doc',inv?r.invoice+' · '+(v('invCompany')||(f?f.name:'')):r.receipt]];
+  if(v('notes'))rows.push(['notes',v('notes')]);
+  box.textContent='';
+  rows.forEach(function(x){
+    var b=document.createElement('button'),l=document.createElement('span'),t=document.createElement('b');
+    b.type='button';b.dataset.go=x[0];l.textContent=r[x[0]];t.textContent=x[1]||r.none;if(!x[1])t.className='no';b.append(l,t);box.appendChild(b);
+  });
 }
 
 /* ---------- έτοιμο μενού με ένα πάτημα ----------
@@ -1987,7 +2016,7 @@ $('mix').addEventListener('click',function(e){var b=e.target.closest('[data-mix]
 $('mixClear').addEventListener('click',function(){ALL.forEach(function(x){qty[x[0]]=0});mix=null;if(window.bqPicker)window.bqPicker();summary()});
 window.bqManual=function(){mix=null};
 /* άλλαξαν τα άτομα και το έτοιμο μενού είναι ανέγγιχτο: ξαναμοιράζεται για τον νέο αριθμό */
-window.bqStep=function(i){if(i===1&&mix&&mix.tab===tab&&mix.n!==suggest())applyMix(mix.kind,true);changed()};   /* θυμάται και σε ποιο βήμα ήσουν */
+window.bqStep=function(k){if(!/^(who|app)$/.test(k)&&mix&&mix.tab===tab&&mix.n!==suggest())applyMix(mix.kind,true);review();changed()};   /* θυμάται και σε ποιο κουτί ήσουν */
 window.bqAfterSummary=meta;
 ['cAdults','cKids'].forEach(function(id){$(id).addEventListener('input',function(){syncGuests();meta();if(ppl())$('err').textContent=''})});
 ['time','cApp'].forEach(function(id){$(id).addEventListener('change',meta)});
@@ -2019,7 +2048,7 @@ function save(){
   if(typeof holdAuth!=='undefined'&&holdAuth)return;
   var q={},any=false;ALL.forEach(function(x){if(qty[x[0]]){q[x[0]]=qty[x[0]];any=true}});
   if(!any&&!selected&&!ppl()){window.bqClearDraft();return}
-  var d=JSON.stringify({t:Date.now(),d:selected,a:n0('cAdults'),k:n0('cKids'),p:sel.value,h:$('time').value,q:q,b:tab,m:mix,s:window.bookStep()});
+  var d=JSON.stringify({t:Date.now(),d:selected,a:n0('cAdults'),k:n0('cKids'),p:sel.value,h:$('time').value,q:q,b:tab,m:mix,x:window.bookBox()});
   try{var yes=localStorage.getItem('bq_consent')==='yes';(yes?localStorage:sessionStorage).setItem(KEY,d)}catch(e){}
 }
 window.bqClearDraft=function(){ready=false;clearTimeout(saveT);each(function(s){s.removeItem(KEY)});setTimeout(function(){ready=true},0)};
@@ -2033,7 +2062,7 @@ function restore(){
   Object.keys(d.q||{}).forEach(function(k){if(k in qty)qty[k]=Math.max(0,Math.min(500,Math.floor(d.q[k])||0))});
   mix=d.m||null;syncGuests();syncSeg();calcPizza();if(d.b==='pinsa'||d.b==='pizza')setTab(d.b);
   updateDate();renderCal();summary();
-  var i=Math.min(2,d.s||0),u=window.bookUntil(i);window.bookShow(u?u[0]:i,true);
+  var k=d.x||['who','menu','name'][d.s]||'who',u=window.bookUntil(k);window.bookShow(u?u[0]:k,true);      /* d.s: πρόχειρο από πριν, όταν ήταν τρία βήματα */
   var h=document.querySelector('.hero-book span');
   if(h&&(selected||countOf())){h.dataset.i18n='hero_cont';h.dataset.el='Συνέχισε την κράτηση';h.textContent=isEn()?I18N_EN.hero_cont:h.dataset.el}
 }
