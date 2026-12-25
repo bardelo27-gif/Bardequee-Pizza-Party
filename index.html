@@ -1679,9 +1679,9 @@ document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementBy
   function back(){ const st=state(); if(st.bqb===cur&&st.bqp) history.back(); else if(at(cur)>0) show(list()[at(cur)-1],{focus:true}); }
   /* άνοιξε το κουτί που λέει το ιστορικό, ή το πρώτο πριν από αυτό που δεν είναι έτοιμο */
   function sync(st,o){
-    const m=st.bqm||'book', older=(st.bqn||0)<nth; nth=st.bqn||0; if(m!==mode) setMode(m);
+    const m=st.bqm||'book', older=(st.bqn||0)<nth, other=m!==mode; nth=st.bqn||0; if(other) setMode(m);
     const k=at(st.bqb)<0?list()[0]:st.bqb, u=until(k), to=u?u[0]:k;
-    if(to===cur){ if(older?st.bqp:u) history.back(); else if(older&&at(cur)>0) show(list()[at(cur)-1],o); return; }      /* δεν θα άλλαζε τίποτα (π.χ. μετά από ανανέωση της σελίδας): ένα ακόμη πίσω */
+    if(to===cur&&!other){ if(older?st.bqp:u) history.back(); else if(older&&at(cur)>0) show(list()[at(cur)-1],o); else if(st.bqb!==cur) note(); return; }      /* δεν θα άλλαζε τίποτα (π.χ. μετά από ανανέωση της σελίδας): ένα ακόμη πίσω */
     show(to,Object.assign({kept:!u},o));
   }
   addEventListener('popstate',e=>{
