@@ -56,7 +56,10 @@ html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 
 /* ===== λίστα με link: στην πρώτη οθόνη δεν υπάρχει μπάρα, μόνο η γλώσσα. Η μπάρα εμφανίζεται μόλις κυλήσεις.
    Σε κινητό στο πλάι δεν χωράει, οπότε εκεί μένει η γνωστή μπάρα ===== */
-.hf-links{display:none}
+/* η γραμματοσειρά της λίστας: ρυθμός γραφομηχανής, όλα τα πεζά στο ίδιο πλάτος (tools/make-menu-font.py). Μέχρι να έρθει, πιάνει τον ίδιο χώρο το Courier */
+@font-face{font-family:'Bardeque Menu';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/bq/bardeque-menu.woff2) format('woff2')}
+@font-face{font-family:'BM Wait';src:local('Courier New'),local('Courier');size-adjust:80%}
+.hf-links{--menu:'Bardeque Menu','BM Wait',ui-monospace,monospace;display:none}
 html[data-page=home]{overscroll-behavior-y:none}      /* η ροδέλα και το δάχτυλο κουνούν μόνο τα γράμματα: ούτε η σελίδα τραντάζεται, ούτε ξαναφορτώνει όταν τραβάς προς τα κάτω */
 .nav-list .logo,.nav-list .links,.nav-list .mtabs{transition:opacity .3s linear,visibility .3s linear}
 @media(min-height:481px){
@@ -69,7 +72,7 @@ html[data-page=home]{overscroll-behavior-y:none}      /* η ροδέλα και 
 /* η πρώτη οθόνη γίνεται στήλη: η λίστα παίρνει ό,τι ύψος περισσεύει. Όταν ανοίγει ένα κομμάτι και δεν χωρά, οι σειρές μαζεύονται όσο χρειάζεται */
 @media(min-width:761px){.hero-list .hero-in{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}.hero-list .hero-in>*{flex:none}}
 .hero-list .hf-links{--r:clamp(28px,4.75vh,50px);--s:clamp(26px,3.9vh,38px);flex:0 1 auto;min-height:0;display:flex;flex-direction:column;align-items:flex-start;margin:clamp(18px,4vh,44px) 0 clamp(14px,2.9vh,34px)}
-.hf-links>a{display:inline-flex;align-items:center;white-space:nowrap;flex:0 1 var(--r);min-height:22px;color:var(--h-list);font:500 clamp(18px,2.65vh,28px)/1 var(--sans);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.hf-links>a{display:inline-flex;align-items:center;white-space:nowrap;flex:0 1 var(--r);min-height:22px;color:var(--h-list);font:500 clamp(18.5px,2.85vh,30px)/1 var(--menu);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .45s var(--ease)}
 @media(hover:hover){.hf-links>a:hover{background-size:100% 1px}}.hf-links>a:focus-visible{background-size:100% 1px}
 .hf-links>a.nav-admin{color:var(--h-adm)}      /* «Πίνακας ελέγχου»: τον βλέπει μόνο ο ιδιοκτήτης */
 /* το συν δίπλα σε όσα ανοίγουν· ανοιχτό γίνεται πλην */
@@ -81,7 +84,7 @@ html[data-page=home]{overscroll-behavior-y:none}      /* η ροδέλα και 
 .hl-p{flex:none;display:grid;grid-template-rows:0fr;box-sizing:border-box;max-width:calc(var(--hl-w,430px) + 8px);margin:0 -4px;visibility:hidden;color:var(--h-list);transition:grid-template-rows .4s var(--ease),padding-bottom .4s var(--ease),visibility 0s linear .4s}
 .hl-p.on{grid-template-rows:1fr;padding-bottom:clamp(4px,.9vh,9px);visibility:visible;transition-delay:0s}
 .hl-p>div{min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;column-gap:1.2em;padding:0 4px}
-.hl-p a,.hl-p span{display:inline-flex;align-items:center;min-height:var(--s);color:inherit;font:500 clamp(16px,2.3vh,23px)/1.25 var(--sans);opacity:0;transform:translateY(-.4em);transition:opacity .2s linear,transform .4s var(--ease),text-decoration-color .2s linear}
+.hl-p a,.hl-p span{display:inline-flex;align-items:center;min-height:var(--s);color:inherit;font:500 clamp(15.5px,2.15vh,22px)/1.3 var(--menu);opacity:0;transform:translateY(-.4em);transition:opacity .2s linear,transform .4s var(--ease),text-decoration-color .2s linear}
 .hl-p a{white-space:nowrap;outline-offset:-3px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent)}
 .hl-p a:hover,.hl-p a:focus-visible{text-decoration-color:currentColor}
 .hl-p.on a,.hl-p.on span{opacity:1;transform:none;transition-delay:.08s,.06s,0s}
@@ -106,6 +109,7 @@ html[data-page=home] .nav a.nav-admin{color:var(--h-adm)!important}
 }
 @media(min-height:481px) and (max-width:760px) and (max-height:700px){.hero-list .hf-links{margin-top:9px}.hf-links>a{height:32px;font-size:17.5px}.hl-p a,.hl-p span{font-size:16.5px}}
 @media(min-height:481px) and (max-width:760px) and (max-height:600px){.hero-list .hf-links{--s:34px;margin-top:7px}.hf-links>a{height:29px}}
+@media(max-width:359px){.hero-list .hf-links{column-gap:18px}.hf-links>a{font-size:16px}.hl-p a,.hl-p span{font-size:15px}}      /* τα πιο στενά κινητά: η γραμματοσειρά πιάνει το ίδιο πλάτος για κάθε γράμμα */
 /* δοκιμή παζλ (assets/bq-puzzle.js): η οδηγία πάνω από το πλαίσιο και το «Ξανά» όταν τελειώσει */
 .hero .pz-tip{position:absolute;z-index:2;margin:0;max-width:none;color:#a1978a;font:500 15px/1.3 var(--sans);opacity:0;transition:opacity .5s linear;pointer-events:none}
 .hero .pz-tip.on{opacity:1}

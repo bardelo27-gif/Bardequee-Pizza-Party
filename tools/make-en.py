@@ -86,6 +86,7 @@ page = f'''<!DOCTYPE html>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-text.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-menu.woff2" crossorigin/>
 <script>/* ποια σελίδα δείχνουμε, πριν ζωγραφιστεί οτιδήποτε (assets/bq-pages.js) */
 (function(d,h){{d.setAttribute('data-page',/^(how|story|corporate|faq|contact)$/.test(h)?h:'home')}})(document.documentElement,location.hash.slice(1))</script>
 <link rel="stylesheet" href="{v('assets/react-bits.css')}"/>
