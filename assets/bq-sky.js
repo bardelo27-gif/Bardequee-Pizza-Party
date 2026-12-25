@@ -56,7 +56,7 @@
     'vec2 w=vec2(flow(v*vec2(1.9,2.7)+vec2(t*.105,-t*.070)),flow(v*vec2(1.6,1.9)+vec2(-t*.082,t*.060)+31.));' +
     'float d=flow(v*vec2(1.5,2.9)+w*.6+vec2(t*.120,t*.045)+11.);' +
     /* λάμψη πίσω από τη φράση, για να ξεχωρίζουν τα σκούρα γράμματα εκεί που ο ουρανός είναι ακόμα σκοτεινός. Στον υπολογιστή ανεβαίνει ψηλότερα και σβήνει πριν από τα άσπρα κείμενα */
-    'float pc=step(text.x,size.x);vec2 o1=(q-glow.xy)/max(glow.zw,vec2(1.));o1.y+=.26*pc;o1.y*=mix(1.,.80,pc);' +
+    'float pc=step(text.x,size.x);vec2 o1=(q-glow.xy)/max(glow.zw,vec2(1.));o1.y+=.26*pc;o1.y*=mix(1.,.80,pc);o1.x=mix(abs(o1.x),pow(abs(o1.x),2.1),pc);' +
     'float e=glow.w>1.?smoothstep(1.,0.,length(o1))*(1.-.85*smoothstep(-.1,.8,(y-glow.y)/glow.w))*mix(1.,smoothstep(text.x-text.z*.08,text.x+text.z*mix(1.,.42,smoothstep(glow.y-glow.w*.75,glow.y-glow.w*.3,y)),q.x),pc):0.;' +
     'float row=clamp(.5+.34*(q.x/size.x*2.-1.)+.62*w.y-.12*(y/size.y-.5),0.,1.);' +
     'float L=at(p+d*mix(1.5,9.,free)*smoothstep(0.,14.,p),row).x;vec3 c=at(p+w.x*mix(9.,24.,free)*smoothstep(0.,22.,p)*(1.-.7*smoothstep(56.,84.,p)),row);' +
