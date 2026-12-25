@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
 <link rel="stylesheet" href="assets/bq.css?v=15"/>
 <link rel="stylesheet" href="assets/home.css?v=22"/>
-<link rel="stylesheet" href="assets/fall.css?v=18"/>
+<link rel="stylesheet" href="assets/fall.css?v=19"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500);
 try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('hero-intro');setTimeout(function(){document.documentElement.classList.remove('hero-intro')},3800)}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How do I book a date?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a date, build your menu and send your request in 3 steps. Your quote reaches your inbox within 5 minutes and you accept or decline it with one click. Instant booking is for Saturdays and Sundays, at least 5 days ahead. For a weekday or a closer date, send us a request and we tell you if we can make it."}}, {"@type": "Question", "name": "How many pizzas do I need?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator at the start of the booking gives you an estimate based on your guests and their appetite. Every pizza is 30 cm and cut into 8 slices."}}, {"@type": "Question", "name": "Why are there no prices on the site?", "acceptedAnswer": {"@type": "Answer", "text": "Every event is different, so we email you a detailed quote for your own menu. Quoted prices exclude 24% VAT."}}, {"@type": "Question", "name": "Can I hold a date before I decide?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a pre-booking. We hold the day for 1 month with no deposit, and you can renew it for one more month, up to 2 months in total."}}, {"@type": "Question", "name": "Can I change my order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to 3 days before the event. Reply to the quote email or write to info@bardeque.gr with your final order."}}, {"@type": "Question", "name": "What about allergies?", "acceptedAnswer": {"@type": "Answer", "text": "In the booking form you tell us about any allergies or dietary restrictions among your guests, so we can take them into account before the event."}}, {"@type": "Question", "name": "Do you issue invoices?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the booking form you choose receipt or invoice and give us your company details."}}]}</script>
@@ -76,14 +76,24 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documen
 <a class="btn solid hero-book" href="./?lang=en#book"><span>Book a date</span></a>
 <a class="lnk" href="gallery.html">See our events</a>
 </div>
+<!-- η λίστα: ό,τι έχει class="hl" ανοίγει εκεί που το πατάς και δείχνει το hl-p που ακολουθεί (assets/bq-list.js). Για νέα επιλογή: ένα <a class="hl"> και αμέσως μετά το δικό του hl-p. Χωρίς JavaScript ανοίγουν κατευθείαν οι σελίδες -->
 <nav aria-label="Pages" class="hf-links">
-<a href="en/#how">The experience</a>
-<a href="en/#story">Story</a>
-<a href="gallery.html">Gallery</a>
-<a href="menu.html">Menu</a>
-<a href="en/#corporate">Corporate events</a>
-<a href="en/#faq">FAQ</a>
-<a href="en/#contact">Contact</a>
+<a class="hl" href="en/#how">The experience</a>
+<div class="hl-p"><div><span>96-hour dough, baked in front of you.</span><a href="en/#how">See how it works</a></div></div>
+<a class="hl" href="en/#story">Story</a>
+<div class="hl-p"><div><span>“I’ll try to make a better one.”</span><a href="en/#story">The full story</a></div></div>
+<a class="hl" href="gallery.html">Gallery</a>
+<div class="hl-p"><div><a href="gallery.html">Photos</a><a href="gallery.html#igsec">Instagram</a><a href="gallery.html#tksec">TikTok</a></div></div>
+<a class="hl" href="menu.html">Menu</a>
+<div class="hl-p"><div><a href="menu.html">Pizza</a><a href="menu.html#pinsa">Pinsa Romana</a><a href="menu.html#nutrition">Nutrition</a></div></div>
+<a class="hl" href="en/#corporate">Corporate events</a>
+<div class="hl-p"><div><span>Live pizza at your offices or any venue.</span><a href="en/#corporate">See what we offer</a><a href="./?lang=en#book">Request a quote</a></div></div>
+<a class="hl" href="en/#faq">FAQ</a>
+<div class="hl-p"><div><a data-q="1" href="en/#faq">How do I book a date?</a><a data-q="2" href="en/#faq">How many pizzas do I need?</a><a data-q="6" href="en/#faq">What about allergies?</a><a href="en/#faq">All questions</a></div></div>
+<a class="hl" href="https://g.page/r/CV9exozI__OSECE">Reviews</a>
+<div class="hl-p"><div><a href="https://g.page/r/CV9exozI__OSECE" rel="noopener" target="_blank">Read our Google reviews</a><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank">Leave yours</a></div></div>
+<a class="hl" href="en/#contact">Contact</a>
+<div class="hl-p"><div><a href="tel:+306972295910">+30 697 229 5910</a><a href="mailto:info@bardeque.gr">info@bardeque.gr</a><a href="https://wa.me/306972295910" rel="noopener" target="_blank">WhatsApp</a><a href="https://instagram.com/bardequee" rel="noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank">TikTok</a></div></div>
 <a href="./?lang=en#book">Book an event</a>
 </nav>
 </div>
@@ -218,6 +228,7 @@ document.addEventListener('DOMContentLoaded',function(){var el=$('mStage');if(!e
 <script src="assets/vendor/matter.min.js" defer></script>
 <script src="assets/bq-sky.js?v=2" defer></script>
 <script src="assets/bq-fall.js?v=18" defer></script>
+<script src="assets/bq-list.js?v=1" defer></script>
 <script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=8"></script>
 </body>

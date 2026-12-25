@@ -41,7 +41,7 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
 <link rel="stylesheet" href="assets/bq.css?v=15"/>
 <link rel="stylesheet" href="assets/home.css?v=22"/>
-<link rel="stylesheet" href="assets/fall.css?v=18"/>
+<link rel="stylesheet" href="assets/fall.css?v=19"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -96,15 +96,24 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <a class="btn solid hero-book" href="#book"><span data-i18n="hero_cta">Κλείσε ημερομηνία</span></a>
 <button class="hero-play" type="button" id="heroPlay" aria-label="Δες το βίντεο / Watch the film" aria-haspopup="dialog" aria-controls="heroVideo"><span class="hp-ring"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></span><span class="hp-t" data-i18n="hero_play">Δες το βίντεο</span></button>
 </div>
+<!-- η λίστα: ό,τι έχει class="hl" ανοίγει εκεί που το πατάς και δείχνει το hl-p που ακολουθεί (assets/bq-list.js). Για νέα επιλογή: ένα <a class="hl"> και αμέσως μετά το δικό του hl-p. Χωρίς JavaScript ανοίγουν κατευθείαν οι σελίδες -->
 <nav class="hf-links" aria-label="Σελίδες">
-<a href="#how" data-i18n="nav_how">Η εμπειρία</a>
-<a href="#story" data-i18n="nav_story">Ιστορία</a>
-<a href="gallery.html" data-i18n="nav_gallery">Gallery</a>
-<a href="menu.html" data-i18n="nav_menu">Μενού</a>
-
-<a href="#corporate" data-i18n="f_corp">Για εταιρείες</a>
-<a href="#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a>
-<a href="#contact" data-i18n="f_contact">Επικοινωνία</a>
+<a class="hl" href="#how" data-i18n="nav_how">Η εμπειρία</a>
+<div class="hl-p"><div><span data-i18n="hl_how">Ζύμη 96 ωρών, ψημένη μπροστά σου.</span><a href="#how" data-i18n="hl_how_a">Δες πώς γίνεται</a></div></div>
+<a class="hl" href="#story" data-i18n="nav_story">Ιστορία</a>
+<div class="hl-p"><div><span data-i18n="st_q">«Θα προσπαθήσω να φτιάξω μια καλύτερη.»</span><a href="#story" data-i18n="hl_story_a">Όλη η ιστορία</a></div></div>
+<a class="hl" href="gallery.html" data-i18n="nav_gallery">Gallery</a>
+<div class="hl-p"><div><a href="gallery.html" data-i18n="hl_photos">Φωτογραφίες</a><a href="gallery.html#igsec">Instagram</a><a href="gallery.html#tksec">TikTok</a></div></div>
+<a class="hl" href="menu.html" data-i18n="nav_menu">Μενού</a>
+<div class="hl-p"><div><a href="menu.html">Pizza</a><a href="menu.html#pinsa">Pinsa Romana</a><a href="menu.html#nutrition" data-i18n="hl_nutri">Διατροφικά</a></div></div>
+<a class="hl" href="#corporate" data-i18n="f_corp">Για εταιρείες</a>
+<div class="hl-p"><div><span data-i18n="hl_corp">Live pizza στα γραφεία σου ή όπου διαλέξεις.</span><a href="#corporate" data-i18n="hl_corp_a">Δες τι προσφέρουμε</a><a href="#book" data-i18n="corp_cta">Ζήτησε προσφορά</a></div></div>
+<a class="hl" href="#faq" data-i18n="f_faq">Συχνές ερωτήσεις</a>
+<div class="hl-p"><div><a href="#faq" data-q="1" data-i18n="faq1_q">Πώς κλείνω ημερομηνία;</a><a href="#faq" data-q="2" data-i18n="faq2_q">Πόσες πίτσες χρειάζομαι;</a><a href="#faq" data-q="6" data-i18n="faq6_q">Τι γίνεται με τις αλλεργίες;</a><a href="#faq" data-i18n="hl_faq_a">Όλες οι ερωτήσεις</a></div></div>
+<a class="hl" href="https://g.page/r/CV9exozI__OSECE" data-i18n="nav_reviews">Αξιολόγηση</a>
+<div class="hl-p"><div><a href="https://g.page/r/CV9exozI__OSECE" rel="noopener" target="_blank" data-i18n="hl_rev_a">Δες τις κριτικές στο Google</a><a href="https://g.page/r/CV9exozI__OSECE/review" rel="noopener" target="_blank" data-i18n="hl_rev_b">Άφησε τη δική σου</a></div></div>
+<a class="hl" href="#contact" data-i18n="f_contact">Επικοινωνία</a>
+<div class="hl-p"><div><a href="tel:+306972295910">+30 697 229 5910</a><a href="mailto:info@bardeque.gr">info@bardeque.gr</a><a href="https://wa.me/306972295910" rel="noopener" target="_blank">WhatsApp</a><a href="https://instagram.com/bardequee" rel="noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@bardeque" rel="noopener" target="_blank">TikTok</a></div></div>
 <a href="#book" data-i18n="nav_book">Κράτηση</a>
 </nav>
 </div>
@@ -461,6 +470,8 @@ Object.assign(I18N_EN,{nav_how:"The experience",hero_p:"Pizza catering and live 
   st_1:"We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said:",st_q:"“I’ll try to make a better one.”",
   st_2:"I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning.<br/><br/>Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how Bardeque was born. Today we bring the oven to your place and bake right there, in front of your guests.",
   f_contact:"Contact",ct_p:"Write to us wherever suits you.",f_explore:"Explore"});
+Object.assign(I18N_EN,{nav_reviews:"Reviews",hl_how:"96-hour dough, baked in front of you.",hl_how_a:"See how it works",hl_story_a:"The full story",hl_photos:"Photos",hl_nutri:"Nutrition",
+  hl_corp:"Live pizza at your offices or any venue.",hl_corp_a:"See what we offer",hl_faq_a:"All questions",hl_rev_a:"Read our Google reviews",hl_rev_b:"Leave yours"});      /* όσα ανοίγουν μέσα στη λίστα της αρχικής */
 Object.assign(I18N_EN,{hero_cont:"Continue your booking",corp_hold:"Hold a date",st_event:"Event",h_event:"How many of you, and when?",
   nx_menu:"Continue to menu",nx_last:"Last step",bk:"Back",mx_best:"Favourites",mx_all:"Variety",mx_veg:"No meat",safe:"You pay nothing now",
   l_name:"Name / Company *",l_venue:"Event venue (area or address)",l_notes:"Comments (optional)",l_allergy:"Allergies or dietary needs? *",l_doc:"Receipt or invoice",
@@ -1844,6 +1855,7 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/vendor/matter.min.js" defer></script>
 <script src="assets/bq-sky.js?v=2" defer></script>
 <script src="assets/bq-fall.js?v=18" defer></script>
+<script src="assets/bq-list.js?v=1" defer></script>
 <script>if(document.documentElement.classList.contains('pz-run'))document.body.appendChild(Object.assign(document.createElement('script'),{src:'assets/bq-puzzle.js?v=2'}))</script>
 <script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=8"></script>

@@ -123,6 +123,7 @@ document.addEventListener('DOMContentLoaded',function(){{var el=$('mStage');if(!
 <script src="assets/vendor/matter.min.js" defer></script>
 <script src="{v('assets/bq-sky.js')}" defer></script>
 <script src="{v('assets/bq-fall.js')}" defer></script>
+<script src="{v('assets/bq-list.js')}" defer></script>
 <script src="{v('assets/rb.js')}" defer></script>
 <script src="{v('/track.js')}"></script>
 </body>

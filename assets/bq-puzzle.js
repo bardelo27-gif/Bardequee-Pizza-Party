@@ -188,7 +188,7 @@
   /* μικρό κείμενο πάνω από το πλαίσιο: στην αρχή η οδηγία, στο τέλος το «Ξανά». Στο κινητό μπαίνει στην άδεια θέση δίπλα στην τελευταία γραμμή της λίστας */
   var tip = D.createElement('p'), re = D.createElement('button'); tip.className = 'pz-tip'; re.className = 'pz-re lnk'; re.type = 'button'; re.addEventListener('click', again); hero.appendChild(tip); hero.appendChild(re);
   function ui() {
-    var en = /^en/.test(H.lang), ls = phone && hero.querySelectorAll('.hf-links a'), odd = ls && ls.length % 2 && ls[0].offsetHeight ? ls[1] : null; if (!B) return;
+    var en = /^en/.test(H.lang), ls = phone && hero.querySelectorAll('.hf-links>a'), odd = ls && ls.length % 2 && ls[0].offsetHeight ? ls[1] : null; if (!B) return;
     tip.textContent = phone ? (en ? 'Build the puzzle' : 'Φτιάξε το παζλ') : en ? 'Drag the pieces into place' : 'Σύρε τα κομμάτια στη θέση τους'; re.textContent = en ? 'Again' : 'Ξανά';
     var x = odd ? odd.getBoundingClientRect().left - hero.getBoundingClientRect().left : B.x, y = odd ? topOf(ls[ls.length - 1]) + ls[0].offsetHeight / 2 : B.y - 22, flat = h < 480 && !phone;      /* y: το μέσο της γραμμής */
     if (flat) { x = hero.querySelector('.hero-cta').getBoundingClientRect().left - hero.getBoundingClientRect().left; y = botOf(hero.querySelector('.hero-cta')) + 36; }
