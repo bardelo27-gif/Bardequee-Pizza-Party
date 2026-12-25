@@ -1641,7 +1641,7 @@ document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementBy
     parts.forEach(p=>p.classList.toggle('on',p.dataset.b.split(' ').includes(k)));
     const mine=list().filter(b=>stepOf(b)===s);
     dots.forEach((d,n)=>{ d.classList.toggle('active',n===s); d.classList.toggle('is-done',n<s); d.style.setProperty('--p',n<s?1:n>s?0:(mine.indexOf(k)+1)/mine.length); if(n===s) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current'); });
-    if(!o.kept&&(!window.BQPages||BQPages.now()==='book')) try{ history.replaceState(Object.assign({},history.state,{bqb:k,bqm:mode}),''); }catch(e){}
+    if(!o.kept) note();
     if(goal&&at(k)>=at(goal)) goal='';
     window.bookTitle(); window.bookReady();
     if(s>seen){ seen=s; document.dispatchEvent(new CustomEvent('bq:track',{detail:'step_'+(s+1)})); }
@@ -1654,7 +1654,11 @@ document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementBy
     if(!o.quiet) window.bookTop();
     if(o.focus) enter(k);
   }
-  const push=k=>{ try{ history.pushState({bqb:k,bqm:mode,bqp:cur},''); }catch(e){} };      /* bqp: το κουτί που μένει ακριβώς πριν στο ιστορικό */
+  /* το ιστορικό του browser ξέρει σε ποιο κουτί είσαι. bqb: το κουτί, bqm: κράτηση ή προκράτηση, bqn: η σειρά του, bqp: το κουτί που έχει ακριβώς πριν */
+  const state=()=>{ try{ return history.state||{}; }catch(e){ return {}; } };
+  let nth=state().bqn||0;
+  const note=()=>{ if(!window.BQPages||BQPages.now()==='book') try{ history.replaceState(Object.assign({},history.state,{bqb:cur,bqm:mode,bqn:nth,bqp:''}),''); }catch(e){} };
+  const push=k=>{ try{ history.pushState({bqb:k,bqm:mode,bqn:++nth,bqp:cur},''); }catch(e){} };
   /* τι λείπει: μήνυμα, κόκκινο περίγραμμα στο πεδίο και ο κέρσορας μέσα του, ή ένα μικρό κούνημα */
   function say(p){
     const el=$(p[1]), f=el.matches('input,textarea')?el:null, box=el.closest('.ff')||el; $('err').textContent=p[0];
@@ -1668,19 +1672,22 @@ document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementBy
   }
   function next(){
     const p=miss(cur); if(p){ say(p); return; }
-    const u=goal&&until(goal), to=goal?(u?u[0]:goal):list()[at(cur)+1]; let st=null; try{ st=history.state; }catch(e){}
-    if(!to) return; if(goal===to&&st&&st.bqb===cur&&st.bqp===to) history.back(); else go(to);
+    const u=goal&&until(goal), to=goal?(u?u[0]:goal):list()[at(cur)+1], st=state();
+    if(!to) return; if(goal===to&&st.bqb===cur&&st.bqp===to) history.back(); else go(to);
   }
-  function back(){
-    let st=null; try{ st=history.state; }catch(e){}
-    if(st&&st.bqb===cur&&st.bqp) history.back(); else if(at(cur)>0) show(list()[at(cur)-1],{focus:true});
+  function back(){ const st=state(); if(st.bqb===cur&&st.bqp) history.back(); else if(at(cur)>0) show(list()[at(cur)-1],{focus:true}); }
+  /* άνοιξε το κουτί που λέει το ιστορικό, ή το πρώτο πριν από αυτό που δεν είναι έτοιμο */
+  function sync(st,o){
+    const m=st.bqm||'book', older=(st.bqn||0)<nth; nth=st.bqn||0; if(m!==mode) setMode(m);
+    const k=at(st.bqb)<0?list()[0]:st.bqb, u=until(k), to=u?u[0]:k;
+    if(to===cur){ if(older?st.bqp:u) history.back(); else if(older&&at(cur)>0) show(list()[at(cur)-1],o); return; }      /* δεν θα άλλαζε τίποτα (π.χ. μετά από ανανέωση της σελίδας): ένα ακόμη πίσω */
+    show(to,Object.assign({kept:!u},o));
   }
   addEventListener('popstate',e=>{
     if(e.bqPage||(window.BQPages&&BQPages.now()!=='book')) return;          /* άλλαξε σελίδα, όχι κουτί (assets/bq-pages.js) */
-    const st=e.state||{}, m=st.bqm||'book'; if(m!==mode) setMode(m);
-    const k=at(st.bqb)<0?list()[0]:st.bqb, u=until(k), r=form.getBoundingClientRect();
-    if(k===cur&&!u) return; show(u?u[0]:k,{quiet:r.bottom<0||r.top>innerHeight,focus:true,kept:!u});
+    const r=form.getBoundingClientRect(); sync(e.state||{},{quiet:r.bottom<0||r.top>innerHeight,focus:true});
   });
+  addEventListener('bq:page',e=>{ if(e.detail!=='book') return; const st=state(); if(st.bqb) sync(st,{quiet:true}); else { nth=0; note(); } });
   dots.forEach((d,i)=>d.addEventListener('click',()=>{ const k=list().find(b=>stepOf(b)===i); if(i!==stepOf(cur)||at(k)<at(cur)) go(k); }));
   form.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'), k=b&&b.dataset.go; if(!b) return; if(k==='next') next(); else if(k==='back') back(); else { goal=cur; push(k); show(k,{kept:true,focus:true}); } });
   const fix=e=>{ const b=e.target.closest('.bad'); if(b){ b.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); } if(b||!miss(cur)) $('err').textContent=''; window.bookReady(); };
