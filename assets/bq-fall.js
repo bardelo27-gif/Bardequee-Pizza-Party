@@ -1,10 +1,10 @@
 /* Bardeque · bq-fall.js: τα γράμματα της πρώτης οθόνης
    1. Μόλις ανοίξει η αρχική, πετάγονται από κάτω, το καθένα από τυχαίο σημείο και γυρισμένο όπως να 'ναι, και γράφουν «Your Place. Our Fire.»: στον υπολογιστή δεξιά από το «Δες το βίντεο», στη μέση του ύψους, στο κινητό στη μέση.
    2. Η φράση μένει εκεί 3 δευτερόλεπτα (HOLD).
-   3. Μετά πέφτουν τυχαία και μένουν σκορπισμένα στο πάτωμα. Κάθε φορά αλλιώς.
+   3. Μετά κατεβαίνουν σαν συννεφάκια: αργά, με μικρή σταθερή ταχύτητα (CLOUD), λικνίζονται, ακουμπούν μαλακά και μένουν σκορπισμένα στο πάτωμα. Κάθε φορά αλλιώς.
    Από τη στιγμή που βγαίνει η φράση, ο επισκέπτης πιάνει όποιο γράμμα θέλει με το ποντίκι ή το δάχτυλο, το πάει όπου θέλει ή το πετάει. Ένα απλό πάτημα το κάνει να πηδήξει.
    Το scroll (ροδέλα, trackpad ή σύρσιμο με το δάχτυλο) τα κουνά: πάνε μαζί με την κίνηση, όσο πιο γρήγορα τόσο πιο δυνατά. Όσο στέκεται η φράση, ταλαντεύονται στη θέση τους, και με δυνατό scroll η φράση σκορπίζει.
-   Μόλις σταματήσει το scroll και κάτσουν κάτω, η φράση ξαναβγαίνει, μένει 3 δευτερόλεπτα και ξαναπέφτουν.
+   Μόλις σταματήσει το scroll, κατεβαίνουν πάλι σιγά σιγά, και όταν κάτσουν η φράση ξαναβγαίνει, μένει 3 δευτερόλεπτα και ξαναπέφτουν.
    Γραμματοσειρές: η φράση βγαίνει πρώτα με την Bagel Fat One και, όσο στέκεται, γυρίζει γράμμα γράμμα σε άλλη. Κάθε φορά που ξαναβγαίνει έχει άλλη. Στο πάτωμα αλλάζουν ένα ένα, και όσο τα κουνά το scroll πολύ πιο γρήγορα.
    Οι υπόλοιπες είναι στο assets/bq-fall-fonts.js και φορτώνουν αφού βγει η φράση.
    Χρώματα: απαλά παστέλ που ακολουθούν τον ουρανό (assets/bq-sky.js), πάντα σε απόχρωση που ξεχωρίζει από αυτόν. Δες INKS.
@@ -16,7 +16,8 @@
   var W = window, D = document, H = D.documentElement, M = W.Matter, cv = D.getElementById('fall'), hero = cv && cv.parentNode;
   if (!cv || !M || !W.Path2D || H.classList.contains('pz-run')) return;      /* pz-run: η δοκιμή με το παζλ (assets/bq-puzzle.js) */
   var HOLD = 3000;      /* πόσο μένει η φράση στη μέση, σε χιλιοστά του δευτερολέπτου */
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, g = cv.getContext('2d'), STEP = 1000 / 240, TICK = 1000 / 60, AIR = .012, TAU = Math.PI * 2;      /* STEP: βήμα της φυσικής · TICK: ένα καρέ */
+  var CLOUD = .01;      /* πόσο αργά κατεβαίνουν: πόσα ύψη γράμματος σε κάθε καρέ. Με .01 ένα γράμμα θέλει 1,7 δευτερόλεπτα για να κατέβει όσο το ύψος του, περίπου σαν χιόνι. Μικρότερο: πιο αργά */
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, g = cv.getContext('2d'), STEP = 1000 / 240, TICK = 1000 / 60, AIR = .028, DRAG = .05, TAU = Math.PI * 2;      /* STEP: βήμα της φυσικής · TICK: ένα καρέ · AIR, DRAG: πόσο τα φρενάρει ο αέρας, κάτω και όσο αιωρούνται */
   /* Μία γραμματοσειρά: G: γράμματα, 100 μονάδες ύψος, y = 0 στη γραμμή βάσης. d: σχήμα, t: πού είναι η κορυφή, p: τα στερεά που συγκρούονται (στο i μαζί με την τελεία)
      R: οι δύο γραμμές, πρώτα η κάτω. w: πλάτος, t: ύψος, g: κάθε γράμμα και πού αρχίζει · Γραμματοσειρά: Bagel Fat One, SIL Open Font License */
   var Q = {G:{".":{"d":"M20.7 2.2Q12.5 2.2 8 -2.1Q3.4 -6.5 3.4 -13.6Q3.4 -20.9 8.1 -25.5Q12.8 -30 20.7 -30Q28.4 -30 33 -25.6Q37.6 -21.1 37.6 -13.8Q37.6 -6.6 33.2 -2.2Q28.8 2.2 20.7 2.2Z","t":-30.0,"p":[[[19.1,-30.0],[10.1,-27.1],[5.7,-22.5],[3.5,-15.1],[3.9,-9.6],[5.7,-5.0],[11.0,0.1],[16.1,1.8],[27.9,1.1],[33.2,-2.2],[37.2,-9.7],[37.6,-15.2],[35.3,-22.6],[29.9,-27.8]]]},"F":{"d":"M19 0Q12.3 0 8.3 -3.7Q4.4 -7.4 4.4 -14.6L4.4 -34Q4.4 -48.6 8.8 -56.2Q13.2 -63.8 20 -67.1L19.3 -69.7L16.9 -69.7Q10.6 -69.7 7 -73.8Q3.3 -77.8 3.2 -84.8Q3 -91.7 6.8 -95.9Q10.6 -100 16.9 -100L65.2 -100Q79.9 -100 79.9 -86.2Q79.9 -80 76.3 -76.3Q72.7 -72.6 65.2 -72.6L38.3 -72.6Q33.2 -72.6 33.2 -66.7L33.2 -56.7Q39.7 -58.5 46.7 -60.9Q53.7 -63.2 60.2 -63.2Q67.1 -63.2 70.9 -59.8Q74.7 -56.5 74.7 -49.6Q74.7 -42.8 70.9 -39.5Q67.1 -36.1 60.2 -36Q53.7 -35.8 46.6 -38.1Q39.5 -40.4 33.1 -42.1L32.9 -14.6Q32.9 -7.4 29.1 -3.7Q25.3 0 19 0Z","t":-100.0,"p":[[[15.7,-100.0],[9.3,-98.0],[6.1,-95.0],[3.2,-86.2],[4.4,-13.2],[7.6,-4.5],[15.2,-0.3],[24.7,-0.9],[71.6,-40.2],[74.3,-45.8],[79.7,-83.8],[78.6,-93.3],[76.2,-96.6],[68.0,-99.9]]]},"O":{"d":"M48.9 0.4Q34.2 0.4 24 -6.1Q13.8 -12.5 8.5 -24Q3.3 -35.4 3.3 -50.3Q3.3 -65 8.5 -76.5Q13.8 -88 24 -94.6Q34.2 -101.1 48.9 -101.1Q63.6 -101.1 73.8 -94.6Q83.9 -88 89.1 -76.5Q94.4 -65 94.4 -50.3Q94.4 -35.4 89.1 -24Q83.9 -12.5 73.8 -6.1Q63.6 0.4 48.9 0.4ZM20.7 -52.5Q20.7 -48.2 22.7 -44.4Q24.8 -40.6 30.9 -38.4Q36.9 -36.1 48.9 -36.1Q60.9 -36.1 66.9 -38.4Q72.9 -40.6 74.9 -44.4Q77 -48.2 77 -52.5Q77 -56.9 74.9 -60.4Q72.9 -63.9 66.9 -66Q60.9 -68.2 48.9 -68.2Q36.9 -68.2 30.9 -66Q24.8 -63.9 22.7 -60.4Q20.7 -56.9 20.7 -52.5Z","t":-101.1,"p":[[[40.5,-100.5],[30.5,-97.9],[20.1,-91.7],[12.1,-83.0],[7.5,-74.2],[4.6,-64.2],[3.4,-53.2],[3.8,-41.7],[5.9,-31.1],[9.6,-21.7],[16.6,-12.0],[26.1,-4.8],[40.5,-0.2],[51.8,0.3],[62.5,-1.2],[71.7,-4.8],[81.1,-12.0],[88.0,-21.7],[91.8,-31.1],[93.9,-41.7],[94.3,-53.2],[93.0,-64.2],[90.1,-74.2],[85.5,-83.0],[77.6,-91.7],[71.7,-95.8],[62.5,-99.5],[51.8,-101.0]]]},"P":{"d":"M32.9 -31.8L32.9 -14.6Q32.9 -7.4 29.1 -3.7Q25.3 0 19.1 0L19 0Q12.3 0 8.3 -3.7Q4.4 -7.4 4.4 -14.6L4.4 -34Q4.4 -48.6 8.8 -56.2Q13.2 -63.8 20 -67.1L19.3 -69.7L16.9 -69.7Q10.6 -69.7 7 -73.8Q3.3 -77.8 3.2 -84.8Q3 -91.7 6.8 -96Q10.6 -100.3 16.9 -100.3L53.2 -100.3Q67.1 -100.3 75.8 -91.9Q84.6 -83.6 84.6 -65.7Q84.6 -52.8 80 -45.3Q75.5 -37.9 68 -34.8Q60.6 -31.8 51.9 -31.8ZM31.1 -58.4Q31.1 -55.4 32.3 -54.4Q33.5 -53.4 36.5 -53.4L49.3 -53.4Q55.1 -53.4 57.7 -56.1Q60.3 -58.8 60.3 -63.8Q60.3 -68.7 57.7 -71.3Q55.1 -74 49.3 -74L36.5 -74Q33.5 -74 32.3 -73.1Q31.1 -72.3 31.1 -69.1Z","t":-100.3,"p":[[[15.7,-100.2],[9.3,-98.2],[6.1,-95.1],[3.2,-86.2],[4.4,-13.2],[7.6,-4.5],[10.9,-1.8],[20.4,-0.0],[27.5,-2.4],[74.8,-39.0],[81.7,-48.5],[83.8,-56.2],[84.6,-65.7],[83.2,-78.5],[79.0,-88.2],[75.8,-91.9],[65.8,-98.2],[55.9,-100.2]]]},"Y":{"d":"M5.6 -73.7Q1.7 -82.2 3.9 -89Q6.1 -95.9 12.3 -98.6Q18.6 -101.4 25.1 -98.7Q31.7 -96 34.7 -87.5Q36.2 -83.2 36.9 -77.6Q37.6 -72 38.5 -66.9Q39.4 -61.7 41.5 -58.3Q43.7 -55 48.2 -55Q52.8 -55 55 -58.3Q57.2 -61.7 58.1 -66.9Q59 -72 59.6 -77.6Q60.2 -83.2 61.7 -87.5Q64.9 -96 71.3 -98.7Q77.8 -101.4 84.2 -98.6Q90.4 -95.9 92.6 -89Q94.8 -82.2 90.8 -73.7Q88.7 -69.3 85.3 -65.4Q82 -61.4 78 -57.3Q74 -53.2 70 -48.1Q66 -43.1 62.7 -36.6L62.7 -13.1Q62.7 -7.4 58.5 -3.7Q54.4 0 48.2 0Q42.1 0 37.9 -3.7Q33.7 -7.4 33.7 -13.1L33.7 -36.6Q30.6 -43.1 26.6 -48.1Q22.6 -53.2 18.6 -57.3Q14.6 -61.4 11.2 -65.4Q7.7 -69.3 5.6 -73.7Z","t":-100.0,"p":[[[17.4,-100.0],[12.3,-98.6],[7.9,-95.8],[3.5,-87.7],[3.2,-81.8],[7.0,-71.1],[33.7,-35.0],[62.7,-35.0],[89.4,-71.1],[93.2,-81.8],[92.9,-87.7],[88.5,-95.8],[84.2,-98.6],[79.1,-100.0]],[[31.4,-41.0],[33.9,-10.9],[37.9,-3.7],[42.6,-0.9],[51.7,-0.3],[59.3,-4.5],[62.5,-10.9],[65.1,-41.0]]]},"a":{"d":"M24.1 0Q13.9 0 8.2 -5.5Q2.5 -11 2.5 -20.9Q2.5 -30.9 9.1 -35.3Q15.7 -39.8 26 -39.8Q32.1 -39.8 37.1 -39Q42 -38.2 46 -36.6L46.4 -36.6L46.4 -38.7Q46.4 -41.9 44.1 -43.7Q41.7 -45.6 38.2 -45.5Q34.7 -45.5 32.3 -45Q29.9 -44.6 26.3 -43.7Q19.7 -42 14.9 -43.9Q10.1 -45.9 8.3 -51.5Q6.6 -57.4 9 -61.4Q11.4 -65.4 16.4 -67.6Q20.7 -69.7 26 -71.1Q31.3 -72.5 37.5 -72.5Q55.5 -72.5 64 -63.7Q72.5 -55 72.5 -34.4L72.5 -13.1Q72.5 -7.4 69 -3.7Q65.6 0 59.5 0Q52.9 0 49.7 -3.7Q46.4 -7.4 46.4 -12.8L46.4 -16L43.7 -16Q43.7 -12.4 42.4 -8.7Q41 -5 37 -2.5Q32.9 0 24.1 0ZM25.5 -30.2Q25.5 -27.8 27.2 -26.9Q28.9 -25.9 34.7 -25.9Q39.9 -25.9 42 -26.9Q44.1 -27.8 44.1 -30.2Q44.1 -32.4 42 -33.3Q39.9 -34.2 34.7 -34.2Q28.9 -34.2 27.2 -33.3Q25.5 -32.4 25.5 -30.2Z","t":-72.5,"p":[[[37.5,-72.5],[28.1,-71.6],[13.6,-66.1],[8.2,-59.8],[2.7,-24.7],[2.7,-17.1],[4.5,-10.6],[9.4,-4.5],[15.0,-1.4],[22.1,-0.1],[60.7,-0.0],[64.9,-0.9],[69.0,-3.7],[71.6,-7.9],[72.4,-38.4],[70.3,-52.0],[65.6,-61.8],[60.2,-66.9],[50.4,-71.1]]]},"c":{"d":"M39.1 0.4Q28.4 0.4 20.1 -4.1Q11.8 -8.5 7.2 -16.8Q2.5 -25.1 2.5 -36.2Q2.5 -47.4 7.2 -55.6Q11.8 -63.9 20.2 -68.5Q28.5 -73 39.4 -73Q47.9 -73 54.5 -71.2Q61 -69.4 64.8 -65.8Q68.6 -62.3 68.6 -56.9Q68.6 -50.4 65.3 -46.8Q62 -43.1 55.8 -43.1Q51.7 -43.1 47.6 -44.4Q43.5 -45.6 37.2 -45.6Q32 -45.6 28.4 -43.9Q24.8 -42.3 24.8 -37.9Q24.8 -33.3 28.4 -31.3Q32 -29.3 37.2 -29.3Q41.5 -29.3 44.4 -30.2Q47.2 -31 49.9 -31.8Q52.5 -32.6 55.8 -32.6Q62.8 -32.6 66.2 -28.6Q69.6 -24.5 69.6 -18.2Q69.6 -12.8 65.6 -8.6Q61.6 -4.4 54.7 -2Q47.8 0.4 39.1 0.4Z","t":-73.0,"p":[[[39.4,-73.0],[23.6,-70.1],[14.1,-64.2],[6.3,-54.0],[3.7,-46.7],[2.9,-29.8],[4.8,-22.0],[9.2,-13.7],[15.5,-7.1],[21.8,-3.2],[30.9,-0.3],[39.1,0.4],[51.9,-1.1],[61.9,-5.5],[65.6,-8.6],[68.9,-14.1],[68.6,-57.9],[67.6,-61.8],[61.3,-68.4],[51.8,-71.9]]]},"e":{"d":"M3.2 -35.8Q3.2 -46.7 7.5 -55Q11.8 -63.2 19.9 -67.9Q28 -72.6 39.1 -72.6Q47.8 -72.6 54.8 -69.4Q61.7 -66.3 65.7 -61Q69.7 -55.6 69.7 -49.3Q69.7 -42.7 65.8 -39.9Q62 -37.2 54.4 -37.2L25.5 -37.2Q25.5 -33.6 28.3 -31.3Q31.1 -28.9 37.9 -28.9Q41.3 -28.9 44.3 -29.6Q47.2 -30.3 50.3 -30.9Q53.4 -31.5 57.3 -31.5Q62.8 -31.5 66.4 -27.6Q70 -23.7 70 -16.8Q70 -8.7 61.6 -4.1Q53.3 0.4 39.8 0.4Q30.3 0.4 22 -3.3Q13.6 -7 8.4 -15.1Q3.2 -23.1 3.2 -35.8ZM47.8 -41.7Q49.9 -41.7 49.2 -43.7Q48.6 -45.6 45.9 -47.7Q43.1 -49.7 37.9 -49.7Q31.8 -49.7 28.9 -47.1Q25.9 -44.5 25.9 -41.7Z","t":-72.6,"p":[[[39.1,-72.6],[30.7,-71.8],[23.3,-69.6],[16.8,-65.9],[10.4,-59.6],[6.7,-53.3],[3.9,-44.1],[4.0,-26.4],[6.5,-18.5],[13.1,-9.3],[18.8,-5.0],[25.3,-2.0],[39.8,0.4],[49.8,-0.3],[58.1,-2.5],[64.6,-6.1],[69.6,-13.7],[69.7,-50.6],[67.1,-58.8],[59.8,-66.5],[51.9,-70.6]]]},"i":{"d":"M16.9 0Q10.5 0 7.3 -3.6Q4.1 -7.2 4.1 -12.5L4.1 -59.6Q4.1 -65.6 7.3 -69Q10.5 -72.5 16.9 -72.5Q23.4 -72.5 26.7 -69Q29.9 -65.6 29.9 -59.9L29.9 -12.5Q29.9 -7.2 26.5 -3.6Q23.1 0 16.9 0ZM3.2 -88Q3.2 -93.9 6.8 -97.6Q10.5 -101.2 16.9 -101.2Q23.8 -101.2 27.2 -97.7Q30.6 -94.1 30.6 -88.2Q30.6 -82.4 27.2 -78.9Q23.8 -75.3 16.9 -75.3Q10.2 -75.3 6.7 -78.9Q3.2 -82.4 3.2 -88Z","t":-101.2,"p":[[[11.2,-100.3],[7.6,-98.3],[3.8,-92.4],[4.9,-7.6],[7.3,-3.6],[13.4,-0.3],[22.4,-0.9],[26.5,-3.6],[29.9,-11.5],[30.0,-92.5],[28.4,-96.1],[24.9,-99.5],[20.8,-100.9]]]},"l":{"d":"M16.7 0Q9.9 0 6.5 -3.6Q3.2 -7.2 3.2 -12.5L3.2 -92.4Q3.2 -98.3 6.5 -102.3Q9.9 -106.2 16.7 -106.2Q22.7 -106.2 26 -102.3Q29.3 -98.3 29.3 -92.7L29.3 -12.5Q29.3 -7.2 26 -3.6Q22.7 0 16.7 0Z","t":-106.2,"p":[[[12.9,-105.8],[8.0,-103.7],[5.3,-100.6],[3.2,-93.6],[3.2,-11.5],[6.5,-3.6],[12.9,-0.3],[22.0,-0.9],[26.0,-3.6],[29.3,-11.5],[29.3,-93.8],[26.0,-102.3],[22.0,-105.2]]]},"o":{"d":"M38.4 0.3Q22.3 0.3 12.7 -9.3Q3.2 -18.9 3.2 -36.4Q3.2 -47.1 7.6 -55.2Q12 -63.4 19.9 -68Q27.8 -72.6 38.4 -72.6Q50.3 -72.6 58.1 -68Q66 -63.4 69.9 -55.2Q73.8 -47.1 73.8 -36.4Q73.8 -18.9 65.1 -9.3Q56.3 0.3 38.4 0.3ZM19.6 -38.7Q19.6 -34.4 23.8 -32.7Q28.1 -31 38.4 -31Q48.8 -31 53 -32.7Q57.3 -34.4 57.3 -38.7Q57.3 -42.8 53 -44.5Q48.8 -46.1 38.4 -46.1Q28.1 -46.1 23.8 -44.5Q19.6 -42.8 19.6 -38.7Z","t":-72.6,"p":[[[28.5,-71.4],[21.5,-68.9],[11.7,-61.2],[6.0,-51.9],[3.2,-36.4],[4.7,-23.6],[9.3,-13.4],[16.8,-5.9],[23.9,-2.1],[35.3,0.2],[48.3,-0.6],[59.0,-4.4],[68.2,-13.4],[72.4,-23.6],[73.8,-36.4],[71.3,-51.9],[66.1,-61.2],[61.1,-66.0],[53.1,-70.3],[45.2,-72.2]]]},"r":{"d":"M17.4 0Q10.9 0 7.3 -3.7Q3.7 -7.4 3.7 -13.1L3.7 -58.3Q3.7 -64.2 7.3 -68.1Q10.9 -72 17.4 -72Q23.8 -72 27.3 -68.1Q30.7 -64.2 30.7 -58.5L30.7 -55.6L33.3 -55.6Q33.9 -62.9 38.8 -67.6Q43.8 -72.3 50.6 -72.3Q57.3 -72.3 61.2 -68.2Q65.2 -64 65.2 -57.2Q65.2 -50.7 61.4 -46.4Q57.7 -42.1 51.9 -42.1Q47.1 -42.1 43.9 -44.4Q40.6 -46.7 39.1 -49.7Q34.7 -50.3 32.7 -48.8Q30.7 -47.4 30.7 -43.1L30.7 -13.1Q30.7 -7.4 27.3 -3.7Q23.8 0 17.4 0Z","t":-72.3,"p":[[[16.1,-72.0],[11.6,-71.1],[7.3,-68.1],[4.6,-63.7],[3.7,-35.3],[30.7,-35.3],[56.2,-42.8],[62.8,-48.2],[64.8,-53.5],[65.1,-58.5],[62.6,-66.4],[59.5,-69.7],[53.1,-72.1]],[[3.7,-41.3],[4.6,-7.9],[8.8,-2.4],[13.7,-0.3],[23.1,-0.9],[27.3,-3.7],[29.9,-7.9],[30.7,-41.3]]]},"u":{"d":"M25.8 0Q16.1 0 10.1 -7.3Q4 -14.6 3.9 -27.8L3.7 -59.6Q3.7 -65.6 7.4 -68.9Q11 -72.3 17.4 -72.3Q23.4 -72.3 27.1 -68.9Q30.9 -65.6 30.9 -59.6L30.9 -30.9Q30.9 -20.5 39 -20.5Q43 -20.5 44.4 -23.5Q45.7 -26.4 45.7 -31.1L45.7 -59.6Q45.7 -65 49.4 -68.7Q53.2 -72.3 59.1 -72.3Q65.3 -72.3 68.7 -68.7Q72 -65 72 -59.6L72 -14.5Q72 -7.9 69.1 -3.9Q66.1 0 59.5 0Q53 0 49.4 -3.9Q45.7 -7.9 45.7 -14.5L45.7 -16.8L43.3 -16.8Q43.3 -8.8 38.5 -4.4Q33.7 0 25.8 0Z","t":-72.3,"p":[[[16.1,-72.3],[8.1,-69.6],[5.0,-65.8],[3.9,-61.9],[4.1,-22.8],[7.9,-10.5],[12.6,-4.7],[17.0,-1.8],[23.9,-0.1],[60.8,-0.0],[67.0,-1.9],[69.6,-4.7],[72.0,-13.2],[72.0,-60.7],[68.7,-68.7],[64.6,-71.4]]]}},R:[{"w":548.5,"t":101.2,"g":[["O",-3.4],["u",93.2],["r",168.7],["F",260.1],["i",341.8],["r",375.6],["e",438.5],[".",511.0]]},{"w":692.8,"t":106.2,"g":[["Y",-3.2],["o",76.7],["u",152.2],["r",227.7],["P",319.1],["l",405.7],["a",438.3],["c",512.8],["e",582.7],[".",655.2]]}]}, UP = 1, LINE = 0, TOP = 0;
@@ -116,11 +117,11 @@
   /* δίνει στο b το σχήμα του γράμματος G, όρθιο. Χωρίς b φτιάχνει καινούργιο */
   function mould(b, G, k) {
     var lf = 1e9, rt = -1e9, P = G.p.map(function (q) { var v = q.map(function (a) { lf = Math.min(lf, a[0] * k); rt = Math.max(rt, a[0] * k); return { x: a[0] * k, y: a[1] * k }; }); M.Vertices.clockwiseSort(v); return M.Body.create({ position: M.Vertices.centre(v), vertices: v }); });
-    if (b) { M.Body.setAngle(b, 0); M.Body.setVelocity(b, { x: 0, y: 0 }); M.Body.setAngularVelocity(b, 0); M.Body.setPosition(b, { x: 0, y: 0 }); M.Body.setParts(b, P); } else b = M.Body.create({ parts: P, restitution: .3, friction: .45, frictionStatic: .7, frictionAir: AIR, slop: .3, sleepThreshold: 50 });
+    if (b) { M.Body.setAngle(b, 0); M.Body.setVelocity(b, { x: 0, y: 0 }); M.Body.setAngularVelocity(b, 0); M.Body.setPosition(b, { x: 0, y: 0 }); M.Body.setParts(b, P); } else b = M.Body.create({ parts: P, restitution: .15, friction: .3, frictionStatic: .5, frictionAir: AIR, slop: .3, sleepThreshold: 38 });
     b._c = { x: b.position.x, y: b.position.y }; b._k = k; b._G = G; b._up = b._c.y - G.t * k; b._dn = -b._c.y; b._lf = b._c.x - lf; b._rt = rt - b._c.x; b._w = b._lf + b._rt; b._r = Math.max(b._w, b._up + b._dn) * .55; return b;      /* _up, _dn, _lf, _rt: από το κέντρο βάρους ως την κορυφή, τη βάση, την αριστερή και τη δεξιά άκρη */
   }
   function body(G, k) {
-    var b = mould(null, G, k); b._h = b._over = b._kick = 0; b._z = 1; b._mv = 0; b._in = b._hang = false; b._i = all.length; b._m = b.collisionFilter.mask; b._sw = { x: 0, y: 0, a: 0, u: 0, v: 0, w: 0 }; b._q = Q; b._fl = b._was = null; b._late = some(-.6, .6); deal(b); return b;
+    var b = mould(null, G, k); b._h = b._over = b._kick = 0; b._z = 1; b._mv = 0; b._in = b._hang = false; b._i = all.length; b._m = b.collisionFilter.mask; b._sw = { x: 0, y: 0, a: 0, u: 0, v: 0, w: 0 }; b._q = Q; b._fl = b._was = null; b._late = some(-.6, .6); b._lift = 0; b._tc = b._dr = b._va = b._st = 0; b._cw = some(2500, 4200); b._cp = some(0, TAU); b._sq = 0; deal(b); return b;
   }
   /* ---- ένα γράμμα αλλάζει γραμματοσειρά: γυρίζει σαν κάρτα, και από πίσω έχει το ίδιο γράμμα με άλλο σχήμα. _was: το σχήμα που είχε, ως τη μέση της στροφής · hold: περιμένει να φύγει από το πάτωμα ---- */
   function look(b) { var f = b._fl; return f && f.on && f.t < FLIP / 2 && b._was || { G: b._G, k: b._k, c: b._c, r: b._r }; }
@@ -140,7 +141,7 @@
   function flips(dt) {
     var busy = false; all.forEach(function (b) {
       var f = b._fl, v; if (!f) return; busy = true; if (f.hold) return; f.t += dt; if (f.t >= FLIP) { b._fl = b._was = null; return; } if (f.t < 0 || f.on) return; f.on = true; dress(b, f.q);
-      if (b._in && !b._hang && !b._mv && !(drag && drag.b === b)) { v = M.Body.getVelocity(b); if (Math.hypot(v.x, v.y) < 2) M.Body.setVelocity(b, { x: v.x + some(-.8, .8), y: v.y - 1.8 - LH * .012 }); }      /* ένα μικρό πηδηματάκι */
+      if (b._in && !b._hang && !b._mv && !(drag && drag.b === b)) { v = M.Body.getVelocity(b); if (Math.hypot(v.x, v.y) < 2 && b._lift < .3) M.Body.setVelocity(b, { x: v.x + some(-.5, .5), y: v.y - 1 - LH * .01 }); }      /* ένα μικρό πηδηματάκι */
     }); return busy;
   }
   /* στέκεται η φράση: όλη μαζί σε άλλη γραμματοσειρά, από τα αριστερά προς τα δεξιά */
@@ -151,11 +152,11 @@
   /* κάτω στο πάτωμα: κάθε τόσο ένα γράμμα μόνο του */
   function play() {
     clearTimeout(chat); if (SETS.length < 2 || calm || mode !== 'down') return;
-    chat = setTimeout(function () { var o = seen && !D.hidden && !away && !queue.length && shook <= 70 ? items.filter(function (b) { return !b._fl && !b._mv && !(drag && drag.b === b); }) : []; if (o.length) { another(o[Math.random() * o.length | 0]); wake(); } play(); }, some(800, 1500));
+    chat = setTimeout(function () { var o = seen && !D.hidden && !away && !queue.length && shook <= 70 ? items.filter(function (b) { return !b._fl && !b._mv && !(drag && drag.b === b); }) : []; if (o.length) { another(o[Math.random() * o.length | 0]); wake(); } play(); }, some(1500, 2700));
   }
   function build() {
     measure(); paints(); dye = CUT && !!W.BQSky; clearTimeout(hold); clearTimeout(wave); clearTimeout(chat); all = []; items = []; order = []; sparks = []; queue = []; drag = hov = null; clock = acc = lastHit = 0; owed = false; mode = '';
-    eng = M.Engine.create({ enableSleeping: true, positionIterations: 10, velocityIterations: 8 }); eng.gravity.scale = .00092 + LH * 3.3e-6;
+    eng = M.Engine.create({ enableSleeping: true, positionIterations: 10, velocityIterations: 8 }); eng.gravity.scale = .00036 + LH * 1.3e-6;
     var st = { isStatic: true, friction: .7, frictionStatic: 1, restitution: .1 }, hh = h + 9000;
     M.Composite.add(eng.world, [M.Bodies.rectangle(w / 2, floor + 400, w + 6000, 800, st), M.Bodies.rectangle(-400, h - hh / 2, 800, hh, st), M.Bodies.rectangle(w + 400, h - hh / 2, 800, hh, st)]);
     solids = []; solid();
@@ -173,7 +174,7 @@
     if (phone && p) { aim[0].y1 = Math.max(base[0].y1, Math.min(aim[0].y1, floor - LH * 1.9)); }
     hero.classList.toggle('hl-tight', low && (calm || phone && foot + 10 > aim[0].y1));
     if (calm) { walls = copy(aim); return; }
-    if (low && !was) owe = mode === 'on' || mode === 'up'; if (low && mode === 'on') { clearTimeout(hold); fall(); } if (!low && was && owe) { owe = false; shook = 71; quiet = 0; }
+    if (low && !was) owe = mode === 'on' || mode === 'up'; if (low && mode === 'on') { clearTimeout(hold); fall(); } if (!low && was && owe) { owe = false; shook = 71; quiet = 4700; }
     wake();
   }
   function slip(dt) {
@@ -197,7 +198,7 @@
   /* ---- 1. η φράση βγαίνει: κάθε γράμμα πετάγεται, φρενάρει όσο ανεβαίνει, όπως ό,τι πετάς ψηλά, και σταματά ίσιο στη θέση του ---- */
   /* s: από πού ξεκινά · T: πότε φτάνει · e: πόσο καμπύλη είναι η διαδρομή */
   function path(b, s, T, e) {
-    var G0 = eng.gravity.scale * 277.8, over = b._after ? 0 : LH * .05, n = Math.round(clamp(Math.sqrt(2 * Math.max(1, s.y - b._ty + over) / G0), 24, 62)), X = [], Y = [], A = [], i, u, wob = side() * some(.01, .028);
+    var G0 = .15 + LH * 5.5e-4, over = b._after ? 0 : LH * .05, n = Math.round(clamp(Math.sqrt(2 * Math.max(1, s.y - b._ty + over) / G0), 30, 74)), X = [], Y = [], A = [], i, u, wob = side() * some(.01, .028);
     walls.forEach(function (q) { var v = (q.y1 + b._up - b._ty + over) / (s.y - b._ty + over), z = b._tx - b._lf - q.x1 + 26; if (s.x - b._lf < q.x1 - 26 && v > 0 && v < 1 && z > 0) e = clamp(Math.log(z / (b._tx - s.x)) / Math.log(Math.sqrt(v)), e, 9); });      /* από κάτω από τη λίστα: πρώτα στο πλάι και μετά ψηλά */
     for (i = 0; i <= n; i++) { u = 1 - i / n; X.push(b._tx + (s.x - b._tx) * Math.pow(u, e)); Y.push(b._ty - over + (s.y - b._ty + over) * u * u); A.push(s.a * Math.pow(Math.max(0, u - .14) / .86, 1.6)); }
     for (i = 1; i <= 26; i++) { X.push(b._tx); Y.push(b._ty - over * (1 - slide(i / 11))); A.push(wob * Math.exp(-i / 6) * Math.sin(i * .5)); } A[A.length - 1] = 0;
@@ -256,26 +257,40 @@
       M.Sleeping.set(b, false); M.Body.setPosition(b, { x: b.x, y: b.y }); M.Body.setAngle(b, 0); M.Body.setVelocity(b, { x: 0, y: 0 }); M.Body.setAngularVelocity(b, 0); b.collisionFilter.mask = b._m; M.Sleeping.set(b, true); mark(b);
     });
   }
-  /* ---- 3. πέφτουν: το καθένα σε τυχαία στιγμή, με τυχαία στροφή και με φόρα προς ένα τυχαίο σημείο, μοιρασμένα σε όλο το πάτωμα ---- */
+  /* ---- 3. κατεβαίνουν σαν συννεφάκια: ξεκολλάνε ένα ένα και το καθένα πάει σιγά σιγά προς ένα τυχαίο σημείο, μοιρασμένα σε όλο το πάτωμα ---- */
+  function roof(b) { return Math.max(0, b.position.y - b._r - (phone ? walls[0].y1 : 6)) * DRAG * 1.1 + 2.5; }      /* πόσο γρήγορα μπορεί να ανέβει χωρίς να βγει από πάνω: αλλιώς θα αργούσε να ξαναφανεί */
+  function pace() { return CLOUD * LH * (low ? 3.4 : 1); }      /* pixel ανά καρέ. low: η λίστα άνοιξε πάνω τους, οπότε κάνουν χώρο πιο γρήγορα */
   function fall() {
     if (mode !== 'on') return; if (D.hidden || !seen) { owed = true; return; } mode = 'down'; clearTimeout(wave); play();
-    var L = walls.reduce(function (v, q) { return q.y1 > rows[1].y ? Math.max(v, q.x1 - Math.max(0, floor - q.y1 - LH) * .8) : v; }, 0), G0 = eng.gravity.scale * 277.8;      /* L: από πού αρχίζει το πάτωμα που φτάνουν, δίπλα και λίγο κάτω από τη λίστα */
+    var L = walls.reduce(function (v, q) { return q.y1 > rows[1].y ? Math.max(v, q.x1 - Math.max(0, floor - q.y1 - LH) * .8) : v; }, 0), V = pace(), late = low ? .3 : 1;      /* L: από πού αρχίζει το πάτωμα που φτάνουν, δίπλα και λίγο κάτω από τη λίστα */
     queue = all.filter(function (b) { return b._hang; }); var n = queue.length, rest = queue.slice(), i, to, b;
     queue.forEach(function (b) {
-      b._vy = some(0, 2.6); b._T = Math.sqrt(2 * Math.max(20, floor - b._dn - b._ty) / G0) + b._vy / G0; b._o = b._tx + some(-2.4, 2.4) * LH; b._t = clock + (b._row ? some(90, 430) : some(0, 300));
-      b._vl = walls.reduce(function (v, q) { var d = q.y1 - b._ty + b._up, a = b._tx - b._lf - q.x1; return d > 0 && a > -2 ? Math.max(v, -Math.max(0, a) / (Math.sqrt(2 * d / G0) + 2 * b._vy / G0)) : v; }, -99);      /* πόσο γρήγορα μπορεί να πάει αριστερά πριν βρεθεί κάτω από τα λόγια ή τη λίστα */
+      b._T = Math.max(20, floor - b._dn - b._ty) / V + 16; b._o = b._tx + some(-2.4, 2.4) * LH; b._t = clock + (b._row ? some(350, 1500) : some(0, 1000)) * late;
+      b._vl = walls.reduce(function (v, q) { var d = q.y1 - b._ty + b._up, a = b._tx - b._lf - q.x1; return d > 0 && a > -2 ? Math.max(v, -Math.max(0, a) / (d / V + 20)) : v; }, -99);      /* πόσο γρήγορα μπορεί να πάει αριστερά πριν βρεθεί κάτω από τα λόγια ή τη λίστα */
     });
     for (i = 0; i < n; i++) {      /* κάθε θέση στο πάτωμα, από αριστερά, παίρνει ένα γράμμα που φτάνει ως εκεί */
       to = L + (i + some(-.3, 1.3)) * (w - L) / n; b = rest.reduce(function (m, o) { var a = Math.max(0, m._tx + m._vl * m._T - to - LH * .4), c = Math.max(0, o._tx + o._vl * o._T - to - LH * .4); return c < a || c === a && o._o < m._o ? o : m; }); rest.splice(rest.indexOf(b), 1);
-      b._vx = Math.max(b._vl, 1.2 * (clamp(to, L + b._lf, w - b._rt) - b._tx) / b._T); b._va = (Math.random() < .75 && Math.abs(b._vx) > .5 ? Math.sign(b._vx) : side()) * some(.012, .055);      /* 1,2: ό,τι κόβει ο αέρας */
+      b._dr = clamp((clamp(to, L + b._lf, w - b._rt) - b._tx) / b._T, b._vl, 99); b._va = (Math.random() < .7 && Math.abs(b._dr) > .2 ? Math.sign(b._dr) : side()) * some(.25, 1.7) / b._T;      /* _dr: πόσο το πάει ο αέρας στο πλάι · _va: πόσο αργά γέρνει, από 15 ως 100 μοίρες σε όλη τη διαδρομή */
     }
     queue.sort(function (a, b) { return a._t - b._t; }); wake();
   }
-  /* ένα γράμμα ξεκρεμιέται: ή ήρθε η ώρα του, ή το χτύπησε άλλο */
-  function loose(b) {
-    var i = queue.indexOf(b), v = M.Body.getVelocity(b); if (i >= 0) queue.splice(i, 1); b._hang = false; M.Sleeping.set(b, false); v = land(b, v); if (i < 0) return;
-    M.Body.setVelocity(b, { x: v.x + (b._vx - v.x) * .8, y: v.y - b._vy }); M.Body.setAngularVelocity(b, M.Body.getAngularVelocity(b) * .4 + b._va);
+  /* ένα γράμμα ξεκρεμιέται: ή ήρθε η ώρα του, ή το χτύπησε άλλο. Από την πρώτη στιγμή το κρατά ο αέρας */
+  function loose(b) { var i = queue.indexOf(b); if (i >= 0) queue.splice(i, 1); b._hang = false; b._lift = 1; b._tc = -1e9; M.Sleeping.set(b, false); land(b, M.Body.getVelocity(b)); }
+  /* όσο δεν ακουμπά πουθενά, ο αέρας σηκώνει σχεδόν όλο το βάρος του: κατεβαίνει με σταθερή μικρή ταχύτητα, λικνίζεται και γέρνει αργά. Μόλις ακουμπήσει, το βάρος του γυρίζει σιγά σιγά, για να κάτσει μαλακά */
+  function drift(b) {
+    if (b._hang || b.isSleeping || b._mv || drag && drag.b === b) return; var v = M.Body.getVelocity(b), sp = Math.hypot(v.x, v.y), was = b._lift, k = STEP / TICK, V = pace(), G0 = eng.gravity.scale * 277.8, air, r, x;
+    b._st = sp < V * .15 ? b._st + STEP : 0; if (b._st > 700) b._tc = clock; air = clock - b._tc > 90;      /* _st: κρέμεται ακίνητο από ένα άλλο, άρα έχει κάτσει */
+    if (v.y < 0 && b.position.y < b._r * .7) { v = { x: v.x, y: v.y * (1 - .4 * k) }; M.Body.setVelocity(b, v); }
+    if (v.y > V * 1.5 && Math.abs(vy) < .5) { v = { x: v.x, y: v.y - (v.y - V * 1.5) * .22 * k }; M.Body.setVelocity(b, v); }      /* ούτε όταν γλιστρά από τον σωρό πέφτει απότομα */
+    b._lift += ((air ? 1 : 0) - b._lift) * (1 - Math.exp(-STEP / (air ? 130 : 290))); if (!air && b._lift < .02) { b._lift = 0; b.frictionAir = AIR; return; }
+    b.frictionAir = AIR + (DRAG - AIR) * b._lift; b.force.y -= b.mass * eng.gravity.scale * b._lift * (1 - Math.min(1, V * DRAG / G0)); if (!air) return;
+    if (was < .5 && b._lift >= .5) { b._dr = side() * some(0, .35) * V; b._va = side() * some(.0008, .005); }      /* σηκώθηκε από το scroll ή από το χέρι: νέα τυχαία διαδρομή */
+    if (sp > V * 5 + 1) return; r = M.Body.getAngularVelocity(b); b._cp += TAU * STEP / b._cw; x = b._dr + LH * .0042 * Math.sin(b._cp);
+    M.Body.setVelocity(b, { x: v.x + (x * 1.25 - v.x) * .2 * k, y: v.y }); M.Body.setAngularVelocity(b, r + ((b._va + .0021 * Math.cos(b._cp)) * 1.25 - r) * .2 * k);
   }
+  /* ποιο γράμμα πατά κάπου: στο πάτωμα ή πάνω σε άλλο που έχει ήδη κάτσει */
+  function seat(b, o, c) { if (!b._G || !c.supports[0] || c.supports[0].y < b.position.y + 1 || !(o.isStatic || o._lift < .7 && !o._hang)) return; if (clock - b._tc > 400 && !b._sq) b._sq = 1; b._tc = clock; }
+  function touch() { eng.pairs.list.forEach(function (p) { if (!p.isActive) return; var a = p.bodyA.parent, b = p.bodyB.parent; seat(a, b, p.collision); seat(b, a, p.collision); }); }
 
   /* ---- βήμα της φυσικής ---- */
   function mark(b) { b._x = b.position.x; b._y = b.position.y; b._a = b.angle; }
@@ -283,7 +298,7 @@
   function meets(b) { return M.Query.collides(b, items.filter(function (o) { return o !== b && !o._mv && !(drag && drag.b === o); })).some(function (c) { return c.depth > 2; }); }
   function step() {
     clock += STEP; while (queue.length && queue[0]._t <= clock) loose(queue[0]);
-    items.forEach(mark); if (drag) haul(); items.forEach(move); M.Engine.update(eng, STEP);
+    items.forEach(mark); if (drag) haul(); items.forEach(move); items.forEach(drift); M.Engine.update(eng, STEP); touch();
     items.forEach(function (b) {
       if (b._hang) { if (b.isSleeping) return; loose(b); } if (drag && drag.b === b || b._mv) return; var ok = clear(b);
       b._over = phone || clear(b, 12) ? 0 : b._over + 1; if (b._over > 70) { b._over = 0; send(b, 'out'); return; }      /* έμεινε πάνω στα λόγια: φεύγει δεξιά */
@@ -305,7 +320,7 @@
     if (b._sw.on && (!b._in || b._hang)) { b.x += b._sw.x; b.y += b._sw.y; b.a += b._sw.a; }
     if (b.y - b._r * 1.3 > floor || b.y < -b._r * 1.3) return; var o = look(b), f = b._fl, u = f && f.on ? clamp(f.t / FLIP, 0, 1) : 0, x = b.x, y = b.y, e = 1, z = o.k * b._z * (1 + b._h * .035), c = z / o.k;
     if (u) { e = Math.max(.03, Math.abs(Math.cos(Math.PI * u))); y -= Math.sin(Math.PI * u) * LH * .07; if (b._was && b._was.x !== undefined) { x += b._was.x * (1 - slide(u)); y += b._was.y * (1 - slide(u)); } }      /* u: πόσο έχει γυρίσει · e: πόσο φαίνεται το πλάτος του */
-    g.save(); g.translate(x, y - b._h * LH * .02); g.rotate(b.a); g.scale(e, 1); g.translate(-o.c.x * c, -o.c.y * c); g.scale(z, z); g.lineWidth = Math.max(3, 2.6 / z); if (CUT) g.globalCompositeOperation = 'destination-out'; else g.strokeStyle = BG; g.stroke(o.G.path); g.globalCompositeOperation = 'source-over'; g.fillStyle = dye && b._ink ? shade(o, b.a, b._ink) : SHADE.length > 1 ? shade(o, b.a, SHADE) : INK[b._row];
+    g.save(); g.translate(x, y - b._h * LH * .02); if (b._sq) { var j = 1 - b._sq, q = .075 * Math.sin(Math.PI * Math.sqrt(j)) * (1 - j); g.translate(0, (b.bounds.max.y - b.position.y) * q); g.scale(1 + q * .7, 1 - q); } g.rotate(b.a); g.scale(e, 1); g.translate(-o.c.x * c, -o.c.y * c); g.scale(z, z); g.lineWidth = Math.max(3, 2.6 / z); if (CUT) g.globalCompositeOperation = 'destination-out'; else g.strokeStyle = BG; g.stroke(o.G.path); g.globalCompositeOperation = 'source-over'; g.fillStyle = dye && b._ink ? shade(o, b.a, b._ink) : SHADE.length > 1 ? shade(o, b.a, SHADE) : INK[b._row];
     if (DOT && o.G.dot) { if (o.G.stem) g.fill(o.G.stem); g.fillStyle = DOT; g.fill(o.G.dot); } else g.fill(o.G.path); g.restore();
   }
   function paint(dt, t) {
@@ -323,7 +338,7 @@
       acc += dt; while (acc >= STEP) { step(); acc -= STEP; } busy = busy || !!drag || queue.length > 0 || items.some(function (b) { return !b.isSleeping || b._mv; });
       if (drag) drag.up += ((drag.touch ? 26 : 0) - drag.up) * (1 - Math.exp(-dt / 75));
     }
-    all.forEach(function (b) { var k = b === hov || drag && drag.b === b ? 1 : 0; if (b._h === k) return; b._h += (k - b._h) * (1 - Math.exp(-dt / 70)); if (Math.abs(b._h - k) < .01) b._h = k; busy = true; });
+    all.forEach(function (b) { if (b._sq) { b._sq = Math.max(0, b._sq - dt / 620); busy = true; } var k = b === hov || drag && drag.b === b ? 1 : 0; if (b._h === k) return; b._h += (k - b._h) * (1 - Math.exp(-dt / 70)); if (Math.abs(b._h - k) < .01) b._h = k; busy = true; });
     paint(dt, busy ? acc / STEP : 1); if (busy || sparks.length) raf = requestAnimationFrame(frame); else { last = 0; if (dye) { clearTimeout(idle); idle = setTimeout(wake, 75); } }      /* ακίνητα, αλλά το χρώμα τους αλλάζει: αρκούν 12 καρέ το δευτερόλεπτο */
   }
   var idle = 0;
@@ -351,7 +366,7 @@
     drag = { b: b, id: id, touch: touch, x: p.x, y: p.y, x0: p.x, y0: p.y, qx: l.x, qy: l.y, up: 0, vx: 0, vy: 0, t: t, t0: t, far: 0 }; b._mv = b._over = 0; b.collisionFilter.mask = 0; rouse();
     order.splice(order.indexOf(b), 1); order.push(b); try { cv.setPointerCapture(id); } catch (x) {} cv.classList.add('hold'); wake();
   }
-  function hop(b) { free(b); another(b); rouse(); M.Body.setVelocity(b, { x: some(-1.5, 1.5), y: -(6 + LH * .035) }); M.Body.setAngularVelocity(b, side() * some(.02, .06)); burst(b.position.x, Math.min(floor - 4, b.position.y + b._dn), 11, 1); }
+  function hop(b) { free(b); another(b); rouse(); M.Body.setVelocity(b, { x: some(-1.5, 1.5), y: -Math.min(6 + LH * .035, roof(b)) }); M.Body.setAngularVelocity(b, side() * some(.02, .06)); burst(b.position.x, Math.min(floor - 4, b.position.y + b._dn), 11, 1); }
   /* ποντίκι: πιάνει αμέσως. Δάχτυλο: πιάνει αν μείνει λίγο πάνω στο γράμμα ή αν κινηθεί προς τα πλάγια· ένα γρήγορο σύρσιμο προς τα πάνω τα ξαναπετάει όλα μαζί, ακόμα κι αν ξεκινήσει πάνω σε γράμμα */
   cv.addEventListener('pointerdown', function (e) {
     if (e.button || calm || drag || pend || mode === 'up' || !mode) return; var p = at(e), touch = e.pointerType !== 'mouse', b = under(p, touch); if (!b) return; if (!touch) { grab(e.pointerId, b, p, false); return; }
@@ -369,7 +384,7 @@
     if (pend && e.pointerId === pend.id) { var o = pend; clearTimeout(o.t); pend = null; if (e.type === 'pointerup' && mode !== 'up') { hop(o.b); wake(); } return; }      /* γρήγορο άγγιγμα: πηδάει */
     if (!drag || e.pointerId !== drag.id) return; var d = drag, b = d.b, now = performance.now(), slow = now - d.t > 90; letGo(); wake();
     if (d.far < 7 && now - d.t0 < 300 && e.type === 'pointerup') { hop(b); return; }
-    var m = Math.hypot(d.vx, d.vy), X = 24 + LH * .06, f = slow ? 0 : m > X ? X / m : 1; M.Body.setVelocity(b, { x: d.vx * f, y: d.vy * f }); M.Body.setAngularVelocity(b, slow ? 0 : clamp(d.vx * f * .004, -.12, .12)); if (!phone && !clear(b)) send(b, 'out'); else if (meets(b)) send(b, 'up');
+    var m = Math.hypot(d.vx, d.vy), X = 24 + LH * .06, f = slow ? 0 : m > X ? X / m : 1; M.Body.setVelocity(b, { x: d.vx * f, y: Math.max(d.vy * f, -roof(b)) }); M.Body.setAngularVelocity(b, slow ? 0 : clamp(d.vx * f * .004, -.12, .12)); if (!phone && !clear(b)) send(b, 'out'); else if (meets(b)) send(b, 'up');
   }
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { cv.addEventListener(n, drop); });
 
@@ -393,7 +408,7 @@
       clearTimeout(hold); clearTimeout(wave); owed = false; mode = 'down'; play(); queue = []; all.forEach(function (b) { if (b._hang) { b._hang = false; M.Sleeping.set(b, false); land(b, M.Body.getVelocity(b)); } }); return true;
     }
     if (mode !== 'down') { if (quiet > 400) shook = 0; return busy || m > .5; }
-    if (shook > 70 && quiet > 340 && !queue.length && !drag && !pend && (quiet > 2100 || items.every(function (b) { return b.isSleeping || !b._mv && M.Body.getSpeed(b) < 1.6; }))) { shook = 0; if (!low) toss(false); return true; }      /* low: περιμένει να κλείσει η λίστα */
+    if (shook > 70 && quiet > 340 && !queue.length && !drag && !pend && (quiet > 5200 || items.every(function (b) { return b.isSleeping || !b._mv && b._lift < .4 && M.Body.getSpeed(b) < 1.2; }))) { shook = 0; if (!low) toss(false); return true; }      /* low: περιμένει να κλείσει η λίστα */
     if (quiet > 600 && shook <= 70) shook = 0; return m > .5 || shook > 70;
   }
   /* κρέμεται: το scroll μετακινεί το σημείο ισορροπίας, το ελατήριο το ξαναφέρνει στη θέση του με λίγη ταλάντωση */
@@ -407,8 +422,8 @@
   }
   /* ελεύθερο: το σηκώνει το scroll, με τη φορά και την ταχύτητά του. Στην κορυφή χτυπά και ξαναπέφτει, και όταν το σπρώχνεις προς τα κάτω αναπηδά από το πάτωμα (_kick: ως πότε το αφήνει ήσυχο μετά το χτύπημα) */
   function carry(b, m, dt) {
-    var v = M.Body.getVelocity(b), r = M.Body.getAngularVelocity(b), k = (1 - Math.exp(-dt / 60)) * Math.min(1, .3 + m / 9), G0 = eng.gravity.scale * 277.8, c = .62 * FORCE, x, y, z = clamp(m * .0085 * b._ga * FORCE, -.17, .17);
-    var top = b.position.y - b._r - (phone ? walls[0].y1 : 6), lim = Math.sqrt(2 * G0 * Math.max(0, top)) * 1.04; M.Sleeping.set(b, false); b._ph = (b._ph || some(0, TAU)) + dt * .0042 * b._hz;
+    var v = M.Body.getVelocity(b), r = M.Body.getAngularVelocity(b), k = (1 - Math.exp(-dt / 60)) * Math.min(1, .3 + m / 9), G0 = eng.gravity.scale * 277.8 * (1 - b._lift) + pace() * DRAG * b._lift, c = .62 * FORCE, x, y, z = clamp(m * .0085 * b._ga * FORCE, -.17, .17);
+    var top = b.position.y - b._r - (phone ? walls[0].y1 : 6), lim = roof(b); M.Sleeping.set(b, false); b._ph = (b._ph || some(0, TAU)) + dt * .0042 * b._hz;
     x = v.x + (c * (-vx * b._g + m * .8 * Math.sin(b._ph) * Math.abs(b._gx)) - v.x) * k; y = v.y + (-vy * c * b._g - v.y) * k;
     if (clock < b._kick) y = v.y;
     else if (vy > 0 && top < 16) { b._kick = clock + some(240, 640); y = some(2, 5) + m * some(.04, .16); x += side() * m * some(0, .12); r = -r * 1.3; }
