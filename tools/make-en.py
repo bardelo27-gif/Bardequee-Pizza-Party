@@ -1,136 +1,106 @@
 #!/usr/bin/env python3
-"""Φτιάχνει την αγγλική σελίδα en/index.html από την index.html, για να τη βρίσκει το Google στα αγγλικά.
-   Τρέξ' το ξανά όποτε αλλάζουν κείμενα ή ενότητες στην αρχική:  python3 tools/make-en.py
-   Η σελίδα δεν έχει φόρμα κράτησης: τα κουμπιά οδηγούν στην κανονική φόρμα, στα αγγλικά (/?lang=en#book).
-   Χρειάζεται: node και pip install beautifulsoup4"""
-import json, os, re, subprocess
-from bs4 import BeautifulSoup
+"""Φτιάχνει τις αγγλικές σελίδες του site από τις ελληνικές: en/index.html (μαζί με την κράτηση), en/gallery.html, en/menu.html.
+   Κάθε γλώσσα έχει τη δική της διεύθυνση, bardeque.gr/… και bardeque.gr/en/…, δεμένες μεταξύ τους με hreflang.
+
+   Τρέξ' το ξανά όποτε αλλάζει οτιδήποτε στις index.html, gallery.html, menu.html:  python3 tools/make-en.py
+   Χρειάζεται: pip install beautifulsoup4
+
+   Από πού έρχονται τα αγγλικά:
+     data-i18n="όνομα"       το κείμενο του στοιχείου: tools/en.json
+     data-alt-en             περιγραφή εικόνας
+     data-aria-en            ό,τι ακούει όποιος χρησιμοποιεί αναγνώστη οθόνης
+     data-en, data-cap-en, data-tip-en, data-label-en, data-book-en   το ίδιο, για άλλα σημεία
+     HEAD, πιο κάτω          τίτλος, περιγραφή και ό,τι διαβάζει το Google
+     T, μέσα στην index.html   τα μηνύματα της κράτησης, και στις δύο γλώσσες
+   Αν λείψει μετάφραση ή μείνει ελληνικό κείμενο, το λέει στο τέλος και σταματά.
+   Το en/privacy.html γράφεται με το χέρι."""
+import json, os, re, sys
+from bs4 import BeautifulSoup, Comment
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+T = json.load(open(os.path.join(ROOT, 'tools', 'en.json'), encoding='utf-8'))
+GR = re.compile('[Α-Ωα-ωά-ώΆ-Ώ]')
+PAGES = ('gallery.html', 'menu.html', 'privacy.html')      # όσες έχουν και αγγλική
 
-# 1. οι μεταφράσεις, όπως ακριβώς είναι στην index.html
-js = r'''
-const s=require('fs').readFileSync(0,'utf8');let I18N_EN={},DESC_EN={};
-function obj(i){let d=0,q=null;for(let k=i;k<s.length;k++){const c=s[k];if(q){if(c==='\\')k++;else if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='`')q=c;else if(c==='{')d++;else if(c==='}'&&!--d)return s.slice(i,k+1)}}
-const g=(m,t)=>{let i=-1;while((i=s.indexOf(m,i+1))>-1)Object.assign(t,eval('('+obj(s.indexOf('{',i+m.length-1))+')'))};
-g('const I18N_EN = {',I18N_EN);g('Object.assign(I18N_EN,',I18N_EN);g('Object.assign(I18N_EN, ',I18N_EN);g('const DESC_EN = {',DESC_EN);
-process.stdout.write(JSON.stringify({t:I18N_EN,d:DESC_EN}));'''
-R = json.loads(subprocess.run(['node', '-e', js], input=src, capture_output=True, text=True, check=True).stdout)
-T = R['t']
+HEAD = {
+    'index.html': {
+        'title': 'Pizza catering in Athens, baked live at your venue | Bardeque',
+        'description': 'Bardeque brings the oven to your place and bakes Neapolitan pizza and Pinsa Romana live, for private parties and corporate events across Attica, Greece. Book in 3 steps.',
+        'og:title': 'Bardeque · Pizza catering & live cooking in Athens',
+        'og:description': 'We bring the oven to your place and bake Neapolitan pizza and Pinsa Romana in front of your guests.',
+        'og:image:alt': 'An oven with a live fire and two Neapolitan pizzas in front of it'},
+    'gallery.html': {
+        'title': 'Photos & videos from pizza events | Bardeque',
+        'description': 'Photos and videos from Bardeque events: live cooking with Pizza & Pinsa Romana at your venue.',
+        'og:title': 'Moments from Bardeque events',
+        'og:description': 'Live cooking with Pizza & Pinsa Romana at your venue. Dough fermented for 96 hours, real fire.'},
+    'menu.html': {
+        'title': 'Pizza & pinsa menu for events | Bardeque',
+        'description': 'The Bardeque menu for your event: Margherita, Chilli Jam, Pistachio, Black Angus and Pinsa Romana, baked live at your venue. With nutrition facts.',
+        'og:title': 'Menu | Bardeque · The Moving Pizza Co.',
+        'og:description': 'Neapolitan pizzas and Pinsa Romana, baked live at your venue.'},
+}
+BUSINESS = {'description': 'Live cooking with Pizza and Pinsa Romana at your venue. Dough fermented for 96 hours, real fire.', 'address': {'@type': 'PostalAddress', 'addressRegion': 'Attica', 'addressCountry': 'GR'}, 'hasMenu': 'https://bardeque.gr/en/menu.html', 'areaServed': {'@type': 'AdministrativeArea', 'name': 'Attica'},
+            'makesOffer': {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': 'Live cooking with Pizza & Pinsa Romana at your venue', 'serviceType': 'Catering'}}}
+BACK = '''/* Μία γλώσσα σε κάθε διεύθυνση: εδώ αγγλικά. Όποιος έρχεται με ?lang=el πάει στα ελληνικά */
+(function(to){try{var L=location,q=/[?&]lang=(en|el)\\b/.exec(L.search);if(!q)return;var s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'');localStorage.setItem('bq-lang',q[1]);if(q[1]==='el')L.replace(to+s+L.hash);else history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('%s')'''
 
-# 2. ποιες ενότητες
-soup = BeautifulSoup(src, 'html.parser')
-K = {q: soup.select_one(q) for q in ('#nav', '#top', '#how', '.moments', '#story', '#corporate', '#faq', '#contact', 'footer.foot', '#fDock')}      # όλες εκτός από την κράτηση· κάθε μία ανοίγει σαν δική της σελίδα (assets/bq-pages.js)
-assert all(K.values()), 'λείπει ενότητα από την index.html'
-keep = list(K.values())
-missing = set()
-for el in keep:
-    for x in el.select('[data-i18n]'):
-        k = x['data-i18n']
+
+def address(u):
+    """οι σύνδεσμοι μένουν στα αγγλικά. Η σελίδα έχει <base href="../">, οπότε όλα γράφονται σαν να ήμασταν στην αρχή του site"""
+    if u.startswith('#'): return 'en/' + u
+    m = re.match(r'(?:\./|/)?(index\.html|' + '|'.join(p.replace('.', r'\.') for p in PAGES) + r')?([?#].*)?$', u)
+    return u if not m else 'en/' + ('' if m.group(1) in (None, 'index.html') else m.group(1)) + (m.group(2) or '')
+
+
+def dishes(soup):
+    """το μενού για το Google (schema.org), όπως ακριβώς φαίνεται στη σελίδα"""
+    return [{'@type': 'MenuSection', 'name': s.h2.get_text(), 'hasMenuItem': [{'@type': 'MenuItem', 'name': li.h3.get_text(), 'description': li.p.get_text()} for li in s.select('.ml-list > li')]} for s in soup.select('#s-pizza, #s-pinsa')]
+
+
+def build(name):
+    soup = BeautifulSoup(open(os.path.join(ROOT, name), encoding='utf-8').read(), 'html.parser'); wrong = []; here = '' if name == 'index.html' else name; home = here or './'
+    for c in soup.find_all(string=lambda s: isinstance(s, Comment)): c.extract()
+    # κείμενα
+    for x in soup.select('[data-i18n]'):
+        k = x['data-i18n']; del x['data-i18n']
         if k in T: x.clear(); x.append(BeautifulSoup(T[k], 'html.parser'))
-        elif re.search('[α-ωάέήίόύώ]', x.get_text()): missing.add(k)
-        del x['data-i18n']
-nav, hero, dock = K['#nav'], K['#top'], K['#fDock']
-BOOK = './?lang=en#book'
-play = hero.select_one('#heroPlay')
-play.replace_with(BeautifulSoup('<a class="lnk" href="gallery.html">See our events</a>', 'html.parser'))
-nav.select_one('#langBtn').replace_with(BeautifulSoup('<a class="lang-btn" id="toEl" href="./" hreflang="el" lang="el"><span>ΕΛ</span></a>', 'html.parser'))
-h = K['#corporate'].select_one('#corpHold'); h.decompose() if h else None
-dock.select_one('#waFloat')['href'] = 'https://wa.me/306972295910'
-for x in dock.select('[data-tip-en]'): x['data-tip'] = x['data-tip-en']
-ALT = {'Ο φούρνος': 'The Bardeque oven with a live fire, set up at a garden event', 'Η πρώτη': 'The very first pizza I ever baked', 'Ο σεφ της Bardeque ψ': 'The Bardeque chef baking on a villa terrace',
-       'Ο σεφ της Bardeque μ': 'The Bardeque chef holding a pizza on a rooftop, with the Acropolis behind', 'Πίτσες της': 'Bardeque pizzas on a garden table', 'Πίτσα Pistachio': 'Pistachio pizza in front of the oven', 'Πίτσα πάνω': 'Pizza on the peel, ready for the oven', 'Πίτσα ': 'Neapolitan pizza '}
-for el in keep:
-    for x in [el] + el.select('[alt],[aria-label]'):
-        for a in ('alt', 'aria-label'):
-            v = x.get(a)
-            if v and re.search('[α-ωά-ώ]', v):
-                x[a] = next((e + (v[len(g):] if g == 'Πίτσα ' else '') for g, e in ALT.items() if v.startswith(g)), {'Γρήγορη πλοήγηση': 'Quick links', 'Σελίδες': 'Pages', 'Επικοινωνία': 'Contact', 'Στιγμές από τα events της Bardeque': 'Moments from Bardeque events', 'Ζύμη και σάλτσα, live': 'Dough and sauce, live'}.get(v, 'Bardeque'))
-    for a in el.select('a[href]'):
-        u = a['href']
-        if u == '#book': a['href'] = BOOK
-        elif u.startswith('#'): a['href'] = 'en/' + u          # με <base href="../"> οι σύνδεσμοι μέσα στη σελίδα θέλουν το όνομά της
-        elif u.startswith('/contact'): a['href'] = u[1:]
-nav.insert_after(BeautifulSoup("<script>if(document.documentElement.getAttribute('data-page')!=='home')document.getElementById('nav').classList.add('solid')</script>", 'html.parser')); keep.insert(1, nav.find_next_sibling('script'))
-body = '\n'.join(str(k) for k in keep)
-faq = [{'@type': 'Question', 'name': d.summary.get_text(), 'acceptedAnswer': {'@type': 'Answer', 'text': d.p.get_text()}} for d in K['#faq'].select('details')]
-ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'en', 'mainEntity': faq}, ensure_ascii=False)
-v = lambda n: re.search(re.escape(n) + r'\?v=\d+', src).group(0)
-page = f'''<!DOCTYPE html>
-<!-- Φτιάχνεται από το tools/make-en.py · μη γράφεις εδώ με το χέρι -->
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta name="color-scheme" content="dark"/>
-<style>html{{background:#0b0a08}}html[data-page=home]{{background:#c9dcfb}}</style>
-<base href="../"/>
-<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<title>Pizza catering in Athens, baked live at your venue | Bardeque</title>
-<meta name="description" content="Bardeque brings the oven to your place and bakes Neapolitan pizza and Pinsa Romana live, for private parties and corporate events across Attica, Greece. Book in 3 steps."/>
-<meta name="theme-color" content="#0b0a08"/>
-<meta name="robots" content="index,follow,max-image-preview:large"/>
-<link rel="canonical" href="https://bardeque.gr/en/"/>
-<link rel="alternate" hreflang="el" href="https://bardeque.gr/"/>
-<link rel="alternate" hreflang="en" href="https://bardeque.gr/en/"/>
-<link rel="alternate" hreflang="x-default" href="https://bardeque.gr/"/>
-<meta property="og:type" content="website"/>
-<meta property="og:locale" content="en_US"/>
-<meta property="og:site_name" content="Bardeque · The Moving Pizza Co."/>
-<meta property="og:title" content="Bardeque · Pizza catering &amp; live cooking in Athens"/>
-<meta property="og:description" content="We bring the oven to your place and bake Neapolitan pizza and Pinsa Romana in front of your guests."/>
-<meta property="og:url" content="https://bardeque.gr/en/"/>
-<meta property="og:image" content="https://bardeque.gr/assets/og-bardeque-2.jpg"/>
-<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<link rel="icon" href="favicon.ico?v=4" sizes="any"/>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"/>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-text.woff2" crossorigin/>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-menu.woff2" crossorigin/>
-<script>/* ποια σελίδα δείχνουμε, πριν ζωγραφιστεί οτιδήποτε (assets/bq-pages.js) */
-(function(d,h){{d.setAttribute('data-page',/^(how|story|corporate|faq|contact)$/.test(h)?h:'home')}})(document.documentElement,location.hash.slice(1))</script>
-<link rel="stylesheet" href="{v('assets/react-bits.css')}"/>
-<link rel="stylesheet" href="{v('assets/bq.css')}"/>
-<link rel="stylesheet" href="{v('assets/home.css')}"/>
-<link rel="stylesheet" href="{v('assets/fall.css')}"/>
-<script>document.documentElement.classList.add("rb-wait");setTimeout(function(){{document.documentElement.classList.remove("rb-wait")}},2500);
-try{{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.documentElement.classList.add('hero-intro');setTimeout(function(){{document.documentElement.classList.remove('hero-intro')}},3800)}}}}catch(e){{}}</script>
-<script type="application/ld+json">{ld}</script>
-<script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":["/","/index.html","/menu.html","/gallery.html"]}},"eagerness":"moderate"}}]}}</script>
-</head>
-<body>
-<a class="skip" href="{BOOK}">Skip to booking</a>
-{body}
-<script src="{v('assets/bq-pages.js')}"></script>
-<script>
-(function(){{var $=function(i){{return document.getElementById(i)}},n=$('nav');
-addEventListener('scroll',function(){{n.classList.toggle('solid',(window.BQPages&&BQPages.now()!=='home')||scrollY>40)}},{{passive:true}});
-$('yr').textContent=new Date().getFullYear();
-$('toEl').addEventListener('click',function(){{try{{localStorage.setItem('bq-lang','el')}}catch(e){{}}}});
-document.querySelectorAll('a[href="{BOOK}"],a[href="gallery.html"],a[href="menu.html"]').forEach(function(a){{a.addEventListener('click',function(){{try{{localStorage.setItem('bq-lang','en')}}catch(e){{}}}})}});
-var c=$('storyClip'),b=$('storyMore');b.addEventListener('click',function(){{var o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read the full story'}});
-document.addEventListener('DOMContentLoaded',function(){{document.querySelectorAll('.m-video video').forEach(function(v){{new IntersectionObserver(function(e){{if(e[0].isIntersecting){{if(!v.src)v.src=v.dataset.src;BQV.play(v)}}else BQV.pause(v)}},{{threshold:.2}}).observe(v)}})}});
-document.addEventListener('DOMContentLoaded',function(){{var el=$('mStage');if(!el||!window.BQFireStage)return;var io=new IntersectionObserver(function(e){{if(!e[0].isIntersecting)return;io.disconnect();BQFireStage(el,{{swipe:false,hold:5200,items:['villa','oven','garden'].map(function(x){{return{{src:'assets/moments/'+x+'.webp'}}}})}})}},{{rootMargin:'500px 0px'}});io.observe(el)}});
-}})();
-</script>
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
-<script src="{v('assets/firestage.js')}" defer></script>
-<script src="{v('assets/motion.js')}" defer></script>
-<script src="{v('assets/fx2.js')}" defer></script>
-<script src="{v('assets/bq-video.js')}" defer></script>
-<script src="{v('assets/bq-home.js')}" defer></script>
-<script src="assets/vendor/matter.min.js" defer></script>
-<script src="{v('assets/bq-sky.js')}" defer></script>
-<script src="{v('assets/bq-fall.js')}" defer></script>
-<script src="{v('assets/bq-list.js')}" defer></script>
-<script src="{v('assets/rb.js')}" defer></script>
-<script src="{v('/track.js')}"></script>
-</body>
-</html>
-'''
-left = re.sub(r'<!--.*?-->', '', re.sub(r'<script.*?</script>', '', page, flags=re.S), flags=re.S)
-gr = sorted(set(re.findall(r'[^<>"\n]*[α-ωά-ώ]{2,}[^<>"\n]*', left)))
-os.makedirs(os.path.join(ROOT, 'en'), exist_ok=True); open(os.path.join(ROOT, 'en', 'index.html'), 'w', encoding='utf-8').write(page)
-print('en/index.html', len(page) // 1024, 'KB · χωρίς μετάφραση:', sorted(missing) or 'κανένα', '· ελληνικά που έμειναν:', gr or 'κανένα')
+        elif GR.search(x.get_text()): wrong.append('χωρίς μετάφραση: ' + k)
+    for x in soup.select('[data-en]'): x.string = x['data-en']; del x['data-en']
+    for a, b in (('data-alt-en', 'alt'), ('data-aria-en', 'aria-label'), ('data-tip-en', 'data-tip'), ('data-cap-en', 'data-cap'), ('data-label-en', 'data-label'), ('data-book-en', 'data-book')):
+        for x in soup.select('[%s]' % a): x[b] = x[a]; del x[a]
+    # σύνδεσμοι και διακόπτης γλώσσας
+    for a in soup.select('a[href]'): a['href'] = address(a['href'])
+    s = soup.select_one('#langBtn'); s['href'] = home; s['hreflang'] = 'el'; s['aria-label'] = 'ΕΛ EN, this page in Greek'; p = s.select('span'); del p[0]['class']; p[1]['class'] = 'on'
+    # head
+    soup.html['lang'] = 'en'; h = soup.head; M = HEAD[name]; soup.title.string = M['title']; url = 'https://bardeque.gr/en/' + here
+    h.select_one('meta[charset]').insert_after(BeautifulSoup('\n<base href="../"/>', 'html.parser'))
+    for x in h.select('meta'):
+        k = x.get('property') or x.get('name')
+        if k in M: x['content'] = M[k]
+        elif k == 'og:url': x['content'] = url
+        elif k == 'og:locale': x['content'] = 'en_US'
+        elif k == 'og:locale:alternate': x['content'] = 'el_GR'
+    h.select_one('link[rel=canonical]')['href'] = url
+    for x in soup.select('script'):
+        t = x.string or ''
+        if x.get('type') == 'application/ld+json':
+            d = json.loads(t)
+            if d['@type'] == 'FAQPage': d['inLanguage'] = 'en'; d['mainEntity'] = [{'@type': 'Question', 'name': q.summary.get_text(), 'acceptedAnswer': {'@type': 'Answer', 'text': q.p.get_text()}} for q in soup.select('#faq details')]
+            elif d['@type'] == 'FoodEstablishment': d.update(BUSINESS)
+            elif d['@type'] == 'Menu': d['url'] = url; d['inLanguage'] = 'en'; d['name'] = 'Bardeque · Pizza & Pinsa Romana'; d['hasMenuSection'] = dishes(soup)
+            x.string = json.dumps(d, ensure_ascii=False)
+            if GR.search(x.string): wrong.append('ελληνικά στο ' + d['@type'])
+        elif 'Μία γλώσσα σε κάθε διεύθυνση' in t: x.string = BACK % home
+        elif x.get('src', '').startswith('assets/bq-fall-el.js'): x.decompose()      # η φράση που πέφτει: «Your Place. Our Fire.», μέσα στο assets/bq-fall.js
+    # έμεινε κάπου ελληνικό κείμενο;
+    seen = BeautifulSoup(str(soup), 'html.parser')
+    for x in seen.select('script,style,#langBtn'): x.decompose()
+    wrong += ['ελληνικά: ' + t.strip()[:80] for t in seen.find_all(string=GR.search) if not isinstance(t, Comment)]
+    wrong += ['ελληνικά στο %s: %s' % (k, v[:80]) for x in seen.find_all(True) for k, v in x.attrs.items() if isinstance(v, str) and GR.search(v)]
+    out = str(soup).replace('<html lang="en">', '<!-- Φτιάχνεται από το tools/make-en.py · μη γράφεις εδώ με το χέρι -->\n<html lang="en">', 1); out = re.sub(r'\n{3,}', '\n\n', out)
+    os.makedirs(os.path.join(ROOT, 'en'), exist_ok=True); open(os.path.join(ROOT, 'en', name), 'w', encoding='utf-8').write(out); print('en/' + name, len(out) // 1024, 'KB', *(['·'] + wrong if wrong else ['· εντάξει']), sep=' ' if not wrong else '\n   ')
+    return wrong
+
+
+if __name__ == '__main__':
+    sys.exit(1 if sum([build(n) for n in HEAD], []) else 0)

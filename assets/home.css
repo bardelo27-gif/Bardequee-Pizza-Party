@@ -226,16 +226,14 @@ html.vm-open,html.vm-open body{overflow:hidden}
 /* πεδία: η ετικέτα μέσα στο κουτί, για να χωράνε όλα σε μία οθόνη */
 .ff{position:relative;min-width:0}
 .ff>label{position:absolute;left:17px;right:14px;top:10px;z-index:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-3);font:500 12px/1.1 var(--sans);pointer-events:none;transition:color .25s}
-.ff>input,.ff>select,.ff>textarea,#allergyTxt,.inv-box{scroll-margin:120px 0}
-.ff>input,.ff>select,.ff>textarea,#allergyTxt{display:block;width:100%;height:58px;padding:23px 16px 7px;border-radius:16px;border:1px solid var(--line-2);background-color:var(--white);color:var(--ink);font:500 16px/1.3 var(--sans);outline:none;color-scheme:dark;-webkit-appearance:none;appearance:none;transition:border-color .25s,box-shadow .25s,background-color .25s}
+.ff>input,.ff>select,.ff>textarea,.inv-box{scroll-margin:120px 0}
+.ff>input,.ff>select,.ff>textarea{display:block;width:100%;height:58px;padding:23px 16px 7px;border-radius:16px;border:1px solid var(--line-2);background-color:var(--white);color:var(--ink);font:500 16px/1.3 var(--sans);outline:none;color-scheme:dark;-webkit-appearance:none;appearance:none;transition:border-color .25s,box-shadow .25s,background-color .25s}
 .ff>textarea{height:58px;min-height:58px;padding-top:25px;resize:none;overflow:hidden}
 .ff:hover>input,.ff:hover>select,.ff:hover>textarea{border-color:rgba(244,239,230,.36)}
-.ff>input:focus,.ff>select:focus,.ff>textarea:focus,#allergyTxt:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(201,164,77,.28)}
+.ff>input:focus,.ff>select:focus,.ff>textarea:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(201,164,77,.28)}
 .ff:focus-within>label{color:var(--gold-ink)}
-.ff.bad>input,.ff.bad>textarea,#allergyTxt.bad{border-color:#ff8a6b;background-color:#2a140d;box-shadow:0 0 0 4px rgba(255,138,107,.16)}
+.ff.bad>input,.ff.bad>textarea{border-color:#ff8a6b;background-color:#2a140d;box-shadow:0 0 0 4px rgba(255,138,107,.16)}
 .ff.bad>label{color:#ffb39c}
-#allergyTxt{display:none;height:52px;padding:0 16px}
-.booking-wizard ::placeholder{color:var(--ink-3);opacity:.7;font-weight:400}
 .ff>.time-select{padding-right:40px;cursor:pointer;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23d8cfbf' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
 .time-select option{background:var(--paper);color:var(--ink)}
 
@@ -245,6 +243,7 @@ html.vm-open,html.vm-open body{overflow:hidden}
 .nf-m{position:relative;min-width:0}
 .nf-m label{position:absolute;left:0;right:0;top:10px;text-align:center;color:var(--ink-3);font:500 12px/1.1 var(--sans);pointer-events:none}
 .nf-m input{display:block;width:100%;height:100%;padding:22px 0 5px;border:0;background:none;outline:none;color:var(--ink);text-align:center;font:600 21px/1.2 var(--sans);-moz-appearance:textfield;appearance:textfield}
+.nf-m input.zero:not(:focus){color:var(--ink-3);font-weight:500}
 .nf-m input::-webkit-inner-spin-button,.nf-m input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .num-b{border:0;background:transparent;color:var(--ink);font:300 25px/1 var(--sans);display:grid;place-items:center;cursor:pointer;transition:background-color .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .num-b:hover{background:var(--cream)}
@@ -514,7 +513,7 @@ body.mode-hold #bookingStepper,body.mode-hold [data-box=day] .bstep-h,[data-held
 .ff[data-b]>input,.ff[data-b]>select{height:66px;padding:26px 18px 8px;font-size:18px}
 .ff[data-b]>label{left:19px;top:12px;font-size:12.5px}
 .ff[data-b]>textarea{height:132px;min-height:132px;padding:29px 18px 12px;font-size:17px;overflow:auto}
-#allergyTxt,.inv-box{margin-top:12px}
+#ffAlg,.inv-box{margin-top:12px}
 .opt{border-radius:22px}
 .opt.bad{box-shadow:0 0 0 4px rgba(255,138,107,.3)}
 .algy{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -523,7 +522,7 @@ body.mode-hold #bookingStepper,body.mode-hold [data-box=day] .bstep-h,[data-held
 .algy input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .algy label:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--on-ink);font-weight:600}
 .algy label:has(input:focus-visible){outline:2px solid var(--gold-ink);outline-offset:2px}
-.bot{display:none!important}
+
 
 /* τιμολόγιο: επωνυμία + ΑΦΜ ή ένα αρχείο· τα υπόλοιπα προαιρετικά */
 .inv-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px;border-radius:20px;background:var(--cream)}

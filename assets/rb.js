@@ -7,7 +7,6 @@
   'use strict';
   var D = document, H = D.documentElement;
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var SR = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;user-select:none';
 
   /* ================= BlurText (delay 110ms, step .45s, blur 9px, distance 34px, from below, threshold .25) ================= */
   var STAGGER = 110, DURATION = 900, BLUR = 9, DIST = 34, THRESHOLD = 0.25;
@@ -63,7 +62,6 @@
       var line = D.createElement('span');
       line.className = 'rb-line' + (part.em ? ' rb-em' : '');
       line.style.display = 'flex'; line.style.flexWrap = 'wrap';
-      var sr = D.createElement('span'); sr.style.cssText = SR; sr.textContent = part.text; line.appendChild(sr);
       var words = part.text.split(' '), pieces = [];
       words.forEach(function (w, i) {
         var word = D.createElement('span'); word.style.display = 'inline-flex';
@@ -74,9 +72,10 @@
         if (io) { piece.style.willChange = 'transform, filter, opacity'; piece.style.filter = 'blur(' + BLUR + 'px)'; piece.style.opacity = '0'; piece.style.transform = 'translateY(' + DIST + 'px)'; }
         word.appendChild(piece); line.appendChild(word); pieces.push(piece);
       });
-      wrap.appendChild(line);
+      wrap.appendChild(line); wrap.appendChild(D.createTextNode(' '));
       if (io) { line._pieces = pieces; io.observe(line); }
     });
+    el.setAttribute('aria-label', parts.map(function (p) { return p.text; }).join(' '));   /* the text is in the page once: screen readers get the whole line from here, not word by word */
     el.textContent = '';
     el.appendChild(wrap);
   }

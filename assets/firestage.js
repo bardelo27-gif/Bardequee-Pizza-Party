@@ -67,8 +67,9 @@ function BQFireStage(root, opt) {
 
   root.classList.add('fs');
   var cv = document.createElement('canvas'); cv.className = 'fs-cv'; cv.setAttribute('aria-hidden', 'true');
-  var la = new Image(), lb = new Image(); la.className = 'fs-im a'; lb.className = 'fs-im b'; la.alt = ''; lb.alt = ''; la.decoding = lb.decoding = 'async';
-  put(la, items[idx].src);
+  var la = new Image(), lb = new Image(); la.className = 'fs-im a'; lb.className = 'fs-im b'; la.decoding = lb.decoding = 'async';
+  function pic(im, i) { im.alt = items[i].alt || ''; put(im, items[i].src); }      /* μαζί με κάθε φωτογραφία αλλάζει και η περιγραφή της */
+  pic(la, idx); lb.setAttribute('aria-hidden', 'true');
   root.insertBefore(lb, root.firstChild); root.insertBefore(la, root.firstChild); root.insertBefore(cv, root.firstChild);
 
   /* ---------- WebGL ---------- */
@@ -85,7 +86,7 @@ function BQFireStage(root, opt) {
       var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       ['uA', 'uB', 'uRes', 'uO', 'uIA', 'uIB', 'uP', 'uT', 'uZA', 'uZB', 'uSeed', 'uD'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
       gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1);
-      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); gl = null; root.classList.remove('fs-gl'); put(la, items[idx].src); lb.style.opacity = 0; });
+      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); gl = null; root.classList.remove('fs-gl'); pic(la, idx); lb.style.opacity = 0; });
     }
   }
   function upload(i, img, q) {
@@ -158,7 +159,7 @@ function BQFireStage(root, opt) {
   function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
   function finish(now) {
     idx = nxt; nxt = -1; p = 0; aT0 = bT0; acc = 0;
-    if (!gl) { put(la, items[idx].src); lb.style.opacity = 0; }
+    if (!gl) { pic(la, idx); lb.style.opacity = 0; } else la.alt = items[idx].alt || '';
     if (pending) { var q = pending; pending = null; if (q[0] !== idx) return api.go(q[0], q[1]); }
     load((idx + 1) % n);
   }
@@ -177,7 +178,7 @@ function BQFireStage(root, opt) {
       load(want, function () {
         busy = false; if (dead) return;
         origin = org; seed = Math.random() * 40; nxt = want; p = 0; tStart = performance.now(); bT0 = tStart;
-        if (!gl) put(lb, items[want].src);
+        if (!gl) pic(lb, want);
         if (opt.onChange) try { opt.onChange(want, items[want]); } catch (e) {}
         start();
       });

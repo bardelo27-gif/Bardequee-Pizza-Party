@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bq/bardeque-display.woff2" crossorigin/>
-<link rel="stylesheet" href="/assets/bq.css?v=16"/>
+<link rel="stylesheet" href="/assets/bq.css?v=17"/>
 <style>
 html,body{min-height:100%;background:#0b0a08}
 body{display:flex;flex-direction:column;min-height:100svh}
@@ -37,23 +37,25 @@ body{display:flex;flex-direction:column;min-height:100svh}
 </head>
 <body class="sec-dark">
 <main class="nf">
-<div class="nf-bg" aria-hidden="true"><picture><source type="image/avif" srcset="/assets/oven-night.avif?v=1"/><img src="/assets/oven-night.webp?v=1" alt=""/></picture></div>
+<div class="nf-bg"><picture><source type="image/avif" srcset="/assets/oven-night.avif?v=1"/><img src="/assets/oven-night.webp?v=1" alt="Πίτσα ψήνεται στον φούρνο της Bardeque, με τον Παρθενώνα φωτισμένο στο βάθος" id="im"/></picture></div>
 <div class="nf-in">
-<a class="nf-logo" href="/" aria-label="Bardeque"><img src="/assets/logo.webp" alt="Bardeque · The Moving Pizza Co." width="96" height="96"/></a>
+<a class="nf-logo" href="/" aria-label="Bardeque"><img src="/assets/logo.webp" alt="Λογότυπο Bardeque, The Moving Pizza Co." id="lg" width="96" height="96"/></a>
 <h1 id="t">Αυτή η σελίδα δεν βρέθηκε.</h1>
 <p id="p">Μάλλον έμεινε λίγο παραπάνω στον φούρνο. Η φωτιά όμως συνεχίζει να καίει στην αρχική μας σελίδα.</p>
 <div class="nf-acts">
 <a class="btn solid" href="/#book" id="b1">Κλείσε ημερομηνία</a>
-<a class="nav-back" href="/"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M18 5H1.5M5.5 1l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="b2">Πίσω στην αρχική</span></a><a class="lnk" href="/gallery.html">Gallery</a><a class="lnk" href="/menu.html" id="l2">Μενού</a>
+<a class="nav-back" href="/"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M18 5H1.5M5.5 1l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="b2">Πίσω στην αρχική</span></a><a class="lnk" href="/gallery.html" id="l1">Φωτογραφίες</a><a class="lnk" href="/menu.html" id="l2">Μενού</a>
 </div>
 </div>
 </main>
 <script>
 (function(){
-  var l='el';try{l=localStorage.getItem('bq-lang')||((navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en')}catch(e){}
+  var l='el';try{l=/^\/en(\/|$)/.test(location.pathname)?'en':localStorage.getItem('bq-lang')||((navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en')}catch(e){}
   if(l!=='en')return;
   document.documentElement.lang='en';document.title='Page not found | Bardeque';
-  var t={t:'This page could not be found.',p:'It probably stayed in the oven a little too long. The fire is still burning on our home page.',b1:'Book a date',b2:'Back to home',l2:'Menu'};
+  var t={t:'This page could not be found.',p:'It probably stayed in the oven a little too long. The fire is still burning on our home page.',b1:'Book a date',b2:'Back to home',l1:'Gallery',l2:'Menu'};
+  document.querySelectorAll('a[href^="/"]').forEach(function(a){a.setAttribute('href','/en'+a.getAttribute('href'))});
+  document.getElementById('im').alt='A pizza baking in the Bardeque oven, with the Parthenon lit up behind';document.getElementById('lg').alt='Bardeque logo, The Moving Pizza Co.';
   for(var k in t){var e=document.getElementById(k);if(e)e.textContent=t[k]}
 })();
 </script>

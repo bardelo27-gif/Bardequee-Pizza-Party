@@ -29,6 +29,7 @@
     D.title = T[now][/^en/.test(H.lang) ? 1 : 0];
     D.querySelectorAll('.links a[href*="#"],.mtabs a[href*="#"]').forEach(function (a) { if (a.hash === '#' + now) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (nav && now !== 'home') nav.classList.add('solid');
+    var b = nav && nav.querySelector('.nav-back span'); if (b) { if (!b._was) b._was = b.textContent; b.textContent = now === 'book' && b.getAttribute('data-book') || b._was; }
     var tint = D.querySelector('meta[name=theme-color]'); if (tint) tint.content = now === 'home' && getComputedStyle(H).getPropertyValue('--h-bg').trim() || '#0b0a08';      /* η μπάρα του κινητού παίρνει το φόντο της σελίδας */
   }
   function swap(p, y, then, still) {
@@ -74,7 +75,7 @@
   if (/index\.html$/.test(L.pathname)) try { history.replaceState(history.state, '', L.pathname.replace(/index\.html$/, '') + L.search + L.hash); } catch (e) {}      /* καθαρή διεύθυνση */
   if (now === 'book' && !/^#book/.test(L.hash) && has('book')) try { history.replaceState(history.state, '', url('book')); } catch (e) {}      /* σύνδεσμος προκράτησης από το email (?hold=…) */
   try { history.replaceState(Object.assign({}, history.state, { bqk: history.state && history.state.bqk || key }), ''); key = history.state.bqk; } catch (e) {}
-  dress(); new MutationObserver(dress).observe(H, { attributes: true, attributeFilter: ['lang'] });
+  dress();
   /* μέσα στη σελίδα τη θέση τη θυμόμαστε εμείς· σε ανανέωση ή επιστροφή από άλλη σελίδα, ο browser */
   W.addEventListener('load', function () { setTimeout(manual, 0); }); W.addEventListener('pageshow', function (e) { if (e.persisted) manual(); });
   W.addEventListener('pagehide', function () { try { history.scrollRestoration = 'auto'; } catch (e) {} });

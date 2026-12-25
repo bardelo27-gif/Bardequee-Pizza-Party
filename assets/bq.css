@@ -113,7 +113,6 @@ button{cursor:pointer}
 .nav-back svg{flex:none;width:18px;height:10px;transition:transform .45s var(--ease)}
 .nav-back:hover svg{transform:translateX(-4px)}
 .nav-in>.logo{order:-1}.nav-in>.nav-back{margin-left:-8px}
-.nav-back .nb-h,html[data-page=book] .nav-back .nb-p{display:none}html[data-page=book] .nav-back .nb-h{display:inline}
 html[data-page=home] .nav-in>.nav-back{display:none}
 .links{display:flex;align-items:center;gap:32px;margin-left:auto}
 .links a{position:relative;display:inline-flex;align-items:center;height:44px;color:var(--ivory);font:500 15.5px/1 var(--sans)}

@@ -40,7 +40,7 @@
     document.head.appendChild(css);
     var el = document.createElement('div');
     el.id = 'bqc'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Cookies');
-    el.innerHTML = '<p>' + T.t + ' <a href="/privacy.html">' + T.m + '</a></p>' +
+    el.innerHTML = '<p>' + T.t + ' <a href="' + (en ? '/en' : '') + '/privacy.html">' + T.m + '</a></p>' +
       '<div class="r"><button class="n" type="button">' + T.d + '</button><button class="y" type="button">' + T.a + '</button></div>';
     document.body.appendChild(el);
     requestAnimationFrame(function () { el.classList.add('on'); });
