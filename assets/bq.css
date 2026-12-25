@@ -108,6 +108,13 @@ button{cursor:pointer}
 .logo{position:relative;z-index:3;flex:none;display:flex;align-items:center;border-radius:50%;line-height:1}
 .logo img{width:80px;height:80px;object-fit:cover;border-radius:50%;background:#fff;transition:width .4s var(--ease),height .4s var(--ease)}
 .nav.solid .logo img{width:68px;height:68px}
+/* «Πίσω»: σε κάθε σελίδα, δίπλα στο λογότυπο, γυρίζει στην αρχική. Στην ίδια την αρχική δεν φαίνεται */
+.nav-back{flex:none;display:inline-flex;align-items:center;gap:11px;height:44px;color:var(--ivory);font:500 15.5px/1 var(--sans);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.nav-back svg{flex:none;width:18px;height:10px;transition:transform .45s var(--ease)}
+.nav-back:hover svg{transform:translateX(-4px)}
+.nav-in>.logo{order:-1}.nav-in>.nav-back{margin-left:-8px}
+.nav-back .nb-h,html[data-page=book] .nav-back .nb-p{display:none}html[data-page=book] .nav-back .nb-h{display:inline}
+html[data-page=home] .nav-in>.nav-back{display:none}
 .links{display:flex;align-items:center;gap:32px;margin-left:auto}
 .links a{position:relative;display:inline-flex;align-items:center;height:44px;color:var(--ivory);font:500 15.5px/1 var(--sans)}
 .links a:not(.btn):after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease)}
@@ -127,6 +134,7 @@ button{cursor:pointer}
 @media(max-width:1060px){
   .nav-in,.nav.solid .nav-in{height:68px;gap:0;width:calc(100% - 28px)}
   .logo img,.nav.solid .logo img{width:58px;height:58px}
+  .nav-in>.logo{order:0}.nav-in>.nav-back{margin:0 18px 0 2px}      /* πρώτα το βελάκι, στην άκρη που το περιμένει ο αντίχειρας */
   .links{display:none}
   .mtabs{display:flex;order:1;flex:1;min-width:0;align-items:center;justify-content:flex-end}
   .mtabs a{display:flex;align-items:center;justify-content:center;height:46px;padding:0 11px;color:var(--ivory);font:500 15.5px/1 var(--sans);white-space:nowrap}
@@ -140,11 +148,21 @@ button{cursor:pointer}
   .lang-btn span.on,.lang-btn i{display:none}      /* φαίνεται η γλώσσα στην οποία θα γυρίσει */
   .lang-btn span{opacity:1}
 }
-/* στενά κινητά: οι καρτέλες μαζεύονται, ώστε να μην ακουμπούν ποτέ το λογότυπο */
-@media(max-width:389px){.mtabs a{font-size:15px;padding:0 8px}.mtabs a.on{margin:0 2px 0 4px;padding:0 15px}.lang-btn{min-width:34px}}
+/* κινητό: από το «Πίσω» μένει το βελάκι, στην αριστερή άκρη, και το λογότυπο μικραίνει λίγο για να χωρέσουν όλα */
+@media(max-width:559px){
+  .nav-in>.nav-back{justify-content:center;width:40px;margin:0 0 0 -14px}
+  .nav-in>.nav-back svg{width:20px;height:11px}
+  .nav-in>.nav-back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html:not([data-page=home]) .nav-in>.logo img{width:48px;height:48px}
+}
+/* στενά κινητά: οι καρτέλες μαζεύονται, ώστε να μην ακουμπούν ποτέ το λογότυπο. Έλεγχος σε όλα τα πλάτη, ελληνικά και αγγλικά, με και χωρίς τον «Πίνακα» */
+@media(max-width:411px){.mtabs a{padding:0 9px}.mtabs a.on{padding:0 16px}}
+@media(max-width:389px){.mtabs a{font-size:15px;padding:0 7px}.mtabs a.on{margin:0 2px 0 4px;padding:0 14px}.lang-btn{min-width:34px}}
+@media(max-width:374px){.mtabs a{padding:0 6px}.mtabs a.on{padding:0 13px}}
 @media(max-width:429px){.mtabs.adm a{font-size:13px;padding:0 5px}.mtabs.adm a.on{margin:0 1px 0 3px;padding:0 11px}.mtabs.adm~.nav-tools .lang-btn,.adm+.lang-btn{min-width:32px}}
 @media(max-width:389px){.mtabs.adm a{font-size:12.5px;padding:0 4px}.mtabs.adm a.on{padding:0 10px}}
-@media(max-width:345px){.logo img,.nav.solid .logo img{width:50px;height:50px}.mtabs a{font-size:14px;padding:0 6px}.mtabs a.on{padding:0 12px}.mtabs.adm a{font-size:11.5px;padding:0 3px}.mtabs.adm a.on{padding:0 8px}}
+@media(max-width:374px){.mtabs.adm a{font-size:12px;padding:0 3px}.mtabs.adm a.on{padding:0 8px}}
+@media(max-width:345px){html .nav-in>.logo img{width:40px!important;height:40px!important}.mtabs a{font-size:13.5px;padding:0 5px}.mtabs a.on{padding:0 11px}.lang-btn{min-width:30px}.mtabs.adm a{font-size:11px;padding:0 2px}.mtabs.adm a.on{padding:0 7px}}
 :root{--hdr:calc(env(safe-area-inset-top,0px) + 82px)}
 @media(max-width:1060px){:root{--hdr:calc(env(safe-area-inset-top,0px) + 68px)}}
 

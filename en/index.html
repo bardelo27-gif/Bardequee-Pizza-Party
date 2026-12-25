@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="color-scheme" content="dark"/>
-<style>html{background:#0b0a08}html[data-page=home]{background:#070d1c}</style>
+<style>html{background:#0b0a08}html[data-page=home]{background:#c9dcfb}</style>
 <base href="../"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Pizza catering in Athens, baked live at your venue | Bardeque</title>
@@ -31,7 +31,7 @@
 <script>/* ποια σελίδα δείχνουμε, πριν ζωγραφιστεί οτιδήποτε (assets/bq-pages.js) */
 (function(d,h){d.setAttribute('data-page',/^(how|story|corporate|faq|contact)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
-<link rel="stylesheet" href="assets/bq.css?v=15"/>
+<link rel="stylesheet" href="assets/bq.css?v=16"/>
 <link rel="stylesheet" href="assets/home.css?v=22"/>
 <link rel="stylesheet" href="assets/fall.css?v=19"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500);
@@ -43,6 +43,8 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documen
 <a class="skip" href="./?lang=en#book">Skip to booking</a>
 <header class="nav nav-list" id="nav">
 <div class="nav-in">
+<!-- «Πίσω»: σε κάθε σελίδα γυρίζει στην αρχική. Στην κράτηση γράφει «Αρχική», γιατί εκεί υπάρχει ήδη ένα «Πίσω» που γυρίζει ένα βήμα -->
+<a class="nav-back" href="en/#top"><svg aria-hidden="true" viewbox="0 0 18 10"><path d="M18 5H1.5M5.5 1l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg><span class="nb-p">Back</span><span class="nb-h">Home</span></a>
 <a aria-label="Bardeque" class="logo" href="en/#top"><img alt="Bardeque · The Moving Pizza Co." height="96" src="assets/logo.webp" width="96"/></a>
 <nav class="links" id="links">
 <a href="en/#how">The experience</a>

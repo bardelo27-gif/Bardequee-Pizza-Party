@@ -86,3 +86,6 @@ body{min-height:100svh}
 .of-cal{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line-c2)}
 .of-cal span{width:100%;color:var(--ink-3);font-size:15px}
 .of-code{margin-top:22px;color:var(--ink-3)!important;font-size:14.5px!important}
+/* «Πίσω στην αρχική», κάτω από την κάρτα */
+.of .of-back{margin-top:10px;text-align:center}.of .of-back .nav-back{height:auto;padding:8px 6px;color:var(--ivory-2);font-size:14px;line-height:1.35;text-align:left}
+.of .of-back a{text-decoration:none;border:0}

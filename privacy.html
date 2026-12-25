@@ -13,13 +13,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-display.woff2" crossorigin/>
-<link rel="stylesheet" href="assets/bq.css?v=15"/>
+<link rel="stylesheet" href="assets/bq.css?v=16"/>
 <style>
 html,body{background:var(--night)}
 .mtop{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:var(--night)}
 .mtop .in{display:flex;align-items:center;gap:24px;width:min(1240px,calc(100% - 40px));margin:0 auto;height:82px}
 .mtop .logo img{width:68px;height:68px}
-.mtop .back{color:var(--ivory);font:500 15.5px/1 var(--sans)}
 .mtop .lng{margin-left:auto;height:44px;padding:0 6px;border:0;background:none;color:var(--ivory);font:500 15px/1 var(--sans);cursor:pointer}
 .mtop .book{display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:999px;background:var(--act);color:var(--act-fg);font:600 15.5px/1 var(--sans);white-space:nowrap;transition:background-color .3s}
 .mtop .book:hover{background:var(--act-h)}
@@ -43,7 +42,7 @@ html[lang="en"] [data-l="en"]{display:block}
 <body class="sec-cream">
 <div class="mtop"><div class="in">
 <a class="logo" href="./" aria-label="Bardeque"><img src="assets/logo.webp" alt="Bardeque · The Moving Pizza Co." width="96" height="96"/></a>
-<a class="back" href="./"><span id="backT">Αρχική</span></a>
+<a class="nav-back" href="./"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M18 5H1.5M5.5 1l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="backT">Πίσω</span></a>
 <button class="lng" id="lb" type="button" aria-label="English / Ελληνικά">EN</button>
 <a class="book" href="./#book" id="bookBtn">Κλείσε ημερομηνία</a>
 </div></div>
@@ -113,7 +112,7 @@ html[lang="en"] [data-l="en"]{display:block}
   l=l||((navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en');
   var b=document.getElementById('lb');
   function set(x){l=x;document.documentElement.lang=x;b.textContent=x==='el'?'EN':'ΕΛ';
-    document.getElementById('backT').textContent=x==='el'?'Αρχική':'Home';
+    document.getElementById('backT').textContent=x==='el'?'Πίσω':'Back';
     document.getElementById('bookBtn').textContent=x==='el'?'Κλείσε ημερομηνία':'Book a date';
     document.title=x==='el'?'Απόρρητο & Cookies | Bardeque':'Privacy & Cookies | Bardeque';
     try{localStorage.setItem('bq-lang',x)}catch(e){}}

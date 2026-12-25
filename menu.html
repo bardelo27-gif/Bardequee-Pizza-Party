@@ -24,7 +24,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bq/bardeque-text.woff2" crossorigin/>
 <script>/* πρώτη επίσκεψη από το εξωτερικό: ξεκινά στα αγγλικά· όποιος διαλέξει γλώσσα, την κρατά */
 (function(){try{if(localStorage.getItem('bq-lang'))return;var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))localStorage.setItem('bq-lang','en')}catch(e){}})()</script>
-<link rel="stylesheet" href="assets/bq.css?v=15"/>
+<link rel="stylesheet" href="assets/bq.css?v=16"/>
 <link rel="stylesheet" href="assets/menu.css?v=3"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Menu","name":"Bardeque · Pizza & Pinsa Romana","url":"https://bardeque.gr/menu.html","hasMenuSection":[{"@type":"MenuSection","name":"Pizza","hasMenuItem":[{"@type":"MenuItem","name":"Margherita","description":"Tomato sauce, Parmesan, Mozzarella"},{"@type":"MenuItem","name":"Mushrooms","description":"White sauce, Parmesan, Mozzarella, Truffle oil, Mushrooms"},{"@type":"MenuItem","name":"Pesto Basil","description":"Hand made pesto, Parmesan, Mozzarella"},{"@type":"MenuItem","name":"Chilli Jam","description":"Tomato sauce, Parmesan, Mozzarella, Spianata, Chilli Jam"},{"@type":"MenuItem","name":"Pistachio","description":"Basil pesto, Pistachio, Mortadella, Parmesan, Mozzarella, Stracciatella"},{"@type":"MenuItem","name":"Black Angus","description":"Tomato sauce, Parmesan, Mozzarella, Black Angus Ground Beef, Pink pepper"},{"@type":"MenuItem","name":"Pineapple","description":"Parmesan cream, Mozzarella, Pancetta, Pineapple, Hot honey sauce"},{"@type":"MenuItem","name":"Pizza Nutella","description":"Mascarpone, Nutella"}]},{"@type":"MenuSection","name":"Pinsa Romana","hasMenuItem":[{"@type":"MenuItem","name":"Margherita","description":"Σάλτσα ντομάτας, παρμεζάνα, μοτσαρέλα, φρέσκος βασιλικός"},{"@type":"MenuItem","name":"Μανιτάρια","description":"Λευκή σάλτσα, παρμεζάνα, μοτσαρέλα, μανιτάρια, λάδι τρούφας"},{"@type":"MenuItem","name":"Prosciutto","description":"Προσούτο, μοτσαρέλα, παρμεζάνα, ρόκα, ελαιόλαδο"},{"@type":"MenuItem","name":"Chilli Jam","description":"Σάλτσα ντομάτας, παρμεζάνα, μοτσαρέλα, σπιανάτα, chilli jam"},{"@type":"MenuItem","name":"Pistachio","description":"Σάλτσα πέστο φιστικιού, μορταδέλα, παρμεζάνα, μοτσαρέλα, στρατσιατέλα"},{"@type":"MenuItem","name":"Nutella Μασκαρπόνε","description":"Κρέμα Nutella, μασκαρπόνε"}]}]}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/","/index.html","/menu.html","/gallery.html"]},"eagerness":"moderate"}]}</script>
@@ -34,6 +34,7 @@
 <!-- ΜΕΝΟΥ -->
 <header class="nav solid" id="nav">
 <div class="nav-in">
+<a class="nav-back" href="./"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M18 5H1.5M5.5 1l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="nb-p" data-i18n="nav_back">Πίσω</span></a>
 <a aria-label="Bardeque" class="logo" href="./"><img alt="Bardeque · The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/></a>
 <nav class="links" id="links">
 <a href="./#how" data-i18n="nav_how">Η εμπειρία</a>
@@ -116,7 +117,7 @@
 </footer>
 <script>
 (function(){
-  var EN={skip:"Skip to the menu",nav_how:"The experience",nav_story:"Story",nav_gallery:"Gallery",nav_menu:"Menu",nav_book:"Book an event",mt_book:"Booking",hero_cta:"Book a date",
+  var EN={nav_back:"Back",skip:"Skip to the menu",nav_how:"The experience",nav_story:"Story",nav_gallery:"Gallery",nav_menu:"Menu",nav_book:"Book an event",mt_book:"Booking",hero_cta:"Book a date",
     m_p:"Dough that rests for 96 hours, baked in front of your guests. When you book, choose as many as you like of each.",t_nutri:"Nutrition",m_size:"Every pizza is 30 cm, cut in 8 slices.",pdf_o:"Open PDF",pdf_d:"Download PDF",
     m_pinsa:"Pinsa Romana has its own dough, light and crispy. We especially recommend it for kids’ parties.",veg:"No meat",hot:"Spicy",mk:"Build your own menu",m_note:"You pay nothing now. Your quote arrives by email.",
     foot_p:"Live cooking with Pizza &amp; Pinsa Romana for private and corporate events.",f_contact:"Contact",f_home:"Home",f_explore:"Explore",f_corp:"For companies",f_faq:"FAQ",review_link:"Leave a review"};

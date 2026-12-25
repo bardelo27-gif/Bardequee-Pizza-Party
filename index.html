@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="color-scheme" content="dark"/>
-<style>html{background:#0b0a08}html[data-page=home]{background:#070d1c}</style><!-- το χρώμα της σελίδας από το πρώτο δευτερόλεπτο, πριν φορτώσει οτιδήποτε άλλο: καμία λευκή ή μαύρη αναλαμπή -->
+<style>html{background:#0b0a08}html[data-page=home]{background:#c9dcfb}</style><!-- το χρώμα της σελίδας από το πρώτο δευτερόλεπτο, πριν φορτώσει οτιδήποτε άλλο: καμία λευκή ή μαύρη αναλαμπή -->
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Pizza catering Αθήνα · Live cooking στον χώρο σου | Bardeque</title>
 <meta content="Φέρνουμε τον φούρνο στον χώρο σου και ψήνουμε live ναπολιτάνικη πίτσα και Pinsa Romana, για πάρτι και εταιρικά events σε όλη την Αττική. Κλείσε ημερομηνία σε 3 βήματα." name="description"/>
@@ -39,7 +39,7 @@ var c=/[?&]color=([1-4])\b/.exec(location.search);if(c)d.setAttribute('data-colo
 var f=/[?&]font=([1-9])\b/.exec(location.search);if(f)d.setAttribute('data-font',f[1]);      /* τα γράμματα της αρχικής μόνο με μία γραμματοσειρά, bardeque.gr/?font=1 ως 9 (assets/bq-fall-fonts.js) */
 d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story|corporate|faq|contact|book)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
-<link rel="stylesheet" href="assets/bq.css?v=15"/>
+<link rel="stylesheet" href="assets/bq.css?v=16"/>
 <link rel="stylesheet" href="assets/home.css?v=22"/>
 <link rel="stylesheet" href="assets/fall.css?v=19"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
@@ -60,6 +60,8 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <!-- ΜΕΝΟΥ -->
 <header class="nav nav-list" id="nav">
 <div class="nav-in">
+<!-- «Πίσω»: σε κάθε σελίδα γυρίζει στην αρχική. Στην κράτηση γράφει «Αρχική», γιατί εκεί υπάρχει ήδη ένα «Πίσω» που γυρίζει ένα βήμα -->
+<a class="nav-back" href="#top"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M18 5H1.5M5.5 1l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="nb-p" data-i18n="nav_back">Πίσω</span><span class="nb-h" data-i18n="f_home">Αρχική</span></a>
 <a aria-label="Bardeque" class="logo" href="#top"><img alt="Bardeque · The Moving Pizza Co." src="assets/logo.webp" width="96" height="96"/></a>
 <nav class="links" id="links">
 <a href="#how" data-i18n="nav_how">Η εμπειρία</a>
@@ -470,7 +472,7 @@ Object.assign(I18N_EN,{nav_how:"The experience",hero_p:"Pizza catering and live 
   st_1:"We were on holiday in Kalamata with friends. That night the pizza wasn’t quite what we had hoped for, and somewhere between the laughs I said:",st_q:"“I’ll try to make a better one.”",
   st_2:"I started in my home kitchen, with lots of attempts and quite a few failures. I learned about dough, fermentation and fire, took courses, and I’m still learning.<br/><br/>Little by little the pizza moved from friends’ tables to small celebrations and events, and that’s how Bardeque was born. Today we bring the oven to your place and bake right there, in front of your guests.",
   f_contact:"Contact",ct_p:"Write to us wherever suits you.",f_explore:"Explore"});
-Object.assign(I18N_EN,{nav_reviews:"Reviews",hl_how:"96-hour dough, baked in front of you.",hl_how_a:"See how it works",hl_story_a:"The full story",hl_photos:"Photos",hl_nutri:"Nutrition",
+Object.assign(I18N_EN,{nav_back:"Back",nav_reviews:"Reviews",hl_how:"96-hour dough, baked in front of you.",hl_how_a:"See how it works",hl_story_a:"The full story",hl_photos:"Photos",hl_nutri:"Nutrition",
   hl_corp:"Live pizza at your offices or any venue.",hl_corp_a:"See what we offer",hl_faq_a:"All questions",hl_rev_a:"Read our Google reviews",hl_rev_b:"Leave yours"});      /* όσα ανοίγουν μέσα στη λίστα της αρχικής */
 Object.assign(I18N_EN,{hero_cont:"Continue your booking",corp_hold:"Hold a date",st_event:"Event",h_event:"How many of you, and when?",
   nx_menu:"Continue to menu",nx_last:"Last step",bk:"Back",mx_best:"Favourites",mx_all:"Variety",mx_veg:"No meat",safe:"You pay nothing now",

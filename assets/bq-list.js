@@ -1,7 +1,7 @@
 /* Bardeque · bq-list.js: η λίστα της αρχικής ανοίγει εκεί που πατάς (ζητήθηκε 25/12/2026).
    Πατάς «Μενού» και από κάτω εμφανίζονται Pizza, Pinsa Romana, Διατροφικά. Ανοιχτό μένει ένα κάθε φορά· το ίδιο πάτημα ή το Esc το κλείνει. Η «Κράτηση» πάει κατευθείαν στη φόρμα.
    Τι έχει μέσα το καθένα γράφεται στην index.html (class="hf-links"), η όψη του στο assets/fall.css. Με Ctrl, Cmd ή τη ροδέλα του ποντικιού ανοίγει η σελίδα του, όπως κάθε σύνδεσμος.
-   Τα γράμματα και ο ουρανός κάνουν χώρο σε ό,τι ανοίγει: το event «bq:list» το ακούει το assets/bq-fall.js. */
+   Τα γράμματα κάνουν χώρο σε ό,τι ανοίγει: το event «bq:list» το ακούει το assets/bq-fall.js. */
 (function () {
   'use strict';
   var W = window, D = document, nav = D.querySelector('.hf-links'), open = null; if (!nav) return;

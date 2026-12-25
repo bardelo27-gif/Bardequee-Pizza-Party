@@ -7,7 +7,7 @@
    Μόλις σταματήσει το scroll και κάτσουν κάτω, η φράση ξαναβγαίνει, μένει 3 δευτερόλεπτα και ξαναπέφτουν.
    Γραμματοσειρές: η φράση βγαίνει πρώτα με την Bagel Fat One και, όσο στέκεται, γυρίζει γράμμα γράμμα σε άλλη. Κάθε φορά που ξαναβγαίνει έχει άλλη. Στο πάτωμα αλλάζουν ένα ένα, και όσο τα κουνά το scroll πολύ πιο γρήγορα.
    Οι υπόλοιπες είναι στο assets/bq-fall-fonts.js και φορτώνουν αφού βγει η φράση.
-   Χρώματα: ακολουθούν τον ουρανό (assets/bq-sky.js), πάντα σε χρώμα που ξεχωρίζει από αυτόν. Δες INKS.
+   Χρώματα: απαλά παστέλ που ακολουθούν τον ουρανό (assets/bq-sky.js), πάντα σε απόχρωση που ξεχωρίζει από αυτόν. Δες INKS.
    Το πέταγμα είναι σχεδιασμένη κίνηση (μία διαδρομή για κάθε γράμμα). Η πτώση και το χέρι είναι φυσική: Matter.js (MIT, assets/vendor/matter.min.js).
    Ζωγραφίζεται σε ένα canvas: δεν είναι βίντεο, οπότε παίζει παντού, και σε εξοικονόμηση ενέργειας. Σταματά μόνη της όταν δεν αλλάζει κάτι.
    Με «μείωση κίνησης» δείχνει κατευθείαν τη φράση, ακίνητη. */
@@ -71,7 +71,7 @@
     var r = hero.getBoundingClientRect(), cta = hero.querySelector('.hero-cta'), tx = hero.querySelector('.hero-in > p'), ls = hero.querySelector('.hf-links'), best = null, k;
     if (!tx.offsetHeight) tx = hero.querySelector('h1'); if (ls && !ls.offsetHeight) ls = null; E = { cta: cta, tx: tx, ls: ls };
     w = r.width; h = r.height; phone = w <= 760; floor = phone ? topOf(cta) : h; dpr = Math.min(2, W.devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);      /* το πάτωμα: το κάτω μέρος της οθόνης, στο κινητό πάνω από το κουμπί */
-    walls = edges(); base = copy(walls); aim = base; low = owe = false; hero.classList.remove('hl-tight'); E.c = botOf(cta); E.t = ls ? topOf(ls) : 0; E.b = E.f = E.g = phone ? botOf(ls || tx) : botOf(ls || cta);      /* E.b: πού τελειώνει η λίστα κλειστή · E.f: πού τελειώνει τώρα · E.g: πού πάει */
+    walls = edges(); base = copy(walls); aim = base; low = owe = false; hero.classList.remove('hl-tight');
     if (ls && !phone) ls.style.setProperty('--hl-w', Math.round(walls[0].x1 - 24 - ls.getBoundingClientRect().left + r.left) + 'px');      /* ό,τι ανοίγει δεν βγαίνει πιο δεξιά από τα κουμπιά */
     var edge = Math.min(120, hero.querySelector('.hero-in').offsetLeft), left = phone ? 10 : edge, drop = Math.max(40, Math.min(h * .12, (floor - walls[0].y1) * .34)), aside = !phone && (h > w * 1.15 || h < 480);      /* drop: το λιγότερο που αφήνει από κάτω · aside: σε όρθιο tablet και πλαγιαστό κινητό μπορεί να πάει και λίγο δεξιά */
     for (k = 3.4; k > .3; k -= .01) {
@@ -85,40 +85,30 @@
       if (kr > best.k * .7) best = { k: kr, x: x0 + (x1 - x0 - Q.R[0].w * kr) / 2, y: (h - TOP * kr) / 2 };
     }
     k = best.k; LH = k * 100; rows = [{ k: k, x: best.x, y: best.y + TOP * k }, { k: k * UP, x: best.x, y: best.y + (TOP - LINE) * k }];      /* y: πού πατάει κάθε γραμμή */
-    sky(true);
   }
 
-  /* ο ουρανός της αρχικής (assets/fall.css, --sk1 ως --sk3): νύχτα ως το τελευταίο άσπρο κείμενο, φως από τη λίστα και κάτω, και στο πάτωμα ακόμα αρκετά ανοιχτός για να ξεχωρίζουν τα γράμματα */
-  function sky(all) {      /* all: και το ακίνητο φόντο του CSS, όχι μόνο ο ουρανός που κινείται */
-    var side = !phone && E.ls, a = phone ? Math.min(E.f + 6, floor - 14) : side ? E.c + 2 : Math.max(E.c, rows[0].y) + 8, b = side ? Math.max(a + 24, E.t) : phone ? clamp(rows[0].y - TOP * rows[0].k + 8, a + 14, a + 40) : a + 40, c = b + Math.max(40, (floor - b) * 2.05, side ? (E.f - b) * 1.72 : 0);
-    var ph = TOP * rows[0].k, y = rows[0].y - ph / 2, V = { '--sk1': a, '--sk2': b, '--sk3': c, '--sx': rows[0].x + Q.R[0].w * rows[0].k / 2, '--sy': y - ph * .12, '--sw': Q.R[0].w * rows[0].k * (phone ? 1.05 : .78), '--sh': side ? ph * .86 : phone ? Math.max(40, Math.min(ph * .7, y - ph * .12 - a + 20)) : 0 };      /* λάμψη ακριβώς πίσω από τη φράση, χωρίς να φτάνει στα άσπρα κείμενα */
-    if (all) Object.keys(V).forEach(function (n) { H.style.setProperty(n, Math.round(V[n]) + 'px'); });
-    W.BQSkyAt = { w: w, h: h, phone: phone, a: a, b: b, c: c, sx: V['--sx'], sy: V['--sy'], sw: V['--sw'], sh: V['--sh'], tx: phone ? w + 1 : walls[0].x1 - 24, tw: 190, ty: E.f, th: phone ? 40 : 90 };      /* tx, ty: ως πού φτάνουν τα κείμενα, δεξιά και κάτω */
-    W.dispatchEvent(new CustomEvent('bq:sky', { detail: W.BQSkyAt }));
-  }
   /* αποχρώσεις μέσα στο γράμμα: το φως μένει από πάνω όσο κι αν γυρίσει. o: το σχήμα του, a: η γωνία του, C: τα χρώματα από πάνω προς τα κάτω */
   function shade(o, a, C) {
     var x = o.c.x / o.k, y = o.c.y / o.k, r = o.r / o.k * .92, s = Math.sin(a) * r, c = Math.cos(a) * r, q = g.createLinearGradient(x - s, y - c, x + s, y + c), n = C.length - 1;
     C.forEach(function (k, i) { q.addColorStop(i / n, k); }); return q;
   }
   /* ---- χρώματα των γραμμάτων. Μία σειρά για κάθε ουρανό του assets/bq-sky.js, με την ίδια σειρά: απόχρωση στην αρχή της φράσης, στο τέλος της, και ένταση.
-     Απόχρωση σε μοίρες: 170 σμαραγδί, 205 πετρόλ, 260 μπλε, 290 μωβ, 345 φούξια, 370 βατόμουρο, 390 κόκκινο, 400 κεραμίδι. Από το ένα στο άλλο περνούν μόνο από μπλε, μωβ και φούξια, ποτέ από λαδί ή καφέ.
-     Πόσο σκούρα βγαίνουν το λέει το DARK, ώστε να ξεχωρίζουν πάντα από τον ουρανό: στη φράση, και κάτω στο πάτωμα που είναι πιο σκούρο το φόντο ---- */
+     Απόχρωση σε μοίρες: 178 μέντα, 204 πετρόλ, 250 γαλάζιο, 290 λεβάντα, 330 μωβ, 368 ροζ, 390 κοραλί. Από το ένα στο άλλο περνούν μόνο από γαλάζιο, λεβάντα και ροζ, ποτέ από λαδί ή καφέ.
+     Πόσο ανοιχτά βγαίνουν το λέει το TONE: στη φράση, και κάτω στο πάτωμα. Πιο ψηλά γίνονται πιο απαλά, αλλά ξεχωρίζουν λιγότερο από τον ουρανό ---- */
   var INKS = [
-    [372, 390, .22],      /* μπλε ώρα */
-    [168, 206, .15],      /* βιολετί */
-    [258, 292, .24],      /* ροζ */
-    [290, 345, .24],      /* φωτιά */
-    [256, 178, .20],      /* χρυσό */
-    [400, 368, .21]       /* πετρόλ */
-  ], DARK = [.52, .47], inked = 0, dye = false;
+    [368, 390, .100],      /* γαλάζιο */
+    [178, 204, .078],      /* λεβάντα */
+    [250, 282, .092],      /* ροζ */
+    [290, 330, .092],      /* ροδακινί */
+    [238, 196, .082],      /* βανίλια */
+    [382, 356, .100]       /* μέντα */
+  ], TONE = [.665, .640], inked = 0, dye = false;
   function tint(now) {
-    if (!dye || now - inked < 60) return; inked = now; var S = W.BQSky, T = S.t(), wd = Q.R[0].w * rows[0].k, y0 = rows[1].y, pale = SHADE.length < 2;
+    if (!dye || now - inked < 60) return; inked = now; var S = W.BQSky, T = S.t(), wd = Q.R[0].w * rows[0].k, y0 = rows[1].y;
     all.forEach(function (b) {
-      var x = clamp((b._tx - rows[0].x) / wd, 0, 1), v = S.mix(Math.max(0, T + (x - .5) * 3 + b._late)).map(function (u) { return Math.pow(u, 6); }), n = v.reduce(function (m, u) { return m + u; }, 0), a = 0, c = 0, L = DARK[0] + (DARK[1] - DARK[0]) * clamp((b.y - y0) / Math.max(1, floor - y0), 0, 1), A, B;
+      var x = clamp((b._tx - rows[0].x) / wd, 0, 1), v = S.mix(Math.max(0, T + (x - .5) * 3 + b._late)).map(function (u) { return u * u * u; }), n = v.reduce(function (m, u) { return m + u; }, 0), a = 0, c = 0, L = TONE[0] + (TONE[1] - TONE[0]) * clamp((b.y - y0) / Math.max(1, floor - y0), 0, 1), A, B;
       INKS.forEach(function (q, i) { a += v[i] / n * (q[0] + (q[1] - q[0]) * x); c += v[i] / n * q[2]; }); A = Math.cos(a / 360 * TAU) * c; B = Math.sin(a / 360 * TAU) * c;
-      if (pale) { n = slide((b.y - W.BQSkyAt.b + 8) / 40); b._ink = [.92, .88, .84].map(function (l, i) { return S.css(l + (DARK[1] + .05 - i * .06 - l) * n, A * (.5 + n / 2), B * (.5 + n / 2)); }); return; }      /* πλαγιαστό κινητό: η φράση στέκεται μέσα στη νύχτα, οπότε βγαίνουν ανοιχτά, και σκουραίνουν όσο πέφτουν προς το φως */
-      b._ink = [L + .08, L + .02, L - .05, L - .11].map(function (l, i) { return S.css(l, i > 2 ? A * .85 : A, i > 2 ? B * .85 : B); });
+      b._ink = [L + .045, L + .015, L - .02, L - .055].map(function (l) { return S.css(l, A, B); });
     });
   }
 
@@ -175,20 +165,20 @@
   function solid() {      /* τα λόγια και η λίστα είναι «στερεά»: κανένα γράμμα δεν μένει πάνω τους */
     solids.forEach(function (b) { M.Composite.remove(eng.world, b); }); solids = walls.map(function (r) { var b = M.Bodies.rectangle(r.x1 / 2 - 200, r.y1 - 3000, r.x1 + 400, 6000, { isStatic: true, friction: .05, restitution: .25, collisionFilter: { category: 4, mask: -1 } }); M.Composite.add(eng.world, b); return b; });
   }
-  /* ---- η λίστα ανοίγει ή κλείνει (assets/bq-list.js): τα όρια πάνε μαζί της και σπρώχνουν όσα γράμματα βρουν, και στο κινητό κατεβαίνει και το σκούρο του ουρανού, γιατί τα κείμενα εκεί είναι άσπρα.
+  /* ---- η λίστα ανοίγει ή κλείνει (assets/bq-list.js): τα όρια πάνε μαζί της και σπρώχνουν όσα γράμματα βρουν.
      Αν στέκεται η φράση εκεί που ανοίγει, πέφτει αμέσως, και ξαναβγαίνει μόλις κλείσει ---- */
   function list(p) {
-    if (!on || stale || !rows.length || !eng) return; var top = rows[0].y - TOP * rows[0].k, was = low; aim = p ? edges(p) : base; E.g = p ? botOf(E.ls) : E.b;
+    if (!on || stale || !rows.length || !eng) return; var top = rows[0].y - TOP * rows[0].k, was = low, foot = botOf(E.ls); aim = p ? edges(p) : base;
     low = !!p && aim.some(function (q) { return q.x1 > rows[0].x - 6 && q.y1 > top + 6; });
     if (phone && p) { aim[0].y1 = Math.max(base[0].y1, Math.min(aim[0].y1, floor - LH * 1.9)); }
-    hero.classList.toggle('hl-tight', low && (calm || E.g + 10 > aim[0].y1 && phone));
-    var q = D.getElementById('sky'), f = E.f; if (calm || !q || !q.classList.contains('on')) { E.f = E.g; sky(true); if (calm) { walls = copy(aim); return; } E.f = f; }      /* χωρίς τον ουρανό που κινείται, το ακίνητο φόντο πάει κατευθείαν στη νέα θέση */
+    hero.classList.toggle('hl-tight', low && (calm || phone && foot + 10 > aim[0].y1));
+    if (calm) { walls = copy(aim); return; }
     if (low && !was) owe = mode === 'on' || mode === 'up'; if (low && mode === 'on') { clearTimeout(hold); fall(); } if (!low && was && owe) { owe = false; shook = 71; quiet = 0; }
     wake();
   }
   function slip(dt) {
     var k = 1 - Math.exp(-dt / 80), go = false; function to(o, n, v) { var d = v - o[n]; if (!d) return; go = true; o[n] = Math.abs(d) < .6 ? v : o[n] + d * k; }
-    walls.forEach(function (q, i) { to(q, 'x1', aim[i].x1); to(q, 'y1', aim[i].y1); }); to(E, 'f', E.g); if (!go) return false; solid(); rouse(); sky(false); return true;
+    walls.forEach(function (q, i) { to(q, 'x1', aim[i].x1); to(q, 'y1', aim[i].y1); }); if (!go) return false; solid(); rouse(); return true;
   }
   /* γράμμα που χώνεται κάτω από το διπλανό του (το o κάτω από το χέρι του Y): _after είναι εκείνο που πρέπει να έχει φτάσει πρώτο, αφού όλα έρχονται από κάτω. Κάθε γραμματοσειρά έχει τα δικά της */
   function links(q) {
@@ -320,7 +310,7 @@
   }
   function paint(dt, t) {
     var i, k = dt / 16.67; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.save(); g.beginPath(); g.rect(0, 0, w, floor); g.clip(); g.lineJoin = 'round'; order.forEach(function (b) { draw(b, t); });
-    if (sparks.length) { if (!LIGHT) g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; for (i = 0; i < sparks.length; i++) { var p = sparks[i]; p.t += dt; if (p.t > p.m) { sparks.splice(i--, 1); continue; } p.v += .22 * k; p.x += p.u * k; p.y += p.v * k; p.u *= .985; if (p.y > floor - 1 && p.v > 0) { p.y = floor - 1; p.v *= -.35; } var l = 1 - p.t / p.m; g.globalAlpha = l; g.strokeStyle = l > .7 ? '#fff0c4' : l > .38 ? '#ffb64e' : '#e4551f'; g.lineWidth = p.s; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.u * 1.5, p.y - p.v * 1.5); g.stroke(); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+    if (sparks.length) { if (!LIGHT) g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; for (i = 0; i < sparks.length; i++) { var p = sparks[i]; p.t += dt; if (p.t > p.m) { sparks.splice(i--, 1); continue; } p.v += .22 * k; p.x += p.u * k; p.y += p.v * k; p.u *= .985; if (p.y > floor - 1 && p.v > 0) { p.y = floor - 1; p.v *= -.35; } var l = 1 - p.t / p.m; g.globalAlpha = l; g.strokeStyle = LIGHT ? l > .5 ? '#fff' : '#ffeadb' : l > .7 ? '#fff0c4' : l > .38 ? '#ffb64e' : '#e4551f'; g.lineWidth = p.s; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.u * 1.5, p.y - p.v * 1.5); g.stroke(); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
     g.restore();
   }
 
@@ -436,7 +426,7 @@
     build(); if (calm) { paint(0, 1); return; } toss(true);
   }
   /* η αρχική άνοιξε ξανά: η φράση βγαίνει από την αρχή */
-  function home() { if (!on) return; if (stale || Math.abs(hero.offsetWidth - w) > 2 || Math.abs(hero.offsetHeight - h) > 2) { start(); return; } if (calm) return; if (pend) { clearTimeout(pend.t); pend = null; } hov = null; sparks = []; all.forEach(function (b) { b._h = 0; }); if (aim !== base) { aim = base; walls = copy(base); E.f = E.g = E.b; low = owe = false; hero.classList.remove('hl-tight'); solid(); sky(true); } toss(true); }
+  function home() { if (!on) return; if (stale || Math.abs(hero.offsetWidth - w) > 2 || Math.abs(hero.offsetHeight - h) > 2) { start(); return; } if (calm) return; if (pend) { clearTimeout(pend.t); pend = null; } hov = null; sparks = []; all.forEach(function (b) { b._h = 0; }); if (aim !== base) { aim = base; walls = copy(base); low = owe = false; hero.classList.remove('hl-tight'); solid(); } toss(true); }
   function quit() { clearTimeout(hold); clearTimeout(wave); clearTimeout(chat); owed = false; dx = dy = shook = 0; }
   W.addEventListener('bq:page', function (e) { away = e.detail !== 'home'; if (away) quit(); else fresh = true; });
   W.addEventListener('scroll', function () { if (fresh && !away) { fresh = false; home(); } }, { passive: true });      /* το bq-pages.js στέλνει ένα scroll μόλις η σελίδα πάρει τη θέση της */
@@ -453,8 +443,7 @@
   sc.onload = function () { var F = W.BQFallFonts || {}, k = Object.keys(F); if (alt) { if (F[alt]) first(F[alt]); begin(); return; } k.forEach(function (n) { SETS.push(F[n]); }); lead = F[k[0]]; if (mode === 'on') { clearTimeout(wave); wave = setTimeout(change, 500); } else play(); };
   sc.onerror = function () { if (alt) begin(); }; if (alt !== 1 && !calm || alt > 1) D.head.appendChild(sc); if (!(alt > 1)) begin();
   W.addEventListener('pageshow', function (e) { if (e.persisted) wake(); });
-  /* high: υπάρχουν γράμματα ψηλά στην οθόνη; (το ρωτά ο ουρανός, assets/bq-sky.js) */
-  W.BQFall = { again: start, high: function () { return !low && (mode !== 'down' || queue.length > 0 || shook > 70); }, low: function () { return low; }, _s: function () { return { fonts: all.map(function (b) { return SETS.indexOf(b._q) + 1; }).join(''), sets: SETS.length, mode: mode, shown: Math.round(shown), end: Math.round(end), sum: film.sum || 0, wait: queue.length, inn: items.length, after: all.map(function (b) { return b._after ? b._after._i + '>' + b._i : ''; }).filter(Boolean).join(' '), awake: items.filter(function (b) { return !b.isSleeping || b._mv; }).length, over: items.filter(function (b) { return !phone && !clear(b, 14); }).length, drag: drag ? drag.b._i : -1, raf: !!raf, floor: floor, LH: +LH.toFixed(1), w: w, h: h, walls: walls, low: low, foot: Math.round(E.f), top: rows[1] ? Math.round(rows[0].y - TOP * rows[0].k) : 0, base: rows[0] ? Math.round(rows[0].y) : 0, items: all.map(function (b) { return [Math.round(b.x), Math.round(b.y), +(b.a || 0).toFixed(3)]; }) }; },
+  W.BQFall = { again: start, _s: function () { return { fonts: all.map(function (b) { return SETS.indexOf(b._q) + 1; }).join(''), sets: SETS.length, mode: mode, shown: Math.round(shown), end: Math.round(end), sum: film.sum || 0, wait: queue.length, inn: items.length, after: all.map(function (b) { return b._after ? b._after._i + '>' + b._i : ''; }).filter(Boolean).join(' '), awake: items.filter(function (b) { return !b.isSleeping || b._mv; }).length, over: items.filter(function (b) { return !phone && !clear(b, 14); }).length, drag: drag ? drag.b._i : -1, raf: !!raf, floor: floor, LH: +LH.toFixed(1), w: w, h: h, walls: walls, low: low, top: rows[1] ? Math.round(rows[0].y - TOP * rows[0].k) : 0, base: rows[0] ? Math.round(rows[0].y) : 0, items: all.map(function (b) { return [Math.round(b.x), Math.round(b.y), +(b.a || 0).toFixed(3)]; }) }; },
     _g: function () { return all.map(function (b) { return { d: b._G.d, k: b._k, c: b._c, x: b.x, y: b.y, a: b.a, up: b._up, out: false }; }); },
     _at: function (t) { shown = t; fly(); paint(0, 1); }, _run: function (ms) { while (ms > 0) { step(); ms -= STEP; } paint(0, 1); }, _on: function (i) { if (mode === 'up') stay(); clearTimeout(hold); clearTimeout(wave); if (SETS[i]) all.forEach(function (b) { b._fl = null; dress(b, SETS[i]); }); inked = 0; tint(1e9); inked = 0; all.forEach(function (b) { b._fl = null; }); paint(0, 1); }, _mute: function () { SETS = [Q]; clearTimeout(wave); clearTimeout(chat); }, _fall: function () { clearTimeout(hold); fall(); } };
 })();
