@@ -1,5 +1,5 @@
 /* Bardeque · πρώτη οθόνη: αριστερά το όνομα, τα κουμπιά και η λίστα, δεξιά τα γράμματα της φράσης, στο κινητό από κάτω (assets/bq-fall.js). Ένα χρώμα φόντο, ένα χρώμα γράμματα. */
-/* στο άνοιγμα βγαίνει η φράση, μένει 3 δευτερόλεπτα και τα γράμματα πέφτουν τυχαία στο πάτωμα. Ο επισκέπτης τα πιάνει όποτε θέλει, και με τη ροδέλα η φράση ξαναβγαίνει. Η αρχική είναι μόνο αυτή η οθόνη, δεν έχει τίποτα από κάτω.
+/* στο άνοιγμα βγαίνει η φράση, μένει 3 δευτερόλεπτα και τα γράμματα πέφτουν τυχαία στο πάτωμα. Ο επισκέπτης τα πιάνει όποτε θέλει, και με το scroll τα κουνά: μόλις σταματήσει, η φράση ξαναβγαίνει. Η αρχική είναι μόνο αυτή η οθόνη, δεν έχει τίποτα από κάτω.
    --hmin: το μικρότερο ύψος της πρώτης οθόνης, για να χωράνε όνομα, κουμπί και λίστα */
 /* χρώματα της αρχικής: «μπλε ώρα», νύχτα πάνω και χάλκινος ορίζοντας κάτω, με σκούρα μπλε γράμματα. Το διάλεξε ο ιδιοκτήτης (24/12/2026) στη θέση του κόκκινου με τα κίτρινα, που μένει στο ?color=4. Οι άλλες σελίδες μένουν μαύρες.
    --h-bg το χρώμα στην κορυφή, και όπου χρειάζεται ένα μόνο χρώμα · --h-sky όλο το φόντο · --h-bar η μπάρα με το κουμπί στο κινητό · --h-ink κείμενο · --h-list η λίστα, όπου πατά στο φως · --h-adm ο «Πίνακας ελέγχου» · --h-line, --h-ring γραμμές · --h-btn κουμπί
@@ -9,7 +9,7 @@ html{--h-bg:#070d1c;--h-ink:#fff;--h-ink-2:#fff;--h-line:rgba(255,255,255,.24);-
 --sk1:41%;--sk2:46%;--sk3:120%;--sx:50%;--sy:54%;--sw:70%;--sh:14%;
 --h-sky:radial-gradient(var(--sw) var(--sh) at var(--sx) var(--sy),rgba(196,203,216,.56),rgba(196,203,216,.47) 25%,rgba(196,203,216,.29) 50%,rgba(196,203,216,.1) 75%,rgba(196,203,216,0) 100%),linear-gradient(#070d1c 0,#091023 calc(var(--sk1)*.146),#0b152c calc(var(--sk1)*.293),#111d3a calc(var(--sk1)*.439),#19294d calc(var(--sk1)*.585),#263a62 calc(var(--sk1)*.732),#3a517b calc(var(--sk1)*.878),#536c95 var(--sk1),#667da3 calc((var(--sk1) + var(--sk2))/2),#7b8faf var(--sk2),#9ba6ba calc(var(--sk2) + (var(--sk3) - var(--sk2))*.065),#cbc5bf calc(var(--sk2) + (var(--sk3) - var(--sk2))*.14),#e7ccad calc(var(--sk2) + (var(--sk3) - var(--sk2))*.215),#f2bf89 calc(var(--sk2) + (var(--sk3) - var(--sk2))*.29),#f1ad6e calc(var(--sk2) + (var(--sk3) - var(--sk2))*.364),#e8985b calc(var(--sk2) + (var(--sk3) - var(--sk2))*.439),#d57b41 calc(var(--sk2) + (var(--sk3) - var(--sk2))*.533),#b8622f calc(var(--sk2) + (var(--sk3) - var(--sk2))*.626),#954b2c calc(var(--sk2) + (var(--sk3) - var(--sk2))*.72),#73362c calc(var(--sk2) + (var(--sk3) - var(--sk2))*.813),#52272c calc(var(--sk2) + (var(--sk3) - var(--sk2))*.907),#33192a var(--sk3))}
 /* υπολογιστής, tablet: η λίστα πατά στο φως, οπότε γίνεται σκούρα όπως τα γράμματα */
-@media(min-width:761px) and (min-height:481px){html{--h-list:#0c1324;--h-adm:#4a0f1c;--sk1:38%;--sk2:42%;--sk3:126%;--sx:68%;--sy:50%;--sw:37%;--sh:30%}}
+@media(min-width:761px) and (min-height:481px){html{--h-list:#0c1324;--h-adm:#37060f;--sk1:38%;--sk2:42%;--sk3:126%;--sx:68%;--sy:50%;--sw:37%;--sh:30%}}
 /* κινητό στο πλάι: τα γράμματα στέκονται δίπλα στα κείμενα, μέσα στη νύχτα, οπότε γίνονται ανοιχτά */
 @media(min-width:761px) and (max-height:480px){html{--h-a:#ffdcb0;--h-b:#ffdcb0;--h-shade:;--sk1:64%;--sk2:74%;--sk3:125%;--sh:0px}}
 /* ένα χρώμα παντού: το κρατούν η δοκιμή του παζλ και οι παλιές προτάσεις (?color=1 ως 4) */
@@ -28,6 +28,8 @@ html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 .hero-fall .hero-play,.hero-fall .hero-cta .lnk{color:inherit}.hero-fall .hp-ring{border-color:var(--h-ring)}.hero-fall .hero-play:hover .hp-ring{background:var(--h-ink);border-color:var(--h-ink);color:var(--h-bg)}
 .hero-fall .hero-bg:after{display:none}
 .hf-sky{display:none}      /* το φόντο το έχει όλη η πρώτη οθόνη, για να μένει ακίνητο όταν κουνιέται το ποντίκι */
+/* ο ζωντανός ουρανός (assets/bq-sky.js) ανάβει πάνω από τον ακίνητο. Αν δεν μπορεί να παίξει, μένει ο ακίνητος */
+#sky{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s linear}#sky.on{opacity:1}
 #fall{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #fall.over{cursor:grab}#fall.hold{cursor:grabbing}
 .hero-fall .hero-in{padding:calc(var(--hdr) + clamp(20px,5vh,54px)) 0 0;pointer-events:none}
@@ -36,15 +38,21 @@ html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 .nav:before{height:100%;background:linear-gradient(rgba(11,10,8,.88),rgba(11,10,8,.6) 62%,rgba(11,10,8,0))}
 /* το όνομα, με τα γράμματα του λογότυπου */
 .hero-fall h1.hf-name{line-height:0;margin:0 0 clamp(18px,3.4vh,34px)}
-.hf-logo{display:block;fill:currentColor;height:calc(clamp(62px,min(6.1vw,10.6vh),106px) * 1.28);margin:-4px 0 calc(clamp(62px,min(6.1vw,10.6vh),106px) * -.13)}
-.hero-fall p{max-width:25em}
+.hf-logo{--l:clamp(66px,min(6.9vw,12vh),136px);display:block;fill:currentColor;height:calc(var(--l) * 1.28);margin:-4px 0 calc(var(--l) * -.13)}
+.hero-fall p{max-width:22.5em;font-size:clamp(18px,1.45vw,26px)}
+.hero-fall .hero-cta{gap:18px clamp(20px,1.9vw,34px)}
+.hero-fall .hero-book{min-height:var(--b);padding:0 clamp(28px,2.5vw,42px);font-size:clamp(18px,calc(14.5px + .5vh),21px)}.hero-fall .hero-play{gap:13px;font-size:clamp(17px,calc(13.5px + .5vh),20px)}.hero-fall .hp-ring{width:var(--b);height:var(--b)}
+.hero-fall{--b:clamp(60px,calc(50px + 1.6vh),74px)}
+/* υπολογιστής, tablet: το περιεχόμενο φτάνει πιο κοντά στις άκρες της οθόνης, και μαζί του η γλώσσα πάνω δεξιά */
+@media(min-width:761px) and (min-height:481px){.hero-fall .hero-in,html[data-page=home] .nav-list:not(.solid) .nav-in{width:min(2320px,calc(100% - clamp(40px,6.4vw,240px)))}}
 @media(max-width:760px){
   .hero-fall .hero-in{display:contents}
   .hero-fall h1.hf-name,.hero-fall .hero-in>p{position:relative;z-index:2;margin-left:16px;margin-right:16px;pointer-events:none}
   .hero-fall h1.hf-name{padding-top:calc(var(--hdr) + 12px);margin-bottom:12px}
-  .hf-logo{width:62%;max-width:300px;height:auto;margin:2px 0 -5px}
-  .hero-fall .hero-in>p{font-size:16px}
-  .hero-fall .hero-cta{position:relative;z-index:2;margin:auto 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));background:var(--h-bar);border-top:1px solid var(--h-line)}
+  .hf-logo{width:70%;max-width:350px;height:auto;margin:2px 0 -5px}
+  .hero-fall .hero-in>p{max-width:25em;font-size:17px}
+  .hero-fall{--b:58px}.hero-fall .hero-book{padding:0 16px}
+  .hero-fall .hero-cta{position:relative;z-index:2;gap:14px;margin:auto 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));background:var(--h-bar);border-top:1px solid var(--h-line)}
 }
 /* πολύ χαμηλές οθόνες (κινητό στο πλάι): μικρότερο όνομα, χωρίς το κείμενο, για να μένει χώρος να πέσουν τα γράμματα */
 @media(max-height:480px){.hero-fall .hero-cta{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}.hero-fall .hero-book,.hero-fall .hp-ring{min-height:44px;height:44px}.hero-fall .hp-ring{width:44px}.hero-fall h1.hf-name{margin-bottom:8px}.hf-logo{width:auto;max-width:none;height:clamp(50px,15.5vh,68px);margin:0 0 -4px}.hero-fall .hero-in>p{display:none}}
@@ -54,7 +62,7 @@ html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 /* ===== λίστα με link: στην πρώτη οθόνη δεν υπάρχει μπάρα, μόνο η γλώσσα. Η μπάρα εμφανίζεται μόλις κυλήσεις.
    Σε κινητό στο πλάι δεν χωράει, οπότε εκεί μένει η γνωστή μπάρα ===== */
 .hf-links{display:none}
-@media(hover:hover) and (pointer:fine){html[data-page=home]{overscroll-behavior-y:none}}      /* η ροδέλα κουνά μόνο τα γράμματα, όχι όλη τη σελίδα */
+html[data-page=home]{overscroll-behavior-y:none}      /* η ροδέλα και το δάχτυλο κουνούν μόνο τα γράμματα: ούτε η σελίδα τραντάζεται, ούτε ξαναφορτώνει όταν τραβάς προς τα κάτω */
 .nav-list .logo,.nav-list .links,.nav-list .mtabs{transition:opacity .3s linear,visibility .3s linear}
 @media(min-height:481px){
 .nav-list:not(.solid){pointer-events:none}
@@ -64,7 +72,7 @@ html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 .hero-list .hero-in{padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,4.4vh,44px))}
 .hero-list .hero-cta{margin-top:clamp(18px,3vh,30px)}
 .hf-links{display:flex;flex-direction:column;align-items:flex-start;margin-top:clamp(18px,4vh,44px)}
-.hf-links a{display:inline-flex;align-items:center;white-space:nowrap;height:clamp(27px,4.3vh,39px);color:var(--h-list);font:500 clamp(17px,2.35vh,22px)/1 var(--sans);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.hf-links a{display:inline-flex;align-items:center;white-space:nowrap;height:clamp(28px,4.75vh,50px);color:var(--h-list);font:500 clamp(18px,2.65vh,28px)/1 var(--sans);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat;transition:background-size .45s var(--ease)}
 .hf-links a:hover,.hf-links a:focus-visible{background-size:100% 1px}
 .hf-links a.nav-admin{color:var(--h-adm)}      /* «Πίνακας ελέγχου»: τον βλέπει μόνο ο ιδιοκτήτης */
 }
@@ -76,11 +84,11 @@ html[data-page=home] .nav:not(.solid) a.nav-admin{color:var(--h-adm)!important}
 .hero-run :focus-visible{outline-color:var(--h-ink)}.hero-run .hf-links a:focus-visible{outline-color:currentColor}
 @media(min-height:481px) and (max-width:760px){
 .hero-list h1.hf-name{padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
-.hf-links{position:relative;z-index:2;order:1;display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:38px;margin:14px 16px 0}
-.hf-links a{height:34px;font-size:17px}
+.hf-links{position:relative;z-index:2;order:1;display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:clamp(24px,9.5vw,38px);margin:14px 16px 0}
+.hf-links a{height:36px;font-size:18.5px}
 .hero-list .hero-cta{order:2;margin-top:auto}
 }
-@media(min-height:481px) and (max-width:760px) and (max-height:700px){.hf-links{margin-top:9px}.hf-links a{height:30px;font-size:16px}}
+@media(min-height:481px) and (max-width:760px) and (max-height:700px){.hf-links{margin-top:9px}.hf-links a{height:32px;font-size:17.5px}}
 /* δοκιμή παζλ (assets/bq-puzzle.js): η οδηγία πάνω από το πλαίσιο και το «Ξανά» όταν τελειώσει */
 .hero .pz-tip{position:absolute;z-index:2;margin:0;max-width:none;color:#a1978a;font:500 15px/1.3 var(--sans);opacity:0;transition:opacity .5s linear;pointer-events:none}
 .hero .pz-tip.on{opacity:1}

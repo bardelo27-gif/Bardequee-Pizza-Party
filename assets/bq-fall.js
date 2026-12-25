@@ -3,7 +3,8 @@
    2. Η φράση μένει εκεί 3 δευτερόλεπτα (HOLD).
    3. Μετά πέφτουν τυχαία και μένουν σκορπισμένα στο πάτωμα. Κάθε φορά αλλιώς.
    Από τη στιγμή που βγαίνει η φράση, ο επισκέπτης πιάνει όποιο γράμμα θέλει με το ποντίκι ή το δάχτυλο, το πάει όπου θέλει ή το πετάει. Ένα απλό πάτημα το κάνει να πηδήξει.
-   Η ροδέλα, ή ένα σύρσιμο με το δάχτυλο προς τα πάνω, τα ξαναπετάει ψηλά: η φράση ξαναβγαίνει, μένει 3 δευτερόλεπτα και ξαναπέφτουν.
+   Το scroll (ροδέλα, trackpad ή σύρσιμο με το δάχτυλο) τα κουνά: πάνε μαζί με την κίνηση, όσο πιο γρήγορα τόσο πιο δυνατά. Όσο στέκεται η φράση, ταλαντεύονται στη θέση τους.
+   Μόλις σταματήσει το scroll και κάτσουν κάτω, η φράση ξαναβγαίνει, μένει 3 δευτερόλεπτα και ξαναπέφτουν.
    Το πέταγμα είναι σχεδιασμένη κίνηση (μία διαδρομή για κάθε γράμμα). Η πτώση και το χέρι είναι φυσική: Matter.js (MIT, assets/vendor/matter.min.js).
    Ζωγραφίζεται σε ένα canvas: δεν είναι βίντεο, οπότε παίζει παντού, και σε εξοικονόμηση ενέργειας. Σταματά μόνη της όταν δεν αλλάζει κάτι.
    Με «μείωση κίνησης» δείχνει κατευθείαν τη φράση, ακίνητη. */
@@ -45,8 +46,8 @@
     var r = hero.getBoundingClientRect(), cta = hero.querySelector('.hero-cta'), tx = hero.querySelector('.hero-in > p'), ls = hero.querySelector('.hf-links'), best = null, k;
     if (!tx.offsetHeight) tx = hero.querySelector('h1'); if (ls && !ls.offsetHeight) ls = null;
     w = r.width; h = r.height; phone = w <= 760; floor = phone ? topOf(cta) : h; dpr = Math.min(2, W.devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);      /* το πάτωμα: το κάτω μέρος της οθόνης, στο κινητό πάνω από το κουμπί */
-    walls = phone ? [{ x1: w + 400, y1: botOf(ls || tx) + 10 }] : [{ x1: rightOf(['.hero-in > p', '.hero-cta']) + 28, y1: botOf(cta) + 22 }]; if (!phone && ls) walls.push({ x1: rightOf(['.hf-links']) + 34, y1: botOf(ls) + 18 });
-    var left = phone ? 15 : w > 1440 ? 120 : hero.querySelector('.hero-in').offsetLeft, drop = Math.max(40, Math.min(h * .12, (floor - walls[0].y1) * .34)), aside = !phone && (h > w * 1.15 || h < 480);      /* drop: το λιγότερο που αφήνει από κάτω · aside: σε όρθιο tablet και πλαγιαστό κινητό μπορεί να πάει και λίγο δεξιά */
+    walls = phone ? [{ x1: w + 400, y1: botOf(ls || tx) + 10 }] : [{ x1: rightOf(['.hero-in > p', '.hero-cta']) + 24, y1: botOf(cta) + 22 }]; if (!phone && ls) walls.push({ x1: rightOf(['.hf-links']) + 34, y1: botOf(ls) + 18 });
+    var edge = Math.min(120, hero.querySelector('.hero-in').offsetLeft), left = phone ? 10 : edge, drop = Math.max(40, Math.min(h * .12, (floor - walls[0].y1) * .34)), aside = !phone && (h > w * 1.15 || h < 480);      /* drop: το λιγότερο που αφήνει από κάτω · aside: σε όρθιο tablet και πλαγιαστό κινητό μπορεί να πάει και λίγο δεξιά */
     for (k = 3.4; k > .3; k -= .01) {
       var pw = Q.R[0].w * k, ph = TOP * k, x = (w - pw) / 2, y = (h - ph) / 2; if (x < left) continue;
       var low = walls.reduce(function (v, q) { return x < q.x1 ? Math.max(v, q.y1) : v; }, y), far = walls.reduce(function (v, q) { return y < q.y1 ? Math.max(v, q.x1) : v; }, x);
@@ -54,7 +55,7 @@
     }
     if (!best) { k = Math.min((w - 2 * left) / Q.R[0].w, Math.max(30, floor - walls[0].y1) * .7 / TOP); best = { k: k, x: (w - Q.R[0].w * k) / 2, y: floor - TOP * k * 1.3 }; }
     if (!phone && h >= 480) {
-      var x0 = walls[0].x1 + 20, x1 = w - Math.min(120, hero.querySelector('.hero-in').offsetLeft), kr = Math.min((x1 - x0) / Q.R[0].w, h * .5 / TOP);      /* στα στενά παράθυρα δεξιά θα έβγαινε πολύ μικρή: μένει η άλλη θέση */
+      var x0 = walls[0].x1 + 8, x1 = w - edge * .72, kr = Math.min((x1 - x0) / Q.R[0].w, h * .5 / TOP);      /* στα στενά παράθυρα δεξιά θα έβγαινε πολύ μικρή: μένει η άλλη θέση */
       if (kr > best.k * .7) best = { k: kr, x: x0 + (x1 - x0 - Q.R[0].w * kr) / 2, y: (h - TOP * kr) / 2 };
     }
     k = best.k; LH = k * 100; rows = [{ k: k, x: best.x, y: best.y + TOP * k }, { k: k * UP, x: best.x, y: best.y + (TOP - LINE) * k }];      /* y: πού πατάει κάθε γραμμή */
@@ -66,6 +67,8 @@
     var side = !phone && ls, a = phone ? botOf(ls || tx) + 6 : ls ? botOf(cta) + 2 : Math.max(botOf(cta), rows[0].y) + 8, b = side ? Math.max(a + 24, topOf(ls)) : phone ? clamp(rows[0].y - TOP * rows[0].k + 8, a + 14, a + 40) : a + 40, c = b + Math.max((floor - b) * 1.47, side ? (botOf(ls) - b) * 1.72 : 0);
     var ph = TOP * rows[0].k, y = rows[0].y - ph / 2, V = { '--sk1': a, '--sk2': b, '--sk3': c, '--sx': rows[0].x + Q.R[0].w * rows[0].k / 2, '--sy': y - ph * .12, '--sw': Q.R[0].w * rows[0].k * .78, '--sh': side ? ph * .86 : phone ? Math.max(40, Math.min(ph * .7, y - ph * .12 - a + 20)) : 0 };      /* λάμψη ακριβώς πίσω από τη φράση, χωρίς να φτάνει στα άσπρα κείμενα */
     Object.keys(V).forEach(function (n) { H.style.setProperty(n, Math.round(V[n]) + 'px'); });
+    W.BQSkyAt = { w: w, h: h, phone: phone, a: a, b: b, c: c, sx: V['--sx'], sy: V['--sy'], sw: V['--sw'], sh: V['--sh'], tx: phone ? w + 1 : walls[0].x1 - 24, tw: 190, ty: botOf(ls || cta), th: phone ? 40 : 90 };      /* tx, ty: ως πού φτάνουν τα κείμενα, δεξιά και κάτω */
+    W.dispatchEvent(new CustomEvent('bq:sky', { detail: W.BQSkyAt }));
   }
   /* αποχρώσεις μέσα στο γράμμα: το φως μένει από πάνω όσο κι αν γυρίσει */
   function shade(b) {
@@ -78,7 +81,7 @@
     var parts = G.p.map(function (q) { var v = q.map(function (a) { return { x: a[0] * k, y: a[1] * k }; }); M.Vertices.clockwiseSort(v); return M.Body.create({ position: M.Vertices.centre(v), vertices: v }); });
     var b = M.Body.create({ parts: parts, restitution: .3, friction: .45, frictionStatic: .7, frictionAir: AIR, slop: .3, sleepThreshold: 50 });
     b._c = { x: b.position.x, y: b.position.y }; b._k = k; b._G = G; b._up = b._c.y - G.t * k; b._dn = -b._c.y; b._lf = b._c.x - b.bounds.min.x; b._rt = b.bounds.max.x - b._c.x; b._w = b._lf + b._rt; b._r = Math.max(b._w, b._up + b._dn) * .55;      /* _up, _dn, _lf, _rt: από το κέντρο βάρους ως την κορυφή, τη βάση, την αριστερή και τη δεξιά άκρη */
-    b._h = b._over = 0; b._z = 1; b._mv = 0; b._in = b._hang = false; b._i = all.length; b._m = b.collisionFilter.mask; return b;
+    b._h = b._over = b._kick = 0; b._z = 1; b._mv = 0; b._in = b._hang = false; b._i = all.length; b._m = b.collisionFilter.mask; b._sw = { x: 0, y: 0, a: 0, u: 0, v: 0, w: 0 }; deal(b); return b;
   }
   function build() {
     measure(); paints(); clearTimeout(hold); all = []; items = []; order = []; sparks = []; queue = []; drag = hov = null; clock = acc = lastHit = 0; owed = false; mode = '';
@@ -176,7 +179,7 @@
   }
   /* ένα γράμμα ξεκρεμιέται: ή ήρθε η ώρα του, ή το χτύπησε άλλο */
   function loose(b) {
-    var i = queue.indexOf(b), v = M.Body.getVelocity(b); if (i >= 0) queue.splice(i, 1); b._hang = false; M.Sleeping.set(b, false); if (i < 0) return;
+    var i = queue.indexOf(b), v = M.Body.getVelocity(b); if (i >= 0) queue.splice(i, 1); b._hang = false; M.Sleeping.set(b, false); v = land(b, v); if (i < 0) return;
     M.Body.setVelocity(b, { x: v.x + (b._vx - v.x) * .8, y: v.y - b._vy }); M.Body.setAngularVelocity(b, M.Body.getAngularVelocity(b) * .4 + b._va);
   }
 
@@ -205,6 +208,7 @@
   /* ---- ζωγραφική ---- */
   function draw(b, t) {
     if (b._in) { b.x = b._x + (b.position.x - b._x) * t; b.y = b._y + (b.position.y - b._y) * t; b.a = b._a + (b.angle - b._a) * t; }
+    if (b._sw.on && (!b._in || b._hang)) { b.x += b._sw.x; b.y += b._sw.y; b.a += b._sw.a; }
     if (b.y - b._r * 1.3 > floor || b.y < -b._r * 1.3) return; var z = b._k * b._z * (1 + b._h * .035), c = z / b._k;
     g.save(); g.translate(b.x, b.y - b._h * LH * .02); g.rotate(b.a); g.translate(-b._c.x * c, -b._c.y * c); g.scale(z, z); g.lineWidth = Math.max(3, 2.6 / z); if (CUT) g.globalCompositeOperation = 'destination-out'; else g.strokeStyle = BG; g.stroke(b._G.path); g.globalCompositeOperation = 'source-over'; g.fillStyle = SHADE.length > 1 ? shade(b) : INK[b._row];
     if (DOT && b._G.dot) { if (b._G.stem) g.fill(b._G.stem); g.fillStyle = DOT; g.fill(b._G.dot); } else g.fill(b._G.path); g.restore();
@@ -218,10 +222,10 @@
   /* ---- καρέ ---- */
   function frame(now) {
     raf = 0; if (!seen || D.hidden) { last = 0; return; }
-    var dt = last ? Math.min(48, now - last) : 16, busy = false; last = now;
+    var dt = last ? Math.min(48, now - last) : 16, busy = roll(dt); last = now;
     if (mode === 'up') { shown += dt; fly(); busy = true; if (shown >= end) stay(); }
     else if (items.length || queue.length) {
-      acc += dt; while (acc >= STEP) { step(); acc -= STEP; } busy = !!drag || queue.length > 0 || items.some(function (b) { return !b.isSleeping || b._mv; });
+      acc += dt; while (acc >= STEP) { step(); acc -= STEP; } busy = busy || !!drag || queue.length > 0 || items.some(function (b) { return !b.isSleeping || b._mv; });
       if (drag) drag.up += ((drag.touch ? 26 : 0) - drag.up) * (1 - Math.exp(-dt / 75));
     }
     all.forEach(function (b) { var k = b === hov || drag && drag.b === b ? 1 : 0; if (b._h === k) return; b._h += (k - b._h) * (1 - Math.exp(-dt / 70)); if (Math.abs(b._h - k) < .01) b._h = k; busy = true; });
@@ -245,7 +249,7 @@
   }
   function letGo() { if (!drag) return; drag.b.collisionFilter.mask = drag.b._m ^ 4; drag = null; cv.classList.remove('hold'); }
   function rouse() { items.forEach(function (o) { if (!o._hang) M.Sleeping.set(o, false); }); }
-  function free(b) { var i = queue.indexOf(b); if (i >= 0) queue.splice(i, 1); b._hang = false; M.Sleeping.set(b, false); }
+  function free(b) { var i = queue.indexOf(b); if (i >= 0) queue.splice(i, 1); b._hang = false; M.Sleeping.set(b, false); land(b, M.Body.getVelocity(b)); }
   function grab(id, b, p, touch) {
     free(b); hov = null; var l = local(b, p), t = performance.now();
     drag = { b: b, id: id, touch: touch, x: p.x, y: p.y, x0: p.x, y0: p.y, qx: l.x, qy: l.y, up: 0, vx: 0, vy: 0, t: t, t0: t, far: 0 }; b._mv = b._over = 0; b.collisionFilter.mask = 0; rouse();
@@ -273,16 +277,48 @@
   }
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { cv.addEventListener(n, drop); });
 
-  /* ---- ροδέλα και σύρσιμο προς τα πάνω: ξαναπετάνε τα γράμματα ψηλά και η φράση ξαναβγαίνει ---- */
-  var pull = 0, calmT = 0, spent = false;      /* spent: η ίδια κίνηση που άρχισε πριν πέσουν (ή που μόλις τα πέταξε) δεν μετράει δεύτερη φορά */
-  function push(d) {
-    if (d <= 0 || away || calm) return; clearTimeout(calmT); calmT = setTimeout(function () { pull = 0; spent = false; }, 260);
-    if (mode !== 'down' || queue.length) spent = true; if (spent || drag || pend || W.innerHeight + W.pageYOffset < H.scrollHeight - 2) return;      /* σε πολύ χαμηλό παράθυρο κυλά πρώτα η σελίδα */
-    pull += d; if (pull > 70) { pull = 0; spent = true; toss(false); }
+  /* ---- scroll: κουνά τα γράμματα. Ροδέλα, trackpad ή σύρσιμο με το δάχτυλο, προς όλες τις κατευθύνσεις.
+     Στο πάτωμα και στον αέρα: πάνε μαζί με την κίνηση, με τη φόρα της. Προς τα κάτω σηκώνονται και στριφογυρίζουν, προς τα πάνω χοροπηδάνε στο πάτωμα, στο πλάι γλιστρούν.
+     Στη φράση: κάθε γράμμα κρέμεται από ένα ελατήριο, γέρνει με την κίνηση και ξαναγυρίζει ίσιο.
+     Μόλις σταματήσεις και ηρεμήσουν, η φράση ξαναβγαίνει ---- */
+  var FORCE = 1;      /* πόσο δυνατά τα κουνά: 1 κανονικά, 1.5 πιο άγρια, .6 πιο απαλά */
+  var dx = 0, dy = 0, vx = 0, vy = 0, shook = 0, quiet = 0;      /* dx, dy: pixel που δεν έχουν περάσει ακόμα στα γράμματα · vx, vy: η ταχύτητα του scroll, σε pixel ανά καρέ · shook: πόσο κουνήθηκαν από την τελευταία φορά που βγήκε η φράση · quiet: πόση ώρα σταμάτησε */
+  function deal(b) { b._g = some(.55, 1.4); b._gx = side() * some(.25, 1); b._ga = side() * some(.35, 1); b._hz = some(1.9, 2.9); }      /* τυχαία, για να μην κουνιούνται όλα ίδια */
+  function push(x, y) {
+    if (away || calm || !mode || !(x || y)) return; dx += clamp(x, -400, 400); dy += clamp(y, -400, 400); shook += Math.abs(x) + Math.abs(y); quiet = 0;
+    if (mode === 'on') { clearTimeout(hold); hold = setTimeout(fall, HOLD * .8); }      /* όσο κουνάς τη φράση, δεν πέφτει */
+    wake();
   }
-  W.addEventListener('wheel', function (e) { if (!e.ctrlKey && Math.abs(e.deltaY) > Math.abs(e.deltaX) && hero.contains(e.target)) push(e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? h : 1)); }, { passive: true });
-  var ty = null; hero.addEventListener('touchstart', function (e) { ty = e.touches.length === 1 ? e.touches[0].clientY : null; pull = 0; spent = mode !== 'down'; }, { passive: true });
-  hero.addEventListener('touchmove', function (e) { if (ty === null || e.touches.length !== 1) return; var y = e.touches[0].clientY; push((ty - y) * 1.4); ty = y; }, { passive: true });
+  function roll(dt) {
+    var k = 1 - Math.exp(-dt / 42), f = TICK / dt, m, busy = false; vx = dx * k * f; vy = dy * k * f; dx -= dx * k; dy -= dy * k; if (Math.abs(dx) + Math.abs(dy) < .4) dx = dy = 0; m = Math.hypot(vx, vy); quiet += dt;
+    if (m > .5) W.dispatchEvent(new CustomEvent('bq:gust', { detail: m }));
+    all.forEach(function (b) { if (!b._in || b._hang) busy = sway(b, m, dt) || busy; else if (m > .5 && !b._mv && !(drag && drag.b === b)) carry(b, m, dt); });
+    if (mode !== 'down') { if (quiet > 400) shook = 0; return busy || m > .5; }
+    if (shook > 70 && quiet > 340 && !queue.length && !drag && !pend && (quiet > 2100 || items.every(function (b) { return b.isSleeping || !b._mv && M.Body.getSpeed(b) < 1.6; }))) { shook = 0; toss(false); return true; }
+    if (quiet > 600 && shook <= 70) shook = 0; return m > .5 || shook > 70;
+  }
+  /* κρέμεται: το scroll μετακινεί το σημείο ισορροπίας, το ελατήριο το ξαναφέρνει στη θέση του με λίγη ταλάντωση */
+  function sway(b, m, dt) {
+    var q = b._sw; if (m < .5 && !q.on) return false; var L = LH * .72 * FORCE, t = Math.tanh(m * 2.2 / L), X = L * (t * .34 * b._gx - Math.tanh(vx * 2.2 / L) * b._g), Y = -L * Math.tanh(vy * 2.2 / L) * b._g, A = .68 * t * b._ga * FORCE, o = TAU * b._hz / 1000, n = Math.ceil(dt / 4), h1 = dt / n, i;
+    for (i = 0; i < n; i++) { q.u += (o * o * (X - q.x) - .28 * o * q.u) * h1; q.v += (o * o * (Y - q.y) - .28 * o * q.v) * h1; q.w += (o * o * (A - q.a) - .28 * o * q.w) * h1; q.x += q.u * h1; q.y += q.v * h1; q.a += q.w * h1; }
+    q.on = m >= .5 || Math.abs(q.x) + Math.abs(q.y) > .15 || Math.abs(q.a) > .002 || Math.abs(q.u) + Math.abs(q.v) > .003 || Math.abs(q.w) > 4e-5; if (!q.on) { q.x = q.y = q.a = q.u = q.v = q.w = 0; deal(b); } return true;
+  }
+  function land(b, v) {      /* από το ελατήριο στη φυσική, χωρίς να πηδήξει */
+    var q = b._sw; if (!q.on) return v; v = { x: v.x + q.u * TICK, y: v.y + q.v * TICK }; M.Body.setPosition(b, { x: b.position.x + q.x, y: b.position.y + q.y }); M.Body.setAngle(b, b.angle + q.a); M.Body.setVelocity(b, v); M.Body.setAngularVelocity(b, q.w * TICK); mark(b); q.on = false; q.x = q.y = q.a = q.u = q.v = q.w = 0; return v;
+  }
+  /* ελεύθερο: το σηκώνει το scroll, με τη φορά και την ταχύτητά του, χωρίς να βγαίνει από πάνω. Όταν το σπρώχνεις προς τα κάτω, αναπηδά (_kick: ως πότε το αφήνει να ανέβει) */
+  function carry(b, m, dt) {
+    var v = M.Body.getVelocity(b), r = M.Body.getAngularVelocity(b), k = (1 - Math.exp(-dt / 60)) * Math.min(1, .3 + m / 9), G0 = eng.gravity.scale * 277.8, c = .62 * FORCE, x, y, z = clamp(m * .0085 * b._ga * FORCE, -.17, .17);
+    var lim = Math.sqrt(2 * G0 * Math.max(0, b.position.y - b._r - (phone ? walls[0].y1 : 8))) * 1.04; M.Sleeping.set(b, false); b._ph = (b._ph || some(0, TAU)) + dt * .0042 * b._hz;
+    x = v.x + (c * (-vx * b._g + m * .8 * Math.sin(b._ph) * Math.abs(b._gx)) - v.x) * k; y = v.y + (-vy * c * b._g - v.y) * k;
+    if (vy > 0) y -= G0 * dt / TICK * Math.min(1, m / 3);      /* όσο το κρατά το scroll, δεν βαραίνει */
+    else if (vy < 0 && clock < b._kick) y = v.y;
+    else if (vy < 0 && Math.hypot(v.x, v.y) < 4 && Math.random() < dt / 90) { b._kick = clock + some(150, 330); y = -(2.5 + Math.min(34, m) * .56 * some(.6, 1.25)) * FORCE; x += side() * m * some(.05, .3); r = z * 1.2; }
+    M.Body.setVelocity(b, { x: clamp(x, -26, 26), y: clamp(y, -lim, 26) }); M.Body.setAngularVelocity(b, clamp(r + (z - r) * k * .8, -.2, .2));
+  }
+  W.addEventListener('wheel', function (e) { if (e.ctrlKey || !hero.contains(e.target)) return; var u = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? h : 1; push(e.deltaX * u, e.deltaY * u); }, { passive: true });
+  var tp = null; hero.addEventListener('touchstart', function (e) { tp = e.touches.length === 1 ? e.touches[0] : null; tp = tp && { x: tp.clientX, y: tp.clientY }; }, { passive: true });
+  hero.addEventListener('touchmove', function (e) { var q = e.touches[0]; if (!tp || e.touches.length !== 1) return; if (!drag && !pend) push((tp.x - q.clientX) * 1.5, (tp.y - q.clientY) * 1.5); tp = { x: q.clientX, y: q.clientY }; }, { passive: true });
 
   /* ---- ξεκίνημα, αλλαγή μεγέθους ---- */
   function start() {
@@ -291,7 +327,7 @@
   }
   /* η αρχική άνοιξε ξανά: η φράση βγαίνει από την αρχή */
   function home() { if (!on) return; if (stale || Math.abs(hero.offsetWidth - w) > 2 || Math.abs(hero.offsetHeight - h) > 2) { start(); return; } if (calm) return; if (pend) { clearTimeout(pend.t); pend = null; } hov = null; sparks = []; all.forEach(function (b) { b._h = 0; }); toss(true); }
-  function quit() { clearTimeout(hold); owed = false; }
+  function quit() { clearTimeout(hold); owed = false; dx = dy = shook = 0; }
   W.addEventListener('bq:page', function (e) { away = e.detail !== 'home'; if (away) quit(); else fresh = true; });
   W.addEventListener('scroll', function () { if (fresh && !away) { fresh = false; home(); } }, { passive: true });      /* το bq-pages.js στέλνει ένα scroll μόλις η σελίδα πάρει τη θέση της */
   away = !hero.offsetWidth;

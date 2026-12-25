@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="color-scheme" content="dark"/>
-<style>html{background:#0b0a08}html[data-page=home]{background:#c35254}</style><!-- το χρώμα της σελίδας από το πρώτο δευτερόλεπτο, πριν φορτώσει οτιδήποτε άλλο: καμία λευκή ή μαύρη αναλαμπή -->
+<style>html{background:#0b0a08}html[data-page=home]{background:#070d1c}</style><!-- το χρώμα της σελίδας από το πρώτο δευτερόλεπτο, πριν φορτώσει οτιδήποτε άλλο: καμία λευκή ή μαύρη αναλαμπή -->
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Pizza catering Αθήνα · Live cooking στον χώρο σου | Bardeque</title>
 <meta content="Φέρνουμε τον φούρνο στον χώρο σου και ψήνουμε live ναπολιτάνικη πίτσα και Pinsa Romana, για πάρτι και εταιρικά events σε όλη την Αττική. Κλείσε ημερομηνία σε 3 βήματα." name="description"/>
@@ -41,7 +41,7 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <link rel="stylesheet" href="assets/react-bits.css?v=2"/>
 <link rel="stylesheet" href="assets/bq.css?v=15"/>
 <link rel="stylesheet" href="assets/home.css?v=22"/>
-<link rel="stylesheet" href="assets/fall.css?v=17"/>
+<link rel="stylesheet" href="assets/fall.css?v=18"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -86,7 +86,7 @@ d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story
 <!-- Η ΑΡΧΙΚΗ είναι μόνο η πρώτη οθόνη. Κάθε ενότητα πιο κάτω ανοίγει σαν δική της σελίδα (.pg-…, assets/bq-pages.js) -->
 <div class="hero-run pg pg-home" id="top">
 <section class="hero hero-fall hero-list sec-dark">
-<div class="hero-bg" aria-hidden="true"><div class="hero-cam"><div class="hf-sky"></div></div><div class="hero-dark"></div><div class="hero-black"></div></div>
+<div class="hero-bg" aria-hidden="true"><div class="hero-cam"><div class="hf-sky"></div></div><canvas id="sky"></canvas><div class="hero-dark"></div><div class="hero-black"></div></div>
 <!-- εδώ βγαίνει η φράση «Your Place. Our Fire.», μένει 3 δευτερόλεπτα και τα γράμματα πέφτουν στο πάτωμα (assets/bq-fall.js)· δεν είναι βίντεο, οπότε παίζει και σε εξοικονόμηση ενέργειας -->
 <canvas id="fall" aria-hidden="true"></canvas>
 <div class="wrap hero-in">
@@ -1842,7 +1842,8 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script src="assets/bq-video.js?v=1" defer></script>
 <script src="assets/bq-home.js?v=6" defer></script>
 <script src="assets/vendor/matter.min.js" defer></script>
-<script src="assets/bq-fall.js?v=16" defer></script>
+<script src="assets/bq-sky.js?v=1" defer></script>
+<script src="assets/bq-fall.js?v=17" defer></script>
 <script>if(document.documentElement.classList.contains('pz-run'))document.body.appendChild(Object.assign(document.createElement('script'),{src:'assets/bq-puzzle.js?v=2'}))</script>
 <script src="assets/rb.js?v=1" defer></script>
 <script src="/track.js?v=8"></script>

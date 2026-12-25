@@ -62,7 +62,7 @@ page = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8"/>
 <meta name="color-scheme" content="dark"/>
-<style>html{{background:#0b0a08}}html[data-page=home]{{background:#c35254}}</style>
+<style>html{{background:#0b0a08}}html[data-page=home]{{background:#070d1c}}</style>
 <base href="../"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Pizza catering in Athens, baked live at your venue | Bardeque</title>
@@ -121,6 +121,7 @@ document.addEventListener('DOMContentLoaded',function(){{var el=$('mStage');if(!
 <script src="{v('assets/bq-video.js')}" defer></script>
 <script src="{v('assets/bq-home.js')}" defer></script>
 <script src="assets/vendor/matter.min.js" defer></script>
+<script src="{v('assets/bq-sky.js')}" defer></script>
 <script src="{v('assets/bq-fall.js')}" defer></script>
 <script src="{v('assets/rb.js')}" defer></script>
 <script src="{v('/track.js')}"></script>
