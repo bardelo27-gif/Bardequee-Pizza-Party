@@ -3,7 +3,7 @@
    2. Η φράση μένει εκεί 3 δευτερόλεπτα (HOLD).
    3. Μετά πέφτουν τυχαία και μένουν σκορπισμένα στο πάτωμα. Κάθε φορά αλλιώς.
    Από τη στιγμή που βγαίνει η φράση, ο επισκέπτης πιάνει όποιο γράμμα θέλει με το ποντίκι ή το δάχτυλο, το πάει όπου θέλει ή το πετάει. Ένα απλό πάτημα το κάνει να πηδήξει.
-   Το scroll (ροδέλα, trackpad ή σύρσιμο με το δάχτυλο) τα κουνά: πάνε μαζί με την κίνηση, όσο πιο γρήγορα τόσο πιο δυνατά. Όσο στέκεται η φράση, ταλαντεύονται στη θέση τους.
+   Το scroll (ροδέλα, trackpad ή σύρσιμο με το δάχτυλο) τα κουνά: πάνε μαζί με την κίνηση, όσο πιο γρήγορα τόσο πιο δυνατά. Όσο στέκεται η φράση, ταλαντεύονται στη θέση τους, και με δυνατό scroll η φράση σκορπίζει.
    Μόλις σταματήσει το scroll και κάτσουν κάτω, η φράση ξαναβγαίνει, μένει 3 δευτερόλεπτα και ξαναπέφτουν.
    Το πέταγμα είναι σχεδιασμένη κίνηση (μία διαδρομή για κάθε γράμμα). Η πτώση και το χέρι είναι φυσική: Matter.js (MIT, assets/vendor/matter.min.js).
    Ζωγραφίζεται σε ένα canvas: δεν είναι βίντεο, οπότε παίζει παντού, και σε εξοικονόμηση ενέργειας. Σταματά μόνη της όταν δεν αλλάζει κάτι.
@@ -279,9 +279,9 @@
 
   /* ---- scroll: κουνά τα γράμματα. Ροδέλα, trackpad ή σύρσιμο με το δάχτυλο, προς όλες τις κατευθύνσεις.
      Στο πάτωμα και στον αέρα: πάνε μαζί με την κίνηση, με τη φόρα της. Προς τα κάτω σηκώνονται και στριφογυρίζουν, προς τα πάνω χοροπηδάνε στο πάτωμα, στο πλάι γλιστρούν.
-     Στη φράση: κάθε γράμμα κρέμεται από ένα ελατήριο, γέρνει με την κίνηση και ξαναγυρίζει ίσιο.
+     Στη φράση: κάθε γράμμα κρέμεται από ένα ελατήριο, γέρνει με την κίνηση και ξαναγυρίζει ίσιο. Αν το scroll είναι μακρύ και γρήγορο (SNAP), ξεκολλάνε όλα.
      Μόλις σταματήσεις και ηρεμήσουν, η φράση ξαναβγαίνει ---- */
-  var FORCE = 1;      /* πόσο δυνατά τα κουνά: 1 κανονικά, 1.5 πιο άγρια, .6 πιο απαλά */
+  var FORCE = 1, SNAP = 1100;      /* FORCE: πόσο δυνατά τα κουνά, 1 κανονικά, 1.5 πιο άγρια, .6 πιο απαλά · SNAP: μετά από πόσα pixel συνεχόμενου scroll σκορπίζει η φράση (στο κινητό τα μισά) */
   var dx = 0, dy = 0, vx = 0, vy = 0, shook = 0, quiet = 0;      /* dx, dy: pixel που δεν έχουν περάσει ακόμα στα γράμματα · vx, vy: η ταχύτητα του scroll, σε pixel ανά καρέ · shook: πόσο κουνήθηκαν από την τελευταία φορά που βγήκε η φράση · quiet: πόση ώρα σταμάτησε */
   function deal(b) { b._g = some(.55, 1.4); b._gx = side() * some(.25, 1); b._ga = side() * some(.35, 1); b._hz = some(1.9, 2.9); }      /* τυχαία, για να μην κουνιούνται όλα ίδια */
   function push(x, y) {
@@ -293,6 +293,9 @@
     var k = 1 - Math.exp(-dt / 42), f = TICK / dt, m, busy = false; vx = dx * k * f; vy = dy * k * f; dx -= dx * k; dy -= dy * k; if (Math.abs(dx) + Math.abs(dy) < .4) dx = dy = 0; m = Math.hypot(vx, vy); quiet += dt;
     if (m > .5) W.dispatchEvent(new CustomEvent('bq:gust', { detail: m }));
     all.forEach(function (b) { if (!b._in || b._hang) busy = sway(b, m, dt) || busy; else if (m > .5 && !b._mv && !(drag && drag.b === b)) carry(b, m, dt); });
+    if (mode === 'on' && m > 6 && shook > SNAP * (phone ? .5 : 1)) {
+      clearTimeout(hold); owed = false; mode = 'down'; queue = []; all.forEach(function (b) { if (b._hang) { b._hang = false; M.Sleeping.set(b, false); land(b, M.Body.getVelocity(b)); } }); return true;
+    }
     if (mode !== 'down') { if (quiet > 400) shook = 0; return busy || m > .5; }
     if (shook > 70 && quiet > 340 && !queue.length && !drag && !pend && (quiet > 2100 || items.every(function (b) { return b.isSleeping || !b._mv && M.Body.getSpeed(b) < 1.6; }))) { shook = 0; toss(false); return true; }
     if (quiet > 600 && shook <= 70) shook = 0; return m > .5 || shook > 70;
@@ -306,13 +309,14 @@
   function land(b, v) {      /* από το ελατήριο στη φυσική, χωρίς να πηδήξει */
     var q = b._sw; if (!q.on) return v; v = { x: v.x + q.u * TICK, y: v.y + q.v * TICK }; M.Body.setPosition(b, { x: b.position.x + q.x, y: b.position.y + q.y }); M.Body.setAngle(b, b.angle + q.a); M.Body.setVelocity(b, v); M.Body.setAngularVelocity(b, q.w * TICK); mark(b); q.on = false; q.x = q.y = q.a = q.u = q.v = q.w = 0; return v;
   }
-  /* ελεύθερο: το σηκώνει το scroll, με τη φορά και την ταχύτητά του, χωρίς να βγαίνει από πάνω. Όταν το σπρώχνεις προς τα κάτω, αναπηδά (_kick: ως πότε το αφήνει να ανέβει) */
+  /* ελεύθερο: το σηκώνει το scroll, με τη φορά και την ταχύτητά του. Στην κορυφή χτυπά και ξαναπέφτει, και όταν το σπρώχνεις προς τα κάτω αναπηδά από το πάτωμα (_kick: ως πότε το αφήνει ήσυχο μετά το χτύπημα) */
   function carry(b, m, dt) {
     var v = M.Body.getVelocity(b), r = M.Body.getAngularVelocity(b), k = (1 - Math.exp(-dt / 60)) * Math.min(1, .3 + m / 9), G0 = eng.gravity.scale * 277.8, c = .62 * FORCE, x, y, z = clamp(m * .0085 * b._ga * FORCE, -.17, .17);
-    var lim = Math.sqrt(2 * G0 * Math.max(0, b.position.y - b._r - (phone ? walls[0].y1 : 8))) * 1.04; M.Sleeping.set(b, false); b._ph = (b._ph || some(0, TAU)) + dt * .0042 * b._hz;
+    var top = b.position.y - b._r - (phone ? walls[0].y1 : 6), lim = Math.sqrt(2 * G0 * Math.max(0, top)) * 1.04; M.Sleeping.set(b, false); b._ph = (b._ph || some(0, TAU)) + dt * .0042 * b._hz;
     x = v.x + (c * (-vx * b._g + m * .8 * Math.sin(b._ph) * Math.abs(b._gx)) - v.x) * k; y = v.y + (-vy * c * b._g - v.y) * k;
-    if (vy > 0) y -= G0 * dt / TICK * Math.min(1, m / 3);      /* όσο το κρατά το scroll, δεν βαραίνει */
-    else if (vy < 0 && clock < b._kick) y = v.y;
+    if (clock < b._kick) y = v.y;
+    else if (vy > 0 && top < 16) { b._kick = clock + some(240, 640); y = some(2, 5) + m * some(.04, .16); x += side() * m * some(0, .12); r = -r * 1.3; }
+    else if (vy > 0) y -= G0 * dt / TICK * Math.min(1, m / 3);      /* όσο το κρατά το scroll, δεν βαραίνει */
     else if (vy < 0 && Math.hypot(v.x, v.y) < 4 && Math.random() < dt / 90) { b._kick = clock + some(150, 330); y = -(2.5 + Math.min(34, m) * .56 * some(.6, 1.25)) * FORCE; x += side() * m * some(.05, .3); r = z * 1.2; }
     M.Body.setVelocity(b, { x: clamp(x, -26, 26), y: clamp(y, -lim, 26) }); M.Body.setAngularVelocity(b, clamp(r + (z - r) * k * .8, -.2, .2));
   }
