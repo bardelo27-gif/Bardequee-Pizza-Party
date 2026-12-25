@@ -23,7 +23,7 @@
     else if (q && W.BQPages) { e.preventDefault(); e.stopPropagation(); W.BQPages.go('faq', function () { ask(q.getAttribute('data-q')); }); }
   }, true);
   nav.addEventListener('keydown', function (e) {
-    var a = e.target.closest('.hl'); if (e.key === ' ' && a) { e.preventDefault(); set(a === open ? null : a); }
+    var a = e.target.closest('.hl'); if (a && (e.key === ' ' || e.key === 'Enter' && !a.hasAttribute('href'))) { e.preventDefault(); set(a === open ? null : a); }
     if (e.key === 'Escape' && open) { a = open; set(null); a.focus(); }
   });
   /* συχνή ερώτηση: ανοίγει η απάντησή της, και αν πέφτει χαμηλά ανεβαίνει στη μέση της οθόνης */

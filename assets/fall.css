@@ -80,7 +80,7 @@ html[data-page=home]{overscroll-behavior-y:none}      /* η ροδέλα και 
 .hf-links>a.nav-admin{color:var(--h-adm)}      /* «Πίνακας ελέγχου»: τον βλέπει μόνο ο ιδιοκτήτης */
 /* το συν δίπλα σε όσα ανοίγουν· ανοιχτό γίνεται πλην */
 .hf-links>a.hl:after{content:"";flex:none;width:.58em;height:.58em;margin:.06em 0 0 .55em;opacity:.62;background:linear-gradient(currentColor,currentColor) 50%/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.5px 100% no-repeat;transition:background-size .36s var(--ease),opacity .2s linear}
-.hf-links a{-webkit-tap-highlight-color:transparent}
+.hf-links a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.hf-links>a.hl{cursor:pointer;user-select:none;-webkit-user-select:none}
 .hf-links>a.hl:hover:after,.hf-links>a[aria-expanded=true]:after{opacity:1}
 .hf-links>a[aria-expanded=true]:after{background-size:100% 1.5px,1.5px 0}
 /* ό,τι ανοίγει από κάτω (assets/bq-list.js). --hl-w: ως εκεί που φτάνουν τα κείμενα, το μετρά το assets/bq-fall.js */
@@ -88,7 +88,7 @@ html[data-page=home]{overscroll-behavior-y:none}      /* η ροδέλα και 
 .hl-p.on{grid-template-rows:1fr;padding-bottom:clamp(4px,.9vh,9px);visibility:visible;transition-delay:0s}
 .hl-p>div{min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;column-gap:1.2em;padding:0 4px}
 .hl-p a,.hl-p span{display:inline-flex;align-items:center;min-height:var(--s);color:inherit;font:500 clamp(16px,2.3vh,23px)/1.25 var(--sans);opacity:0;transform:translateY(-.4em);transition:opacity .2s linear,transform .4s var(--ease),text-decoration-color .2s linear}
-.hl-p a{white-space:nowrap;text-decoration:underline 1px;text-underline-offset:.3em;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent)}
+.hl-p a{white-space:nowrap;outline-offset:-3px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent)}
 .hl-p a:hover,.hl-p a:focus-visible{text-decoration-color:currentColor}
 .hl-p.on a,.hl-p.on span{opacity:1;transform:none;transition-delay:.08s,.06s,0s}
 .hl-p.on :nth-child(2){transition-delay:.12s,.10s,0s}.hl-p.on :nth-child(3){transition-delay:.16s,.14s,0s}.hl-p.on :nth-child(4){transition-delay:.20s,.18s,0s}.hl-p.on :nth-child(5){transition-delay:.24s,.22s,0s}
