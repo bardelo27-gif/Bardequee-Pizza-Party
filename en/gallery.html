@@ -35,7 +35,7 @@
 <link crossorigin="" href="https://cuagotbmdxmuxnwnoybu.supabase.co" rel="preconnect"/>
 <link href="assets/react-bits.css?v=2" rel="stylesheet"/>
 <script>/* Μία γλώσσα σε κάθε διεύθυνση: εδώ αγγλικά. Όποιος έρχεται με ?lang=el πάει στα ελληνικά */
-(function(to){try{var L=location,q=/[?&]lang=(en|el)\b/.exec(L.search);if(!q)return;var s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'');localStorage.setItem('bq-lang',q[1]);if(q[1]==='el')L.replace(to+s+L.hash);else history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('gallery.html')</script>
+(function(to){try{var L=location,q=/[?&]lang=(en|el)\b/.exec(L.search);if(!q)return;var s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'');localStorage.setItem('bq-lang',q[1]);if(q[1]==='el'){try{document.referrer.indexOf(L.origin+'/')&&sessionStorage.setItem('bq-all','1')}catch(e){}L.replace(to+s+L.hash)}else history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('gallery.html')</script>
 <link href="assets/bq.css?v=18" rel="stylesheet"/>
 <link href="assets/gallery.css?v=12" rel="stylesheet"/>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/","/menu.html","/gallery.html","/en/"]},"eagerness":"moderate"}]}</script>

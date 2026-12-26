@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Φτιάχνει τα γράμματα της αρχικής («Your Place. Our Fire.»).
-Η γραμματοσειρά του site (MAIN) γράφεται μέσα στο assets/bq-fall.js, οι προηγούμενες (FONTS) στο assets/bq-fall-fonts.js.
+"""Φτιάχνει τα γράμματα για τις φράσεις της αρχικής (PHRASES). Για άλλη φράση, άλλη σειρά ή περισσότερες, αλλάζει μόνο εκείνη η γραμμή και ξανατρέχει.
+Η γραμματοσειρά του site (MAIN) γράφεται μέσα στο assets/bq-fall.js με όλες τις φράσεις, οι προηγούμενες (FONTS) στο assets/bq-fall-fonts.js μόνο με την τελευταία.
 
-Τα αρχεία των γραμματοσειρών δεν μπαίνουν στο site, μόνο τα σχήματα από τα 13 γράμματα της φράσης.
+Τα αρχεία των γραμματοσειρών δεν μπαίνουν στο site, μόνο τα σχήματα από τα γράμματα που έχουν οι φράσεις.
 Κατεβαίνουν μία φορά σε έναν προσωρινό φάκελο, από το npm:
     mkdir -p /tmp/fonts && cd /tmp/fonts
     for f in bagel-fat-one shrikhand alfa-slab-one ...; do npm pack @fontsource/$f; mkdir -p $f; tar xzf fontsource-$f-*.tgz -C $f; done
@@ -23,12 +23,14 @@ from shapely.geometry import Polygon, MultiPolygon, box
 from shapely.ops import unary_union
 from shapely import affinity
 
+# οι φράσεις με τη σειρά που βγαίνουν: πάνω γραμμή, κάτω γραμμή. Όλες περνούν και χάνονται, η τελευταία μένει
+PHRASES = [('Good Pizza', 'Travels.'), ('Pizza That', 'Moves You.'), ('You Invite.', 'We Ignite.'), ('Slow Dough.', 'Fast Fire.')]
 # η γραμματοσειρά του site: φάκελος, βάρος, όνομα. Μεταβλητή, οπότε παίρνει όποιο βάρος θέλουμε: το 720 ταιριάζει πιο πολύ στη φωτογραφία που έστειλε ο ιδιοκτήτης (26/12/2026)
 MAIN = ('tasa-orbiter', 720, 'TASA Orbiter')
 # οι προηγούμενες. αριθμός (bardeque.gr/?font=…): φάκελος, βάρος, όνομα
 FONTS = [(1, 'bagel-fat-one', 400, 'Bagel Fat One'), (2, 'shrikhand', 400, 'Shrikhand'), (3, 'grenze-gotisch', 900, 'Grenze Gotisch'), (4, 'dela-gothic-one', 400, 'Dela Gothic One'), (5, 'caprasimo', 400, 'Caprasimo'),
          (6, 'alfa-slab-one', 400, 'Alfa Slab One'), (7, 'spicy-rice', 400, 'Spicy Rice'), (8, 'abril-fatface', 400, 'Abril Fatface'), (9, 'bungee', 400, 'Bungee')]
-LINES, WORD, GAP, LEAD = ['Our Fire.', 'Your Place.'], 29.6, 6.0, 15      # WORD: κενό ανάμεσα στις λέξεις · GAP: ανάμεσα στα γράμματα · LEAD: ανάμεσα στις δύο γραμμές
+WORD, GAP, LEAD = 42, 6.0, 15      # WORD: κενό ανάμεσα στις λέξεις · GAP: ανάμεσα στα γράμματα · LEAD: ανάμεσα στις δύο γραμμές
 
 
 def num(v):
@@ -120,9 +122,9 @@ def convex(g):
     return out
 
 
-def build(path, weight=None):
+def build(path, weight=None, phrase=PHRASES[-1]):
     f = Font(path, weight); G = {}; P = {}; R = []
-    for text in LINES:
+    for text in (phrase[1], phrase[0]):
         run = [q for q in f.set(text) if q[0] != ' ']
         for ch, gid, x in run:
             if ch not in G:
@@ -151,8 +153,12 @@ def tell(n, name, q, s):
 
 if __name__ == '__main__':
     src = sys.argv[1]; assets = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets'); rows = []
-    d, w, name = MAIN; q = build(f'{src}/{d}-variable/package/files/{d}-latin-wght-normal.woff2', w); s = pack(q); tell('site', name, q, s)
-    js = os.path.join(assets, 'bq-fall.js'); t = open(js, encoding='utf-8').read(); t, n = re.subn(r'(?m)^  var Q = \{.*\}, UP = ', lambda m: f'  var Q = {s}, UP = ', t); assert n == 1; open(js, 'w', encoding='utf-8').write(t)
+    d, w, name = MAIN; G = {}; say = []; js = os.path.join(assets, 'bq-fall.js'); t = open(js, encoding='utf-8').read()
+    for phrase in PHRASES:
+        q = build(f'{src}/{d}-variable/package/files/{d}-latin-wght-normal.woff2', w, phrase); s = pack(q); tell(' '.join(phrase), name, q, s); G.update(q.pop('G')); say.append('      ' + pack(q))
+    for name, s in (('GLYPHS', pack(G)), ('SAY', '[\n' + ',\n'.join(say) + '\n  ]')):
+        t, n = re.subn(rf'(?ms)^  var {name} = .*?;$', lambda m: f'  var {name} = {s};', t); assert n == 1, name
+    open(js, 'w', encoding='utf-8').write(t)
     for n, d, w, name in FONTS:
         q = build(glob.glob(f'{src}/{d}/package/files/{d}-latin-{w}-normal.woff2')[0]); s = pack(q); rows.append(f'{n}: {s}'); tell(n, name, q, s)
     head = '''/* Bardeque · bq-fall-fonts.js: οι προηγούμενες γραμματοσειρές για τα γράμματα της αρχικής. Ως τις 26/12/2026 η φράση άλλαζε συνέχεια ανάμεσά τους. Τώρα έχει μόνο μία, την ''' + MAIN[2] + ''', που είναι μέσα στο assets/bq-fall.js.

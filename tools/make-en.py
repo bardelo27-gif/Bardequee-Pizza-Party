@@ -43,7 +43,7 @@ HEAD = {
 BUSINESS = {'description': 'Live cooking with Pizza and Pinsa Romana at your venue. Dough fermented for 96 hours, real fire.', 'address': {'@type': 'PostalAddress', 'addressRegion': 'Attica', 'addressCountry': 'GR'}, 'hasMenu': 'https://bardeque.gr/en/menu.html', 'areaServed': {'@type': 'AdministrativeArea', 'name': 'Attica'},
             'makesOffer': {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': 'Live cooking with Pizza & Pinsa Romana at your venue', 'serviceType': 'Catering'}}}
 BACK = '''/* Μία γλώσσα σε κάθε διεύθυνση: εδώ αγγλικά. Όποιος έρχεται με ?lang=el πάει στα ελληνικά */
-(function(to){try{var L=location,q=/[?&]lang=(en|el)\\b/.exec(L.search);if(!q)return;var s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'');localStorage.setItem('bq-lang',q[1]);if(q[1]==='el')L.replace(to+s+L.hash);else history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('%s')'''
+(function(to){try{var L=location,q=/[?&]lang=(en|el)\\b/.exec(L.search);if(!q)return;var s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'');localStorage.setItem('bq-lang',q[1]);if(q[1]==='el'){try{document.referrer.indexOf(L.origin+'/')&&sessionStorage.setItem('bq-all','1')}catch(e){}L.replace(to+s+L.hash)}else history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('%s')'''
 
 
 def address(u):
