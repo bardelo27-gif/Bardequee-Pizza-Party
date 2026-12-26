@@ -4,8 +4,9 @@
 /* χρώματα της αρχικής: όλα παστέλ. Ανοιχτός ουρανός και γκριζομπλέ κείμενα (ζητήθηκε 25/12/2026, στη θέση της «μπλε ώρας» με τη νύχτα πάνω, που υπάρχει στο commit b6e0a25). Οι άλλες σελίδες μένουν μαύρες.
    --h-bg ένα χρώμα, εκεί που δεν μπαίνει όλος ο ουρανός · --h-sky ο ακίνητος ουρανός, κάτω από αυτόν που κινείται (assets/bq-sky.js) · --h-bar η μπάρα με το κουμπί στο κινητό · --h-ink κείμενο · --h-list η λίστα · --h-adm ο «Πίνακας ελέγχου» · --h-line, --h-ring γραμμές · --h-btn κουμπί
    --h-a η πάνω γραμμή της φράσης · --h-b η κάτω · --h-dot οι τελείες, αν έχουν δικό τους χρώμα · --h-shade αποχρώσεις από πάνω προς τα κάτω μέσα σε κάθε γράμμα, όταν είναι ακίνητα (αλλιώς τα χρώματά τους τα λέει το assets/bq-fall.js) · --h-cut:1 γύρω από κάθε γράμμα φαίνεται το φόντο και όχι περίγραμμα
-   --h-see πόσο φαίνονται τα γράμματα της φράσης, από 0 ως 1: διάφανα και διακριτικά, από πίσω τους περνά ο ουρανός (ζητήθηκε 26/12/2026, πριν ήταν 1). Πιο μικρό: πιο διάφανα */
-html{--h-bg:#c9dcfb;--h-ink:#2b354d;--h-ink-2:#2b354d;--h-line:rgba(43,53,77,.14);--h-ring:rgba(43,53,77,.42);--h-btn:#515f84;--h-btn-h:#414d6e;--h-btn-ink:#fff;--h-a:#db7785;--h-b:#db7785;--h-dot:;--h-shade:#eb8593,#e07c8a,#d4717f,#c86675;--h-see:.4;--h-cut:1;--h-bar:rgba(255,255,255,.44);--h-list:currentColor;--h-adm:#793243;
+   --h-see πόσο φαίνονται τα γράμματα της φράσης, από 0 ως 1. Πιο μικρό: πιο διάφανα, από πίσω τους περνά ο ουρανός
+   Τα γράμματα της φράσης: ζεστό άσπρο, λίγο διάφανο, μετρημένο από τη φωτογραφία που έστειλε ο ιδιοκτήτης (26/12/2026). Πριν ήταν παστέλ και άλλαζαν μαζί με τον ουρανό: --h-dye:1 και --h-see:.4 */
+html{--h-bg:#c9dcfb;--h-ink:#2b354d;--h-ink-2:#2b354d;--h-line:rgba(43,53,77,.14);--h-ring:rgba(43,53,77,.42);--h-btn:#515f84;--h-btn-h:#414d6e;--h-btn-ink:#fff;--h-a:#f8f8f1;--h-b:#f8f8f1;--h-dot:;--h-shade:;--h-see:.8;--h-cut:1;--h-bar:rgba(255,255,255,.44);--h-list:currentColor;--h-adm:#793243;
 --h-sky:linear-gradient(#bdd8f7 0,#c3dbfb 14%,#ccdeff 27%,#d7e0ff 37%,#e4e2fc 48%,#f6e5f0 57%,#ffe6dc 65%,#ffe2d1 76%,#ffdac4 89%,#fed3bf)}
 /* ένα χρώμα παντού: το κρατούν η δοκιμή του παζλ και οι παλιές προτάσεις (?color=1 ως 4) */
 html.pz-run,html[data-color]{--h-sky:var(--h-bg);--h-shade:;--h-see:1;--h-cut:;--h-btn-h:#fff;--h-bar:var(--h-bg);--h-list:currentColor;--h-adm:var(--h-a)}
@@ -31,7 +32,7 @@ html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 @media(prefers-reduced-motion:no-preference){.hf-wm{animation:hf-wm 1.8s .3s ease-out both}}@keyframes hf-wm{from{opacity:0}}
 #fall{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #fall.over{cursor:grab}#fall.hold{cursor:grabbing}
-#fall{opacity:var(--h-see);transition:opacity .35s linear}.hl-tight #fall{opacity:.2}      /* μικρό κινητό: ό,τι άνοιξε στη λίστα φτάνει ως τα γράμματα, οπότε εκείνα χαμηλώνουν */
+#fall{opacity:var(--h-see);transition:opacity .35s linear}.hl-tight #fall{opacity:.45}      /* μικρό κινητό: ό,τι άνοιξε στη λίστα φτάνει ως τα γράμματα, οπότε εκείνα χαμηλώνουν */
 .hero-fall .hero-in{padding:calc(var(--hdr) + clamp(20px,5vh,54px)) 0 0;pointer-events:none}
 .hero-fall .hero-in a,.hero-fall .hero-in button{pointer-events:auto}
 /* η σκιά πίσω από το μενού σταματά πριν από το όνομα, για να μη γκριζάρουν οι κορυφές του */

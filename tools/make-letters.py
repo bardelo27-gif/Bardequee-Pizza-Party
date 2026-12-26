@@ -1,27 +1,32 @@
 #!/usr/bin/env python3
-"""Φτιάχνει τα γράμματα της αρχικής («Your Place. Our Fire.») σε πολλές γραμματοσειρές: assets/bq-fall-fonts.js.
+"""Φτιάχνει τα γράμματα της αρχικής («Your Place. Our Fire.»).
+Η γραμματοσειρά του site (MAIN) γράφεται μέσα στο assets/bq-fall.js, οι προηγούμενες (FONTS) στο assets/bq-fall-fonts.js.
 
 Τα αρχεία των γραμματοσειρών δεν μπαίνουν στο site, μόνο τα σχήματα από τα 13 γράμματα της φράσης.
 Κατεβαίνουν μία φορά σε έναν προσωρινό φάκελο, από το npm:
     mkdir -p /tmp/fonts && cd /tmp/fonts
-    for f in shrikhand alfa-slab-one ...; do npm pack @fontsource/$f; mkdir -p $f; tar xzf fontsource-$f-*.tgz -C $f; done
+    for f in bagel-fat-one shrikhand alfa-slab-one ...; do npm pack @fontsource/$f; mkdir -p $f; tar xzf fontsource-$f-*.tgz -C $f; done
+    npm pack @fontsource-variable/tasa-orbiter; mkdir -p tasa-orbiter-variable; tar xzf fontsource-variable-tasa-orbiter-*.tgz -C tasa-orbiter-variable
     pip install fonttools brotli uharfbuzz shapely
     python3 tools/make-letters.py /tmp/fonts
 
 Για κάθε γράμμα: d το σχήμα (100 μονάδες = το ύψος του F, y = 0 στη γραμμή βάσης), t πού είναι η κορυφή, p ως δύο κυρτά στερεά που συγκρούονται.
 R: οι δύο γραμμές, πρώτα η κάτω. w πλάτος, t ύψος, g κάθε γράμμα και πού αρχίζει. l: πόσο πιο ψηλά πατάει η πάνω γραμμή.
 """
-import sys, os, io, glob, json, math
+import sys, os, io, re, glob, json, math
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.basePen import decomposeQuadraticSegment
 from shapely.geometry import Polygon, MultiPolygon, box
 from shapely.ops import unary_union
 from shapely import affinity
 
-# αριθμός: φάκελος, βάρος, όνομα. Το 1 είναι η Bagel Fat One, μέσα στο assets/bq-fall.js
-FONTS = [(2, 'shrikhand', 400, 'Shrikhand'), (3, 'grenze-gotisch', 900, 'Grenze Gotisch'), (4, 'dela-gothic-one', 400, 'Dela Gothic One'), (5, 'caprasimo', 400, 'Caprasimo'),
+# η γραμματοσειρά του site: φάκελος, βάρος, όνομα. Μεταβλητή, οπότε παίρνει όποιο βάρος θέλουμε: το 720 ταιριάζει πιο πολύ στη φωτογραφία που έστειλε ο ιδιοκτήτης (26/12/2026)
+MAIN = ('tasa-orbiter', 720, 'TASA Orbiter')
+# οι προηγούμενες. αριθμός (bardeque.gr/?font=…): φάκελος, βάρος, όνομα
+FONTS = [(1, 'bagel-fat-one', 400, 'Bagel Fat One'), (2, 'shrikhand', 400, 'Shrikhand'), (3, 'grenze-gotisch', 900, 'Grenze Gotisch'), (4, 'dela-gothic-one', 400, 'Dela Gothic One'), (5, 'caprasimo', 400, 'Caprasimo'),
          (6, 'alfa-slab-one', 400, 'Alfa Slab One'), (7, 'spicy-rice', 400, 'Spicy Rice'), (8, 'abril-fatface', 400, 'Abril Fatface'), (9, 'bungee', 400, 'Bungee')]
 LINES, WORD, GAP, LEAD = ['Our Fire.', 'Your Place.'], 29.6, 6.0, 15      # WORD: κενό ανάμεσα στις λέξεις · GAP: ανάμεσα στα γράμματα · LEAD: ανάμεσα στις δύο γραμμές
 
@@ -41,8 +46,10 @@ def join(vals):
 
 
 class Font:
-    def __init__(self, path):
-        f = TTFont(path); f.flavor = None; b = io.BytesIO(); f.save(b)
+    def __init__(self, path, weight=None):
+        f = TTFont(path); f.flavor = None
+        if weight: f = instancer.instantiateVariableFont(f, {'wght': weight})
+        b = io.BytesIO(); f.save(b)
         self.tt = f; self.gs = f.getGlyphSet(); self.names = f.getGlyphOrder(); self.hb = hb.Font(hb.Face(b.getvalue()))
         cap = self.shape(self.names.index(f.getBestCmap()[ord('F')]), 1)[1]; self.k = 100 / -min(y for c in cap for x, y in c)
 
@@ -113,8 +120,8 @@ def convex(g):
     return out
 
 
-def build(path):
-    f = Font(path); G = {}; P = {}; R = []
+def build(path, weight=None):
+    f = Font(path, weight); G = {}; P = {}; R = []
     for text in LINES:
         run = [q for q in f.set(text) if q[0] != ' ']
         for ch, gid, x in run:
@@ -134,14 +141,24 @@ def build(path):
     return {'G': G, 'R': R, 'l': round(l, 1)}
 
 
+def pack(q):
+    return json.dumps(q, ensure_ascii=False, separators=(',', ':')).replace('"G":', 'G:').replace('"R":', 'R:').replace('"l":{', '\0').replace('"d":', 'd:').replace('"t":', 't:').replace('"p":', 'p:').replace('"w":', 'w:').replace('"g":', 'g:').replace('\0', '"l":{')
+
+
+def tell(n, name, q, s):
+    print(n, name, len(s), 'γραμμές', [r['w'] for r in q['R']], 'l', q['l'], 'στερεά', ''.join(str(len(g['p'])) for g in q['G'].values()))
+
+
 if __name__ == '__main__':
-    src = sys.argv[1]; out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'bq-fall-fonts.js'); rows = []
+    src = sys.argv[1]; assets = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets'); rows = []
+    d, w, name = MAIN; q = build(f'{src}/{d}-variable/package/files/{d}-latin-wght-normal.woff2', w); s = pack(q); tell('site', name, q, s)
+    js = os.path.join(assets, 'bq-fall.js'); t = open(js, encoding='utf-8').read(); t, n = re.subn(r'(?m)^  var Q = \{.*\}, UP = ', lambda m: f'  var Q = {s}, UP = ', t); assert n == 1; open(js, 'w', encoding='utf-8').write(t)
     for n, d, w, name in FONTS:
-        q = build(glob.glob(f'{src}/{d}/package/files/{d}-latin-{w}-normal.woff2')[0]); s = json.dumps(q, ensure_ascii=False, separators=(',', ':')).replace('"G":', 'G:').replace('"R":', 'R:').replace('"l":{', '\0').replace('"d":', 'd:').replace('"t":', 't:').replace('"p":', 'p:').replace('"w":', 'w:').replace('"g":', 'g:').replace('\0', '"l":{')
-        rows.append(f'{n}: {s}'); print(n, name, len(s), 'γραμμές', [r['w'] for r in q['R']], 'l', q['l'], 'στερεά', ''.join(str(len(g['p'])) for g in q['G'].values()))
-    head = '''/* Bardeque · bq-fall-fonts.js: οι υπόλοιπες γραμματοσειρές για τα γράμματα της αρχικής. Η πρώτη, η Bagel Fat One, είναι μέσα στο assets/bq-fall.js, που φορτώνει αυτό το αρχείο μόλις βγει η φράση.
-   Το φτιάχνει το tools/make-letters.py: μόνο τα σχήματα των γραμμάτων της φράσης, όχι ολόκληρες οι γραμματοσειρές. Για να μη βγαίνει κάποια, σβήνεται η γραμμή της.
+        q = build(glob.glob(f'{src}/{d}/package/files/{d}-latin-{w}-normal.woff2')[0]); s = pack(q); rows.append(f'{n}: {s}'); tell(n, name, q, s)
+    head = '''/* Bardeque · bq-fall-fonts.js: οι προηγούμενες γραμματοσειρές για τα γράμματα της αρχικής. Ως τις 26/12/2026 η φράση άλλαζε συνέχεια ανάμεσά τους. Τώρα έχει μόνο μία, την ''' + MAIN[2] + ''', που είναι μέσα στο assets/bq-fall.js.
+   Οι επισκέπτες δεν κατεβάζουν αυτό το αρχείο: φορτώνει μόνο με bardeque.gr/?font=1 ως 9, για να δεις μία από αυτές.
+   Το φτιάχνει το tools/make-letters.py: μόνο τα σχήματα των γραμμάτων της φράσης, όχι ολόκληρες οι γραμματοσειρές.
    ''' + ' · '.join(f'{n} {name}' for n, _, _, name in FONTS) + '''. Όλες με SIL Open Font License */
 window.BQFallFonts = {
 '''
-    open(out, 'w', encoding='utf-8').write(head + ',\n'.join(rows) + '\n};\n'); print(os.path.getsize(out) // 1024, 'KB')
+    out = os.path.join(assets, 'bq-fall-fonts.js'); open(out, 'w', encoding='utf-8').write(head + ',\n'.join(rows) + '\n};\n'); print(os.path.getsize(out) // 1024, 'KB')

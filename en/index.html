@@ -39,12 +39,12 @@
 <script>/* κάθε ενότητα είναι δική της σελίδα μέσα στην αρχική (assets/bq-pages.js): ποια δείχνουμε, πριν ζωγραφιστεί οτιδήποτε */
 (function(d,h){if(/[?&]puzzle\b/.test(location.search))d.classList.add('pz-run');      /* δοκιμή: το παζλ στη θέση των γραμμάτων, μόνο με bardeque.gr/?puzzle (assets/bq-puzzle.js) */
 var c=/[?&]color=([1-4])\b/.exec(location.search);if(c)d.setAttribute('data-color',c[1]);      /* άλλα χρώματα για την αρχική, μόνο με bardeque.gr/?color=1, 2, 3 ή 4 (assets/fall.css) */
-var f=/[?&]font=([1-9])\b/.exec(location.search);if(f)d.setAttribute('data-font',f[1]);      /* τα γράμματα της αρχικής μόνο με μία γραμματοσειρά, bardeque.gr/?font=1 ως 9 (assets/bq-fall-fonts.js) */
+var f=/[?&]font=([1-9])\b/.exec(location.search);if(f)d.setAttribute('data-font',f[1]);      /* τα γράμματα της αρχικής με μία από τις προηγούμενες γραμματοσειρές, μόνο με bardeque.gr/?font=1 ως 9 (assets/bq-fall-fonts.js) */
 d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story|corporate|faq|contact|book)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
 <link href="assets/react-bits.css?v=2" rel="stylesheet"/>
 <link href="assets/bq.css?v=18" rel="stylesheet"/>
 <link href="assets/home.css?v=26" rel="stylesheet"/>
-<link href="assets/fall.css?v=23" rel="stylesheet"/>
+<link href="assets/fall.css?v=24" rel="stylesheet"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -1825,7 +1825,7 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script defer="" src="assets/bq-home.js?v=6"></script>
 <script defer="" src="assets/vendor/matter.min.js"></script>
 <script defer="" src="assets/bq-sky.js?v=2"></script>
-<script defer="" src="assets/bq-fall.js?v=20"></script>
+<script defer="" src="assets/bq-fall.js?v=21"></script>
 <script defer="" src="assets/bq-list.js?v=1"></script>
 <script>if(document.documentElement.classList.contains('pz-run'))document.body.appendChild(Object.assign(document.createElement('script'),{src:'assets/bq-puzzle.js?v=3'}))</script>
 <script defer="" src="assets/rb.js?v=2"></script>
