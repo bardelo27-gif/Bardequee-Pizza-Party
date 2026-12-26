@@ -384,6 +384,7 @@ body.mode-hold #bookingStepper,body.mode-hold [data-box=day] .bstep-h,[data-held
   .mix-l{margin-bottom:4px;font-size:12.5px;text-align:center}
   .mix-c{height:36px;padding:0 8px;font-size:13px}
   .mix-x{width:36px;height:36px}
+  @media(max-width:374px){.mix-b{gap:4px}.mix-c{padding:0 3px;font-size:clamp(10.8px,3.35vw,12.4px)}.mix-x{width:32px}}      /* στενά κινητά, όταν μπαίνει και το ✕: τα ονόματα μένουν μέσα στα κουμπιά */
 }
 
 /* ===================== Ζωγραφιστή πίτσα (όπως πριν) ===================== */
@@ -737,10 +738,19 @@ body.mode-hold #bookingStepper,body.mode-hold [data-box=day] .bstep-h,[data-held
 @media(max-width:760px){
   /* κινητό: ο τίτλος του βήματος φεύγει (τον λέει ήδη η μπάρα «Βήμα 3 από 6 · Μενού») και ο χώρος πάει σε πίτσα και τραπέζι */
   #bStepMenu .bstep-h{display:none}
-  .booking-wizard{--S:clamp(104px,calc((var(--avail) - 271px) * .46),50vw);--ST:clamp(128px,calc((var(--avail) - 271px) * .54),64vw)}
-  .booking-wizard #picker>.show{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .booking-wizard{--S:clamp(104px,calc((var(--avail) - 307px) * .47),50vw);--ST:clamp(128px,calc((var(--avail) - 307px) * .53),64vw)}
+  /* τα υλικά σε όλο το πλάτος, κάτω από την πίτσα: φαίνονται πάντα ολόκληρα (πριν κόβονταν στην τρίτη γραμμή). Κρατούν δύο γραμμές, για να μην κουνιέται το τραπέζι από γεύση σε γεύση */
+  .booking-wizard #picker>.show{grid-template-rows:1fr auto 1fr auto auto}
+  .booking-wizard #picker>.show>.show-stage{grid-row:1/4}
+  .booking-wizard #picker .show-info{display:contents;text-align:left}
+  .booking-wizard #picker .show-name{grid-column:2;grid-row:1;align-self:end}
+  .booking-wizard #picker .size-note{grid-column:2;grid-row:2}
+  .booking-wizard #picker .show-buy{grid-column:2;grid-row:3;align-self:start}
+  .booking-wizard #picker .show-desc{grid-column:1/-1;grid-row:4;display:grid;place-content:center;min-height:2.7em;max-width:none;margin:2px 2px 0;font-size:clamp(10.6px,3.05vw,12.5px);line-height:1.35;text-align:center;text-wrap:balance;overflow:visible}
+  .booking-wizard #picker>.show>.show-strip.tbl{grid-row:5}
+  .booking-wizard #picker>.show{grid-template-columns:minmax(0,1.25fr) minmax(122px,1fr)}
   .booking-wizard #picker .show-stage::before{width:calc(min(var(--S),48vw) + 12px);height:calc(min(var(--S),48vw) + 12px)}
   .booking-wizard #picker .show-stage>.show-disc,.booking-wizard #picker .show-stage>.show-img,.booking-wizard #picker .show-stage>.show-build{width:min(calc(var(--S) - 8px),46vw);height:min(calc(var(--S) - 8px),46vw)}
   .booking-wizard #picker>.show>.show-strip.tbl{height:var(--ST);width:calc(100% + 16px);max-width:none;margin:2px -8px 0}
 }
-@media(max-width:760px) and (max-height:620px){.booking-wizard{--S:clamp(88px,calc((var(--avail) - 242px) * .46),50vw);--ST:clamp(112px,calc((var(--avail) - 242px) * .54),64vw)}}
+@media(max-width:760px) and (max-height:620px){.booking-wizard{--S:clamp(88px,calc((var(--avail) - 276px) * .47),50vw);--ST:clamp(104px,calc((var(--avail) - 276px) * .53),64vw)}}

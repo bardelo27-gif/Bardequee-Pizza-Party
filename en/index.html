@@ -43,7 +43,7 @@ var f=/[?&]font=([1-9])\b/.exec(location.search);if(f)d.setAttribute('data-font'
 d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story|corporate|faq|contact|book)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
 <link href="assets/react-bits.css?v=2" rel="stylesheet"/>
 <link href="assets/bq.css?v=18" rel="stylesheet"/>
-<link href="assets/home.css?v=25" rel="stylesheet"/>
+<link href="assets/home.css?v=26" rel="stylesheet"/>
 <link href="assets/fall.css?v=23" rel="stylesheet"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
@@ -375,7 +375,7 @@ const MENUS = {
       ['pz-mushrooms','Mushrooms','Λευκή σάλτσα · παρμεζάνα · μοτσαρέλα · μανιτάρια · λάδι τρούφας',14],
       ['pz-pesto','Pesto Basil','Πέστο βασιλικού · παρμεζάνα · μοτσαρέλα',15],
       ['pz-chilly','Chilli Jam','Σάλτσα ντομάτας · παρμεζάνα · μοτσαρέλα · πικάντικο σαλάμι spianata · μαρμελάδα τσίλι',17],
-      ['pz-pistachio','Pistachio','Πέστο βασιλικού · παρμεζάνα · μοτσαρέλα · μορταδέλα · φιστίκι Αιγίνης',19],
+      ['pz-pistachio','Pistachio','Πέστο βασιλικού · παρμεζάνα · μοτσαρέλα · μορταδέλα · stracciatella · φιστίκι Αιγίνης',19],
       ['pz-angus','Black Angus','Σάλτσα ντομάτας · παρμεζάνα · κιμάς Black Angus · μοτσαρέλα · ροζ πιπέρι',20],
       ['pz-pineapple','Pineapple','Κρέμα παρμεζάνας · μοτσαρέλα · παντσέτα · ανανάς · καυτερό μέλι',21],
       ['pz-nutella','Pizza Nutella','Μασκαρπόνε · Nutella',20]
@@ -490,7 +490,7 @@ const DESC_EN = {
   'pz-mushrooms':'White sauce · Parmesan · mozzarella · mushrooms · truffle oil',
   'pz-pesto':'Basil pesto · Parmesan · mozzarella',
   'pz-chilly':'Tomato sauce · Parmesan · mozzarella · spicy spianata salami · chilli jam',
-  'pz-pistachio':'Basil pesto · Parmesan · mozzarella · mortadella · Aegina pistachio',
+  'pz-pistachio':'Basil pesto · Parmesan · mozzarella · mortadella · stracciatella · Aegina pistachio',
   'pz-angus':'Tomato sauce · Parmesan · Black Angus mince · mozzarella · pink pepper',
   'pz-nutella':'Mascarpone · Nutella',
   'pz-pineapple':'Parmesan cream · mozzarella · pancetta · pineapple · hot honey',
@@ -689,8 +689,8 @@ const exV = () => lang==='en' ? 'excl. VAT' : 'χωρίς ΦΠΑ';
 /* ---------- Χτίσιμο πίτσας: ζωγραφιστή πίτσα που φτιάχνεται & ψήνεται (~6–8", η σάλτσα απλώνει σε 3") ----------
    Στρώσεις: σκιά · ζύμη · σάλτσα · φουσκωτή κόρα (cornicione) · τυρί/υλικά πριν τον φούρνο · υλικά μετά · φωτιά/ατμός.
    Το φως έρχεται πάνω-αριστερά, γι' αυτό οι σκιές πέφτουν κάτω-δεξιά. Χωρίς SVG filters για ομαλό animation στο κινητό. */
-const BUILD_EXTRA={'pz-margherita':' · φρέσκος βασιλικός','pz-pesto':' · κουκουνάρι','pz-angus':' · φιλέτο rib eye','pz-pistachio':' · stracciatella'};
-const BUILD_EXTRA_EN={'pz-margherita':' · fresh basil','pz-pesto':' · pine nuts','pz-angus':' · rib eye steak','pz-pistachio':' · stracciatella'};
+const BUILD_EXTRA={'pz-margherita':' · φρέσκος βασιλικός','pz-pesto':' · κουκουνάρι','pz-angus':' · φιλέτο rib eye'};
+const BUILD_EXTRA_EN={'pz-margherita':' · fresh basil','pz-pesto':' · pine nuts','pz-angus':' · rib eye steak'};
 const bqStops=st=>st.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}"${s[2]!=null?` stop-opacity="${s[2]}"`:''}/>`).join('');
 const bqR=(id,st,at)=>`<radialGradient id="${id}" ${at||'fx=".38" fy=".32"'}>${bqStops(st)}</radialGradient>`;
 const bqL=(id,st)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${bqStops(st)}</linearGradient>`;
