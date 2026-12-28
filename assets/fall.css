@@ -18,7 +18,9 @@ html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 @media(max-width:760px){.hero-run{--hmin:512px}}
 @media(max-height:480px){.hero-run{--hmin:290px}}
 .hero-fall{justify-content:flex-start;background:var(--h-sky);color:var(--h-ink)}
-.hero-fall .hero-dark,.hero-fall .hero-black{background:var(--h-bg)}
+/* από το πρώτο καρέ φαίνονται όλα στη θέση τους, ουρανός και λόγια: χωρίς σκοτάδι που ανοίγει (.hero-dark, .hero-black: home.css) και χωρίς να μετακινείται το κείμενο αφού έχει ήδη φανεί (assets/fx2.js). Κινούνται μόνο τα γράμματα της φράσης */
+.hero-fall .hero-dark,.hero-fall .hero-black{display:none}
+html.hero-intro .hero-fall .hero-in{opacity:1}
 .hero-fall .hero-in>p{color:var(--h-ink-2)}
 .hero-fall .hero-book{background:var(--h-btn);color:var(--h-btn-ink)}.hero-fall .hero-book:hover{background:var(--h-btn-h);color:var(--h-btn-ink)}
 .hero-fall .hero-play,.hero-fall .hero-cta .lnk{color:inherit}

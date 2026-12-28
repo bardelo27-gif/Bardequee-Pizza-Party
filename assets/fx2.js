@@ -75,7 +75,7 @@
     h1.innerHTML = '<span class="ln">Made by </span><span class="ln"><em class="fire"><span class="fire-t">fire.</span><span class="fire-g" aria-hidden="true">fire.</span></em></span>';
     fireT = $('.fire-t', h1);
   }
-  if (intro) {
+  if (intro && !(h1 && h1.classList.contains('hf-name'))) {      /* στην αρχική με τα γράμματα τα λόγια φαίνονται από το πρώτο καρέ: αν τα κατέβαζε και τα ξανανέβαζε, το όνομα έπεφτε για λίγο πάνω στο κείμενο */
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.fromTo('.hero-black', { opacity: 1 }, { opacity: 0, duration: 1.1, ease: 'power1.inOut' }, 0.05)      /* ανάβει ο φούρνος */
       .fromTo('.hero-dark', { opacity: 1 }, { opacity: 0, duration: 2, ease: 'power1.inOut' }, 0.75)        /* το φως απλώνεται */
