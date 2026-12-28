@@ -60,6 +60,9 @@ h1 em{font-style:italic;color:var(--gold)}
 .foot a{color:var(--muted)}
 .lang{position:fixed;top:calc(env(safe-area-inset-top) + 16px);right:18px;font-size:10px;letter-spacing:.24em;color:var(--muted);border:1px solid rgba(255,255,255,.1);padding:7px 10px;background:none;cursor:pointer;font-family:var(--sans)}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ειδοποίηση cookies (track.js): στο τέλος της κάρτας και όχι από πάνω της, γιατί σκέπαζε την «Κλήση» και το «WhatsApp» */
+body{flex-direction:column;justify-content:flex-start;align-items:center}
+html body #bqc{position:static;width:calc(100% - 48px);max-width:372px;margin:0 auto calc(env(safe-area-inset-bottom) + 40px)}
 </style>
 </head>
 <body>
@@ -113,6 +116,6 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   btn.onclick=function(){set(cur==='el'?'en':'el')};set(cur);
 })();
 </script>
-<script src="/track.js?v=5"></script>
+<script src="/track.js?v=10"></script>
 </body>
 </html>

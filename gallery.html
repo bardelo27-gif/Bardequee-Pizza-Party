@@ -36,7 +36,7 @@
 (function(to){try{var L=location,q=/[?&]lang=(en|el)\b/.exec(L.search),s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,''),l,z;if(q)localStorage.setItem('bq-lang',q[1]);l=localStorage.getItem('bq-lang');
 if(!l&&!/bot|crawl|spider|slurp|google|preview|lighthouse|externalhit/i.test(navigator.userAgent)){z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))l='en'}
 if(l==='en')L.replace(to+s+L.hash);else if(q)history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('en/gallery.html')</script>
-<link rel="stylesheet" href="assets/bq.css?v=19"/>
+<link rel="stylesheet" href="assets/bq.css?v=20"/>
 <link rel="stylesheet" href="assets/gallery.css?v=12"/>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/","/menu.html","/gallery.html","/en/"]},"eagerness":"moderate"}]}</script>
 </head>

@@ -161,6 +161,17 @@ html.vm-open,html.vm-open body{overflow:hidden}
   .film-ch p{font-size:17px;line-height:1.5;max-width:30em}
   .film-bar{gap:6px}.film-bar i{height:2px}
 }
+/* όσο είναι ανοιχτή η ειδοποίηση για τα cookies (track.js), το κείμενο κάθε σκηνής κάθεται πάνω από αυτήν: η οθόνη εδώ μένει καρφωμένη όσο κυλάς, οπότε αλλιώς δεν φαινόταν ποτέ */
+@media(prefers-reduced-motion:no-preference){
+  html:has(#bqc) .film-in{padding-bottom:clamp(108px,10vh,120px)}
+  @media(max-width:900px){
+    html:has(#bqc) .film-in{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+    html:has(#bqc) .film-pin:after{background:linear-gradient(0deg,rgba(8,7,6,.94) 0,rgba(8,7,6,.9) 140px,rgba(8,7,6,.78) 310px,rgba(8,7,6,0) 540px),linear-gradient(180deg,rgba(8,7,6,.72) 0,rgba(8,7,6,.42) 150px,rgba(8,7,6,0) 270px)}
+  }
+  @media(max-width:640px){html:has(#bqc) .film-in{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}}
+  @media(max-width:359px){html:has(#bqc) .film-in{padding-bottom:calc(171px + env(safe-area-inset-bottom,0px))}}
+  @media(max-height:480px) and (min-width:641px){html:has(#bqc) .film-in{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}html:has(#bqc) .film-in .h2{font-size:38px}html:has(#bqc) .film-pin:after{background:linear-gradient(0deg,rgba(8,7,6,.94) 0,rgba(8,7,6,.78) 150px,rgba(8,7,6,.3) 250px,rgba(8,7,6,0) 330px),linear-gradient(180deg,rgba(8,7,6,.72) 0,rgba(8,7,6,0) 190px)}}
+}
 /* χωρίς κίνηση: τα τέσσερα κάδρα σε σειρά, με το κείμενό τους */
 @media(prefers-reduced-motion:reduce){
   .film{height:auto}.film-pin{position:static;height:auto;padding:var(--hdr) 0 80px}
