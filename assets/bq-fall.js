@@ -91,10 +91,12 @@
   }
   function place() {      /* κάθε φράση έχει άλλο μήκος, άρα και άλλο μέγεθος. Μετρά με κλειστή λίστα */
     var best = null, k, edge = Math.min(120, hero.querySelector('.hero-in').offsetLeft), left = phone ? 10 : edge, drop = Math.max(40, Math.min(h * .12, (floor - base[0].y1) * .34)), aside = !phone && (h > w * 1.15 || h < 480);      /* drop: το λιγότερο που αφήνει από κάτω · aside: σε όρθιο tablet και πλαγιαστό κινητό μπορεί να πάει και λίγο δεξιά */
+    /* κινητό με ανοιχτή την ειδοποίηση για τα cookies (track.js): η φράση χωράει ολόκληρη από πάνω της. Αν δεν μένει αρκετός χώρος, περνά από πίσω όπως πριν */
+    var lim = floor - drop, nt = phone && D.getElementById('bqc'); if (nt && nt.offsetHeight && nt.offsetTop - 8 - base[0].y1 >= 100) lim = Math.min(lim, nt.offsetTop - 8);
     for (k = 3.4; k > .3; k -= .01) {
       var pw = Q.R[0].w * k, ph = TOP * k, x = (w - pw) / 2, y = (h - ph) / 2; if (x < left) continue;
       var lo = base.reduce(function (v, q) { return x < q.x1 ? Math.max(v, q.y1) : v; }, y), far = base.reduce(function (v, q) { return y < q.y1 ? Math.max(v, q.x1) : v; }, x);
-      [[x, lo], [far, y]].forEach(function (p, i) { if (i && !aside || p[1] + ph > floor - drop || p[0] + pw > w - left + 1) return; var s = Math.pow(k, .7) * Math.max(.05, 1 - 2.9 * Math.max(0, (p[1] + ph / 2) / h - .5) - 1.7 * (p[0] - x) / w); if (!best || s > best.s) best = { s: s, k: k, x: p[0], y: p[1] }; });
+      [[x, lo], [far, y]].forEach(function (p, i) { if (i && !aside || p[1] + ph > lim || p[0] + pw > w - left + 1) return; var s = Math.pow(k, .7) * Math.max(.05, 1 - 2.9 * Math.max(0, (p[1] + ph / 2) / h - .5) - 1.7 * (p[0] - x) / w); if (!best || s > best.s) best = { s: s, k: k, x: p[0], y: p[1] }; });
     }
     if (!best) { k = Math.min((w - 2 * left) / Q.R[0].w, Math.max(30, floor - base[0].y1) * .7 / TOP); best = { k: k, x: (w - Q.R[0].w * k) / 2, y: floor - TOP * k * 1.3 }; }
     if (!phone && h >= 480) {
