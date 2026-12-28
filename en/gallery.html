@@ -36,7 +36,7 @@
 <link href="assets/react-bits.css?v=2" rel="stylesheet"/>
 <script>/* Μία γλώσσα σε κάθε διεύθυνση: εδώ αγγλικά. Όποιος έρχεται με ?lang=el πάει στα ελληνικά */
 (function(to){try{var L=location,q=/[?&]lang=(en|el)\b/.exec(L.search);if(!q)return;var s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'');localStorage.setItem('bq-lang',q[1]);if(q[1]==='el'){try{document.referrer.indexOf(L.origin+'/')&&sessionStorage.setItem('bq-all','1')}catch(e){}L.replace(to+s+L.hash)}else history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('gallery.html')</script>
-<link href="assets/bq.css?v=18" rel="stylesheet"/>
+<link href="assets/bq.css?v=19" rel="stylesheet"/>
 <link href="assets/gallery.css?v=12" rel="stylesheet"/>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/","/menu.html","/gallery.html","/en/"]},"eagerness":"moderate"}]}</script>
 </head>
@@ -172,8 +172,10 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     rail.prepend(...rows.map(r=>{const f=document.createElement('figure'),s=new Image();f.tabIndex=0;f.setAttribute('role','button');f.dataset.cap=EN?r.alt_en:r.alt_el;
       s.crossOrigin='anonymous';s.decoding='async';s.alt=f.dataset.cap||(EN?'From a Bardeque event':'Από event της Bardeque');s.dataset.full=r.full_url;s.src=r.thumb_url;f.appendChild(s);return f}));
     figs=[...rail.querySelectorAll('figure:not(.vid)')];figs.splice(MAX).forEach(f=>f.remove())};
+  /* κινητό: η μεγάλη φωτογραφία έχει πλάτος ως 800 pixel, οπότε κατεβαίνει το μικρό αντίγραφο (gallery/photos/m, WebP) και όχι το πλήρες των 500 KB. Στη μεγέθυνση ανοίγει πάντα η πλήρης */
+  const small=matchMedia('(max-width:760px)').matches;
   const initStage=()=>{const el=document.getElementById('fstage');paint(0);if(!el||!window.BQFireStage)return;
-    stage=BQFireStage(el,{items:figs.map(f=>{const s=f.querySelector('img');return{src:s.getAttribute('src'),full:s.dataset.full,alt:s.alt}}),onChange:paint});
+    stage=BQFireStage(el,{items:figs.map(f=>{const s=f.querySelector('img');return{src:s.getAttribute('src'),full:small?s.dataset.full.replace(/^(gallery\/photos\/)([\w-]+)\.jpg$/,'$1m/$2.webp'):s.dataset.full,alt:s.alt}}),onChange:paint});
     document.getElementById('fsPrev').onclick=()=>stage.prev([-.02,.5]);document.getElementById('fsNext').onclick=()=>stage.next([1.02,.5]);
     document.getElementById('fsZoom').onclick=()=>openLb(stage.index);
   };
@@ -278,6 +280,6 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 <script defer="" src="assets/fx2.js?v=9"></script>
 <script defer="" src="assets/rb.js?v=2"></script>
 <script defer="" src="assets/bq-lang.js?v=1"></script>
-<script src="/track.js?v=9"></script>
+<script src="/track.js?v=10"></script>
 </body>
 </html>

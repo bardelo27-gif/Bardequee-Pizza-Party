@@ -36,7 +36,7 @@
 (function(to){try{var L=location,q=/[?&]lang=(en|el)\b/.exec(L.search),s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,''),l,z;if(q)localStorage.setItem('bq-lang',q[1]);l=localStorage.getItem('bq-lang');
 if(!l&&!/bot|crawl|spider|slurp|google|preview|lighthouse|externalhit/i.test(navigator.userAgent)){z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!/^el/i.test(navigator.language||'el')&&z&&!/Athens|Nicosia|Famagusta/.test(z))l='en'}
 if(l==='en')L.replace(to+s+L.hash);else if(q)history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('en/gallery.html')</script>
-<link rel="stylesheet" href="assets/bq.css?v=18"/>
+<link rel="stylesheet" href="assets/bq.css?v=19"/>
 <link rel="stylesheet" href="assets/gallery.css?v=12"/>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/","/menu.html","/gallery.html","/en/"]},"eagerness":"moderate"}]}</script>
 </head>
@@ -173,8 +173,10 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     rail.prepend(...rows.map(r=>{const f=document.createElement('figure'),s=new Image();f.tabIndex=0;f.setAttribute('role','button');f.dataset.cap=EN?r.alt_en:r.alt_el;
       s.crossOrigin='anonymous';s.decoding='async';s.alt=f.dataset.cap||(EN?'From a Bardeque event':'Από event της Bardeque');s.dataset.full=r.full_url;s.src=r.thumb_url;f.appendChild(s);return f}));
     figs=[...rail.querySelectorAll('figure:not(.vid)')];figs.splice(MAX).forEach(f=>f.remove())};
+  /* κινητό: η μεγάλη φωτογραφία έχει πλάτος ως 800 pixel, οπότε κατεβαίνει το μικρό αντίγραφο (gallery/photos/m, WebP) και όχι το πλήρες των 500 KB. Στη μεγέθυνση ανοίγει πάντα η πλήρης */
+  const small=matchMedia('(max-width:760px)').matches;
   const initStage=()=>{const el=document.getElementById('fstage');paint(0);if(!el||!window.BQFireStage)return;
-    stage=BQFireStage(el,{items:figs.map(f=>{const s=f.querySelector('img');return{src:s.getAttribute('src'),full:s.dataset.full,alt:s.alt}}),onChange:paint});
+    stage=BQFireStage(el,{items:figs.map(f=>{const s=f.querySelector('img');return{src:s.getAttribute('src'),full:small?s.dataset.full.replace(/^(gallery\/photos\/)([\w-]+)\.jpg$/,'$1m/$2.webp'):s.dataset.full,alt:s.alt}}),onChange:paint});
     document.getElementById('fsPrev').onclick=()=>stage.prev([-.02,.5]);document.getElementById('fsNext').onclick=()=>stage.next([1.02,.5]);
     document.getElementById('fsZoom').onclick=()=>openLb(stage.index);
   };
@@ -279,6 +281,6 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 <script src="assets/fx2.js?v=9" defer></script>
 <script src="assets/rb.js?v=2" defer></script>
 <script src="assets/bq-lang.js?v=1" defer></script>
-<script src="/track.js?v=9"></script>
+<script src="/track.js?v=10"></script>
 </body>
 </html>
