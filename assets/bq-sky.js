@@ -1,22 +1,31 @@
-/* Bardeque · bq-sky.js: ο ουρανός της αρχικής, όλος σε παστέλ. Κινείται και αλλάζει συνέχεια αποχρώσεις, ήρεμα και ομαλά (ζητήθηκε 25/12/2026). Μόνο στην αρχική, οι άλλες σελίδες μένουν όπως είναι.
-   Περνά από γαλάζιο, λεβάντα, ροζ, ροδακινί, βανίλια και μέντα. Η διαδρομή έχει μικρές τυχαίες αποκλίσεις, οπότε δεν βγαίνει ποτέ δύο φορές ίδιος.
-   Τα χρώματα αλλάζουν, η φωτεινότητα όχι: είναι παντού ανοιχτός, οπότε τα σκούρα κείμενα διαβάζονται όποιο χρώμα κι αν περνά. Το scroll τον κάνει να τρέχει για λίγο πιο γρήγορα (event «bq:gust», από το assets/bq-fall.js).
+/* Bardeque · bq-sky.js: ο ουρανός της αρχικής. Κινείται και αλλάζει συνέχεια αποχρώσεις, ήρεμα και ομαλά. Μόνο στην αρχική, οι άλλες σελίδες μένουν όπως είναι.
+   Από τις 28/12/2026: νύχτα πάνω, φωτιά κάτω. Τα χρώματα είναι της φωτογραφίας με τον φούρνο κάτω από την Ακρόπολη: μπλε της νύχτας, δαμασκηνί, κεραμιδί και το πορτοκαλί του φούρνου. Χαμηλά το φως ανασαίνει σαν κάρβουνο και ανεβαίνουν λίγες σπίθες.
+   Ο προηγούμενος, όλος σε παστέλ (25 ως 28/12/2026), είναι ακόμα εδώ και φαίνεται με bardeque.gr/?color=5.
+   Τα χρώματα αλλάζουν, η φωτεινότητα σχεδόν όχι: όπου υπάρχουν λόγια μένει σκούρος, οπότε τα ανοιχτά κείμενα διαβάζονται όποιο χρώμα κι αν περνά. Το scroll τον κάνει να τρέχει για λίγο πιο γρήγορα (event «bq:gust», από το assets/bq-fall.js).
    Ζωγραφίζεται με WebGL σε μικρή ανάλυση, 30 φορές το δευτερόλεπτο, και σταματά όταν δεν φαίνεται. Χωρίς WebGL, ή με «μείωση κίνησης», μένει ο ακίνητος ουρανός του assets/fall.css. */
 (function () {
   'use strict';
   var W = window, D = document, H = D.documentElement, cv = D.getElementById('sky'), hero = cv && cv.closest('.hero'), film = D.getElementById('heroVideo'), tint = D.querySelector('meta[name=theme-color]');
-  if (!cv || H.classList.contains('pz-run') || H.hasAttribute('data-color') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var soft = H.getAttribute('data-color') === '5';      /* ο προηγούμενος, παστέλ */
+  if (!cv || H.classList.contains('pz-run') || H.hasAttribute('data-color') && !soft || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   /* κάθε σειρά είναι ένας ουρανός, από την κορυφή (0) ως κάτω (100). Για να αλλάξει ένα χρώμα, αλλάζει μόνο εδώ. Η φωτεινότητα είναι της πρώτης σειράς, από τις άλλες παίρνει μόνο την απόχρωση */
-  var AT = [0, 14, 27, 37, 48, 57, 65, 76, 89, 100], SKIES = [
+  var AT = [0, 14, 27, 37, 48, 57, 65, 76, 89, 100], SKIES = soft ? [
     ['#bdd8f7', '#c3dbfb', '#ccdeff', '#d7e0ff', '#e4e2fc', '#f6e5f0', '#ffe6dc', '#ffe2d1', '#ffdac4', '#fed3bf'],      /* γαλάζιο */
     ['#d5cff8', '#dad2fa', '#e1d7fc', '#e8dafc', '#efddfb', '#fae1fa', '#fee3f2', '#ffdfe6', '#fed7db', '#ffd0d1'],      /* λεβάντα */
     ['#eec8e0', '#f3cce2', '#f8d1e4', '#fcd5e4', '#ffdae3', '#fee3e4', '#ffe5e0', '#ffe1d8', '#ffd9ce', '#fed1c9'],      /* ροζ */
     ['#f6c8c6', '#facdc6', '#fed2c6', '#ffd8c6', '#fedec8', '#fee6ce', '#fee8cc', '#ffe4c4', '#fedbbc', '#fed4b6'],      /* ροδακινί */
     ['#e7d2b1', '#ead6b4', '#ecdcb8', '#eee1bc', '#f0e5c0', '#f5ebc2', '#f9ecbd', '#fce7b5', '#fbdeae', '#fbd7ab'],      /* βανίλια */
     ['#b5dfda', '#bae3dc', '#c0e7dd', '#c7ebdd', '#cfeedc', '#dbf2dc', '#e6f1d3', '#ecebc5', '#ede3b9', '#eddcb1']      /* μέντα */
+  ] : [
+    ['#070a16', '#0a0e1f', '#101329', '#191831', '#2b1c35', '#451f2f', '#612627', '#883720', '#b4501d', '#d96f29'],      /* νύχτα στην Ακρόπολη */
+    ['#090914', '#0e0d1a', '#161022', '#241226', '#391525', '#521a22', '#6e241c', '#8f381a', '#b6521c', '#dc7328'],      /* κάρβουνο */
+    ['#0a0914', '#0f0c1c', '#1a1026', '#29122c', '#3f152c', '#591a2a', '#732323', '#90361d', '#b7511e', '#db7029'],      /* κρασί */
+    ['#090a13', '#0e0e19', '#17121e', '#25161f', '#3a1b1e', '#521f1a', '#6e2c18', '#8e4218', '#b85d1c', '#dd7f28'],      /* χαλκός */
+    ['#080a18', '#0c0f22', '#13132f', '#1f1838', '#331b39', '#4d1f33', '#692728', '#8c391f', '#b7531d', '#da7129']      /* σούρουπο */
   ];
   var ROUND = 78, SPREAD = 8;      /* ROUND: πόσα δευτερόλεπτα θέλει για να περάσει από όλους · SPREAD: πόσο πιο μπροστά είναι η δεξιά άκρη από την αριστερή */
+  var TURN = soft ? .20 : .07, WARP = soft ? 26 : 14;      /* πόσο γυρίζει η απόχρωση και πόσο ανακατεύονται πάνω κάτω τα χρώματα. Στη φωτιά λιγότερο, για να μη γίνεται ροζ ή μωβ */
   var N = 64, ROWS = 3, TAU = Math.PI * 2;
 
   /* ---- χρώμα (OKLab: ίση απόσταση φαίνεται ίση στο μάτι) ---- */
@@ -42,19 +51,24 @@
   /* ---- ζωγραφική ---- */
   var gl = null, u = {}, tex = null, buf = new Uint8Array(N * ROWS * 4), slow = false;      /* slow: υπολογιστής χωρίς κάρτα γραφικών, ζωγραφίζει με λιγότερα pixel και λιγότερα καρέ */
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var FS = 'precision highp float;uniform sampler2D pal;uniform vec2 size;uniform float t;' +
+  var FS = 'precision highp float;uniform sampler2D pal;uniform vec2 size;uniform float t,heat;' +
     'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}' +
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y)*2.-1.;}' +
     'float flow(vec2 p){return noise(p)*.7+noise(p*2.03+7.1)*.3;}' +
     'vec3 at(float p,float r){return texture2D(pal,vec2((clamp(p,0.,100.)/100.*63.+.5)/64.,(r*2.+.5)/3.)).xyz;}' +
+    /* σπίθες: μία το πολύ σε κάθε τετράγωνο ενός πλέγματος που ανεβαίνει αργά. k: πόσο πυκνό είναι, u: πόσο γρήγορα ανεβαίνει */
+    'float spark(vec2 q,vec2 k,float u){vec2 g=q/size.y*k+vec2(0.,t*u),i=floor(g),f=fract(g);float h=hash(i+.37),e=hash(i+7.71);vec2 o=vec2(.5+.3*sin(t*(.35+.5*e)+h*40.),.3+.4*e);return step(.5,h)*smoothstep(2.3,.2,length((f-o)/k*size.y)/(.8+.5*e))*(.55+.45*sin(t*(1.6+e)+h*90.));}' +
     'void main(){vec2 q=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y),v=q/max(size.x,size.y);float p=100.*q.y/size.y;' +
     /* w: μεγάλα, μαλακά κύματα που μετακινούν τις αποχρώσεις πάνω κάτω και δεξιά αριστερά */
     'vec2 w=vec2(flow(v*vec2(1.7,2.3)+vec2(t*.064,-t*.044)),flow(v*vec2(1.5,1.7)+vec2(-t*.052,t*.038)+31.));' +
     'float row=clamp(.5+.34*(q.x/size.x*2.-1.)+.62*w.y-.12*(q.y/size.y-.5),0.,1.);' +
-    'float L=at(p,row).x;vec2 h=(at(p+w.x*26.,row).yz-.5)/3.4;' +
+    /* heat: 1 στη φωτιά, 0 στα παστέλ. Χαμηλά η φωτεινότητα ανεβοκατεβαίνει αργά, σαν κάρβουνο που το φυσάς */
+    'float low=heat*smoothstep(46.,100.,p),L=at(p,row).x;if(low>0.)L+=low*.066*noise(v*vec2(3.4,2.2)+vec2(w.x*.6,t*.13));vec2 h=(at(p+w.x*' + WARP + '.,row).yz-.5)/3.4;' +
     'float a=L+.3963377774*h.x+.2158037573*h.y,b=L-.1055613458*h.x-.0638541728*h.y,g=L-.0894841775*h.x-1.291485548*h.y;a=a*a*a;b=b*b*b;g=g*g*g;' +
     'vec3 o=clamp(vec3(4.0767416621*a-3.3077115913*b+.2309699292*g,-1.2684380046*a+2.6097574011*b-.3413193965*g,-.0041960863*a-.7034186147*b+1.707614701*g),0.,1.);' +
     'o=mix(12.92*o,1.055*pow(max(o,vec3(.0031308)),vec3(1./2.4))-.055,step(vec3(.0031308),o));' +
+    /* οι σπίθες: μόνο χαμηλά. Στον υπολογιστή μακριά από τα λόγια στα αριστερά, στο κινητό πάνω από τη μπάρα με το κουμπί */
+    'if(heat>.5){float z=smoothstep(52.,80.,p)*(size.x>size.y?smoothstep(.24,.42,q.x/size.x):1.-smoothstep(80.,86.,p));if(z>0.)o+=vec3(1.,.64,.28)*z*.85*(spark(q,vec2(4.6,3.),.075)+.7*spark(q+91.,vec2(6.4,4.2),.12));}' +
     'gl_FragColor=vec4(o+(hash(gl_FragCoord.xy+fract(t)*61.)-.5)/160.,1.);}';      /* λίγος κόκκος, για να μη φαίνονται σκαλοπάτια ανάμεσα στις αποχρώσεις */
   function make() {
     var o = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }, pr, s; gl = cv.getContext('webgl', o); if (!gl) { slow = true; o.failIfMajorPerformanceCaveat = false; gl = cv.getContext('webgl', o); } if (!gl) return false;
@@ -62,7 +76,7 @@
     pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false; gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); var a = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); }); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    ['size', 't'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); }); return true;
+    ['size', 't', 'heat'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); }); gl.uniform1f(u.heat, soft ? 0 : 1); return true;
   }
 
   /* ---- ποιος ουρανός περνά τώρα ---- */
@@ -75,7 +89,7 @@
   function dye() {
     var j, k, i, w, a, b, x, r, c, s, z, f, on = Math.min(1, T / 14);
     for (j = 0; j < ROWS; j++) {
-      z = T + (j - 1) * SPREAD * on; w = mix(z); r = on * .20 * wave(z, 29, 3); c = Math.cos(r); s = Math.sin(r); z = 1 + on * .10 * wave(z, 23, 4);      /* r: μικρή στροφή της απόχρωσης · z: λίγο πιο έντονα, λίγο πιο απαλά */
+      z = T + (j - 1) * SPREAD * on; w = mix(z); r = on * TURN * wave(z, 29, 3); c = Math.cos(r); s = Math.sin(r); z = 1 + on * .10 * wave(z, 23, 4);      /* r: μικρή στροφή της απόχρωσης · z: λίγο πιο έντονα, λίγο πιο απαλά */
       for (k = 0; k < N; k++) {
         a = b = f = 0; for (i = 0; i < w.length; i++) if (w[i]) { a += w[i] * TINT[i].a[k]; b += w[i] * TINT[i].b[k]; f += w[i] * FULL[i][k]; }
         f = z * clamp(.82 * f / Math.max(.004, Math.hypot(a, b)), 1, 1.5); x = (a * c - b * s) * f; b = (a * s + b * c) * f; a = x;      /* δύο αντίθετα χρώματα μαζί δεν γίνονται γκρι: κρατούν την έντασή τους */

@@ -1,15 +1,15 @@
 /* Bardeque · πρώτη οθόνη: αριστερά το όνομα, τα κουμπιά και η λίστα, δεξιά τα γράμματα της φράσης, στο κινητό από κάτω (assets/bq-fall.js). Ένα χρώμα φόντο, ένα χρώμα γράμματα. */
 /* στο άνοιγμα περνούν τρεις φράσεις και χάνονται κάτω από τη σελίδα, και μετά βγαίνει η τελευταία, μένει 3 δευτερόλεπτα και τα γράμματα πέφτουν τυχαία στο πάτωμα. Ο επισκέπτης τα πιάνει όποτε θέλει, και με το scroll τα κουνά: μόλις σταματήσει, η φράση ξαναβγαίνει. Η αρχική είναι μόνο αυτή η οθόνη, δεν έχει τίποτα από κάτω.
    --hmin: το μικρότερο ύψος της πρώτης οθόνης, για να χωράνε όνομα, κουμπί και λίστα */
-/* χρώματα της αρχικής: όλα παστέλ. Ανοιχτός ουρανός και γκριζομπλέ κείμενα (ζητήθηκε 25/12/2026, στη θέση της «μπλε ώρας» με τη νύχτα πάνω, που υπάρχει στο commit b6e0a25). Οι άλλες σελίδες μένουν μαύρες.
+/* χρώματα της αρχικής, από τις 28/12/2026: νύχτα πάνω, φωτιά κάτω, γράμματα και κουμπί ιβουάρ όπως σε όλο το υπόλοιπο site. Είναι τα χρώματα της φωτογραφίας με τον φούρνο κάτω από την Ακρόπολη.
+   Ο προηγούμενος ανοιχτός ουρανός, όλος σε παστέλ με ανοιχτά γκρι γράμματα (25 ως 28/12/2026), φαίνεται με bardeque.gr/?color=5: πιο κάτω, στις προτάσεις χρωμάτων.
    --h-bg ένα χρώμα, εκεί που δεν μπαίνει όλος ο ουρανός · --h-sky ο ακίνητος ουρανός, κάτω από αυτόν που κινείται (assets/bq-sky.js) · --h-bar η μπάρα με το κουμπί στο κινητό · --h-ink κείμενο · --h-list η λίστα · --h-adm ο «Πίνακας ελέγχου» · --h-line, --h-ring γραμμές · --h-btn κουμπί
    --h-a η πάνω γραμμή της φράσης · --h-b η κάτω · --h-dot οι τελείες, αν έχουν δικό τους χρώμα · --h-shade αποχρώσεις από πάνω προς τα κάτω μέσα σε κάθε γράμμα, όταν είναι ακίνητα (αλλιώς τα χρώματά τους τα λέει το assets/bq-fall.js) · --h-cut:1 γύρω από κάθε γράμμα φαίνεται το φόντο και όχι περίγραμμα
-   --h-see πόσο φαίνονται τα γράμματα της φράσης, από 0 ως 1. Πιο μικρό: πιο διάφανα, από πίσω τους περνά ο ουρανός
-   Τα γράμματα της φράσης: ανοιχτό γκρι, λίγο διάφανο (το διάλεξε ο ιδιοκτήτης 26/12/2026). Για λίγο ήταν ζεστό άσπρο, #f8f8f1, και πριν παστέλ που άλλαζαν μαζί με τον ουρανό: --h-dye:1 και --h-see:.4 */
-html{--h-bg:#c9dcfb;--h-ink:#2b354d;--h-ink-2:#2b354d;--h-line:rgba(43,53,77,.14);--h-ring:rgba(43,53,77,.42);--h-btn:#515f84;--h-btn-h:#414d6e;--h-btn-ink:#fff;--h-a:#c4c6cc;--h-b:#c4c6cc;--h-dot:;--h-shade:;--h-see:.8;--h-cut:1;--h-bar:rgba(255,255,255,.44);--h-list:currentColor;--h-adm:#793243;
---h-sky:linear-gradient(#bdd8f7 0,#c3dbfb 14%,#ccdeff 27%,#d7e0ff 37%,#e4e2fc 48%,#f6e5f0 57%,#ffe6dc 65%,#ffe2d1 76%,#ffdac4 89%,#fed3bf)}
+   --h-see πόσο φαίνονται τα γράμματα της φράσης, από 0 ως 1. Πιο μικρό: πιο διάφανα, από πίσω τους περνά ο ουρανός · --h-wm πόσο φαίνεται το χαραγμένο λογότυπο · --h-veil η σκιά πίσω από τη λίστα */
+html{--h-bg:#0b0a10;--h-ink:#f4efe6;--h-ink-2:#eae3d6;--h-line:rgba(244,239,230,.14);--h-ring:rgba(244,239,230,.55);--h-btn:#f4efe6;--h-btn-h:#fff;--h-btn-ink:#16120e;--h-a:#f4efe6;--h-b:#f4efe6;--h-dot:;--h-shade:#f7f3ea,#f4ece0,#f7dcbb;--h-see:.92;--h-cut:1;--h-bar:rgba(11,10,16,.76);--h-list:currentColor;--h-adm:#efcd6c;--h-wm:.12;--h-veil:radial-gradient(56% 92% at 0 100%,rgba(12,8,12,.5) 0,rgba(12,8,12,.38) 44%,rgba(12,8,12,0) 100%);
+--h-sky:linear-gradient(#070a16 0,#0a0e1f 14%,#101329 27%,#191831 37%,#2b1c35 48%,#451f2f 57%,#612627 65%,#883720 76%,#b4501d 89%,#d96f29)}
 /* ένα χρώμα παντού: το κρατούν η δοκιμή του παζλ και οι παλιές προτάσεις (?color=1 ως 4) */
-html.pz-run,html[data-color]{--h-sky:var(--h-bg);--h-shade:;--h-see:1;--h-cut:;--h-btn-h:#fff;--h-bar:var(--h-bg);--h-list:currentColor;--h-adm:var(--h-a)}
+html.pz-run,html[data-color]{--h-wm:.55;--h-veil:none;--h-sky:var(--h-bg);--h-shade:;--h-see:1;--h-cut:;--h-btn-h:#fff;--h-bar:var(--h-bg);--h-list:currentColor;--h-adm:var(--h-a)}
 /* μαύρο: η δοκιμή του παζλ και η δεύτερη πρόταση χρώματος */
 html.pz-run,html[data-color="2"]{--h-bg:#0b0a08;--h-ink:#f4efe6;--h-ink-2:#ece4d6;--h-line:rgba(246,236,214,.2);--h-ring:rgba(255,255,255,.5);--h-btn:#f4efe6;--h-btn-ink:#16120e;--h-a:#f6ecd6;--h-b:#f6ecd6}
 html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
@@ -21,13 +21,23 @@ html[data-page=home],html[data-page=home] body{background:var(--h-bg)}
 .hero-fall .hero-dark,.hero-fall .hero-black{background:var(--h-bg)}
 .hero-fall .hero-in>p{color:var(--h-ink-2)}
 .hero-fall .hero-book{background:var(--h-btn);color:var(--h-btn-ink)}.hero-fall .hero-book:hover{background:var(--h-btn-h);color:var(--h-btn-ink)}
-.hero-fall .hero-play,.hero-fall .hero-cta .lnk{color:inherit}.hero-fall .hp-ring{border-color:var(--h-ring)}.hero-fall .hero-play:hover .hp-ring{background:var(--h-ink);border-color:var(--h-ink);color:var(--h-bg)}
-.hero-fall .hero-bg:after{display:none}
+.hero-fall .hero-play,.hero-fall .hero-cta .lnk{color:inherit}
+/* το κουμπί του βίντεο είναι μια αληθινή δική μας Margherita (gallery/photos/03-margherita-top.jpg), που γυρίζει αργά όπως στον φούρνο: η μόνη φωτογραφία της πρώτης οθόνης, για να φαίνεται από την αρχή τι ψήνουμε */
+.hero-fall .hp-ring,.hero-fall .hero-play:hover .hp-ring{position:relative;overflow:hidden;border:0;background:#2a1712;color:#fff;box-shadow:0 0 0 1.5px var(--h-ring)}
+.hero-fall .hp-ring:before,.hero-fall .hp-ring:after{content:"";position:absolute;inset:0;border-radius:50%}
+.hero-fall .hp-ring:before{background:url(play-margherita.webp) center/cover}
+.hero-fall .hp-ring:after{background:radial-gradient(circle,rgba(11,8,6,.7) 0,rgba(11,8,6,.5) 34%,rgba(11,8,6,.12) 66%,rgba(11,8,6,0) 100%);transition:opacity .3s linear}
+.hero-fall .hp-ring svg{position:relative;z-index:1}
+@media(hover:hover){.hero-fall .hero-play:hover .hp-ring:after{opacity:.72}}
+@media(prefers-reduced-motion:no-preference){.hero-fall .hp-ring:before{animation:hp-turn 56s linear infinite}}@keyframes hp-turn{to{transform:rotate(1turn)}}
+/* σκιά κάτω αριστερά, πίσω από τη λίστα: στις χαμηλές οθόνες η λίστα φτάνει ως το φωτεινό σημείο της φωτιάς και τα γράμματά της πρέπει να διαβάζονται. Στα παστέλ δεν υπάρχει */
+.hero-fall .hero-bg:after{content:"";display:block;position:absolute;inset:0;background:var(--h-veil);pointer-events:none}
+@media(max-width:760px){.hero-fall .hero-bg:after{display:none}}
 .hf-sky{display:none}      /* το φόντο το έχει όλη η πρώτη οθόνη, για να μένει ακίνητο όταν κουνιέται το ποντίκι */
 /* ο ζωντανός ουρανός (assets/bq-sky.js) ανάβει πάνω από τον ακίνητο. Αν δεν μπορεί να παίξει, μένει ο ακίνητος */
 #sky{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s linear}#sky.on{opacity:1}
 /* υδατογράφημα: ολόκληρο το λογότυπο, όσο μεγάλο χωράει στην οθόνη, σαν χάραξη στο χαρτί (assets/logo-mark.svg). --wm: πόσο φαίνεται, από 0 ως 1 */
-.hf-wm{--wm:.55;position:absolute;inset:14px;background:url(logo-mark.svg) center/contain no-repeat;opacity:var(--wm);pointer-events:none}
+.hf-wm{--wm:var(--h-wm,.55);position:absolute;inset:14px;background:url(logo-mark.svg) center/contain no-repeat;opacity:var(--wm);pointer-events:none}
 @media(max-width:760px){.hf-wm{inset:12px 12px calc(104px + env(safe-area-inset-bottom,0px))}}@media(max-width:760px) and (max-height:480px){.hf-wm{inset:10px 10px calc(74px + env(safe-area-inset-bottom,0px))}}      /* πάνω από τη μπάρα με τα κουμπιά */
 @media(prefers-reduced-motion:no-preference){.hf-wm{animation:hf-wm 1.8s .3s ease-out both}}@keyframes hf-wm{from{opacity:0}}
 #fall{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -122,6 +132,10 @@ html[data-page=home] .nav a.nav-admin{color:var(--h-adm)!important}
 @media(min-height:481px) and (max-width:760px) and (max-height:700px){.hero-list .hf-links{margin-top:9px}.hf-links>a{height:32px;font-size:17.5px}.hl-p a,.hl-p span{font-size:16.5px}}
 @media(min-height:481px) and (max-width:760px) and (max-height:600px){.hero-list .hf-links{--s:34px;margin-top:7px}.hf-links>a{height:29px}}
 @media(max-width:359px){.hero-list .hf-links{column-gap:18px}.hf-links>a{font-size:16px}.hl-p a,.hl-p span{font-size:15px}}      /* τα πιο στενά κινητά: η γραμματοσειρά πιάνει το ίδιο πλάτος για κάθε γράμμα */
+/* μπάνερ cookies (track.js) πάνω στην αρχική: ποτέ πάνω από τα λόγια ή τη λίστα. Υπολογιστής: κάτω δεξιά, εκεί που πέφτουν τα γράμματα. Κινητό: ακριβώς πάνω από τη μπάρα με το κουμπί, γιατί ψηλά σκέπαζε το κείμενο που λέει τι κάνουμε */
+@media(min-width:761px) and (min-height:481px){html[data-page=home] body #bqc{left:auto;right:max(20px,3.2vw);width:min(760px,calc(100% - 440px));margin:0}}
+@media(min-width:761px) and (max-width:1180px) and (min-height:481px){html[data-page=home] body #bqc{width:min(400px,calc(100% - 400px));flex-direction:column;align-items:stretch;gap:12px;padding:14px;border-radius:22px}html[data-page=home] body #bqc .r button{flex:1;padding:0 10px;white-space:nowrap}}
+@media(max-width:760px) and (min-height:481px){html[data-page=home] body #bqc{top:auto;bottom:calc(103px + env(safe-area-inset-bottom,0px));width:calc(100% - 20px);box-shadow:none}}
 /* δοκιμή παζλ (assets/bq-puzzle.js): η οδηγία πάνω από το πλαίσιο και το «Ξανά» όταν τελειώσει */
 .hero .pz-tip{position:absolute;z-index:2;margin:0;max-width:none;color:#a1978a;font:500 15px/1.3 var(--sans);opacity:0;transition:opacity .5s linear;pointer-events:none}
 .hero .pz-tip.on{opacity:1}
@@ -136,3 +150,6 @@ html[data-color="2"]{--h-b:#e5432a}
 html[data-color="3"]{--h-bg:#17392b;--h-ink:#f7eeda;--h-ink-2:#e9e2cd;--h-line:rgba(247,238,218,.26);--h-ring:rgba(247,238,218,.55);--h-btn:#f7eeda;--h-btn-ink:#10271d;--h-a:#f7eeda;--h-b:#f7eeda;--h-dot:#e8472d}
 /* 4 παλ κόκκινο με κίτρινα γράμματα, από εικόνα που είχε διαλέξει ο ιδιοκτήτης: ήταν στην αρχική ως τις 24/12/2026 */
 html[data-color="4"]{--h-bg:#c35254;--h-ink:#fff;--h-ink-2:#fff;--h-line:rgba(255,255,255,.42);--h-ring:rgba(255,255,255,.75);--h-btn:#fffaf0;--h-btn-ink:#16120e;--h-a:#fefd7e;--h-b:#fefd7e}
+/* 5 ο ανοιχτός ουρανός σε παστέλ, με γκριζομπλέ κείμενα και ανοιχτά γκρι γράμματα: ήταν στην αρχική από τις 25 ως τις 28/12/2026. Κινείται κι αυτός (assets/bq-sky.js) */
+html[data-color="5"]{--h-bg:#c9dcfb;--h-ink:#2b354d;--h-ink-2:#2b354d;--h-line:rgba(43,53,77,.14);--h-ring:rgba(43,53,77,.42);--h-btn:#515f84;--h-btn-h:#414d6e;--h-btn-ink:#fff;--h-a:#c4c6cc;--h-b:#c4c6cc;--h-see:.8;--h-cut:1;--h-bar:rgba(255,255,255,.44);--h-adm:#793243;
+--h-sky:linear-gradient(#bdd8f7 0,#c3dbfb 14%,#ccdeff 27%,#d7e0ff 37%,#e4e2fc 48%,#f6e5f0 57%,#ffe6dc 65%,#ffe2d1 76%,#ffdac4 89%,#fed3bf)}
