@@ -1,6 +1,6 @@
-/* Bardeque · bq-light.js: το φως της αρχικής στις τρεις προτάσεις του Δεκεμβρίου 2026. Φορτώνει μόνο με bardeque.gr/?color=6, 7 ή 8, η κανονική αρχική δεν το κατεβάζει.
+/* Bardeque · bq-light.js: το φως της αρχικής. Από τις 30/12/2026 η αρχική είναι η «Έκλειψη» (data-color="6" στο <html> της index.html). Οι άλλες δύο προτάσεις φαίνονται μόνο με bardeque.gr/?color=7 και 8.
    6 Έκλειψη: ο φούρνος σαν λεπτός κύκλος φωτιάς στο σκοτάδι, εκεί που είναι ο κύκλος του λογότυπου. Το πιο φωτεινό σημείο γυρίζει αργά και πλησιάζει το ποντίκι.
-   7 Αυλή: ασβεστωμένος τοίχος στον ήλιο. Οι σκιές είναι κλαδιά ελιάς που τα κουνά ο αέρας. Τα γράμματα είναι σαν βαμμένα πάνω στον τοίχο (fall.css: multiply).
+   7 Αυλή: ασβεστωμένος τοίχος, και ο κύκλος του λογότυπου είναι ο ήλιος. Χωρίς σκιές: τα φύλλα ελιάς που είχε στην αρχή βγήκαν στις 30/12/2026.
    8 Μετάξι: βαθύ μπορντό ύφασμα, οι πτυχές του περνούν αργά.
    Χρώματα κειμένων, κουμπιών και γραμμάτων: assets/fall.css. Ζωγραφίζει στον ίδιο καμβά με τον ουρανό (#sky), 30 φορές το δευτερόλεπτο, και σταματά όταν δεν φαίνεται. Με «μείωση κίνησης» ζωγραφίζει μία ακίνητη εικόνα. Χωρίς WebGL μένει το ακίνητο φόντο του fall.css. */
 (function () {
@@ -8,7 +8,7 @@
   var W = window, D = document, H = D.documentElement, cv = D.getElementById('sky'), hero = cv && cv.closest('.hero'), ring = hero && hero.querySelector('.hf-wm'), film = D.getElementById('heroVideo'), tint = D.querySelector('meta[name=theme-color]');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var HEAD = 'precision highp float;uniform vec2 size,mouse;uniform vec3 disc;uniform float t,px;uniform sampler2D near,far;' +
+  var HEAD = 'precision highp float;uniform vec2 size,mouse;uniform vec3 disc;uniform float t,px;' +
     'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}' +
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y)*2.-1.;}' +
     'vec3 srgb(vec3 c){c=clamp(c,0.,1.);return mix(12.92*c,1.055*pow(max(c,vec3(.0031308)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}' +
@@ -31,20 +31,16 @@
       'float g=(v.y-q.y)/v.y;c+=ember*.0075*exp(-g*g*90.)*exp(-pow((q.x-disc.x)/(R*1.05),2.))*(.8+.2*n);' +
       'c=1.-exp(-c*1.5);gl_FragColor=vec4(srgb(c)+grain()/210.,1.);}' },
 
-    /* ---------------- 7 · ΑΥΛΗ ---------------- near, far: οι σκιές, κοντινό και μακρινό κλαδί */
-    '7': { bar: '#efe7da', sharp: .8, most: 1300, leaves: true, code:
-      'float sh(sampler2D s,vec2 p){return texture2D(s,p).a*smoothstep(0.,.07,p.x)*smoothstep(1.,.93,p.y);}' +
-      'void main(){vec2 q=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y)/px,v=size/px;float S=max(v.y*1.22,v.x*.80);' +
-      /* τα κλαδιά κρέμονται από πάνω δεξιά: όσο πιο μακριά από εκεί που πιάνονται, τόσο πιο πολύ κουνιούνται */
-      'vec2 a=vec2(v.x,0.),r=(q-a)/S;float w=length(r),b=.6*sin(t*.42)+.4*sin(t*.27+1.7)+.35*noise(vec2(t*.16,3.));' +
-      'vec2 fl=vec2(noise(q/S*5.+vec2(t*.34,0.)),noise(q/S*5.+vec2(9.,t*.31)))*.0042*(.4+w);' +
-      'float c1=.030*b*w,c2=.021*(b*.7+.5*sin(t*.31+4.))*w;vec2 r1=vec2(r.x-r.y*c1,r.y+r.x*c1)+fl,r2=vec2(r.x-r.y*c2,r.y+r.x*c2)+fl*.6;' +
-      'float sun=.90+.10*noise(vec2(t*.045,8.)),A=sh(near,r1+vec2(.955,.045)),B=sh(far,r2+vec2(.955,.045));float shade=1.-(1.-A*.86)*(1.-B*.60);shade*=sun;' +
-      /* ο τοίχος: ασβέστης, λίγο ανώμαλος, ζεστός στο φως και πιο δροσερός στη σκιά */
+    /* ---------------- 7 · ΑΥΛΗ ---------------- */
+    '7': { bar: '#f0e4d4', sharp: .8, most: 1300, code:
+      'void main(){vec2 q=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y)/px,v=size/px;' +
+      /* ο ήλιος είναι ο κύκλος του λογότυπου. Η ζέστη γύρω του μετακινείται λίγο και ανασαίνει, σαν να περνούν αραιά σύννεφα */
+      'vec2 c=disc.xy+disc.z*(vec2(.07*sin(t*.060),.06*cos(t*.047))+mouse*.12);float r=length(q-c)/disc.z,s=length(q-disc.xy)/disc.z,b=.93+.05*sin(t*.21)+.07*noise(vec2(t*.09,2.));' +
+      'float core=smoothstep(.995,.90,s),rim=smoothstep(2.05,1.,r),air=exp(-r*.74);rim*=rim;' +
+      /* ο τοίχος: ασβέστης περασμένος με βούρτσα, χωρίς καμία σκούρα σκιά */
       'float m=noise(q*.0052+3.)*.55+noise(q*.021)*.28+noise(q*.085)*.17,k=noise(q*vec2(.012,.05)+20.)*.5+noise(q*vec2(.05,.16)+7.)*.5;' +
-      'vec3 lit=vec3(.945,.872,.758),dim=vec3(.468,.418,.385);float fall=dot(q/v-vec2(.72,.18),vec2(-.10,.16));lit*=1.-.10*smoothstep(-.1,1.,length((q/v-vec2(.74,.22))*vec2(.8,1.)));' +
-      'vec3 c=mix(lit,dim,shade*.92);c*=1.+m*.022+k*.012-fall*.12;c+=vec3(.030,.017,.004)*smoothstep(.5,.0,abs(shade-.28))*sun*.55;' +
-      'gl_FragColor=vec4(srgb(c)+grain()/170.,1.);}' },
+      'vec3 o=mix(vec3(.872,.776,.658),vec3(.955,.878,.768),clamp(air*1.15,0.,1.)*b);o=mix(o,vec3(.985,.700,.455),rim*.46*b);o=mix(o,mix(vec3(1.,.968,.900),vec3(1.,.915,.775),smoothstep(.15,1.,s)),core*.90*b);' +
+      'o*=1.+m*.030+k*.016;gl_FragColor=vec4(srgb(o)+grain()/170.,1.);}' },
 
     /* ---------------- 8 · ΜΕΤΑΞΙ ---------------- */
     '8': { bar: '#1d050c', sharp: .75, most: 1100, code:
@@ -61,38 +57,14 @@
   };
   var look = LOOKS[H.getAttribute('data-color')]; if (!cv || !look) return;
 
-  /* ---- κλαδιά ελιάς για την Αυλή: ζωγραφίζονται μία φορά, σαν σκιές, και μετά τα κουνά το φως ---- */
-  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; } function some(a, b) { return a + rnd() * (b - a); }
-  function leaf(g, x, y, a, L, wd) { var o = some(-.16, .16) * L; g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(L * .22, -wd + o * .5, L * .66, -wd + o, L, o); g.bezierCurveTo(L * .66, wd * .86 + o, L * .22, wd + o * .5, 0, 0); g.fill(); g.restore(); }      /* o: λίγο λυγισμένο */
-  function branch(g, x, y, a, len, s, deep) {
-    var n = Math.max(3, Math.round(len / (s * .60))), st = len / n, bend = some(.006, .040) * (rnd() < .5 ? -1 : 1), i, m, u;
-    for (i = 0; i < n; i++) {
-      u = i / n; a += bend + some(-.07, .07); var nx = x + Math.cos(a) * st, ny = y + Math.sin(a) * st;
-      g.lineWidth = Math.max(1.2, s * .055 * (1.2 - u) * (deep ? 1.35 : 1)); g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke(); x = nx; y = ny;
-      if (!deep || u > .16) for (m = -1; m < 2; m += 2) if (rnd() < .86) leaf(g, x, y, a + m * some(.40, 1.08), s * some(.62, 1.22) * (1 - u * .22), s * some(.060, .150));      /* μερικά φύλλα τα βλέπεις στο πλάι, γι’ αυτό πιο στενά */
-      if (rnd() < .13) { g.beginPath(); g.ellipse(x + some(-.25, .25) * s, y + s * .26, s * .10, s * .135, a, 0, 7); g.fill(); }      /* ελιά */
-      if (deep && u > .10 && u < .80 && rnd() < .24) branch(g, x, y, a + (rnd() < .5 ? -1 : 1) * some(.45, .85), len * some(.24, .40), s * some(.80, .96), deep - 1);
-    }
-    leaf(g, x, y, a, s * 1.05, s * .11);
-  }
-  function shadow(px, blur, paint) {      /* μαλακή σκιά με το shadowBlur, που το ξέρουν όλοι οι browser (το filter του canvas όχι) */
-    var a = D.createElement('canvas'), b = D.createElement('canvas'), g; a.width = a.height = b.width = b.height = px; g = a.getContext('2d'); g.lineCap = 'round'; paint(g, px); g = b.getContext('2d'); g.shadowColor = '#000'; g.shadowBlur = blur; g.shadowOffsetX = px * 2; g.drawImage(a, -px * 2, 0); g.drawImage(a, -px * 2, 0); return b;
-  }
-
   /* ---- ζωγραφική ---- */
   var gl, u = {}, live = false, w = 0, h = 0, k = 1, raf = 0, last = 0, T = 40 + Math.random() * 200, seen = true, rush = 0, mx = 0, my = 0, tx = 0, ty = 0, slow = false;
-  function tex(unit, canvas) { var x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.ALPHA, gl.ALPHA, gl.UNSIGNED_BYTE, canvas); }
   function make() {
     var o = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }, pr, s; gl = cv.getContext('webgl', o); if (!gl) { slow = true; o.failIfMajorPerformanceCaveat = false; gl = cv.getContext('webgl', o); } if (!gl) return false;
     function sh(kind, src) { s = gl.createShader(kind); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && W.console) console.warn('bq-light', gl.getShaderInfoLog(s)); return s; }
     pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, HEAD + look.code)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false; gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); var a = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    ['size', 'mouse', 'disc', 't', 'px', 'near', 'far'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
-    if (look.leaves) {
-      seed = 11; tex(0, shadow(1024, 8, function (g, p) { branch(g, p * 1.03, p * -.03, 2.30, p * 1.02, p * .088, 1); branch(g, p * 1.04, p * .25, 2.80, p * .74, p * .084, 1); branch(g, p * .70, p * -.05, 1.98, p * .56, p * .080, 1); }));
-      seed = 5; tex(1, shadow(1024, 27, function (g, p) { branch(g, p * 1.06, p * .50, 2.86, p * .84, p * .125, 1); branch(g, p * .44, p * -.07, 1.80, p * .62, p * .118, 1); branch(g, p * 1.05, p * .04, 2.55, p * .60, p * .120, 0); }));
-      gl.uniform1i(u.near, 0); gl.uniform1i(u.far, 1);
-    }
+    ['size', 'mouse', 'disc', 't', 'px'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
     return true;
   }
   function fit() {
