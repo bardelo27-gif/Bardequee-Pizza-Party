@@ -112,7 +112,7 @@
     return '<div class="card"><div class="who">' + esc(item.name || '—') + '</div>' +
       '<div class="meta">' + esc(item.when) + ' · ' + esc(item.id) +
       (item.extra ? ' · ' + esc(item.extra) : '') + '</div>' +
-      (item.kind === 'booking' ? '<div class="meta offerst" data-oid="' + esc(item.id) + '"></div>' : '') +
+      (item.kind === 'booking' ? '<div class="meta offerst" data-oid="' + attr(item.id) + '"></div>' : '') +
       '<div class="btns">' + (item.kind === 'booking' ? '<a class="btn ghost" href="offer-admin.html?b=' + encodeURIComponent(item.id) + '">📄 Προσφορά</a>' : '') +
       '<a class="btn" href="' + base + '&d=approve">Έγκριση</a>' +
       '<a class="btn ghost" href="' + base + '&d=reject">Απόρριψη</a></div></div>';
@@ -204,7 +204,7 @@
         '<div class="meta">' + esc(h.when) + ' · ' + esc(h.id) + ' · <b style="color:#E9CF83">' + esc(h.status) + '</b></div>' +
         (payable(h) ? '<div class="meta">Σύνολο ' + money(h.total) + ' · Πληρώθηκε ' + money(h.paid || 0) +
           (h.method ? ' (' + esc(h.method) + ')' : '') + ' · Υπόλοιπο ' + money(h.total - (h.paid || 0)) + '</div>' : '') +
-        (h.kind === 'booking' ? '<div class="meta offerst" data-oid="' + esc(h.id) + '"></div>' : '') +
+        (h.kind === 'booking' ? '<div class="meta offerst" data-oid="' + attr(h.id) + '"></div>' : '') +
         '<div class="btns">' +
         (h.kind === 'booking' ? '<a class="btn ghost" style="flex:1 1 auto;padding:10px 14px;font-size:15px" href="offer-admin.html?b=' + encodeURIComponent(h.id) + '">📄 Προσφορά</a>' : '') +
         (payable(h) ? '<button type="button" class="ghost sm paybtn" data-i="' + i + '">Πληρωμή</button>' : '') +

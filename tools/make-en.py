@@ -48,9 +48,9 @@ BACK = '''/* Μία γλώσσα σε κάθε διεύθυνση: εδώ αγγ
 (function(to){try{var L=location,q=/[?&]lang=(en|el)\\b/.exec(L.search);if(!q)return;var s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'');localStorage.setItem('bq-lang',q[1]);if(q[1]==='el'){try{document.referrer.indexOf(L.origin+'/')&&sessionStorage.setItem('bq-all','1')}catch(e){}L.replace(to+s+L.hash)}else history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('%s')'''
 
 
-def address(u):
+def address(u, here=''):
     """οι σύνδεσμοι μένουν στα αγγλικά. Η σελίδα έχει <base href="../">, οπότε όλα γράφονται σαν να ήμασταν στην αρχή του site"""
-    if u.startswith('#'): return 'en/' + u
+    if u.startswith('#'): return 'en/' + here + u      # here: η ίδια η σελίδα, αλλιώς το «Skip to…» του μενού και των φωτογραφιών έβγαζε στην αρχική
     m = re.match(r'(?:\./|/)?(index\.html|' + '|'.join(p.replace('.', r'\.') for p in PAGES) + r')?([?#].*)?$', u)
     return u if not m else 'en/' + ('' if m.group(1) in (None, 'index.html') else m.group(1)) + (m.group(2) or '')
 
@@ -88,7 +88,7 @@ def build(name):
     for a, b in (('data-alt-en', 'alt'), ('data-aria-en', 'aria-label'), ('data-tip-en', 'data-tip'), ('data-cap-en', 'data-cap'), ('data-label-en', 'data-label'), ('data-book-en', 'data-book'), ('data-home-en', 'data-home'), ('data-s-en', 'data-s')):
         for x in soup.select('[%s]' % a): x[b] = x[a]; del x[a]
     # σύνδεσμοι και διακόπτης γλώσσας
-    for a in soup.select('a[href]'): a['href'] = address(a['href'])
+    for a in soup.select('a[href]'): a['href'] = address(a['href'], here)
     s = soup.select_one('#langBtn'); s['href'] = home; s['hreflang'] = 'el'; s['aria-label'] = 'ΕΛ EN, this page in Greek'; p = s.select('span'); del p[0]['class']; p[1]['class'] = 'on'
     # head
     soup.html['lang'] = 'en'; h = soup.head; M = HEAD[name]; soup.title.string = M['title']; url = 'https://bardeque.gr/en/' + here

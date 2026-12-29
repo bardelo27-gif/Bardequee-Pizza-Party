@@ -79,7 +79,15 @@
   if (!base.b || (base.d !== 'approve' && base.d !== 'reject')) {
     show({ title: 'Μη έγκυρο link', msg: '' });
   } else {
-    call({ action: 'decide' });
+    // Nothing happens just by opening the link: the owner has to press the button.
+    var ok = base.d === 'approve';
+    box.innerHTML = '<h1>' + (ok ? 'Έγκριση' : 'Απόρριψη') + (base.t === 'hold' ? ' προκράτησης' : ' κράτησης') + ';</h1>' +
+      '<p>Κωδικός: ' + esc(base.b) + '</p><button id="go" type="button">' + (ok ? 'Ναι, έγκριση' : 'Ναι, απόρριψη') + '</button>' +
+      '<p style="margin-top:18px"><a href="list.html" style="color:#E9CF83;text-decoration:none;font-weight:600">← Πίσω στις εκκρεμότητες</a></p>';
+    document.getElementById('go').onclick = function () {
+      this.disabled = true;
+      call({ action: 'decide' });
+    };
   }
 })();
 </script>

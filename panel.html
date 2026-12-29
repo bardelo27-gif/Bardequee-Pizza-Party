@@ -327,14 +327,14 @@ function tableHtml(groups){
 }
 function rowHtml(b){
   const s=stage(b),n=need(b),btns=n?n.a:[];
-  return `<div class="tr ${n&&!n.soft?'todo-row':''}" onclick="openD('${esc(b.id)}')">
+  return `<div class="tr ${n&&!n.soft?'todo-row':''}" data-id="${esc(b.id)}" onclick="openD(this.dataset.id)">
     <div class="c-no"><span class="no">${esc(b.id)}</span></div>
     <div class="c-who"><b>${esc(b.name)}</b>${b.place?`<small>${esc(b.place)}</small>`:''}</div>
     <div class="c-date">${fd(b.date)}<small>${b.time?esc(b.time)+' · ':''}${rel(b.date)}</small></div>
     <div class="c-det">${b.guests?esc(b.guests)+' άτομα':'—'}<small>${pzTxt(b)}</small></div>
     <div class="c-st"><span class="chip s-${s}">${SL[s]}</span>${b.paid!=null?`<small>💶 ${eur(b.paid)}${b.method?' · '+esc(b.method):''}</small>`:''}${n?`<small class="hint">${n.t}</small>`:''}</div>
-    <div class="ac" onclick="event.stopPropagation()">${btns.map(([l,a,c])=>`<button class="btn sm ${c}" onclick="act('${esc(b.id)}','${a}',this)">${l}</button>`).join('')}</div>
-    <button class="x" title="Διαγραφή" aria-label="Διαγραφή ${esc(b.name)}" onclick="event.stopPropagation();act('${esc(b.id)}','delete',this)">✕</button></div>`;
+    <div class="ac" onclick="event.stopPropagation()">${btns.map(([l,a,c])=>`<button class="btn sm ${c}" data-id="${esc(b.id)}" onclick="act(this.dataset.id,'${a}',this)">${l}</button>`).join('')}</div>
+    <button class="x" title="Διαγραφή" aria-label="Διαγραφή ${esc(b.name)}" data-id="${esc(b.id)}" onclick="event.stopPropagation();act(this.dataset.id,'delete',this)">✕</button></div>`;
 }
 
 /* ---------- Ολοκληρωμένα ---------- */
@@ -348,7 +348,7 @@ function renderDone(){
 /* ---------- Ροή ---------- */
 function renderFlow(){const L=list();
   $('board').innerHTML=COLS.map(([s,l])=>{const it=L.filter(b=>stage(b)===s).sort((a,c)=>(s==='done'?c.date.localeCompare(a.date):a.date.localeCompare(c.date)));
-    return `<div class="col"><h4>${l}<span>${it.length}</span></h4>${it.map(b=>{const n=need(b);return `<div class="mini" onclick="openD('${esc(b.id)}')"><b>${esc(b.name)}</b><small>${fd(b.date)}${b.place?' · '+esc(b.place):''}${pzS(b)}</small>${b.gross?`<small>${eur(b.gross)} με ΦΠΑ${docsOf(b.id).length?' · 📎'+docsOf(b.id).length:''}</small>`:''}${n&&!n.soft?`<div class="need">● ${n.t}</div>`:''}</div>`}).join('')}</div>`}).join('')}
+    return `<div class="col"><h4>${l}<span>${it.length}</span></h4>${it.map(b=>{const n=need(b);return `<div class="mini" data-id="${esc(b.id)}" onclick="openD(this.dataset.id)"><b>${esc(b.name)}</b><small>${fd(b.date)}${b.place?' · '+esc(b.place):''}${pzS(b)}</small>${b.gross?`<small>${eur(b.gross)} με ΦΠΑ${docsOf(b.id).length?' · 📎'+docsOf(b.id).length:''}</small>`:''}${n&&!n.soft?`<div class="need">● ${n.t}</div>`:''}</div>`}).join('')}</div>`}).join('')}
 
 /* ---------- Ημερολόγιο ---------- */
 function renderCal(){if(!calM){const t=d(today());calM=new Date(t.getFullYear(),t.getMonth(),1)}
@@ -357,7 +357,7 @@ function renderCal(){if(!calM){const t=d(today());calM=new Date(t.getFullYear(),
   let h=['Δευ','Τρι','Τετ','Πεμ','Παρ','Σαβ','Κυρ'].map(x=>`<div class="dn">${x}</div>`).join('');const t=today();
   for(let i=0;i<42;i++){const x=new Date(start);x.setDate(start.getDate()+i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
     const ev=list().filter(b=>b.date===k&&stage(b)!=='declined');
-    h+=`<div class="cell ${x.getMonth()!==calM.getMonth()?'out':''} ${k===t?'today':''}"><span class="n">${x.getDate()}</span>${ev.map(b=>`<span class="ev s-${stage(b)}" onclick="openD('${esc(b.id)}')">${esc(b.time)} ${esc(b.name.split(' ')[0])}${pz(b.order).t?' · '+pz(b.order).t+'🍕':''}</span>`).join('')}</div>`}
+    h+=`<div class="cell ${x.getMonth()!==calM.getMonth()?'out':''} ${k===t?'today':''}"><span class="n">${x.getDate()}</span>${ev.map(b=>`<span class="ev s-${stage(b)}" data-id="${esc(b.id)}" onclick="openD(this.dataset.id)">${esc(b.time)} ${esc(b.name.split(' ')[0])}${pz(b.order).t?' · '+pz(b.order).t+'🍕':''}</span>`).join('')}</div>`}
   $('cal').innerHTML=h}
 function mon(n){calM.setMonth(calM.getMonth()+n);renderCal()}
 
@@ -383,8 +383,8 @@ function renderDocs(){
 }
 function docRow(x){const b=ITEMS.find(y=>y.id===x.booking_id),pdf=(x.content_type||'').includes('pdf');
   return `<div class="doc"><div class="fi ${esc(x.type)}">${pdf?'PDF':'IMG'}</div><div class="mt"><b>${esc(x.inv_no?x.inv_no+' · ':'')}${esc(x.name)}</b><small>${esc(DT[x.type]||'')}${b?' · '+esc(b.name):''} · ${fdt(x.created_at)}${x.note?' · '+esc(x.note):''}${x.sent_at?' · 📤 στάλθηκε '+fdt(x.sent_at):''}</small></div>
-  ${x.type==='inv'?`<span class="chip ${x.status==='paid'?'s-done':'s-accepted'}">${x.status==='paid'?'✓ Πληρωμένο':'Απλήρωτο'}</span><button class="btn ghost sm" onclick="docStatus('${x.id}','${x.status==='paid'?'unpaid':'paid'}')">${x.status==='paid'?'↩ Απλήρωτο':'✓ Πληρώθηκε'}</button><button class="btn ghost sm" onclick="sendInvoice('${x.id}')">📤 ${x.sent_at?'Ξανά':'Αποστολή'}</button>`:''}
-  ${x.amount!=null?`<div class="am">${eur(x.amount)}</div>`:''}<a class="btn ghost sm" href="${esc(x.url)}" target="_blank" rel="noopener">Άνοιγμα</a>${b?`<button class="btn ghost sm" onclick="openD('${esc(b.id)}')">Πάρτι</button>`:''}<button class="btn bad sm" onclick="docDelete('${x.id}')">✕</button></div>`}
+  ${x.type==='inv'?`<span class="chip ${x.status==='paid'?'s-done':'s-accepted'}">${x.status==='paid'?'✓ Πληρωμένο':'Απλήρωτο'}</span><button class="btn ghost sm" data-id="${esc(x.id)}" onclick="docStatus(this.dataset.id,'${x.status==='paid'?'unpaid':'paid'}')">${x.status==='paid'?'↩ Απλήρωτο':'✓ Πληρώθηκε'}</button><button class="btn ghost sm" data-id="${esc(x.id)}" onclick="sendInvoice(this.dataset.id)">📤 ${x.sent_at?'Ξανά':'Αποστολή'}</button>`:''}
+  ${x.amount!=null?`<div class="am">${eur(x.amount)}</div>`:''}<a class="btn ghost sm" href="${esc(x.url)}" target="_blank" rel="noopener">Άνοιγμα</a>${b?`<button class="btn ghost sm" data-id="${esc(b.id)}" onclick="openD(this.dataset.id)">Πάρτι</button>`:''}<button class="btn bad sm" data-id="${esc(x.id)}" onclick="docDelete(this.dataset.id)">✕</button></div>`}
 
 /* ---------- καρτέλα πάρτι ---------- */
 function openD(id){openId=id;renderDrawer();$('drawer').classList.add('on');$('ov').classList.add('on')}
@@ -396,10 +396,10 @@ function renderDrawer(){const b=ITEMS.find(x=>x.id===openId);if(!b){closeD();ret
     accepted:'Ανέβασε το τιμολόγιο που έκοψες. Μετά πάτα «Αποστολή» για να το στείλεις στον πελάτη. Μένει στο αρχείο ως «Απλήρωτο».',
     confirmed:'Άνοιξε την προσφορά, έλεγξέ τη και πάτα «Αποστολή».'};
   $('drawer').innerHTML=`
-  <div class="dh"><h2>${esc(b.name)}</h2><span class="chip s-${s}">${SL[s]}</span>${b.kind==='bk'&&b.status!=='pending'?`<button class="btn bad sm" onclick="act('${esc(b.id)}','delete',this)">🗑 Διαγραφή</button>`:''}<button class="btn ghost sm" onclick="closeD()">✕</button></div>
+  <div class="dh"><h2>${esc(b.name)}</h2><span class="chip s-${s}">${SL[s]}</span>${b.kind==='bk'&&b.status!=='pending'?`<button class="btn bad sm" data-id="${esc(b.id)}" onclick="act(this.dataset.id,'delete',this)">🗑 Διαγραφή</button>`:''}<button class="btn ghost sm" onclick="closeD()">✕</button></div>
   <div class="db">
     ${b.kind==='bk'?`<div class="steps">${order.map((x,i)=>`<i class="${i<idx||s==='done'?'f':i===idx?'c':''}" title="${SL[x]}"></i>`).join('')}</div>`:''}
-    ${n?`<div class="nextbox"><b>${n.ic} ${n.t}</b><p>${hints[s]||''}</p>${n.a.map(([l,a,c])=>`<button class="btn sm ${c}" onclick="act('${esc(b.id)}','${a}',this)">${l}</button> `).join('')}</div>`:''}
+    ${n?`<div class="nextbox"><b>${n.ic} ${n.t}</b><p>${hints[s]||''}</p>${n.a.map(([l,a,c])=>`<button class="btn sm ${c}" data-id="${esc(b.id)}" onclick="act(this.dataset.id,'${a}',this)">${l}</button> `).join('')}</div>`:''}
     <div class="box"><h5>Στοιχεία</h5><div class="info">
       <div><small>Ημερομηνία</small>${fd(b.date)}${b.time?' · '+esc(b.time):''} (${rel(b.date)})</div><div><small>Χώρος</small>${esc(b.place||'—')}</div>
       <div><small>Άτομα</small>${esc(b.guests||'—')}</div>${pzTxt(b)?`<div><small>Σύνολο πιτσών</small><b>${pzTxt(b)}</b></div>`:''}<div><small>Τηλέφωνο</small>${b.phone?`<a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`:'—'}</div>
@@ -420,8 +420,8 @@ function renderDrawer(){const b=ITEMS.find(x=>x.id===openId);if(!b){closeD();ret
       ${ci&&ci.doc_type==='invoice'?`<div class="info">${[['Επωνυμία',ci.company],['ΑΦΜ',ci.afm],['ΔΟΥ',ci.doy],['Διεύθυνση',ci.address],['Δραστηριότητα',ci.activity],['Email τιμολογίου',ci.inv_email]].filter(x=>x[1]).map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('')}</div>${ci.file_url?`<div style="margin-top:10px"><a class="btn ghost sm" href="${esc(ci.file_url)}" target="_blank" rel="noopener">📎 Αρχείο πελάτη: ${esc(ci.file_name||'στοιχεία')}</a></div>`:''}`:`<div style="font-size:14px;color:var(--mut)">${ci?'Ο πελάτης θέλει απόδειξη.':'Δεν δηλώθηκε (παλιά κράτηση).'}</div>`}</div>
     <div class="box"><h5>Έγγραφα πάρτι <span class="chip s-hold">${bd.length}</span></h5>
       ${bd.length?bd.map(docRow).join(''):'<div style="color:var(--mut);font-size:14px">Κανένα έγγραφο ακόμα.</div>'}
-      <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost sm" onclick="pickFile({b:'${esc(b.id)}',type:'inv'})">⬆ Τιμολόγιο</button><button class="btn ghost sm" onclick="pickFile({b:'${esc(b.id)}',type:'exp'})">⬆ Απόδειξη / έξοδο</button><button class="btn ghost sm" onclick="pickFile({b:'${esc(b.id)}',type:'oth'})">⬆ Άλλο</button></div></div>
-    <div class="box"><h5>Δικές μου σημειώσεις</h5><textarea id="pnote" placeholder="Μόνο εσύ τις βλέπεις">${esc(b.pnote)}</textarea><div style="margin-top:8px;text-align:right"><button class="btn ghost sm" onclick="saveNote('${esc(b.id)}')">Αποθήκευση</button></div></div>
+      <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost sm" data-id="${esc(b.id)}" onclick="pickFile({b:this.dataset.id,type:'inv'})">⬆ Τιμολόγιο</button><button class="btn ghost sm" data-id="${esc(b.id)}" onclick="pickFile({b:this.dataset.id,type:'exp'})">⬆ Απόδειξη / έξοδο</button><button class="btn ghost sm" data-id="${esc(b.id)}" onclick="pickFile({b:this.dataset.id,type:'oth'})">⬆ Άλλο</button></div></div>
+    <div class="box"><h5>Δικές μου σημειώσεις</h5><textarea id="pnote" placeholder="Μόνο εσύ τις βλέπεις">${esc(b.pnote)}</textarea><div style="margin-top:8px;text-align:right"><button class="btn ghost sm" data-id="${esc(b.id)}" onclick="saveNote(this.dataset.id)">Αποθήκευση</button></div></div>
     <div class="box"><h5>Ιστορικό</h5><div class="log">${[[b.created,'Ήρθε το αίτημα'],[b.decided,b.status==='approved'?'Εγκρίθηκε από εσένα':b.status==='rejected'?'Απορρίφθηκε':''],[b.offer&&b.offer.sent_at,'Στάλθηκε η προσφορά'],[b.cdAt,b.cd==='accepted'?'Ο πελάτης δέχτηκε':b.cd==='declined'?'Ο πελάτης ακύρωσε':''],...bd.map(x=>[x.created_at,'Αρχείο: '+(DT[x.type]||'')+' '+x.name]),...bd.filter(x=>x.sent_at).map(x=>[x.sent_at,'Στάλθηκε τιμολόγιο στο '+(x.sent_to||'')]),[b.reminded,'Στάλθηκε υπενθύμιση']].filter(x=>x[0]&&x[1]).sort((a,c)=>String(c[0]).localeCompare(String(a[0]))).map(([t,x])=>`<div><span>${fdt(t)}</span>${esc(x)}</div>`).join('')}</div></div>`:''}
   </div>`;
 }
@@ -521,8 +521,8 @@ function renderInc(){
   $('ilist').innerHTML='<div class="tbl"><div class="irow th"><div>Ημερομηνία</div><div>Περιγραφή</div><div>Τρόπος</div><div style="text-align:right">Ποσό</div><div></div></div>'+
     Object.keys(groups).sort().reverse().map(k=>{const r=groups[k],lbl=d(k+'-01').toLocaleDateString('el-GR',{month:'long',year:'numeric'});
       return `<div class="sec">${lbl} · ${eur(sum(r))}</div>`+r.map(x=>{const b=x.booking_id?ITEMS.find(y=>y.id===x.booking_id):null;
-        if(x.src==='bk')return `<div class="irow" onclick="openD('${esc(x.id)}')"><div class="c-d">${fd(x.entry_date)}</div><div class="c-t">🍕 ${esc(x.description||'—')}<small>Πληρωμή πάρτι · ${esc(x.id)}</small></div><div class="c-m"><small style="font-size:12px">${esc(x.method||'—')}</small></div><div class="am">${eur(x.amount)}</div><div class="ia" onclick="event.stopPropagation()"><button class="e" title="Αλλαγή πληρωμής" aria-label="Αλλαγή πληρωμής" onclick="act('${esc(x.id)}','pay',this)">✎</button></div></div>`;
-        return `<div class="irow" onclick="incForm('${x.id}')"><div class="c-d">${fd(x.entry_date)}</div><div class="c-t">${esc(x.description||'—')}${b?`<small>🍕 ${esc(b.name)} · ${esc(b.id)}</small>`:''}</div><div class="c-m"><small style="font-size:12px">${esc(x.method||'—')}</small></div><div class="am">${eur(x.amount)}</div><div class="ia" onclick="event.stopPropagation()"><button class="e" title="Επεξεργασία" aria-label="Επεξεργασία" onclick="incForm('${x.id}')">✎</button><button class="x" title="Διαγραφή" aria-label="Διαγραφή" onclick="incDelete('${x.id}')">✕</button></div></div>`}).join('')}).join('')+'</div>';
+        if(x.src==='bk')return `<div class="irow" data-id="${esc(x.id)}" onclick="openD(this.dataset.id)"><div class="c-d">${fd(x.entry_date)}</div><div class="c-t">🍕 ${esc(x.description||'—')}<small>Πληρωμή πάρτι · ${esc(x.id)}</small></div><div class="c-m"><small style="font-size:12px">${esc(x.method||'—')}</small></div><div class="am">${eur(x.amount)}</div><div class="ia" onclick="event.stopPropagation()"><button class="e" title="Αλλαγή πληρωμής" aria-label="Αλλαγή πληρωμής" data-id="${esc(x.id)}" onclick="act(this.dataset.id,'pay',this)">✎</button></div></div>`;
+        return `<div class="irow" data-id="${esc(x.id)}" onclick="incForm(this.dataset.id)"><div class="c-d">${fd(x.entry_date)}</div><div class="c-t">${esc(x.description||'—')}${b?`<small>🍕 ${esc(b.name)} · ${esc(b.id)}</small>`:''}</div><div class="c-m"><small style="font-size:12px">${esc(x.method||'—')}</small></div><div class="am">${eur(x.amount)}</div><div class="ia" onclick="event.stopPropagation()"><button class="e" title="Επεξεργασία" aria-label="Επεξεργασία" data-id="${esc(x.id)}" onclick="incForm(this.dataset.id)">✎</button><button class="x" title="Διαγραφή" aria-label="Διαγραφή" data-id="${esc(x.id)}" onclick="incDelete(this.dataset.id)">✕</button></div></div>`}).join('')}).join('')+'</div>';
 }
 function incForm(id){
   const x=id?INC.find(y=>y.id===id):null;if(id&&!x)return;
