@@ -38,13 +38,13 @@
 (function(to){try{var L=location,q=/[?&]lang=(en|el)\b/.exec(L.search);if(!q)return;var s=L.search.replace(/([?&])lang=(en|el)&?/,'$1').replace(/[?&]$/,'');localStorage.setItem('bq-lang',q[1]);if(q[1]==='el'){try{document.referrer.indexOf(L.origin+'/')&&sessionStorage.setItem('bq-all','1')}catch(e){}L.replace(to+s+L.hash)}else history.replaceState(null,'',L.pathname+s+L.hash)}catch(e){}})('./')</script>
 <script>/* κάθε ενότητα είναι δική της σελίδα μέσα στην αρχική (assets/bq-pages.js): ποια δείχνουμε, πριν ζωγραφιστεί οτιδήποτε */
 (function(d,h){if(/[?&]puzzle\b/.test(location.search))d.classList.add('pz-run');      /* δοκιμή: το παζλ στη θέση των γραμμάτων, μόνο με bardeque.gr/?puzzle (assets/bq-puzzle.js) */
-var c=/[?&]color=([1-5])\b/.exec(location.search);if(c)d.setAttribute('data-color',c[1]);      /* άλλα χρώματα για την αρχική, μόνο με bardeque.gr/?color=1 ως 5. Το 5 είναι ο προηγούμενος ουρανός, σε παστέλ (assets/fall.css) */
+var c=/[?&]color=([1-8])\b/.exec(location.search);if(c)d.setAttribute('data-color',c[1]);      /* άλλα χρώματα για την αρχική, μόνο με bardeque.gr/?color=1 ως 8. Το 5 είναι ο προηγούμενος ουρανός, σε παστέλ, και τα 6, 7, 8 οι προτάσεις του Δεκεμβρίου 2026 (assets/fall.css, assets/bq-light.js) */
 var f=/[?&]font=([1-9])\b/.exec(location.search);if(f)d.setAttribute('data-font',f[1]);      /* τα γράμματα της αρχικής με μία από τις προηγούμενες γραμματοσειρές, μόνο με bardeque.gr/?font=1 ως 9 (assets/bq-fall-fonts.js) */
 d.setAttribute('data-page',/[?&]hold=/.test(location.search)?'book':/^(how|story|corporate|faq|contact|book)$/.test(h)?h:'home')})(document.documentElement,location.hash.slice(1))</script>
 <link href="assets/react-bits.css?v=2" rel="stylesheet"/>
 <link href="assets/bq.css?v=20" rel="stylesheet"/>
 <link href="assets/home.css?v=27" rel="stylesheet"/>
-<link href="assets/fall.css?v=29" rel="stylesheet"/>
+<link href="assets/fall.css?v=30" rel="stylesheet"/>
 <script>document.documentElement.classList.add("rb-wait");setTimeout(function(){document.documentElement.classList.remove("rb-wait")},2500)</script>
 <script>/* hero intro: start in the dark (fx2.js lights the fire); never for reduced motion, and a safety net if scripts fail */
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('hero-intro');if(sessionStorage.getItem('bq-hero'))d.classList.add('hero-quick');setTimeout(function(){d.classList.remove('hero-intro')},3800)}catch(e){}})()</script>
@@ -1826,9 +1826,10 @@ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},650);});}
 <script defer="" src="assets/bq-home.js?v=6"></script>
 <script defer="" src="assets/vendor/matter.min.js"></script>
 <script defer="" src="assets/bq-sky.js?v=3"></script>
-<script defer="" src="assets/bq-fall.js?v=24"></script>
+<script defer="" src="assets/bq-fall.js?v=25"></script>
 <script defer="" src="assets/bq-list.js?v=1"></script>
 <script>if(document.documentElement.classList.contains('pz-run'))document.body.appendChild(Object.assign(document.createElement('script'),{src:'assets/bq-puzzle.js?v=3'}))</script>
+<script>if(/^[678]$/.test(document.documentElement.getAttribute('data-color')))document.body.appendChild(Object.assign(document.createElement('script'),{src:'assets/bq-light.js?v=1'}))</script>
 <script defer="" src="assets/rb.js?v=2"></script>
 <script defer="" src="assets/bq-lang.js?v=1"></script>
 <script src="/track.js?v=10"></script>

@@ -34,7 +34,7 @@
   SAY.forEach(function (q) { q.G = GLYPHS; });
   var Q = null, UP = 1, LINE = 0, TOP = 0, nth = 0, gone = [];      /* Q: η φράση που βγαίνει τώρα · nth: ποια είναι στη σειρά · gone: γράμματα από τις πρώτες, που φεύγουν κάτω από τη σελίδα */
   function last() { return nth === SAY.length - 1; }
-  var INK = [], BG = '', DOT = '', LIGHT = false, SHADE = [], CUT = false, DYE = false;      /* τα χρώματα τα λέει το assets/fall.css (--h-…): INK κάτω και πάνω γραμμή, BG φόντο, DOT οι τελείες, SHADE αποχρώσεις μέσα σε κάθε γράμμα, CUT γύρω του φαίνεται το φόντο, DYE αλλάζουν χρώμα μαζί με τον ουρανό */
+  var INK = [], BG = '', DOT = '', LIGHT = false, SHADE = [[], []], CUT = false, DYE = false;      /* τα χρώματα τα λέει το assets/fall.css (--h-…): INK κάτω και πάνω γραμμή, BG φόντο, DOT οι τελείες, SHADE αποχρώσεις μέσα σε κάθε γράμμα (--h-shade, και --h-shade-b αν η κάτω γραμμή έχει δικές της), CUT γύρω του φαίνεται το φόντο, DYE αλλάζουν χρώμα μαζί με τον ουρανό */
   var w = 0, h = 0, dpr = 1, floor = 0, LH = 0, phone = false, rows = [], walls = [], base = [], aim = [], solids = [], E = {}, low = false, owe = false;      /* walls: ως πού φτάνουν τα λόγια τώρα · base: με κλειστή λίστα · aim: εκεί που πάνε όσο ανοίγει ή κλείνει · low: η λίστα άνοιξε πάνω στη θέση της φράσης */
   var eng = null, all = [], items = [], order = [], sparks = [], queue = [], clock = 0, lastHit = 0;      /* all: όλα τα γράμματα · items: όσα έχουν αφεθεί στη φυσική · queue: όσα περιμένουν να πέσουν */
   var mode = '', film = [], shown = 0, end = 0, hold = 0, owed = false;      /* mode: up βγαίνει η φράση · on μένει · off φεύγει και έρχεται η επόμενη · down πέφτουν και μένουν κάτω */
@@ -63,7 +63,7 @@
     return q.fit = [{ k: k, x: x, y: y }, { k: k * q.up, x: x, y: y - q.line * k }];
   }
   function paints() {
-    var c = getComputedStyle(H), v = function (n) { return c.getPropertyValue(n).trim(); }, m; INK = [v('--h-b') || '#f6ecd6', v('--h-a') || '#f6ecd6']; BG = v('--h-bg') || '#0b0a08'; DOT = v('--h-dot'); CUT = v('--h-cut') === '1'; DYE = v('--h-dye') === '1'; SHADE = v('--h-shade').split(',').map(function (q) { return q.trim(); }).filter(Boolean);
+    var c = getComputedStyle(H), v = function (n) { return c.getPropertyValue(n).trim(); }, m; INK = [v('--h-b') || '#f6ecd6', v('--h-a') || '#f6ecd6']; BG = v('--h-bg') || '#0b0a08'; DOT = v('--h-dot'); CUT = v('--h-cut') === '1'; DYE = v('--h-dye') === '1'; SHADE = [v('--h-shade-b') || v('--h-shade'), v('--h-shade')].map(function (s) { return s.split(',').map(function (q) { return q.trim(); }).filter(Boolean); });
     m = /^#(..)(..)(..)$/.exec(BG); LIGHT = !!m && parseInt(m[1], 16) * .3 + parseInt(m[2], 16) * .59 + parseInt(m[3], 16) * .11 > 150;
   }
 
@@ -355,7 +355,7 @@
     if (b._sw.on && (!b._in || b._hang)) { b.x += b._sw.x; b.y += b._sw.y; b.a += b._sw.a; }
     if (b.y - b._r * 1.3 > (b._off ? h : floor) || b.y < -b._r * 1.3) return; var o = look(b), f = b._fl, u = f && f.on ? clamp(f.t / FLIP, 0, 1) : 0, x = b.x, y = b.y, e = 1, z = o.k * b._z * (1 + b._h * .035), c = z / o.k;
     if (u) { e = Math.max(.03, Math.abs(Math.cos(Math.PI * u))); y -= Math.sin(Math.PI * u) * LH * .07; if (b._was && b._was.x !== undefined) { x += b._was.x * (1 - slide(u)); y += b._was.y * (1 - slide(u)); } }      /* u: πόσο έχει γυρίσει · e: πόσο φαίνεται το πλάτος του */
-    g.save(); g.translate(x, y - b._h * LH * .02); if (b._sq) { var j = 1 - b._sq, q = .075 * Math.sin(Math.PI * Math.sqrt(j)) * (1 - j); g.translate(0, (b.bounds.max.y - b.position.y) * q); g.scale(1 + q * .7, 1 - q); } g.rotate(b.a); g.scale(e, 1); g.translate(-o.c.x * c, -o.c.y * c); g.scale(z, z); g.lineWidth = Math.max(3, 2.6 / z); if (CUT) g.globalCompositeOperation = 'destination-out'; else g.strokeStyle = BG; g.stroke(o.G.path); g.globalCompositeOperation = 'source-over'; g.fillStyle = dye && b._ink ? shade(o, b.a, b._ink) : SHADE.length > 1 ? shade(o, b.a, SHADE) : INK[b._row];
+    g.save(); g.translate(x, y - b._h * LH * .02); if (b._sq) { var j = 1 - b._sq, q = .075 * Math.sin(Math.PI * Math.sqrt(j)) * (1 - j); g.translate(0, (b.bounds.max.y - b.position.y) * q); g.scale(1 + q * .7, 1 - q); } g.rotate(b.a); g.scale(e, 1); g.translate(-o.c.x * c, -o.c.y * c); g.scale(z, z); g.lineWidth = Math.max(3, 2.6 / z); if (CUT) g.globalCompositeOperation = 'destination-out'; else g.strokeStyle = BG; g.stroke(o.G.path); g.globalCompositeOperation = 'source-over'; g.fillStyle = dye && b._ink ? shade(o, b.a, b._ink) : SHADE[b._row].length > 1 ? shade(o, b.a, SHADE[b._row]) : INK[b._row];
     if (DOT && o.G.dot) { if (o.G.stem) g.fill(o.G.stem); g.fillStyle = DOT; g.fill(o.G.dot); } else g.fill(o.G.path); g.restore();
   }
   function paint(dt, t) {
