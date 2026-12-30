@@ -8,7 +8,7 @@
   var W = window, D = document, H = D.documentElement, cv = D.getElementById('sky'), hero = cv && cv.closest('.hero'), ring = hero && hero.querySelector('.hf-wm'), film = D.getElementById('heroVideo'), tint = D.querySelector('meta[name=theme-color]');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var HEAD = 'precision highp float;uniform vec2 size,mouse;uniform vec3 disc;uniform float t,px;' +
+  var HEAD = 'precision highp float;uniform vec2 size,mouse;uniform vec3 disc;uniform float t,px,flare;' +
     'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}' +
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y)*2.-1.;}' +
     'vec3 srgb(vec3 c){c=clamp(c,0.,1.);return mix(12.92*c,1.055*pow(max(c,vec3(.0031308)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}' +
@@ -20,7 +20,7 @@
       'void main(){vec2 q=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y)/px,v=size/px,d=q-disc.xy;float R=disc.z,l=length(d),e=(l-R)/R,p=abs(l-R);vec2 u=d/max(l,.001);' +
       'float th=mix(-.86,.62,step(v.x,760.))+.30*sin(t*.061)+.16*sin(t*.023+2.),kk;vec2 h=normalize(vec2(cos(th),sin(th))+mouse*.85);kk=.5+.5*dot(u,h);' +
       'float n=noise(u*2.6+vec2(t*.05,-t*.037)),f=noise(u*7.+vec2(-t*.11,t*.09)),hot=pow(kk,34.),warm=pow(kk,3.4);' +
-      'float I=.050+.34*warm*(.80+.34*n+.16*f)+2.1*hot*(.94+.06*sin(t*.9));' +
+      'float I=(.050+.34*warm*(.80+.34*n+.16*f)+2.1*hot*(.94+.06*sin(t*.9)))*(1.+.75*flare)+.085*flare;' +
       /* η γραμμή, το φως γύρω της, και η άλως προς τα έξω. Μέσα ο δίσκος κόβει το φως */
       'float s=mix(.62,2.1,hot)+.25*warm,core=exp(-p*p/(2.*s*s)),near_=exp(-p/(R*.013+3.*hot)),out_=step(0.,e),halo=out_*exp(-e*9.)+(1.-out_)*exp(e*46.)*.7,air=out_*exp(-e*3.1)+(1.-out_)*exp(e*38.)*.22,bead=length(q-disc.xy-h*R)/R;' +
       'float ray=.82+.30*noise(u*11.+vec2(e*2.2-t*.05,t*.03));' +
@@ -58,28 +58,29 @@
   var look = LOOKS[H.getAttribute('data-color')]; if (!cv || !look) return;
 
   /* ---- ζωγραφική ---- */
-  var gl, u = {}, live = false, w = 0, h = 0, k = 1, raf = 0, last = 0, T = 40 + Math.random() * 200, seen = true, rush = 0, mx = 0, my = 0, tx = 0, ty = 0, slow = false;
+  var gl, u = {}, live = false, w = 0, h = 0, k = 1, raf = 0, last = 0, T = 40 + Math.random() * 200, seen = true, rush = 0, blow = 0, glow = 0, mx = 0, my = 0, tx = 0, ty = 0, slow = false;
   function make() {
     var o = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }, pr, s; gl = cv.getContext('webgl', o); if (!gl) { slow = true; o.failIfMajorPerformanceCaveat = false; gl = cv.getContext('webgl', o); } if (!gl) return false;
     function sh(kind, src) { s = gl.createShader(kind); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && W.console) console.warn('bq-light', gl.getShaderInfoLog(s)); return s; }
     pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, HEAD + look.code)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false; gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); var a = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    ['size', 'mouse', 'disc', 't', 'px'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
+    ['size', 'mouse', 'disc', 't', 'px', 'flare'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
     return true;
   }
   function fit() {
     var x = hero.offsetWidth, y = hero.offsetHeight; if (!x || !y) return; if (x !== w || y !== h || !live) { w = x; h = y; k = Math.min(W.devicePixelRatio || 1, look.sharp, (slow ? 420 : look.most) / Math.max(w, h)); cv.width = Math.max(2, Math.round(w * k)); cv.height = Math.max(2, Math.round(h * k)); gl.viewport(0, 0, cv.width, cv.height); }
     var a = ring.getBoundingClientRect(), b = hero.getBoundingClientRect(); gl.uniform2f(u.size, cv.width, cv.height); gl.uniform1f(u.px, cv.width / w); gl.uniform3f(u.disc, a.left - b.left + a.width / 2, a.top - b.top + a.height / 2, a.width / 2 * .9915); draw(); run();
   }
-  function draw() { gl.uniform1f(u.t, T); gl.uniform2f(u.mouse, mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3); if (!live) { live = true; cv.classList.add('on'); hero.classList.add('lit'); } }
+  function draw() { gl.uniform1f(u.t, T); gl.uniform1f(u.flare, glow); gl.uniform2f(u.mouse, mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3); if (!live) { live = true; cv.classList.add('on'); hero.classList.add('lit'); } }
   function frame(now) {
     raf = 0; if (!seen || D.hidden || gl.isContextLost()) { last = 0; return; } raf = requestAnimationFrame(frame); if (film && film.getAttribute('aria-hidden') === 'false') { last = 0; return; } if (last && now - last < (slow ? 48 : 31)) return;
-    var dt = last ? Math.min(.1, (now - last) / 1000) : .033, e = 1 - Math.exp(-dt * 1.7); last = now; T += dt * (1 + rush); rush *= Math.exp(-dt / .7); mx += (tx - mx) * e; my += (ty - my) * e; draw();
+    var dt = last ? Math.min(.1, (now - last) / 1000) : .033, e = 1 - Math.exp(-dt * 1.7); last = now; T += dt * (1 + rush); rush *= Math.exp(-dt / .7); blow *= Math.exp(-dt / .7); glow += (blow - glow) * (1 - Math.exp(-dt / .2)); mx += (tx - mx) * e; my += (ty - my) * e; draw();
   }
   function run() { if (!raf && live && !calm) { last = 0; raf = requestAnimationFrame(frame); } }
   if (!make()) return;
   if (tint) tint.content = look.bar;
   new ResizeObserver(fit).observe(hero); fit();
+  W.addEventListener('bq:pass', function () { blow = 1; });      /* πέρασε μια φράση: η φωτιά φουντώνει για μια στιγμή, σαν να τη φύσηξαν τα γράμματα που πέφτουν (assets/bq-fall.js) */
   W.addEventListener('bq:gust', function (e) { rush = Math.min(2.5, Math.max(rush, e.detail / 8)); });
   if (matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); tx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); ty = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)); }, { passive: true });
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); live = false; cv.classList.remove('on'); hero.classList.remove('lit'); }); cv.addEventListener('webglcontextrestored', function () { if (make()) fit(); });
