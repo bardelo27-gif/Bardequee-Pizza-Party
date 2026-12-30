@@ -36,7 +36,7 @@ html.hero-intro .hero-fall .hero-in{opacity:1}
 /* σκιά κάτω αριστερά, πίσω από τη λίστα: στις χαμηλές οθόνες η λίστα φτάνει ως το φωτεινό σημείο της φωτιάς και τα γράμματά της πρέπει να διαβάζονται. Στα παστέλ δεν υπάρχει */
 .hero-fall .hero-bg:after{content:"";display:block;position:absolute;inset:0;background:var(--h-veil);pointer-events:none}
 @media(max-width:760px){.hero-fall .hero-bg:after{display:none}}
-.hf-sky{display:none}      /* το φόντο το έχει όλη η πρώτη οθόνη, για να μένει ακίνητο όταν κουνιέται το ποντίκι */
+.hf-sky,.hf-seal{display:none}      /* το φόντο το έχει όλη η πρώτη οθόνη, για να μένει ακίνητο όταν κουνιέται το ποντίκι */
 /* ο ζωντανός ουρανός (assets/bq-sky.js) ανάβει πάνω από τον ακίνητο. Αν δεν μπορεί να παίξει, μένει ο ακίνητος */
 #sky{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s linear}#sky.on{opacity:1}
 /* υδατογράφημα: ολόκληρο το λογότυπο, όσο μεγάλο χωράει στην οθόνη, σαν χάραξη στο χαρτί (assets/logo-mark.svg). --wm: πόσο φαίνεται, από 0 ως 1 */
@@ -163,14 +163,20 @@ html[data-color="6"],html[data-color="7"],html[data-color="8"]{--h-see:1;--h-cut
 html[data-color="6"] .hf-links>a.hl:after,html[data-color="7"] .hf-links>a.hl:after,html[data-color="8"] .hf-links>a.hl:after{color:var(--h-acc);opacity:1}
 /* 6 Έκλειψη: ο φούρνος σαν κύκλος φωτιάς στο σκοτάδι. Ο κύκλος είναι ο κύκλος του λογότυπου (.hf-wm): --ex, --ey το κέντρο του, --er η ακτίνα */
 html[data-color="6"]{--h-bg:#080707;--h-ink:#f6f0e6;--h-ink-2:#d8cfc1;--h-line:rgba(246,240,230,.12);--h-ring:rgba(236,172,104,.8);--h-btn:#f4ebdc;--h-btn-h:#fff;--h-btn-ink:#15100c;--h-a:#f6eddd;--h-b:#eaa863;--h-shade:#fffaf1,#f6ecdc,#e9d9c0;--h-shade-b:#ffd9a6,#f1ab66,#d9813f;--h-bar:rgba(12,10,9,.8);--h-adm:#eab06c;--h-acc:#e39a55;--h-wm:.07;--h-sky:#080707;}
-html[data-color="6"],html[data-color="7"],html[data-color="8"]{--ex:67.7%;--ey:50%;--er:min(calc(var(--vh) * .452),30.4vw)}
-html[data-color="6"] .hf-wm,html[data-color="7"] .hf-wm,html[data-color="8"] .hf-wm,html[data-color="6"] .hf-sky{display:block;position:absolute;inset:auto;left:calc(var(--ex) - var(--er));top:calc(var(--ey) - var(--er));width:calc(var(--er) * 2);height:calc(var(--er) * 2)}
+html[data-color="6"],html[data-color="7"],html[data-color="8"]{--ex:67.7%;--ey:47.6%;--er:min(calc(var(--vh) * .43),30.4vw)}
+html[data-color="6"] .hf-wm,html[data-color="7"] .hf-wm,html[data-color="8"] .hf-wm,html[data-color="6"] .hf-sky,html[data-color="6"] .hf-seal{display:block;position:absolute;inset:auto;left:calc(var(--ex) - var(--er));top:calc(var(--ey) - var(--er));width:calc(var(--er) * 2);height:calc(var(--er) * 2)}
 html[data-color="6"] .hf-sky{border-radius:50%;background:conic-gradient(from 41deg,#ffe7c2,#f0a256 24deg,#8f4418 78deg,#4a230e 180deg,#8f4418 282deg,#f0a256 336deg,#ffe7c2);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));transition:opacity .8s linear}
 html[data-color="6"] .lit .hf-sky{opacity:0}
-@media(min-width:761px) and (max-width:1439px) and (orientation:landscape){html[data-color="6"],html[data-color="7"],html[data-color="8"]{--ex:calc(50% + 236px);--er:min(calc(var(--vh) * .452),calc(50vw - 252px))}}      /* ο κύκλος ακολουθεί τη φράση και μένει δεξιά από το «Δες το βίντεο» */
-@media(max-width:760px){html[data-color="6"],html[data-color="7"],html[data-color="8"]{--et:352px;--eb:calc(98px + env(safe-area-inset-bottom,0px));--ex:50%;--ey:calc((var(--vh) - var(--et) - var(--eb)) / 2 + var(--et));--er:min(46.5vw,calc((var(--vh) - var(--et) - var(--eb)) / 2 - 8px))}}
-/* κινητό στο πλάι: ο κύκλος δεξιά και πιο χαμηλά, για να μη σβήνει το φως του τη μπάρα */
-@media(max-height:480px){html[data-color="6"],html[data-color="7"],html[data-color="8"]{--ex:74%;--ey:62%;--er:calc(var(--vh) * .36)}}
+/* το λογότυπο κάτασπρο μέσα στον κύκλο: ανάβει μόλις πέσουν όλα τα γράμματα της φράσης (κλάση hf-rest, assets/bq-fall.js) και σβήνει όταν η φράση ξαναβγαίνει. Ζητήθηκε 30/12/2026 */
+html[data-color="6"] .hf-seal{background:url(logo-white.svg) center/contain no-repeat;opacity:0;transform:scale(.985);pointer-events:none;transition:opacity .45s linear,transform 0s linear .45s}
+html[data-color="6"] .hf-rest .hf-seal{opacity:1;transform:none;transition:opacity 1.6s cubic-bezier(.35,0,.25,1),transform 2.4s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:760px){html[data-color="6"] .hl-open .hf-seal{opacity:.1;transition-duration:.3s}}      /* κινητό με ανοιχτή λίστα: τα λόγια περνούν πάνω από το λογότυπο */
+@media(min-width:761px) and (max-width:1439px) and (orientation:landscape){html[data-color="6"],html[data-color="7"],html[data-color="8"]{--ex:calc(50% + 236px);--er:min(calc(var(--vh) * .43),calc(50vw - 252px))}}      /* ο κύκλος ακολουθεί τη φράση και μένει δεξιά από το «Δες το βίντεο» */
+/* κινητό: ο κύκλος ξεκινά κάτω από τη λίστα (--et) και είναι τόσος ώστε το όνομα μέσα στο λογότυπο να μένει πάνω από τον σωρό των γραμμάτων (περίπου 122px, πάνω από τη μπάρα: --eb). 1.468: το όνομα τελειώνει στο 73,4% του κύκλου */
+@media(max-width:760px){html[data-color="6"],html[data-color="7"],html[data-color="8"]{--et:326px;--eb:calc(98px + env(safe-area-inset-bottom,0px));--ex:50%;--er:max(84px,min(46.5vw,calc((var(--vh) - var(--et) - var(--eb) - 122px) / 1.468)));--ey:calc(var(--et) + var(--er))}}
+@media(max-width:760px) and (max-height:700px){html[data-color="6"],html[data-color="7"],html[data-color="8"]{--et:296px}}@media(max-width:760px) and (max-height:600px){html[data-color="6"],html[data-color="7"],html[data-color="8"]{--et:264px}}
+/* κινητό στο πλάι: ο κύκλος δεξιά, κάτω από τη μπάρα, για να μη σβήνει το φως του τα λόγια της */
+@media(max-height:480px){html[data-color="6"],html[data-color="7"],html[data-color="8"]{--ex:74%;--er:calc(var(--vh) * .36);--ey:calc(62px + var(--er))}}
 /* 7 Αυλή: ασβεστωμένος τοίχος, και ο κύκλος του λογότυπου είναι ο ήλιος */
 html[data-color="7"]{--h-bg:#f0e4d4;--h-ink:#241a14;--h-ink-2:#4b3d32;--h-line:rgba(36,26,20,.13);--h-ring:rgba(36,26,20,.34);--h-btn:#241a14;--h-btn-h:#3a2a20;--h-btn-ink:#f8f1e6;--h-a:#2a1f18;--h-b:#b2361b;--h-shade:#30241c,#2a1f18,#241a14;--h-shade-b:#c44223,#b2361b,#982a13;--h-bar:rgba(246,239,228,.82);--h-adm:#8c3014;--h-acc:#b2361b;--h-wm:.042;--h-sky:radial-gradient(circle at var(--ex) var(--ey),#fff9ee 0,#fff1da calc(var(--er) * .90),#f9d9b4 calc(var(--er) * 1.01),#f4e0c8 calc(var(--er) * 1.55),#f0e4d4 calc(var(--er) * 2.3))}
 html[data-color="7"] .hf-wm{filter:brightness(0)}

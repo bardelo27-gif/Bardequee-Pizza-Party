@@ -260,7 +260,7 @@
   }
   var again = false;
   function toss(first) {
-    clearTimeout(hold); clearTimeout(wave); clearTimeout(chat); queue = []; letGo(); owed = false; mode = 'up'; var t = performance.now(), best = null, n = 0, S;
+    clearTimeout(hold); clearTimeout(wave); clearTimeout(chat); queue = []; letGo(); owed = false; mode = 'up'; rest(false); var t = performance.now(), best = null, n = 0, S;
     items.forEach(function (b) { M.Composite.remove(eng.world, b); }); items = []; all.forEach(function (b) { b._in = b._hang = false; b._mv = 0; b._z = 1; b._sx = b.x; b._sy = b.y; b._sa = turn(b.a || 0); });
     if (first ? again : SETS.length > 1) cur = next(); again = true;      /* κάθε φορά άλλη γραμματοσειρά. Κάθε γράμμα γυρίζει μόλις φύγει από το πάτωμα */
     all.forEach(function (b) { if (b._fl && !b._fl.on) b._fl = null; if (b._q === cur) return; dress(b, cur); b._fl = first ? null : { q: cur, t: 0, on: true, hold: true }; }); links(cur);
@@ -364,6 +364,15 @@
     g.restore();
   }
 
+  /* ---- έπεσαν όλα: η πρώτη οθόνη παίρνει την κλάση hf-rest και το λογότυπο μέσα στον κύκλο ανάβει άσπρο (assets/fall.css, .hf-seal). Σβήνει μόλις ξαναβγεί η φράση.
+     Δεν περιμένει να ακινητοποιηθούν τελείως, που θέλει πολλά δευτερόλεπτα: ξεκινά όσο προσγειώνονται τα δύο τελευταία, και μέχρι να ασπρίσει έχουν ακουμπήσει κι αυτά. still: πόση ώρα ισχύει αυτό ---- */
+  var still = 0, rested = false;
+  function rest(yes) { still = 0; if (rested !== yes) { rested = yes; hero.classList.toggle('hf-rest', yes); } }
+  function landed(dt) {
+    if (rested || mode !== 'down' || queue.length || drag || shook > 70) return;      /* shook: μετά από scroll η φράση ξαναβγαίνει, οπότε δεν ανάβει */
+    var air = all.length - items.length; items.forEach(function (b) { if (b._hang || b._mv || !b.isSleeping && M.Body.getSpeed(b) > LH * .003) air++; }); still = air < 3 ? still + dt : 0; if (still > 160) rest(true);
+  }
+
   /* ---- καρέ ---- */
   function frame(now) {
     raf = 0; if (!seen || D.hidden) { then = 0; return; }
@@ -373,8 +382,9 @@
       acc += dt; while (acc >= STEP) { step(); acc -= STEP; } busy = busy || !!drag || queue.length > 0 || items.some(function (b) { return !b.isSleeping || b._mv; });
       if (drag) drag.up += ((drag.touch ? 26 : 0) - drag.up) * (1 - Math.exp(-dt / 75));
     }
+    landed(dt);
     all.forEach(function (b) { if (b._sq) { b._sq = Math.max(0, b._sq - dt / 620); busy = true; } var k = b === hov || drag && drag.b === b ? 1 : 0; if (b._h === k) return; b._h += (k - b._h) * (1 - Math.exp(-dt / 70)); if (Math.abs(b._h - k) < .01) b._h = k; busy = true; });
-    paint(dt, busy ? acc / STEP : 1); if (busy || sparks.length) raf = requestAnimationFrame(frame); else { then = 0; if (dye) { clearTimeout(idle); idle = setTimeout(wake, 75); } }      /* ακίνητα, αλλά το χρώμα τους αλλάζει: αρκούν 12 καρέ το δευτερόλεπτο */
+    paint(dt, busy ? acc / STEP : 1); if (busy || sparks.length) raf = requestAnimationFrame(frame); else { then = 0; if (mode === 'down' && shook <= 70) rest(true); if (dye) { clearTimeout(idle); idle = setTimeout(wake, 75); } }      /* ακίνητα, αλλά το χρώμα τους αλλάζει: αρκούν 12 καρέ το δευτερόλεπτο */
   }
   var idle = 0;
   function wake() { if (!raf && !calm && (all.length || gone.length)) raf = requestAnimationFrame(frame); }
@@ -480,6 +490,7 @@
   function home() { if (!on) return; if (stale || Math.abs(hero.offsetWidth - w) > 2 || Math.abs(hero.offsetHeight - h) > 2) { start(); return; } if (calm) return; if (pend) { clearTimeout(pend.t); pend = null; } hov = null; sparks = []; all.forEach(function (b) { b._h = 0; }); if (aim !== base) { aim = base; walls = copy(base); low = owe = false; hero.classList.remove('hl-tight'); solid(); } gone = []; if (Q === SAY[nth]) toss(true); else say(nth); }
   function quit() { clearTimeout(hold); clearTimeout(wave); clearTimeout(chat); owed = false; dx = dy = shook = 0; if (mode) nth = SAY.length - 1; }
   W.addEventListener('bq:page', function (e) { away = e.detail !== 'home'; if (away) quit(); else fresh = true; });
+  W.addEventListener('bq:list', function (e) { hero.classList.toggle('hl-open', !!e.detail); });      /* ανοιχτή λίστα: στο κινητό το λευκό λογότυπο χαμηλώνει, γιατί τα λόγια φτάνουν ως εκεί */
   W.addEventListener('scroll', function () { if (fresh && !away) { fresh = false; home(); } }, { passive: true });      /* το bq-pages.js στέλνει ένα scroll μόλις η σελίδα πάρει τη θέση της */
   away = !hero.offsetWidth; W.addEventListener('bq:list', function (e) { list(e.detail); });
   /* η μπάρα διευθύνσεων του κινητού αλλάζει το ύψος του παραθύρου, όχι της πρώτης οθόνης (100svh): τότε δεν ξαναγυρίζεται τίποτα */
