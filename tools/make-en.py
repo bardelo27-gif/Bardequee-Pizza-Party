@@ -28,7 +28,7 @@ HEAD = {
         'description': 'Bardeque brings the oven to your place and bakes Neapolitan pizza and Pinsa Romana live, for private parties and corporate events across Attica, Greece. Book in 3 steps.',
         'og:title': 'Bardeque · Pizza catering & live cooking in Athens',
         'og:description': 'We bring the oven to your place and bake Neapolitan pizza and Pinsa Romana in front of your guests.',
-        'og:image': 'https://bardeque.gr/assets/og-bardeque-3-en.jpg', 'twitter:image': 'https://bardeque.gr/assets/og-bardeque-3-en.jpg',      # η εικόνα που φαίνεται όταν στέλνεις τον σύνδεσμο, με αγγλικό κείμενο
+        'og:image': 'https://bardeque.gr/assets/og-bardeque-4-en.jpg', 'twitter:image': 'https://bardeque.gr/assets/og-bardeque-4-en.jpg',      # η εικόνα που φαίνεται όταν στέλνεις τον σύνδεσμο, με αγγλικό κείμενο
         'og:image:alt': 'The Bardeque oven with a pizza inside, at night, below the Parthenon'},
     'gallery.html': {
         'title': 'Photos & videos from pizza events | Bardeque',
@@ -39,7 +39,7 @@ HEAD = {
         'title': 'Pizza & pinsa menu for events | Bardeque',
         'description': 'The Bardeque menu for your event: Margherita, Chilli Jam, Pistachio, Black Angus and Pinsa Romana, baked live at your venue. With nutrition facts.',
         'og:title': 'Menu | Bardeque · The Moving Pizza Co.',
-        'og:image': 'https://bardeque.gr/assets/og-bardeque-3-en.jpg',
+        'og:image': 'https://bardeque.gr/assets/og-bardeque-4-en.jpg',
         'og:description': 'Neapolitan pizzas and Pinsa Romana, baked live at your venue.'},
 }
 BUSINESS = {'description': 'Live cooking with Pizza and Pinsa Romana at your venue. Dough fermented for 96 hours, real fire.', 'address': {'@type': 'PostalAddress', 'addressRegion': 'Attica', 'addressCountry': 'GR'}, 'hasMenu': 'https://bardeque.gr/en/menu.html', 'areaServed': {'@type': 'AdministrativeArea', 'name': 'Attica'},

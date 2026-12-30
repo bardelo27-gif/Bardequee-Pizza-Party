@@ -24,7 +24,7 @@ from shapely.ops import unary_union
 from shapely import affinity
 
 # οι φράσεις με τη σειρά που βγαίνουν: πάνω γραμμή, κάτω γραμμή. Όλες περνούν και χάνονται, η τελευταία μένει
-PHRASES = [('Good Pizza', 'Travels.'), ('Pizza That', 'Moves You.'), ('You Invite.', 'We Ignite.'), ('Slow Dough.', 'Fast Fire.')]
+PHRASES = [('Good Pizza', 'Travels'), ('Pizza That', 'Moves You'), ('You Invite', 'We Ignite'), ('Slow Dough', 'Fast Fire')]      # χωρίς τελείες, από τις 30/12/2026
 # η γραμματοσειρά του site: φάκελος, βάρος, όνομα. Μεταβλητή, οπότε παίρνει όποιο βάρος θέλουμε: το 720 ταιριάζει πιο πολύ στη φωτογραφία που έστειλε ο ιδιοκτήτης (26/12/2026)
 MAIN = ('tasa-orbiter', 720, 'TASA Orbiter')
 # οι προηγούμενες. αριθμός (bardeque.gr/?font=…): φάκελος, βάρος, όνομα
