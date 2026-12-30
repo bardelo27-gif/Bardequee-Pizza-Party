@@ -80,10 +80,10 @@
   if (!make()) return;
   if (tint) tint.content = look.bar;
   new ResizeObserver(fit).observe(hero); fit();
-  W.addEventListener('bq:pass', function () { blow = 1; });      /* πέρασε μια φράση: η φωτιά φουντώνει για μια στιγμή, σαν να τη φύσηξαν τα γράμματα που πέφτουν (assets/bq-fall.js) */
+  W.addEventListener('bq:pass', function (e) { setTimeout(function () { blow = 1; }, e.detail || 0); });      /* έσβησε μια φράση, ή έπεσε η τελευταία: η φωτιά φουντώνει για μια στιγμή, μαζί με το λογότυπο (assets/bq-fall.js) */
   W.addEventListener('bq:gust', function (e) { rush = Math.min(2.5, Math.max(rush, e.detail / 8)); });
   if (matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); tx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); ty = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)); }, { passive: true });
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); live = false; cv.classList.remove('on'); hero.classList.remove('lit'); }); cv.addEventListener('webglcontextrestored', function () { if (make()) fit(); });
   new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) run(); }).observe(hero); D.addEventListener('visibilitychange', function () { if (!D.hidden) run(); }); W.addEventListener('pageshow', run);
-  W.BQLight = { _at: function (s, x, y) { T = s; mx = tx = x || 0; my = ty = y || 0; if (raf) cancelAnimationFrame(raf); raf = 1; draw(); }, _slow: function () { return slow; } };
+  W.BQLight = { _at: function (s, x, y, f) { T = s; mx = tx = x || 0; my = ty = y || 0; if (f >= 0) glow = f; if (raf) cancelAnimationFrame(raf); raf = 1; draw(); }, _slow: function () { return slow; } };
 })();

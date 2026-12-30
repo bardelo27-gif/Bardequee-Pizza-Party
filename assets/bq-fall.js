@@ -1,11 +1,11 @@
 /* Bardeque · bq-fall.js: τα γράμματα της πρώτης οθόνης
-   1. Μόλις ανοίξει η αρχική, περνούν με τη σειρά οι φράσεις του SAY: «Good Pizza Travels», «Pizza That Moves You», «You Invite We Ignite». Τα γράμματα πετάγονται από κάτω, το καθένα από τυχαίο σημείο και γυρισμένο όπως να 'ναι, και γράφουν τη φράση: στον υπολογιστή δεξιά από το «Δες το βίντεο», στη μέση του ύψους, στο κινητό στη μέση.
-      Η καθεμία μένει 2 δευτερόλεπτα (PASS), πέφτει κάτω από τη σελίδα και χάνεται εντελώς (leave), και ανεβαίνει η επόμενη.
-   2. Στο τέλος βγαίνει η τελευταία, «Slow Dough Fast Fire», και μένει 3 δευτερόλεπτα (HOLD).
+   1. Μόλις ανοίξει η αρχική, περνούν με τη σειρά οι φράσεις του SAY: «Good Pizza Travels», «Pizza That Moves You», «You Invite We Ignite». Μόλις ανοίξει η σελίδα, τα γράμματα της πρώτης πετάγονται από κάτω, το καθένα από τυχαίο σημείο και γυρισμένο όπως να 'ναι, και γράφουν τη φράση: στον υπολογιστή δεξιά από το «Δες το βίντεο», στη μέση του ύψους, στο κινητό στη μέση.
+      Η καθεμία μένει 2 δευτερόλεπτα (PASS), σβήνει εκεί που στέκεται, χωρίς να κουνηθεί (leave), και ανάβει στη θέση της η επόμενη (light). Ζητήθηκε 30/12/2026· ως τότε έπεφταν κάτω από τη σελίδα.
+   2. Στο τέλος ανάβει η τελευταία, «Slow Dough Fast Fire», και μένει 3 δευτερόλεπτα (HOLD). Μόνο αυτή πέφτει.
    3. Μετά τα δικά της γράμματα κατεβαίνουν σαν συννεφάκια: αργά, με μικρή σταθερή ταχύτητα (CLOUD), λικνίζονται, ακουμπούν μαλακά και μένουν σκορπισμένα στο πάτωμα. Κάθε φορά αλλιώς.
    Όλες βγαίνουν όταν μπαίνεις στο site ή κάνεις ανανέωση. Όποιος γυρίζει στην αρχική από άλλη σελίδα του site, βλέπει κατευθείαν την τελευταία.
    Από τη στιγμή που βγαίνει η τελευταία φράση, ο επισκέπτης πιάνει όποιο γράμμα θέλει με το ποντίκι ή το δάχτυλο, το πάει όπου θέλει ή το πετάει. Ένα απλό πάτημα το κάνει να πηδήξει.
-   Το scroll (ροδέλα, trackpad ή σύρσιμο με το δάχτυλο) τα κουνά: πάνε μαζί με την κίνηση, όσο πιο γρήγορα τόσο πιο δυνατά. Όσο στέκεται η φράση, ταλαντεύονται στη θέση τους, και με δυνατό scroll η φράση σκορπίζει (αν είναι από τις πρώτες, φεύγει και έρχεται η επόμενη).
+   Το scroll (ροδέλα, trackpad ή σύρσιμο με το δάχτυλο) τα κουνά: πάνε μαζί με την κίνηση, όσο πιο γρήγορα τόσο πιο δυνατά. Όσο στέκεται η φράση, ταλαντεύονται στη θέση τους, και με δυνατό scroll η φράση σκορπίζει (αν είναι από τις πρώτες, σβήνει και ανάβει η επόμενη).
    Μόλις σταματήσει το scroll, κατεβαίνουν πάλι σιγά σιγά, και όταν κάτσουν η φράση ξαναβγαίνει, μένει 3 δευτερόλεπτα και ξαναπέφτουν.
    Γραμματοσειρά: μόνο μία, η TASA Orbiter, η πιο κοντινή ελεύθερη στη φωτογραφία που έστειλε ο ιδιοκτήτης (26/12/2026). Οι προηγούμενες, που άλλαζαν συνέχεια, είναι στο assets/bq-fall-fonts.js. Δες MANY.
    Χρώμα: ένα για όλα, λίγο διάφανο. Το λέει το assets/fall.css (--h-a, --h-b, --h-see). Με --h-dye:1 γίνονται ξανά παστέλ που ακολουθούν τον ουρανό (assets/bq-sky.js). Δες INKS.
@@ -17,7 +17,7 @@
   var W = window, D = document, H = D.documentElement, M = W.Matter, cv = D.getElementById('fall'), hero = cv && cv.parentNode;
   if (!cv || !M || !W.Path2D || H.classList.contains('pz-run')) return;      /* pz-run: η δοκιμή με το παζλ (assets/bq-puzzle.js) */
   var PASS = 2000, HOLD = 3000;      /* πόσο μένει στη μέση καθεμία από τις πρώτες φράσεις, και πόσο η τελευταία, σε χιλιοστά του δευτερολέπτου */
-  var SINK = 1000, NEXT = 600, QUICK = 1.8;      /* πώς αλλάζουν οι πρώτες: σε πόση ώρα φεύγουν τα γράμματα από τη σελίδα, σε πόση ξεκινά η επόμενη, και πόσο πιο γρήγορα ανεβαίνουν από της τελευταίας */
+  var OUT = 550, DARK = 250, LIT = 700, SWEEP = 250, QUICK = 1.8;      /* πώς αλλάζουν οι φράσεις: σε πόση ώρα σβήνει κάθε γράμμα, πόσο μένει μόνο το λογότυπο, σε πόση ώρα ανάβει κάθε γράμμα της επόμενης, και πόσο πιο αργά από το πρώτο αριστερά αρχίζει το τελευταίο δεξιά · QUICK: πόσο πιο γρήγορα ανεβαίνουν τα γράμματα της πρώτης, όταν ανοίγει η σελίδα, από της τελευταίας */
   var MANY = false;      /* true: φορτώνουν και οι προηγούμενες γραμματοσειρές, και τα γράμματα αλλάζουν συνέχεια ανάμεσά τους: όσο στέκεται η φράση, κάθε φορά που ξαναβγαίνει, και κάτω στο πάτωμα ένα ένα */
   var CLOUD = .01;      /* πόσο αργά κατεβαίνουν: πόσα ύψη γράμματος σε κάθε καρέ. Με .01 ένα γράμμα θέλει 1,7 δευτερόλεπτα για να κατέβει όσο το ύψος του, περίπου σαν χιόνι. Μικρότερο: πιο αργά */
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, g = cv.getContext('2d'), STEP = 1000 / 240, TICK = 1000 / 60, AIR = .028, DRAG = .05, TAU = Math.PI * 2;      /* STEP: βήμα της φυσικής · TICK: ένα καρέ · AIR, DRAG: πόσο τα φρενάρει ο αέρας, κάτω και όσο αιωρούνται */
@@ -32,12 +32,12 @@
       {R:[{w:556.5,t:104.3,g:[["F",-8.6],["a",68.8],["s",148.0],["t",221.2],["F",308.2],["i",390.6],["r",425.7],["e",478.2]]},{w:768.9,t:102.4,g:[["S",-4.5],["l",84.2],["o",115.0],["w",193.9],["D",353.3],["o",450.3],["u",529.7],["g",608.2],["h",691.3]]}],"l":121.3}
   ];
   SAY.forEach(function (q) { q.G = GLYPHS; });
-  var Q = null, UP = 1, LINE = 0, TOP = 0, nth = 0, gone = [];      /* Q: η φράση που βγαίνει τώρα · nth: ποια είναι στη σειρά · gone: γράμματα από τις πρώτες, που φεύγουν κάτω από τη σελίδα */
+  var Q = null, UP = 1, LINE = 0, TOP = 0, nth = 0;      /* Q: η φράση που βγαίνει τώρα · nth: ποια είναι στη σειρά */
   function last() { return nth === SAY.length - 1; }
   var INK = [], BG = '', DOT = '', LIGHT = false, SHADE = [[], []], CUT = false, DYE = false;      /* τα χρώματα τα λέει το assets/fall.css (--h-…): INK κάτω και πάνω γραμμή, BG φόντο, DOT οι τελείες, SHADE αποχρώσεις μέσα σε κάθε γράμμα (--h-shade, και --h-shade-b αν η κάτω γραμμή έχει δικές της), CUT γύρω του φαίνεται το φόντο, DYE αλλάζουν χρώμα μαζί με τον ουρανό */
   var w = 0, h = 0, dpr = 1, floor = 0, LH = 0, phone = false, rows = [], walls = [], base = [], aim = [], solids = [], E = {}, low = false, owe = false;      /* walls: ως πού φτάνουν τα λόγια τώρα · base: με κλειστή λίστα · aim: εκεί που πάνε όσο ανοίγει ή κλείνει · low: η λίστα άνοιξε πάνω στη θέση της φράσης */
   var eng = null, all = [], items = [], order = [], sparks = [], queue = [], clock = 0, lastHit = 0;      /* all: όλα τα γράμματα · items: όσα έχουν αφεθεί στη φυσική · queue: όσα περιμένουν να πέσουν */
-  var mode = '', film = [], shown = 0, end = 0, hold = 0, owed = false;      /* mode: up βγαίνει η φράση · on μένει · off φεύγει και έρχεται η επόμενη · down πέφτουν και μένουν κάτω */
+  var mode = '', lit = false, film = [], shown = 0, end = 0, hold = 0, owed = false;      /* mode: up βγαίνει η φράση (lit: ανάβει στη θέση της, αλλιώς πετάγεται από κάτω) · on μένει · off σβήνει · down πέφτουν και μένουν κάτω */
   var raf = 0, then = 0, acc = 0, seen = true, on = false, away = false, fresh = false, stale = false, drag = null, pend = null, hov = null;
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function slide(t) { t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); }
@@ -140,7 +140,7 @@
     b._c = { x: b.position.x, y: b.position.y }; b._k = k; b._G = G; b._up = b._c.y - G.t * k; b._dn = -b._c.y; b._bt = bt - b._c.y; b._lf = b._c.x - lf; b._rt = rt - b._c.x; b._w = b._lf + b._rt; b._r = Math.max(b._w, b._up + b._dn) * .55; return b;      /* _up, _dn, _lf, _rt: από το κέντρο βάρους ως την κορυφή, τη βάση, την αριστερή και τη δεξιά άκρη · _bt: ως εκεί που φτάνει κάτω, και η ουρά του g */
   }
   function body(G, k) {
-    var b = mould(null, G, k); b._h = b._over = b._kick = 0; b._z = 1; b._mv = 0; b._in = b._hang = false; b._i = all.length; b._m = b.collisionFilter.mask; b._sw = { x: 0, y: 0, a: 0, u: 0, v: 0, w: 0 }; b._q = Q; b._fl = b._was = null; b._late = some(-.6, .6); b._lift = 0; b._tc = b._dr = b._va = b._st = 0; b._cw = some(2500, 4200); b._cp = some(0, TAU); b._sq = 0; deal(b); return b;
+    var b = mould(null, G, k); b._h = b._over = b._kick = 0; b._z = b._al = 1; b._mv = 0; b._in = b._hang = false; b._i = all.length; b._m = b.collisionFilter.mask; b._sw = { x: 0, y: 0, a: 0, u: 0, v: 0, w: 0 }; b._q = Q; b._fl = b._was = null; b._late = some(-.6, .6); b._lift = 0; b._tc = b._dr = b._va = b._st = 0; b._cw = some(2500, 4200); b._cp = some(0, TAU); b._sq = 0; deal(b); return b;
   }
   /* ---- ένα γράμμα αλλάζει γραμματοσειρά: γυρίζει σαν κάρτα, και από πίσω έχει το ίδιο γράμμα με άλλο σχήμα. _was: το σχήμα που είχε, ως τη μέση της στροφής · hold: περιμένει να φύγει από το πάτωμα ---- */
   function look(b) { var f = b._fl; return f && f.on && f.t < FLIP / 2 && b._was || { G: b._G, k: b._k, c: b._c, r: b._r }; }
@@ -189,10 +189,10 @@
     solids.forEach(function (b) { M.Composite.remove(eng.world, b); }); solids = walls.map(function (r) { var b = M.Bodies.rectangle(r.x1 / 2 - 200, r.y1 - 3000, r.x1 + 400, 6000, { isStatic: true, friction: .05, restitution: .25, collisionFilter: { category: 4, mask: -1 } }); M.Composite.add(eng.world, b); return b; });
   }
   /* ---- η λίστα ανοίγει ή κλείνει (assets/bq-list.js): τα όρια πάνε μαζί της και σπρώχνουν όσα γράμματα βρουν.
-     Αν στέκεται η φράση εκεί που ανοίγει, πέφτει αμέσως, και ξαναβγαίνει μόλις κλείσει ---- */
+     Αν στέκεται η τελευταία φράση εκεί που ανοίγει, πέφτει αμέσως, και ξαναβγαίνει μόλις κλείσει. Από τις πρώτες, σβήνει, και η επόμενη ανάβει μόλις κλείσει ---- */
+  function covered() { var top = rows[0].y - TOP * rows[0].k; return aim !== base && aim.some(function (q) { return q.x1 > rows[0].x - 6 && q.y1 > top + 6; }); }
   function list(p) {
-    if (!on || stale || !rows.length || !eng) return; var top = rows[0].y - TOP * rows[0].k, was = low, foot = botOf(E.ls); aim = p ? edges(p) : base;
-    low = !!p && aim.some(function (q) { return q.x1 > rows[0].x - 6 && q.y1 > top + 6; });
+    if (!on || stale || !rows.length || !eng) return; var was = low, foot = botOf(E.ls); aim = p ? edges(p) : base; low = covered();
     if (phone && p) { aim[0].y1 = Math.max(base[0].y1, Math.min(aim[0].y1, floor - LH * 1.9)); }
     hero.classList.toggle('hl-tight', low && (calm || phone && foot + 10 > aim[0].y1));
     if (calm) { walls = copy(aim); return; }
@@ -260,12 +260,12 @@
   }
   var again = false;
   function toss(first) {
-    clearTimeout(hold); clearTimeout(wave); clearTimeout(chat); queue = []; letGo(); owed = false; mode = 'up'; rest(false); hero.classList.remove('hf-fall'); if (last() && !hero.hasAttribute('data-pass')) pass(SAY.length - 1); var t = performance.now(), best = null, n = 0, S;
-    items.forEach(function (b) { M.Composite.remove(eng.world, b); }); items = []; all.forEach(function (b) { b._in = b._hang = false; b._mv = 0; b._z = 1; b._sx = b.x; b._sy = b.y; b._sa = turn(b.a || 0); });
+    clearTimeout(hold); clearTimeout(wave); clearTimeout(chat); queue = []; letGo(); owed = lit = false; mode = 'up'; rest(false); hero.classList.remove('hf-fall'); if (last() && !hero.hasAttribute('data-pass')) pass(SAY.length - 1); var t = performance.now(), best = null, n = 0, S;
+    items.forEach(function (b) { M.Composite.remove(eng.world, b); }); items = []; all.forEach(function (b) { b._in = b._hang = false; b._mv = 0; b._z = b._al = 1; b._sx = b.x; b._sy = b.y; b._sa = turn(b.a || 0); });
     if (first ? again : SETS.length > 1) cur = next(); again = true;      /* κάθε φορά άλλη γραμματοσειρά. Κάθε γράμμα γυρίζει μόλις φύγει από το πάτωμα */
     all.forEach(function (b) { if (b._fl && !b._fl.on) b._fl = null; if (b._q === cur) return; dress(b, cur); b._fl = first ? null : { q: cur, t: 0, on: true, hold: true }; }); links(cur);
     do { all.forEach(function (b) { b._o = first ? Math.random() : b.y / LH + Math.random(); }); S = plan(first, best ? best.sum : 1e12); if (S) best = S; n++; } while (best.sum > 0 && n < 90 && performance.now() - t < (first ? 16 : 26));
-    film = best; end = Math.max.apply(null, film.map(function (o) { return o.t0 + o.X.length - 1; })) * TICK; shown = first && !gone.length ? -260 : 0; wake();
+    film = best; end = Math.max.apply(null, film.map(function (o) { return o.t0 + o.X.length - 1; })) * TICK; shown = first ? -260 : 0; wake();
   }
   function fly() {
     film.forEach(function (o) { if (o.b._fl && shown / TICK >= o.t0) o.b._fl.hold = false; var b = o.b, f = clamp(shown / TICK - o.t0, 0, o.X.length - 1), i = Math.min(f | 0, o.X.length - 2), u = f - i, j = f - o.n; b.x = o.X[i] + (o.X[i + 1] - o.X[i]) * u; b.y = o.Y[i] + (o.Y[i + 1] - o.Y[i]) * u; b.a = o.A[i] + (o.A[i + 1] - o.A[i]) * u; b._z = j > 0 && j < 13 ? 1 + .05 * Math.sin(Math.PI * j / 13) : 1; });
@@ -273,24 +273,22 @@
 
   /* ---- 2. μένει: τα γράμματα «κρέμονται» στη θέση τους. Είναι ήδη στερεά, οπότε αν κάποιος αφήσει ένα πάνω σε άλλο, το ρίχνει ---- */
   function stay() {
-    mode = 'on'; wave = setTimeout(change, 1000); hold = setTimeout(done, low ? 0 : last() ? HOLD - 14 * TICK : PASS - 14 * TICK / QUICK);      /* τα τελευταία 14 καρέ του πετάγματος η φράση ήδη στέκεται */
+    mode = 'on'; wave = setTimeout(change, 1000); hold = setTimeout(done, low ? 0 : (last() ? HOLD : PASS) - (lit ? 200 : 14 * TICK / (last() ? 1 : QUICK)));      /* στα τελευταία 14 καρέ του πετάγματος, και λίγο πριν ανάψει τελείως, η φράση ήδη διαβάζεται */
     all.forEach(function (b) {
-      b.x = b._tx; b.y = b._ty; b.a = 0; b._z = 1; b._in = b._hang = true; b._mv = b._over = 0; items.push(b); M.Composite.add(eng.world, b);
+      b.x = b._tx; b.y = b._ty; b.a = 0; b._z = b._al = 1; b._in = b._hang = true; b._mv = b._over = 0; items.push(b); M.Composite.add(eng.world, b);
       M.Sleeping.set(b, false); M.Body.setPosition(b, { x: b.x, y: b.y }); M.Body.setAngle(b, 0); M.Body.setVelocity(b, { x: 0, y: 0 }); M.Body.setAngularVelocity(b, 0); b.collisionFilter.mask = b._m; M.Sleeping.set(b, true); mark(b);
     });
   }
   function done() { if (last()) fall(); else leave(); }
-  /* ---- οι πρώτες φράσεις: τα γράμματα πέφτουν κάτω από τη σελίδα, χωρίς πάτωμα και χωρίς να ακουμπούν το ένα το άλλο, και χάνονται. Από κάτω ανεβαίνει η επόμενη ---- */
-  function say(i) { nth = i; first(SAY[i]); place(); scene(); toss(true); }
-  function leave() {
-    if (mode !== 'on' || last()) return; if (D.hidden || !seen) { owed = true; return; } clearTimeout(hold); mode = 'off'; pass(nth + 1);
-    var T = (SINK - 220) / TICK, G0 = 2 * (h - rows[1].y + Q.R[1].t * rows[1].k + LH * .4) / (T * T);      /* G0: ώστε και το πιο ψηλό γράμμα να έχει φύγει σε χρόνο SINK, σε όποια οθόνη */
-    all.forEach(function (b) { b._in = b._hang = b._sw.on = false; b._h = 0; b._off = { t: -some(0, 220), u: some(-1, 1) * LH * .007, v: 0, w: side() * some(.004, .03), g: G0 * some(1, 1.25) }; gone.push(b); });
-    all = []; items = []; order = []; hold = setTimeout(function () { say(low ? SAY.length - 1 : nth + 1); }, NEXT); wake();      /* low: η λίστα άνοιξε πάνω τους, οπότε πάει κατευθείαν στην τελευταία */
-  }
-  function sink(dt) {
-    if (!gone.length) return false; var k = dt / TICK;
-    gone = gone.filter(function (b) { var q = b._off; q.t += dt; if (q.t > 0) { q.v += q.g * k; b.x += q.u * k; b.y += q.v * k; b.a += q.w * k; } return b.y - b._r < h; }); return true;
+  /* ---- οι πρώτες φράσεις: η καθεμία σβήνει εκεί που στέκεται, χωρίς να κουνηθεί, λάμπει για μια στιγμή μόνο του το λογότυπο μέσα στον κύκλο (assets/fall.css, seal-1), και ανάβει στη θέση της η επόμενη. Και τα δύο από αριστερά προς τα δεξιά, σαν να περνά ένα φως.
+     Αν η λίστα ανοίξει πάνω τους (low), σβήνουν πιο γρήγορα, και η επόμενη περιμένει στο σκοτάδι ώσπου να κλείσει ---- */
+  function say(i) { nth = Math.min(i, SAY.length - 1); first(SAY[nth]); place(); scene(); }
+  function leave() { if (mode !== 'on' || last()) return; if (D.hidden || !seen) { owed = true; return; } clearTimeout(hold); clearTimeout(wave); mode = 'off'; shown = 0; end = OUT + SWEEP; pass(nth + 1, 400); wake(); }
+  function light() { low = covered(); lit = true; mode = 'up'; film = []; shown = -DARK; end = LIT + SWEEP; glow(); wake(); }
+  /* πόσο φαίνεται κάθε γράμμα αυτή τη στιγμή (_al, από 0 ως 1) */
+  function glow() {
+    var x = rows[0].x, wd = Q.R[0].w * rows[0].k, off = mode === 'off';
+    all.forEach(function (b) { var u = clamp((shown - SWEEP * (b._tx - x) / wd) / (off ? OUT : LIT), 0, 1); u *= u * (3 - 2 * u); b._al = off ? 1 - u : u; if (!off) { b.x = b._tx; b.y = b._ty; b.a = 0; b._z = 1; } });
   }
   /* ---- 3. κατεβαίνουν σαν συννεφάκια: ξεκολλάνε ένα ένα και το καθένα πάει σιγά σιγά προς ένα τυχαίο σημείο, μοιρασμένα σε όλο το πάτωμα ---- */
   function roof(b) { return Math.max(0, b.position.y - b._r - (phone ? walls[0].y1 : 6)) * DRAG * 1.1 + 2.5; }      /* πόσο γρήγορα μπορεί να ανέβει χωρίς να βγει από πάνω: αλλιώς θα αργούσε να ξαναφανεί */
@@ -353,22 +351,22 @@
   function draw(b, t) {
     if (b._in) { b.x = b._x + (b.position.x - b._x) * t; b.y = b._y + (b.position.y - b._y) * t; b.a = b._a + (b.angle - b._a) * t; }
     if (b._sw.on && (!b._in || b._hang)) { b.x += b._sw.x; b.y += b._sw.y; b.a += b._sw.a; }
-    if (b.y - b._r * 1.3 > (b._off ? h : floor) || b.y < -b._r * 1.3) return; var o = look(b), f = b._fl, u = f && f.on ? clamp(f.t / FLIP, 0, 1) : 0, x = b.x, y = b.y, e = 1, z = o.k * b._z * (1 + b._h * .035), c = z / o.k;
+    if (b._al <= 0 || b.y - b._r * 1.3 > floor || b.y < -b._r * 1.3) return; var o = look(b), f = b._fl, u = f && f.on ? clamp(f.t / FLIP, 0, 1) : 0, x = b.x, y = b.y, e = 1, z = o.k * b._z * (1 + b._h * .035), c = z / o.k;
     if (u) { e = Math.max(.03, Math.abs(Math.cos(Math.PI * u))); y -= Math.sin(Math.PI * u) * LH * .07; if (b._was && b._was.x !== undefined) { x += b._was.x * (1 - slide(u)); y += b._was.y * (1 - slide(u)); } }      /* u: πόσο έχει γυρίσει · e: πόσο φαίνεται το πλάτος του */
-    g.save(); g.translate(x, y - b._h * LH * .02); if (b._sq) { var j = 1 - b._sq, q = .075 * Math.sin(Math.PI * Math.sqrt(j)) * (1 - j); g.translate(0, (b.bounds.max.y - b.position.y) * q); g.scale(1 + q * .7, 1 - q); } g.rotate(b.a); g.scale(e, 1); g.translate(-o.c.x * c, -o.c.y * c); g.scale(z, z); g.lineWidth = Math.max(3, 2.6 / z); if (CUT) g.globalCompositeOperation = 'destination-out'; else g.strokeStyle = BG; g.stroke(o.G.path); g.globalCompositeOperation = 'source-over'; g.fillStyle = dye && b._ink ? shade(o, b.a, b._ink) : SHADE[b._row].length > 1 ? shade(o, b.a, SHADE[b._row]) : INK[b._row];
+    g.save(); g.globalAlpha = b._al; g.translate(x, y - b._h * LH * .02); if (b._sq) { var j = 1 - b._sq, q = .075 * Math.sin(Math.PI * Math.sqrt(j)) * (1 - j); g.translate(0, (b.bounds.max.y - b.position.y) * q); g.scale(1 + q * .7, 1 - q); } g.rotate(b.a); g.scale(e, 1); g.translate(-o.c.x * c, -o.c.y * c); g.scale(z, z); g.lineWidth = Math.max(3, 2.6 / z); if (CUT) g.globalCompositeOperation = 'destination-out'; else g.strokeStyle = BG; g.stroke(o.G.path); g.globalCompositeOperation = 'source-over'; g.fillStyle = dye && b._ink ? shade(o, b.a, b._ink) : SHADE[b._row].length > 1 ? shade(o, b.a, SHADE[b._row]) : INK[b._row];
     if (DOT && o.G.dot) { if (o.G.stem) g.fill(o.G.stem); g.fillStyle = DOT; g.fill(o.G.dot); } else g.fill(o.G.path); g.restore();
   }
   function paint(dt, t) {
-    var i, k = dt / 16.67; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.save(); g.lineJoin = 'round'; gone.forEach(function (b) { draw(b, 1); }); g.beginPath(); g.rect(0, 0, w, floor); g.clip(); order.forEach(function (b) { draw(b, t); });
+    var i, k = dt / 16.67; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.save(); g.lineJoin = 'round'; g.beginPath(); g.rect(0, 0, w, floor); g.clip(); order.forEach(function (b) { draw(b, t); });
     if (sparks.length) { if (!LIGHT) g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; for (i = 0; i < sparks.length; i++) { var p = sparks[i]; p.t += dt; if (p.t > p.m) { sparks.splice(i--, 1); continue; } p.v += .22 * k; p.x += p.u * k; p.y += p.v * k; p.u *= .985; if (p.y > floor - 1 && p.v > 0) { p.y = floor - 1; p.v *= -.35; } var l = 1 - p.t / p.m; g.globalAlpha = l; g.strokeStyle = LIGHT ? l > .5 ? '#fff' : '#ffeadb' : l > .7 ? '#fff0c4' : l > .38 ? '#ffb64e' : '#e4551f'; g.lineWidth = p.s; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.u * 1.5, p.y - p.v * 1.5); g.stroke(); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
     g.restore();
   }
 
-  /* ---- το λογότυπο μέσα στον κύκλο ασπρίζει σταδιακά (assets/fall.css, .hf-seal). data-pass: πόσες φράσεις πέρασαν και έπεσαν · hf-fall: πέφτει η τελευταία · hf-rest: έπεσαν όλα, κάτασπρο. Όταν ξαναβγαίνει η φράση, γυρίζει στο τρίτο βήμα.
-     Σε κάθε βήμα φουντώνει και η φωτιά του κύκλου (event «bq:pass», assets/bq-light.js).
+  /* ---- το λογότυπο μέσα στον κύκλο ασπρίζει σταδιακά (assets/fall.css, .hf-seal). data-pass: πόσες φράσεις πέρασαν και έσβησαν · hf-fall: πέφτει η τελευταία · hf-rest: έπεσαν όλα, κάτασπρο. Όταν ξαναβγαίνει η φράση, γυρίζει στο τρίτο βήμα.
+     Σε κάθε βήμα φουντώνει και η φωτιά του κύκλου (event «bq:pass», assets/bq-light.js). ms: σε πόση ώρα, για να πέσει μαζί με τη λάμψη του λογότυπου.
      Δεν περιμένει να ακινητοποιηθούν τελείως, που θέλει πολλά δευτερόλεπτα: ξεκινά όσο προσγειώνονται τα δύο τελευταία, και μέχρι να ασπρίσει έχουν ακουμπήσει κι αυτά. still: πόση ώρα ισχύει αυτό ---- */
   var still = 0, rested = false;
-  function pass(n) { hero.setAttribute('data-pass', n); W.dispatchEvent(new CustomEvent('bq:pass')); }
+  function pass(n, ms) { hero.setAttribute('data-pass', n); W.dispatchEvent(new CustomEvent('bq:pass', { detail: ms })); }
   function rest(yes) { still = 0; if (rested !== yes) { rested = yes; hero.classList.toggle('hf-rest', yes); if (yes) W.dispatchEvent(new CustomEvent('bq:pass')); } }
   function landed(dt) {
     if (rested || mode !== 'down' || queue.length || drag || shook > 70) return;      /* shook: μετά από scroll η φράση ξαναβγαίνει, οπότε δεν ανάβει */
@@ -378,18 +376,21 @@
   /* ---- καρέ ---- */
   function frame(now) {
     raf = 0; if (!seen || D.hidden) { then = 0; return; }
-    var dt = then ? Math.min(48, now - then) : 16, busy = roll(dt); busy = slip(dt) || busy; busy = flips(dt) || busy; busy = sink(dt) || busy; tint(now); then = now;
-    if (mode === 'up') { shown += dt * (low ? 2.5 : last() ? 1 : QUICK); fly(); busy = true; if (shown >= end) stay(); }
+    var gone = then ? Math.min(120, now - then) : 16, dt = Math.min(48, gone), busy = roll(dt);      /* dt: για τη φυσική, ποτέ πολύ μεγάλο βήμα · gone: όσο πέρασε στ' αλήθεια, για να σβήνουν και να ανάβουν οι φράσεις στην ώρα τους και σε αργό κινητό */
+    busy = slip(dt) || busy; busy = flips(dt) || busy; tint(now); then = now;
+    if (mode === 'off') { shown += gone * (low ? 2.5 : 1); glow(); busy = true; if (shown >= end) { say(nth + 1); light(); } }
+    else if (mode === 'up' && lit) { shown = Math.max(-DARK, shown + gone * (low ? -2.5 : 1)); glow(); if (!low || shown > -DARK) busy = true; if (shown >= end) stay(); }
+    else if (mode === 'up') { shown += dt * (low ? 2.5 : last() ? 1 : QUICK); fly(); busy = true; if (shown >= end) stay(); }
     else if (items.length || queue.length) {
       acc += dt; while (acc >= STEP) { step(); acc -= STEP; } busy = busy || !!drag || queue.length > 0 || items.some(function (b) { return !b.isSleeping || b._mv; });
       if (drag) drag.up += ((drag.touch ? 26 : 0) - drag.up) * (1 - Math.exp(-dt / 75));
     }
     landed(dt);
     all.forEach(function (b) { if (b._sq) { b._sq = Math.max(0, b._sq - dt / 620); busy = true; } var k = b === hov || drag && drag.b === b ? 1 : 0; if (b._h === k) return; b._h += (k - b._h) * (1 - Math.exp(-dt / 70)); if (Math.abs(b._h - k) < .01) b._h = k; busy = true; });
-    paint(dt, busy ? acc / STEP : 1); if (busy || sparks.length) raf = requestAnimationFrame(frame); else { then = 0; if (mode === 'down' && shook <= 70) rest(true); if (dye) { clearTimeout(idle); idle = setTimeout(wake, 75); } }      /* ακίνητα, αλλά το χρώμα τους αλλάζει: αρκούν 12 καρέ το δευτερόλεπτο */
+    paint(dt, busy ? acc / STEP : 1); if (busy || sparks.length) { if (!raf) raf = requestAnimationFrame(frame); } else { then = 0; if (mode === 'down' && shook <= 70) rest(true); if (dye) { clearTimeout(idle); idle = setTimeout(wake, 75); } }      /* ακίνητα, αλλά το χρώμα τους αλλάζει: αρκούν 12 καρέ το δευτερόλεπτο */
   }
   var idle = 0;
-  function wake() { if (!raf && !calm && (all.length || gone.length)) raf = requestAnimationFrame(frame); }
+  function wake() { if (!raf && !calm && all.length) raf = requestAnimationFrame(frame); }
 
   /* ---- χέρι: πιάνεις, πας όπου θέλεις, πετάς ---- */
   function at(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
@@ -485,11 +486,11 @@
 
   /* ---- ξεκίνημα, αλλαγή μεγέθους ---- */
   function start() {
-    if (W.BQList) W.BQList.shut(); if (!hero.offsetWidth) { stale = true; return; } stale = false; gone = [];      /* ανοιχτή άλλη σελίδα (assets/bq-pages.js): ετοιμάζεται όταν ανοίξει η αρχική */
+    if (W.BQList) W.BQList.shut(); if (!hero.offsetWidth) { stale = true; return; } stale = false;      /* ανοιχτή άλλη σελίδα (assets/bq-pages.js): ετοιμάζεται όταν ανοίξει η αρχική */
     first(SAY[nth]); build(); if (calm) { paint(0, 1); return; } toss(true);
   }
   /* η αρχική άνοιξε ξανά: βγαίνει κατευθείαν η τελευταία φράση */
-  function home() { if (!on) return; if (stale || Math.abs(hero.offsetWidth - w) > 2 || Math.abs(hero.offsetHeight - h) > 2) { start(); return; } if (calm) return; if (pend) { clearTimeout(pend.t); pend = null; } hov = null; sparks = []; all.forEach(function (b) { b._h = 0; }); if (aim !== base) { aim = base; walls = copy(base); low = owe = false; hero.classList.remove('hl-tight'); solid(); } gone = []; if (Q === SAY[nth]) toss(true); else say(nth); }
+  function home() { if (!on) return; if (stale || Math.abs(hero.offsetWidth - w) > 2 || Math.abs(hero.offsetHeight - h) > 2) { start(); return; } if (calm) return; if (pend) { clearTimeout(pend.t); pend = null; } hov = null; sparks = []; all.forEach(function (b) { b._h = 0; }); if (aim !== base) { aim = base; walls = copy(base); low = owe = false; hero.classList.remove('hl-tight'); solid(); } if (Q !== SAY[nth]) say(nth); toss(true); }
   function quit() { clearTimeout(hold); clearTimeout(wave); clearTimeout(chat); owed = false; dx = dy = shook = 0; if (mode) nth = SAY.length - 1; }
   W.addEventListener('bq:page', function (e) { away = e.detail !== 'home'; if (away) quit(); else fresh = true; });
   W.addEventListener('bq:list', function (e) { hero.classList.toggle('hl-open', !!e.detail); });      /* ανοιχτή λίστα: στο κινητό το λευκό λογότυπο χαμηλώνει, γιατί τα λόγια φτάνουν ως εκεί */
@@ -511,7 +512,7 @@
   sc.onload = function () { var F = W.BQFallFonts || {}, k = Object.keys(F); if (alt) { if (F[alt]) { SAY = [F[alt]]; nth = 0; first(SAY[0]); } begin(); return; } MORE = k.map(function (n) { return F[n]; }); if (last()) SETS = SETS.concat(MORE); lead = MORE[0]; if (mode === 'on') { clearTimeout(wave); wave = setTimeout(change, 500); } else play(); };
   sc.onerror = function () { if (alt) begin(); }; if (alt || MANY && !calm) D.head.appendChild(sc); if (!alt) begin();
   W.addEventListener('pageshow', function (e) { if (e.persisted) wake(); });
-  W.BQFall = { again: start, _s: function () { return { fonts: all.map(function (b) { return SETS.indexOf(b._q) + 1; }).join(''), sets: SETS.length, mode: mode, at: nth, gone: gone.length, shown: Math.round(shown), end: Math.round(end), sum: film.sum || 0, wait: queue.length, inn: items.length, after: all.map(function (b) { return b._after ? b._after._i + '>' + b._i : ''; }).filter(Boolean).join(' '), awake: items.filter(function (b) { return !b.isSleeping || b._mv; }).length, over: items.filter(function (b) { return !phone && !clear(b, 14); }).length, drag: drag ? drag.b._i : -1, raf: !!raf, floor: floor, LH: +LH.toFixed(1), w: w, h: h, walls: walls, low: low, top: rows[1] ? Math.round(rows[0].y - TOP * rows[0].k) : 0, base: rows[0] ? Math.round(rows[0].y) : 0, items: all.map(function (b) { return [Math.round(b.x), Math.round(b.y), +(b.a || 0).toFixed(3)]; }) }; },
+  W.BQFall = { again: start, _s: function () { return { fonts: all.map(function (b) { return SETS.indexOf(b._q) + 1; }).join(''), sets: SETS.length, mode: mode, lit: lit, at: nth, al: all.map(function (b) { return +b._al.toFixed(2); }), shown: Math.round(shown), end: Math.round(end), sum: film.sum || 0, wait: queue.length, inn: items.length, after: all.map(function (b) { return b._after ? b._after._i + '>' + b._i : ''; }).filter(Boolean).join(' '), awake: items.filter(function (b) { return !b.isSleeping || b._mv; }).length, over: items.filter(function (b) { return !phone && !clear(b, 14); }).length, drag: drag ? drag.b._i : -1, raf: !!raf, floor: floor, LH: +LH.toFixed(1), w: w, h: h, walls: walls, low: low, top: rows[1] ? Math.round(rows[0].y - TOP * rows[0].k) : 0, base: rows[0] ? Math.round(rows[0].y) : 0, items: all.map(function (b) { return [Math.round(b.x), Math.round(b.y), +(b.a || 0).toFixed(3)]; }) }; },
     _g: function () { return all.map(function (b) { return { d: b._G.d, k: b._k, c: b._c, x: b.x, y: b.y, a: b.a, up: b._up, out: false }; }); },
-    _at: function (t) { shown = t; fly(); paint(0, 1); }, _run: function (ms) { while (ms > 0) { step(); ms -= STEP; } paint(0, 1); }, _on: function (i) { if (mode === 'up') stay(); clearTimeout(hold); clearTimeout(wave); if (SETS[i]) all.forEach(function (b) { b._fl = null; dress(b, SETS[i]); }); inked = 0; tint(1e9); inked = 0; all.forEach(function (b) { b._fl = null; }); paint(0, 1); }, _mute: function () { SETS = [Q]; clearTimeout(wave); clearTimeout(chat); }, _fall: function () { clearTimeout(hold); done(); }, _say: function (i) { gone = []; say(i); } };
+    _at: function (t) { shown = t; if (mode === 'off' || lit) glow(); else fly(); paint(0, 1); }, _run: function (ms) { while (ms > 0) { step(); ms -= STEP; } paint(0, 1); }, _on: function (i) { if (mode === 'up') stay(); clearTimeout(hold); clearTimeout(wave); if (SETS[i]) all.forEach(function (b) { b._fl = null; dress(b, SETS[i]); }); inked = 0; tint(1e9); inked = 0; all.forEach(function (b) { b._fl = null; }); paint(0, 1); }, _mute: function () { SETS = [Q]; clearTimeout(wave); clearTimeout(chat); }, _fall: function () { clearTimeout(hold); done(); }, _say: function (i) { say(i); toss(true); }, _light: function (i) { say(i); light(); } };
 })();

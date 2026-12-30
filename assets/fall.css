@@ -1,5 +1,5 @@
 /* Bardeque · πρώτη οθόνη: αριστερά το όνομα, τα κουμπιά και η λίστα, δεξιά τα γράμματα της φράσης, στο κινητό από κάτω (assets/bq-fall.js). Ένα χρώμα φόντο, ένα χρώμα γράμματα. */
-/* στο άνοιγμα περνούν τρεις φράσεις και χάνονται κάτω από τη σελίδα, και μετά βγαίνει η τελευταία, μένει 3 δευτερόλεπτα και τα γράμματα πέφτουν τυχαία στο πάτωμα. Ο επισκέπτης τα πιάνει όποτε θέλει, και με το scroll τα κουνά: μόλις σταματήσει, η φράση ξαναβγαίνει. Η αρχική είναι μόνο αυτή η οθόνη, δεν έχει τίποτα από κάτω.
+/* στο άνοιγμα ανάβουν και σβήνουν τρεις φράσεις στη θέση τους, και μετά ανάβει η τελευταία, μένει 3 δευτερόλεπτα και τα γράμματα πέφτουν τυχαία στο πάτωμα. Ο επισκέπτης τα πιάνει όποτε θέλει, και με το scroll τα κουνά: μόλις σταματήσει, η φράση ξαναβγαίνει. Η αρχική είναι μόνο αυτή η οθόνη, δεν έχει τίποτα από κάτω.
    --hmin: το μικρότερο ύψος της πρώτης οθόνης, για να χωράνε όνομα, κουμπί και λίστα */
 /* Η αρχική από τις 30/12/2026 είναι η «Έκλειψη»: τα χρώματά της είναι στο τέλος, στο data-color="6", που το έχει γραμμένο το <html> της index.html.
    Εδώ είναι τα χρώματα της προηγούμενης, 28 ως 30/12/2026, που φαίνεται με bardeque.gr/?color=9: νύχτα πάνω, φωτιά κάτω, γράμματα και κουμπί ιβουάρ όπως σε όλο το υπόλοιπο site. Είναι τα χρώματα της φωτογραφίας με τον φούρνο κάτω από την Ακρόπολη.
@@ -167,17 +167,17 @@ html[data-color="6"],html[data-color="7"],html[data-color="8"]{--ex:67.7%;--ey:4
 html[data-color="6"] .hf-wm,html[data-color="7"] .hf-wm,html[data-color="8"] .hf-wm,html[data-color="6"] .hf-sky,html[data-color="6"] .hf-seal{display:block;position:absolute;inset:auto;left:calc(var(--ex) - var(--er));top:calc(var(--ey) - var(--er));width:calc(var(--er) * 2);height:calc(var(--er) * 2)}
 html[data-color="6"] .hf-sky{border-radius:50%;background:conic-gradient(from 41deg,#ffe7c2,#f0a256 24deg,#8f4418 78deg,#4a230e 180deg,#8f4418 282deg,#f0a256 336deg,#ffe7c2);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));transition:opacity .8s linear}
 html[data-color="6"] .lit .hf-sky{opacity:0}
-/* το λογότυπο μέσα στον κύκλο ασπρίζει σταδιακά (ζητήθηκε 30/12/2026, τις κλάσεις τις βάζει το assets/bq-fall.js). Κάθε φορά που μια φράση περνά και πέφτει (data-pass: 1, 2, 3) ανάβει για μια στιγμή και μένει λίγο πιο ανοιχτό από πριν: --s1, --s2, --s3.
+/* το λογότυπο μέσα στον κύκλο ασπρίζει σταδιακά (ζητήθηκε 30/12/2026, τις κλάσεις τις βάζει το assets/bq-fall.js). Κάθε φορά που μια φράση σβήνει (data-pass: 1, 2, 3) λάμπει για μια στιγμή, ώσπου να ανάψει η επόμενη, και μένει λίγο πιο ανοιχτό από πριν: --s1, --s2, --s3.
    Όσο πέφτει η τελευταία (hf-fall) ασπρίζει σιγά σιγά, και μόλις κάτσουν τα γράμματα (hf-rest) είναι κάτασπρο */
 html[data-color="6"] .hf-seal{--s1:.10;--s2:.16;--s3:.22;background:url(logo-white.svg) center/contain no-repeat;opacity:0;transform:scale(.985);pointer-events:none;transition:opacity .5s linear,transform 1s cubic-bezier(.3,0,.2,1)}
-html[data-color="6"] .hero[data-pass="1"] .hf-seal{opacity:var(--s1);animation:seal-1 2s linear}
-html[data-color="6"] .hero[data-pass="2"] .hf-seal{opacity:var(--s2);animation:seal-2 2s linear}
-html[data-color="6"] .hero[data-pass="3"] .hf-seal{opacity:var(--s3);animation:seal-3 2s linear}
-@keyframes seal-1{0%{opacity:0}28%,50%{opacity:.58}}@keyframes seal-2{0%{opacity:var(--s1)}28%,50%{opacity:.74}}@keyframes seal-3{0%{opacity:var(--s2)}28%,50%{opacity:.9}}
+html[data-color="6"] .hero[data-pass="1"] .hf-seal{opacity:var(--s1);animation:seal-1 1.6s ease-in-out}
+html[data-color="6"] .hero[data-pass="2"] .hf-seal{opacity:var(--s2);animation:seal-2 1.6s ease-in-out}
+html[data-color="6"] .hero[data-pass="3"] .hf-seal{opacity:var(--s3);animation:seal-3 1.6s ease-in-out}
+@keyframes seal-1{0%,21%{opacity:0}52%,62%{opacity:.58}}@keyframes seal-2{0%,21%{opacity:var(--s1)}52%,62%{opacity:.74}}@keyframes seal-3{0%,21%{opacity:var(--s2)}52%,62%{opacity:.9}}
 html[data-color="6"] .hero.hf-fall .hf-seal{opacity:.82;transition:opacity 6s linear}
 @media(max-width:480px){html[data-color="6"] .hf-seal{--s1:.16;--s2:.28;--s3:.42}}@media(max-width:760px){html[data-color="6"] .hero.hf-fall .hf-seal{transition-duration:9s}}      /* στο κινητό το όνομα είναι κάτω από τη φράση, όχι πίσω της: μπορεί να φαίνεται πιο πολύ */
 html[data-color="6"] .hero.hf-rest .hf-seal{opacity:1;transform:none;transition:opacity 1s cubic-bezier(.35,0,.25,1),transform 2.2s cubic-bezier(.2,.7,.2,1)}
-@media(max-width:760px){html[data-color="6"] .hero.hl-open .hf-seal{opacity:.1;animation:none;transition:opacity .3s linear}}      /* κινητό με ανοιχτή λίστα: τα λόγια περνούν πάνω από το λογότυπο */
+@media(max-width:760px){html[data-color="6"] .hero.hl-open .hf-seal{opacity:.1!important;transition:opacity .3s linear}}      /* κινητό με ανοιχτή λίστα: τα λόγια περνούν πάνω από το λογότυπο */
 @media(min-width:761px) and (max-width:1439px) and (orientation:landscape){html[data-color="6"],html[data-color="7"],html[data-color="8"]{--ex:calc(50% + 236px);--er:min(calc(var(--vh) * .43),calc(50vw - 252px))}}      /* ο κύκλος ακολουθεί τη φράση και μένει δεξιά από το «Δες το βίντεο» */
 /* κινητό: ο κύκλος ξεκινά κάτω από τη λίστα (--et) και είναι τόσος ώστε το όνομα μέσα στο λογότυπο να μένει πάνω από τον σωρό των γραμμάτων (περίπου 122px, πάνω από τη μπάρα: --eb). 1.468: το όνομα τελειώνει στο 73,4% του κύκλου */
 @media(max-width:760px){html[data-color="6"],html[data-color="7"],html[data-color="8"]{--et:326px;--eb:calc(98px + env(safe-area-inset-bottom,0px));--ex:50%;--er:max(84px,min(46.5vw,calc((var(--vh) - var(--et) - var(--eb) - 122px) / 1.468)));--ey:calc(var(--et) + var(--er))}}
