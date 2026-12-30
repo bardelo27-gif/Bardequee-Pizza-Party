@@ -175,7 +175,7 @@ html[data-color="6"] .hero[data-pass="2"] .hf-seal{opacity:var(--s2);animation:s
 html[data-color="6"] .hero[data-pass="3"] .hf-seal{opacity:var(--s3);animation:seal-3 2s linear}
 @keyframes seal-1{0%{opacity:0}28%,50%{opacity:.58}}@keyframes seal-2{0%{opacity:var(--s1)}28%,50%{opacity:.74}}@keyframes seal-3{0%{opacity:var(--s2)}28%,50%{opacity:.9}}
 html[data-color="6"] .hero.hf-fall .hf-seal{opacity:.82;transition:opacity 6s linear}
-@media(max-width:760px){html[data-color="6"] .hf-seal{--s1:.16;--s2:.28;--s3:.42}html[data-color="6"] .hero.hf-fall .hf-seal{transition-duration:9s}}      /* στο κινητό το όνομα είναι κάτω από τη φράση, όχι πίσω της: μπορεί να φαίνεται πιο πολύ */
+@media(max-width:480px){html[data-color="6"] .hf-seal{--s1:.16;--s2:.28;--s3:.42}}@media(max-width:760px){html[data-color="6"] .hero.hf-fall .hf-seal{transition-duration:9s}}      /* στο κινητό το όνομα είναι κάτω από τη φράση, όχι πίσω της: μπορεί να φαίνεται πιο πολύ */
 html[data-color="6"] .hero.hf-rest .hf-seal{opacity:1;transform:none;transition:opacity 1s cubic-bezier(.35,0,.25,1),transform 2.2s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:760px){html[data-color="6"] .hero.hl-open .hf-seal{opacity:.1;animation:none;transition:opacity .3s linear}}      /* κινητό με ανοιχτή λίστα: τα λόγια περνούν πάνω από το λογότυπο */
 @media(min-width:761px) and (max-width:1439px) and (orientation:landscape){html[data-color="6"],html[data-color="7"],html[data-color="8"]{--ex:calc(50% + 236px);--er:min(calc(var(--vh) * .43),calc(50vw - 252px))}}      /* ο κύκλος ακολουθεί τη φράση και μένει δεξιά από το «Δες το βίντεο» */
